@@ -21,8 +21,9 @@ jobs:
         startsWith(github.event.issue.title, '[误杀]') ||
         startsWith(github.event.issue.title, '[漏拦]'))) ||
       (github.event.action == 'labeled' && (
-        github.event.label.name == 'false-positive' ||
-        github.event.label.name == 'missed-ad'))
+        github.actor != 'github-actions[bot]' && (
+          github.event.label.name == 'false-positive' ||
+          github.event.label.name == 'missed-ad')))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

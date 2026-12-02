@@ -63,10 +63,16 @@ def load_rules(path):
                     if not mods or mods <= {"important"}:
                         exact.add(m.group(1).lower())
                 continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)\^(\$.*)$", line, re.I)
+            # `||d$mods` (不带 ^) 同样是合法规则; 漏掉会把整域 $important
+            # 拦截当成未命中 (产物里现有 315 条这种写法)。
+            m = re.match(r"^\|\|([a-z0-9.-]+)\^?\|?(\$.*)$", line, re.I)
             if m:
                 keys = {t.split("=", 1)[0].lstrip("~").strip().lower()
                         for t in m.group(2).lstrip("$").split(",") if t.strip()}
+                # $badfilter 规则本身不拦截; 即使带类型修饰符 (如
+                # $script,badfilter) 也只是取消别的规则, 不能算作命中。
+                if "badfilter" in keys:
+                    continue
                 if keys and keys <= non_block:
                     continue
                 # 只有 $important / $all (且没有 domain=/类型收窄) 等价于

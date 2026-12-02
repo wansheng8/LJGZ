@@ -1109,9 +1109,14 @@ class Merger:
         # 子域 —— 否则 hosts / domains 这种没有 @@ 机制的格式里, "放行 d" 会被
         # 上游仍在拦的 sub.d 打败, 白名单形同虚设 (声明放行却仍在拦)。
         # 与 benchmark.py / live_benchmark.py 的 is_blocked 判定保持一致。
+        # $important 优先级: 精确例外若本身不带 $important, 不能压过
+        # $important 拦截 (AdGuard/uBO 里 important 拦截优先于普通例外)。
+        # 否则 hosts/domains 会放行一个 AGH 仍在拦的域, 两套产物互相矛盾。
         survive = []
         for d, imp, canon in items:
-            if _excepted(d, dns_broad) or d in dns_exact:
+            if _excepted(d, dns_broad):
+                continue
+            if d in dns_exact and (not imp or dns_exact_imp.get(d, False)):
                 continue
             survive.append((d, imp, canon))
 
