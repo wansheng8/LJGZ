@@ -74,6 +74,18 @@ class MergeFixesTest(unittest.TestCase):
         self.assertNotIn("@@*$document", res.all_exceptions)
         self.assertEqual(res.stats["dropped_global_exceptions"], 1)
 
+    def test_exact_non_important_exception_cannot_override_important_block(self):
+        """普通精确例外不能压过 $important 拦截, 否则 hosts 与 AGH 会互相矛盾。"""
+        res = merge("||ads.com^$important", "@@|ads.com^|")
+        self.assertIn("ads.com", res.domains)
+        self.assertIn("0.0.0.0 ads.com", res.hosts)
+        self.assertIn("@@|ads.com^|", res.whitelist)
+
+    def test_exact_important_exception_overrides_important_block(self):
+        res = merge("||ads.com^$important", "@@|ads.com^|$important")
+        self.assertNotIn("ads.com", res.domains)
+        self.assertIn("@@|ads.com^|$important", res.whitelist)
+
 
 class BenchmarkFixesTest(unittest.TestCase):
     def _eval(self, rules, expect):
@@ -97,6 +109,17 @@ class BenchmarkFixesTest(unittest.TestCase):
                           "must_not_block": ["safe.test"]})
         self.assertEqual(1, res["coverage"]["hit"])
         self.assertEqual([], res["safety"]["false_positives"])
+
+    def test_no_caret_modifier_rule_is_counted(self):
+        """`||d$important` (不带 ^) 也是整域拦截, 不能整条漏读。"""
+        res = self._eval("||nocaret.test$important\n",
+                         {"must_block": ["nocaret.test"]})
+        self.assertEqual(1, res["coverage"]["hit"])
+
+    def test_badfilter_with_type_not_counted_as_block(self):
+        res = self._eval("||cancel.test^$script,badfilter\n",
+                         {"must_block": ["cancel.test"]})
+        self.assertEqual(["cancel.test"], res["coverage"]["missing"])
 
 
 class LiveFixesTest(unittest.TestCase):
