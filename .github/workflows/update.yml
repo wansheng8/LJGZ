@@ -88,7 +88,10 @@ jobs:
           # -A 才能把 write_outputs() 删除的旧分卷一并暂存; 只用 glob 时
           # 已删除的文件不会进入 pathspec, 旧 part 会永久留在 HEAD/Pages。
           git add -A -- output/
-          if [ -n "$(git status --porcelain -- output/)" ]; then
+          # 只检查"未暂存"的残留 (porcelain 第二列非空格) 与未跟踪文件。
+          # 已暂存条目形如 "M  output/all.txt" (第二列是空格), 不能当成未暂存,
+          # 否则每次有产物更新都会误判并中断提交流程。
+          if [ -n "$(git status --porcelain -- output/ | grep -E '^.[^ ]' || true)" ]; then
             echo "::error::output/ 仍有未暂存变化, 拒绝提交"
             git status --porcelain -- output/
             exit 1
