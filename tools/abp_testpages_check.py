@@ -108,12 +108,20 @@ def main() -> int:
             data = fh.read()
         source = "snapshot"
 
-    rows, comments = load_rules(data)
+    try:
+        rows, comments = load_rules(data)
+    except UnicodeDecodeError as exc:
+        print("::error title=ABP 订阅解码失败::%s" % exc)
+        return 2
     if not rows:
         print("::error title=ABP 订阅为空::未解析到任何规则")
         return 1
+    if len(rows) < 20:
+        print("::error title=ABP 订阅过短::仅 %d 条规则, 疑似错误页" % len(rows))
+        return 1
     if not any(c.startswith("[Adblock") for c in comments):
-        print("::warning title=ABP 订阅格式异常::缺少 [Adblock Plus 2.0] 列表头")
+        print("::error title=ABP 订阅格式异常::缺少 [Adblock Plus 2.0] 列表头")
+        return 1
 
     kinds, drops, unknown, dns_ok = audit(rows)
     print("ABP 测试订阅 (%s): %d 条 | cosmetic %d / network %d / exception %d"

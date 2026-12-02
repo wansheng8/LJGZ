@@ -72,18 +72,27 @@ jobs:
       - name: 规则质量门控 (阻断)
         run: python -m unittest tests.test_quality_gate.TestQualityGate -v
 
-      - name: 离线覆盖率跑分 (非阻断)
-        continue-on-error: true
-        run: python benchmark.py --out output/benchmark.json
+      - name: 新鲜产物下限 (阻断)
+        run: |
+          python -c "import json; s=json.load(open('output/stats.json', encoding='utf-8')); total=sum(s[k] for k in ('domains_unique','network_unique','cosmetic_unique','exceptions_unique')); assert s['sources_failed']==0 and total>500000, (s['sources_failed'], total); print('fresh stats OK:', total)"
+
+      - name: 离线覆盖率跑分 (阻断)
+        run: python benchmark.py --all output/all.txt --out output/benchmark.json
 
       - name: 提交并推送 (带重试, 防非快进竞态)
         id: publish
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 显式列出产物, 避免把本地调试文件 (截图等) 误提交
-          git add output/*.txt output/stats.json output/benchmark.json \
-                  output/badge-*.json output/badge-*.svg
+          # 显式列出产物, 避免把本地调试文件 (截图等) 误提交。
+          # -A 才能把 write_outputs() 删除的旧分卷一并暂存; 只用 glob 时
+          # 已删除的文件不会进入 pathspec, 旧 part 会永久留在 HEAD/Pages。
+          git add -A -- output/
+          if [ -n "$(git status --porcelain -- output/)" ]; then
+            echo "::error::output/ 仍有未暂存变化, 拒绝提交"
+            git status --porcelain -- output/
+            exit 1
+          fi
           # 只比对"实质内容": 每份产物头部都写 Version / Last Modified 时间戳,
           # badge-updated.* 也带时间 —— 直接 git diff 永远非空, 于是"无变化跳过"
           # 从未生效 (实测 240 次提交里 182 次是这种噪音提交)。
@@ -149,6 +158,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.update.outputs.commit }}
+      - name: 对齐 origin/main (防旧 commit 覆盖新部署)
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::warning::本次 commit 落后于 origin/main, 改为部署最新 main"
+            git reset --hard origin/main
+          fi
       - name: 组装站点 (订阅中心 + 全部订阅文件)
         run: |
           mkdir -p site

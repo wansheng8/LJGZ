@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
@@ -91,7 +91,7 @@ const P = [
      ['CDN · githack', 'https://raw.githack.com/wansheng8/LJGZ/main/output/all.txt'],
      ['CDN · ghproxy', 'https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt'],
      ['备用', RAW+'all.txt']],
-  t:'⭐ 首选 GitHub Pages 直出（约 32MB 全量规则）。网络受限时用三个 CDN 单文件镜像，均已实测返回真实规则内容；jsDelivr 单文件超出 20MB 上限不可用，18MB 分卷也实测会返回 Failed to fetch。客户端限制单文件大小时，把下面列出的 Pages 分卷全部一起订阅，缺一卷会少一部分规则（分卷数随规则量变化，以本页列出的为准）。'},
+  t:'⭐ 首选 GitHub Pages 直出（约 35MB 全量规则，以实际文件为准）。网络受限时用三个 CDN 单文件镜像，均已实测返回真实规则内容；jsDelivr 单文件超出 20MB 上限不可用，18MB 分卷也实测会返回 Failed to fetch。客户端限制单文件大小时，把下面列出的 Pages 分卷全部一起订阅，缺一卷会少一部分规则（分卷数随规则量变化，以本页列出的为准）。'},
  {i:'🏠', n:'AdGuard Home', a:'AdGuard Home · AdGuard DNS · 私人 DNS', f:'adguard.txt',
   d:'子域折叠后的 DNS 拦截规则 + $dnstype / $denyallow 等 DNS 修饰符规则 + DNS 白名单。',
   u:[['CDN 备选', CDN+'adguard.txt'], ['最短', PAGES+'adguard.txt'], ['备用', RAW+'adguard.txt']],
@@ -104,10 +104,10 @@ const P = [
   d:'一行一域，已排序去重，适用一切纯域名场景。',
   u:[['CDN 备选', CDN+'domains.txt'], ['最短', PAGES+'domains.txt'], ['备用', RAW+'domains.txt']],
   t:'直接粘贴或导入任意支持纯域名列表的工具'},
- {i:'✅', n:'DNS 白名单', a:'误拦截放行 · 例外列表', f:'whitelist.txt',
-  d:'仅收录 DNS 可兑现的 @@||d^$important 例外（子域随父域一并放行）；$document 等浏览器例外留在 all.txt 由客户端仲裁。',
+ {i:'✅', n:'DNS 白名单', a:'整域/精确例外 · 非通用兜底', f:'whitelist.txt',
+  d:'收录整域 @@||d^$important 例外（子域随父域一并放行）与精确主机 @@|d^| 例外；$document 等浏览器例外留在 all.txt 由客户端仲裁。',
   u:[['CDN 备选', CDN+'whitelist.txt'], ['最短', PAGES+'whitelist.txt'], ['备用', RAW+'whitelist.txt']],
-  t:'在 AdGuard Home 中作为第二个过滤器订阅（类型：精确/例外）'},
+  t:'在 AdGuard Home 中作为第二个过滤器订阅（类型：精确/例外）；只覆盖上游例外，不是通用误杀兜底'},
 ];
 const grid = document.getElementById('grid');
 for (const p of P) {

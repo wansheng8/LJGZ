@@ -93,13 +93,18 @@ class TestOfficialModsWhitelist(unittest.TestCase):
         self.assertEqual(merger._dead_mod_dropped, 1)
 
 
-@unittest.skipUnless(os.path.exists(_STATS_PATH),
-                     "需要先跑 merge_filters.py 生成 output/stats.json")
 class TestQualityGate(unittest.TestCase):
-    """硬门限: 超过则 CI fail, 阻止推送。"""
+    """硬门限: 超过则 CI fail, 阻止推送。
+
+    stats.json 缺失时不能 skip —— skip 会让门控在 fresh clone / fork /
+    清理 output 后静默失效。
+    """
 
     @classmethod
     def setUpClass(cls):
+        if not os.path.exists(_STATS_PATH):
+            raise AssertionError(
+                "output/stats.json 不存在: 质量门控无法执行, 请先跑 merge_filters.py")
         with open(_STATS_PATH, encoding="utf-8") as f:
             cls.stats = json.load(f)
 

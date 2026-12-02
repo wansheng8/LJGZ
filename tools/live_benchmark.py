@@ -27,9 +27,14 @@ TYPE_MAP = {
     "object": {"other"},
     "object-subrequest": {"other"},
     "xmlhttprequest": {"xhr", "fetch"},
-    "subdocument": {"document"},
+    "xhr": {"xhr", "fetch"},
+    "subdocument": {"subdocument"},
+    "iframe": {"subdocument"},
+    "frame": {"subdocument"},
     "document": {"document"},
+    "doc": {"document"},
     "popup": {"document"},
+    "beacon": {"other"},
     "media": {"media"},
     "font": {"font"},
     "websocket": {"websocket"},
@@ -39,7 +44,14 @@ TYPE_MAP = {
 
 # 这些修饰符本身不产生拦截效果, 整条规则跳过
 NO_BLOCK = ("$removeparam", "$cookie", "$csp", "$header", "$redirect", "$rewrite",
-            "$webrtc", "$genericblock", "$generichide", "$elemhide", "$specifichide")
+            "$webrtc", "$inline-script", "$inline-font", "$genericblock",
+            "$generichide", "$elemhide", "$specifichide")
+
+# 这些修饰符是条件/改写, 当前匹配器没有建模; 带它们的规则直接跳过,
+# 避免把 "只在 POST/特定 IP 下拦截" 误当成全类型拦截。
+UNMODELED = {"method", "ipaddress", "to", "from", "denyallow",
+             "removeheader", "replace", "uritransform", "jsonprune",
+             "permissions", "jsinject", "urlblock"}
 
 
 def parse_modifiers(mods):
@@ -105,21 +117,35 @@ def load_blocklist(path):
             if not line or line.startswith(("!", "[Adblock", "#")):
                 continue
             if line.startswith("@@"):
+                # 单竖线 @@|d^| 是精确主机例外; 用 "|host" 哨兵放进 exc,
+                # is_blocked 只按完整主机匹配, 不会连带放行子域。
+                m2 = re.match(r"^\|([a-z0-9.-]+)\^?\|?(\$.*)?$", line[2:], re.I)
+                if m2:
+                    mods2 = {t.strip().lower()
+                             for t in (m2.group(2) or "").lstrip("$").split(",")
+                             if t.strip()}
+                    if "badfilter" not in mods2 and (
+                            not mods2 or mods2 <= {"important"}):
+                        exc.add("|" + m2.group(1).lower())
+                    continue
                 m = re.match(r"^\|\|([a-z0-9.-]+)(.*)$", line[2:], re.I)
                 if not m:
                     continue
                 host = m.group(1).lower()
                 pat, _, mods = m.group(2).partition("$")
-                if pat.startswith("^"):
+                if pat == "" or pat.startswith("^"):
                     prefix = "/"
                 elif pat.startswith("/"):
-                    prefix = pat.rstrip("^|") or "/"
+                    # 保留路径末尾的 ^ (分隔符语义), 只去掉地址结尾 |
+                    prefix = pat[:-1] if pat.endswith("|") else pat
                 else:
                     continue
                 keys = {t.split("=", 1)[0].lstrip("~")
                         for t in mods.lower().split(",") if t.strip()}
                 if "badfilter" in keys:
                     continue          # 被取消的例外不能当放行规则
+                if keys & UNMODELED:
+                    continue          # 条件/改写修饰符未建模, 宁可跳过
                 # 纯元素隐藏 / 改写类例外 ($ghide、$csp、$cookie 等) 不影响
                 # 请求是否被拦, 跳过即可。
                 if keys and not (keys & REQUEST_MOD_KEYS):
@@ -134,19 +160,27 @@ def load_blocklist(path):
                 continue
             if any(x in line.lower() for x in NO_BLOCK):
                 continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)\^(\$.*)$", line, re.I)
+            m = re.match(r"^\|\|([a-z0-9.-]+)\^?(\$.*)$", line, re.I)
             if m and "." in m.group(1):
+                keys = {t.split("=", 1)[0].lstrip("~").strip().lower()
+                        for t in m.group(2).lstrip("$").split(",") if t.strip()}
+                if keys & UNMODELED:
+                    continue
                 types, not_types, third, domains = parse_modifiers(m.group(2))
                 scoped.append((m.group(1).lower(), "/", types, not_types,
                                third, domains))
                 continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)\^$", line, re.I)
+            # all.txt 可能保留 `||d` / `||d^|` 原文 (P0-3), 纯域名判定
+            # 接受可选 `^` 与尾部 `|`。
+            m = re.match(r"^\|\|([a-z0-9.-]+)\^?\|?$", line, re.I)
             if m and "." in m.group(1):
                 pure.add(m.group(1).lower())
                 continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)(/[^$^]*)\^?(\$.*)?$", line, re.I)
+            m = re.match(r"^\|\|([a-z0-9.-]+)(/[^$]*)(\$.*)?$", line, re.I)
             if m and "." in m.group(1):
                 host, prefix = m.group(1).lower(), m.group(2)
+                if prefix.endswith("|"):
+                    prefix = prefix[:-1]      # 地址结尾锚点; ^ 保留
                 types, not_types, third, domains = parse_modifiers(m.group(3) or "")
                 if types or not_types or third is not None or domains:
                     scoped.append((host, prefix, types, not_types, third, domains))
@@ -155,10 +189,24 @@ def load_blocklist(path):
     return pure, paths, scoped, exc, exc_scoped
 
 
+MULTI_SUFFIX = {
+    "co.uk", "org.uk", "ac.uk", "gov.uk",
+    "com.cn", "net.cn", "org.cn", "gov.cn",
+    "com.au", "net.au", "org.au", "co.jp", "co.kr", "com.br",
+    "com.mx", "com.tr", "com.tw", "com.hk", "com.sg", "co.in",
+}
+
+
 def _site(host):
-    """粗粒度站点域名: 取最后两段, 用于判断第一/第三方。"""
+    """registrable domain 近似: 处理常见多段后缀, 用于判断第一/第三方。"""
     parts = [p for p in host.split(".") if p]
-    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+    if len(parts) <= 2:
+        return host
+    for n in (2, 3):
+        cand = ".".join(parts[-n:]).lower()
+        if cand in MULTI_SUFFIX and len(parts) > n:
+            return ".".join(parts[-(n + 1):])
+    return ".".join(parts[-2:])
 
 
 def _host_match(host, rule_host):
@@ -173,7 +221,10 @@ def _path_rx(prefix):
     `startswith` 会让星号被当成普通字符, 两类规则永远不命中。
     尾部 `*` 等价于普通前缀 (`. *` 可匹配空串), 无需特殊处理。
     """
-    return re.compile("^" + re.escape(prefix).replace(r"\*", ".*"))
+    rx = re.escape(prefix)
+    rx = rx.replace(r"\^", r"(?![A-Za-z0-9_\-.%])")   # Adblock 分隔符
+    rx = rx.replace(r"\*", ".*")
+    return re.compile("^" + rx)
 
 
 def _path_match(path, prefix):
@@ -204,27 +255,31 @@ def _scoped_hit(host, path, rule, resource_type, page_host):
 
 
 def is_blocked(url, pure, paths, exc, scoped=(), resource_type=None, page_url=None,
-               exc_scoped=()):
+               exc_scoped=(), subframe=False):
     u = urlparse(url)
     host = (u.hostname or "").lower()
     if not host:
         return False
-    path = u.path or "/"
+    path = (u.path or "/") + (("?" + u.query) if u.query else "")
     page_host = (urlparse(page_url).hostname or "").lower() if page_url else ""
+    rtype = "subdocument" if resource_type == "document" and subframe else resource_type
     parts = host.split(".")
     suffixes = [".".join(parts[i:]) for i in range(len(parts) - 1)]
+    # 精确例外只匹配完整主机; 整域例外沿祖先链放行。
+    if ("|" + host) in exc:
+        return False
     # 例外优先: 任一上级域在例外集中即放行, 与 merge_filters._excepted 一致
     if any(s in exc for s in suffixes):
         return False
     # 路径例外与带类型/domain= 限定的例外同样优先于拦截
-    if any(_scoped_hit(host, path, rule, resource_type, page_host)
+    if any(_scoped_hit(host, path, rule, rtype, page_host)
            for rule in exc_scoped):
         return False
     if any(s in pure for s in suffixes):
         return True
     if any(_host_match(host, h) and _path_match(path, p) for h, p in paths):
         return True
-    return any(_scoped_hit(host, path, rule, resource_type, page_host)
+    return any(_scoped_hit(host, path, rule, rtype, page_host)
                for rule in scoped)
 
 
@@ -299,7 +354,11 @@ def build_css(generic, scoped, exceptions, page_host):
         elif matched:
             sels.add(sel)
     for dom, sel in exceptions:
-        if not dom or (host and _host_match(host, dom.lstrip("~"))):
+        negated = dom.startswith("~")
+        base = dom.lstrip("~")
+        matched = bool(host) and _host_match(host, base)
+        # ~domain#@#sel 的语义是“除 domain 外都撤销”; 方向不能反。
+        if not dom or (negated and not matched) or (not negated and matched):
             sels.discard(sel)
     return "".join(s + "{display:none!important}\n" for s in sorted(sels))
 
@@ -357,8 +416,16 @@ def run(html_path, all_path, config_path, out_path, shot_path=None, channel=None
                                           r.request.frame, page.main_frame):
                     r.continue_()
                     return
+                frame = r.request.frame
+                subframe = frame is not None and frame != page.main_frame
+                page_url = frame.url if frame is not None else page.url
+                if not url:
+                    # 本地快照以 adblock-tester.com 身份运行, 否则 $domain= 规则
+                    # 与第一/第三方判断都拿不到页面上下文。
+                    page_url = "https://adblock-tester.com/"
                 if is_blocked(r.request.url, pure, paths, exc, scoped,
-                              r.request.resource_type, page.url, exc_scoped):
+                              r.request.resource_type, page_url, exc_scoped,
+                              subframe=subframe):
                     stats["blocked_requests"] += 1
                     r.abort()
                 else:

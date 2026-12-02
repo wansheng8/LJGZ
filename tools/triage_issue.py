@@ -20,11 +20,10 @@ import benchmark  # noqa: E402
 def extract_domain(body, title=""):
     """从 GitHub Issue 表单正文里取第一个合法域名。"""
     text = (body or "").replace("\r\n", "\n")
+    # 只认表单字段与标题; 不要回退到全文扫描 —— 全文第一个域名通常是
+    # 页面 URL 的域名, 会把"页面域名"误当成"被拦服务器域名"自动确认。
     m = re.search(r"###\s*(?:域名|domain|Domain)\s*\n+\s*([^\s#]+)", text)
     raw = m.group(1) if m else ""
-    if not raw:
-        m = re.search(r"\b((?:[a-z0-9-]+\.)+[a-z]{2,})\b", text, re.I)
-        raw = m.group(1) if m else ""
     if not raw:
         m = re.search(r"\b((?:[a-z0-9-]+\.)+[a-z]{2,})\b", title or "", re.I)
         raw = m.group(1) if m else ""
@@ -34,8 +33,11 @@ def extract_domain(body, title=""):
 
 
 def analyze(domain, all_path):
-    pure, mod, exc = benchmark.load_rules(all_path)
-    if benchmark.is_blocked(domain, pure, exc):
+    pure, mod, exc, exact = benchmark.load_rules(all_path)
+    if domain in exact:
+        return {"verdict": "excepted", "matched": domain,
+                "message": f"已被精确例外放行：`@@|{domain}^|`"}
+    if benchmark.is_blocked(domain, pure, exc, exact):
         hit = next((s for s in (".".join(domain.split(".")[i:])
                                 for i in range(len(domain.split(".")) - 1))
                     if s in pure), domain)
@@ -101,7 +103,14 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     domain = extract_domain(args.body, args.title)
-    result = analyze(domain, args.all) if domain else {"verdict": "none", "matched": ""}
+    if domain:
+        try:
+            result = analyze(domain, args.all)
+        except OSError as exc:
+            result = {"verdict": "error", "matched": "",
+                      "message": f"初筛不可用（读取订阅失败）：{exc}"}
+    else:
+        result = {"verdict": "none", "matched": ""}
     comment = build_comment(args.kind, domain, result)
     with open(args.comment_out, "w", encoding="utf-8") as f:
         f.write(comment + "\n")

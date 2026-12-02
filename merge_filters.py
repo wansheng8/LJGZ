@@ -137,6 +137,7 @@ class Rule:
     modifiers: str = ""                 # 修饰符原文 ($ 后部分)
     domain: str = ""                    # 从模式提取的主域名 (诊断/统计用)
     dns_relevant: bool = False          # K_EXCEPTION: 该例外是否对 DNS 输出生效
+    exact: bool = False                 # K_EXCEPTION: 单竖线精确例外 (|d^| / |d^)
     important: bool = False             # 是否含 $important
     source: str = ""                    # 来源列表短名
 
@@ -453,6 +454,27 @@ def _extract_anchor_domain(pattern: str) -> str:
     return d if _is_domain(d) else ""
 
 
+def _extract_pipe_host(pattern: str) -> str:
+    """从单竖线精确例外 `|d^|` / `|d^` / `|d|` 提取域名; 失败返回空。
+
+    AdGuard Home 的 `|` 锚定主机名首/尾, 这类规则是"精确放行一个主机",
+    不能升级成 `||d^` (那会连带放行子域)。`|d` 只在开头锚定, 会命中
+    `d.evil.com`, 不属于精确例外; 不在这里归并。
+    """
+    p = pattern.strip()
+    if not p.startswith("|") or p.startswith("||"):
+        return ""
+    if not (p.endswith("^") or p.endswith("|")):
+        return ""
+    m = re.match(r"^\|([a-z0-9.-]+)\^?\|?$", p, re.IGNORECASE)
+    if not m:
+        return ""
+    d = norm_domain(m.group(1))
+    if _is_reserved_arpa(d):
+        return ""
+    return d if _is_domain(d) else ""
+
+
 def _is_dns_pattern(pattern: str) -> bool:
     """AGH pattern 是否为 DNS 层可匹配的形状: 主机名掩码 或 /regex/。
 
@@ -462,6 +484,12 @@ def _is_dns_pattern(pattern: str) -> bool:
     p = pattern.strip()
     if p.startswith("/") and p.endswith("/") and len(p) > 2:
         return True
+    m = _ANCHOR_RE.match(p)
+    if m:
+        host = m.group(1)
+        # IP 掩码在 AGH 里不是有效主机名规则; 纯数字 label 也按 IP 处理。
+        if _IPV4_RE.match(host) or all(s.isdigit() for s in host.split(".")):
+            return False
     return bool(_DNS_HOST_MASK_RE.match(p))
 
 
@@ -487,12 +515,15 @@ def _parse_exception(s: str, source: str = "") -> Rule:
         s = "@@" + pattern + ("$" + clean if clean else "")
         mods = clean
     dom = _extract_anchor_domain(pattern) if pattern.startswith("||") else ""
+    exact_dom = _extract_pipe_host(pattern) if not dom else ""
     lower_mods = {m.split("=", 1)[0] for m in split_mod_tokens(mods.lower())}
     # DNS 相关: 修饰符为空或仅 $important (client/ctag/dnstype/内容类型
-    # 含 $document/$doc 均不可在纯域名输出兑现 — 它们只管浏览器层)
-    dns_rel = bool(dom) and lower_mods <= _DNS_OK_EXC_MODS
+    # 含 $document/$doc 均不可在纯域名输出兑现 — 它们只管浏览器层)。
+    # 双竖线 `||d^` 是整域语义 (含子域); 单竖线 `|d^|` 是精确主机语义。
+    dns_rel = bool(dom or exact_dom) and lower_mods <= _DNS_OK_EXC_MODS
     return Rule(raw=s, kind=K_EXCEPTION, pattern=pattern, modifiers=mods,
-                domain=dom, dns_relevant=dns_rel,
+                domain=dom or exact_dom, dns_relevant=dns_rel,
+                exact=bool(exact_dom),
                 important="important" in lower_mods, source=source)
 
 
@@ -527,7 +558,8 @@ def _parse_single_token(s: str, source: str = "") -> Rule:
     if m and _mods_subset_of(mods, _DNS_SAFE_BLOCK_MODS):
         d = norm_domain(m.group(1))
         if _is_domain(d) and not _is_reserved_arpa(d):
-            return Rule(raw=s, kind=K_DOMAIN, domains=(d,), domain=d, source=source)
+            return Rule(raw=s, kind=K_DOMAIN, domains=(d,), domain=d,
+                        important="important" in lower_mods, source=source)
 
     # 裸 IP 行 (hosts 文件脏数据): 无域名可拦, 丢弃而非当成子串网络规则
     if not mods and (_IPV4_RE.match(s) or (":" in s and _IPV6ISH_RE.match(s))):
@@ -563,8 +595,13 @@ def _parse_tokens(s: str, source: str = "") -> Rule:
         if tok.startswith("#"):           # 行内注释, 停止
             break
         d = _domain_like_token(tok)
-        if d and d not in _HOSTS_LOCAL_NAMES and d not in doms:
-            doms.append(d)
+        if d:
+            if d not in _HOSTS_LOCAL_NAMES and d not in doms:
+                doms.append(d)
+        elif start == 0 and tok not in _HOSTS_LOCAL_NAMES:
+            # 无 IP 前缀、含空白且不是 hosts 形状的正文行 (如 "For support
+            # visit example.com.") 不能因为其中出现一个域名就整域拦截。
+            return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
     if not doms:
         return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
     return Rule(raw=s, kind=K_DOMAIN, domains=tuple(doms), domain=doms[0],
@@ -577,13 +614,19 @@ def parse_line(line: str, source: str = "") -> Rule:
     if not s:
         return Rule(raw="", kind=K_INVALID, dropped=True, source=source)
 
-    # uBO 预解析指令 (先于普通注释: `!#include` 以 `!` 开头)
+    # uBO 预解析指令 (先于普通注释: `!#include` 以 `!` 开头)。
+    # 注意: 这里只丢弃指令行, 不跟踪 !#if/!#else 块 —— 两个分支的规则都会
+    # 进入合并; !#include 的子文件也不会加载 (见 README "其余会改变输出").
     if s.startswith("!#"):
         return Rule(raw=s, kind=K_PREPROC, dropped=True, source=source)
 
     # 元素隐藏/CSS/JS/HTML 注入类 — 最早分隔符 + 合法域名前缀
     idx = _find_cosmetic(s)
     if idx is not None:
+        sep = next((x for x in COSMETIC_SEPS if s.startswith(x, idx)), "")
+        if sep and not s[idx + len(sep):].strip():
+            # `##` / `domain##` 这类空选择器客户端会整行忽略; 直接丢弃。
+            return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
         # scriptlet (##+js, #%#//scriptlet) 与 HTML 过滤 (##^) 含 JS 片段参数,
         # 括号/引号不配对的截断规则客户端会整体跳过, 留着只占体积。
         # 普通 CSS 选择器 (##, #$#, #?#, $@# 等) 不做这层校验 — _parens_balanced
@@ -681,10 +724,13 @@ _MOD_KEY_RE = re.compile(r"^~?[a-z0-9][a-z0-9_-]*$")
 # 这些标签只是收窄"拦哪种资源", 而裸 ||d^ 已拦该域所有请求 → 同域窄规则冗余。
 # 凡含 =值(domain=/to=)、~否定、redirect/rewrite、$all、$important、denyallow
 # 的规则都不在此集内 → 一律保留 (各有独立语义, 误删会漏拦)。
+# document / doc 也**不在**此集: AdGuard/ABP 中不带 $document 的裸 ||d^ 不拦
+# 地址栏直达的主文档, 删掉 ||d^$document 会漏拦整页 (uBO 的 strict blocking
+# 只是近似等价, 不能拿来做跨引擎的"严格子集"论证)。
 _SUBSUME_OK_MODS = {
     "script", "image", "stylesheet", "object", "subdocument",
     "xmlhttprequest", "ximage-request", "websocket", "webrtc",
-    "ping", "beacon", "other", "doc", "document", "iframe", "font",
+    "ping", "beacon", "other", "iframe", "font",
     "3p", "third-party", "1p", "first-party",
 }
 # 网络规则正文形如 ||d^ (纯域锚点, 无路径/通配) 才可参与同域消解
@@ -738,10 +784,15 @@ class Merger:
         self.collapse = collapse_subdomains
         self.subsume_types = subsume_type_rules
         self._dom_imp: Dict[str, bool] = {}      # 域名 → 是否 $important
+        # 域名 → 首见的 `||...` 原文。all.txt 保留原文, 避免把 `||d` 收窄成
+        # `||d^` 后丢失 d.evil.com 覆盖; DNS 产物仍用规范化 `||d^`。
+        self._dom_raw: Dict[str, str] = {}
         self._net: Dict[str, str] = {}           # 语义键 → 原文
         self._cosmetic: Dict[str, str] = {}
         self._exc: Dict[str, Rule] = {}           # 例外原文 → Rule
         self._badfilter_targets: Set[str] = set()
+        # 原始 pattern (区分 ||d 与 ||d^; 语义键会把两者都归一为 ||d^)
+        self._badfilter_raw: Set[str] = set()
         # 被 `@@...$badfilter` 取消的例外语义键 (排除例自身不再输出)
         self._badfilter_exc_targets: Set[str] = set()
         self._stats_dropped = 0
@@ -784,12 +835,18 @@ class Merger:
         if rule.kind == K_DOMAIN:
             for d in rule.domains:
                 self._dom_imp[d] = self._dom_imp.get(d, False) or rule.important
+                raw = rule.raw.strip()
+                if raw.startswith("||") and d not in self._dom_raw:
+                    self._dom_raw[d] = raw
         elif rule.kind == K_NETWORK:
             mods = {m.split("=", 1)[0] for m in split_mod_tokens(rule.modifiers.lower())}
             if "badfilter" in mods:
-                # badfilter 规则自身不拦截; 其语义键(去除 badfilter 后)即失效目标
+                # badfilter 规则自身不拦截; 其语义键(去除 badfilter 后)即失效目标。
+                # 客户端通常要求 badfilter 位于修饰符末尾、大小写与原文一致;
+                # 本项目按排序键匹配, 文档已限定该差异。
                 keep = [t for t in split_mod_tokens(rule.modifiers) if t.lower() != "badfilter"]
                 self._badfilter_targets.add(_canon_key(rule.pattern, keep))
+                self._badfilter_raw.add(rule.pattern)
             else:
                 self._net.setdefault(_net_canon_key(rule), rule.raw)
         elif rule.kind == K_COSMETIC:
@@ -888,10 +945,11 @@ class Merger:
         return keep
 
     # -- 收敛 ------------------------------------------------------------
-    def _all_mirrors(self, items, net_candidates):
-        """`$all` 兼容镜像: AdGuard 专有修饰符 → 跨引擎等价规则。
+    def _all_mirrors(self, items, net_candidates, bad):
+        """`$all` 兼容镜像: AdGuard / uBO 1.20+ 支持的修饰符 → 跨引擎等价规则。
 
-        `$all` 只有 AdGuard 认; uBO / ABP 会把整行判为无效并丢弃。镜像就是
+        `$all` 由 AdGuard 与 uBO 1.20+ 支持; ABP 不认该 token, 会把整行判为
+        无效并丢弃。镜像就是
         "去掉 $all 的同一规则": 无类型修饰符即全请求类型, 与 $all 强度相同,
         但**不用 $important** —— 不提高优先级, 站点自己的 `@@` 仍可放行。
 
@@ -910,6 +968,7 @@ class Merger:
         blocked = {d for d, _, _ in items}
         dom_mirrors = []
         net_mirrors = []
+        seen_net = set()
         pure_all_total = 0
         pure_all_covered = 0
         pure_all_mirrored = 0
@@ -929,11 +988,17 @@ class Merger:
                 if _covered(d, blocked):
                     pure_all_covered += 1
                 elif _is_domain(d) and not self._has_numeric_label(d):
-                    dom_mirrors.append((d, False, "||{}^".format(d)))
-                    pure_all_mirrored += 1
+                    # 保留原始锚点 (||d 与 ||d^ 语义不同), 不强行补 ^
+                    mirror = pattern
+                    if _canon_key(mirror, []) not in bad:
+                        dom_mirrors.append((d, False, mirror))
+                        blocked.add(d)          # 去重: 后续同域 $all 视为已覆盖
+                        pure_all_mirrored += 1
                 continue
             mirror = pattern + ("$" + body if body else "")
-            if mirror != raw:
+            mirror_key = _canon_key(pattern, split_mod_tokens(body))
+            if mirror != raw and mirror_key not in bad and mirror not in seen_net:
+                seen_net.add(mirror)
                 net_mirrors.append(mirror)
         self._all_coverage = {
             "pure_all_total": pure_all_total,
@@ -963,6 +1028,7 @@ class Merger:
         # 拦截, 且常来自上游"放行合法点击链接"的误判 (实测 314 条中 25 个域
         # 的全部拦截被打穿, 是"订阅了却拦不住"的根因)。
         bare_whole_domain = 0
+        global_exceptions = 0
         # 先执行例外层的 badfilter 抵消: 被 `@@...$badfilter` 明确取消的例外
         # 不得出现在任何产物里 (否则不支持该修饰符的客户端会继续放行)。
         cancelled_exceptions = 0
@@ -974,37 +1040,66 @@ class Merger:
                     del self._exc[raw]
                     cancelled_exceptions += 1
         for r in list(self._exc.values()):
-            if r.dns_relevant and not r.important and not r.modifiers.strip():
+            # 只清理"双竖线整域"裸例外; 单竖线 |d^| 只放行一个精确主机,
+            # 不会架空整域 (含子域), 不应按整域例外删除。
+            if (r.source != "local-additions"
+                    and r.dns_relevant and not r.exact and not r.important
+                    and not r.modifiers.strip()
+                    and r.raw.startswith("@@||")):
                 del self._exc[r.raw]
                 bare_whole_domain += 1
+        # 全局例外 `@@*$document` / `@@$document` / `@@*$all` 会一次关闭
+        # 整个订阅, 不允许上游用一行规则把所有人的拦截清零。
+        for r in list(self._exc.values()):
+            keys = {m.split("=", 1)[0] for m in split_mod_tokens(r.modifiers.lower())}
+            if r.pattern.strip() in ("", "*") and keys <= {"document", "doc", "all"}:
+                del self._exc[r.raw]
+                global_exceptions += 1
 
         # ① 浏览器层: 例外原样输出 (含 $document 等, 由客户端仲裁)
         res.all_exceptions = sorted(self._exc)
         res.dropped_bare_exceptions = bare_whole_domain
 
         # ② DNS 层: 独立计算可兑现例外 + 白名单
-        # 只收 $important 例外 (裸例外上面已删); $document / $doc 属浏览器
-        # 内容类型, 不进白名单, 也不从 DNS 拦截产物剔除该域。
-        dns_exc: Set[str] = {r.domain for r in self._exc.values() if r.dns_relevant}
-        # 白名单必须写 `@@||d^` (双竖线): 单竖线 `@@|d^` 的 `|` 锚定的是 URL
-        # 开头, 而客户端匹配的是 `https://d/...`, `|d` 永远匹配不上 → 该条在
-        # AdGuard Home / uBO 里是死规则 (本仓库 benchmark.py / live_benchmark.py
-        # 的正则也只认 `@@||d^`, 单竖线连自家跑分都读不到)。
-        res.whitelist = sorted("@@||{}^$important".format(d) for d in dns_exc)
+        # 双竖线 `@@||d^` 是整域语义 (含子域); 单竖线 `@@|d^|` 是精确主机
+        # 语义 (AdGuard Home 的 `|` 锚定主机名首/尾), 两者不能互相改写。
+        # $document / $doc 属浏览器层, 不进白名单, 也不从 DNS 拦截产物剔除。
+        dns_broad: Set[str] = {r.domain for r in self._exc.values()
+                               if r.dns_relevant and not r.exact}
+        dns_exact_imp: Dict[str, bool] = {}
+        for r in self._exc.values():
+            if r.dns_relevant and r.exact:
+                dns_exact_imp[r.domain] = (
+                    dns_exact_imp.get(r.domain, False) or r.important)
+        dns_exact = set(dns_exact_imp) - dns_broad
+        res.whitelist = sorted(
+            ["@@||{}^$important".format(d) for d in dns_broad]
+            + ["@@|{}^|{}".format(d, "$important" if imp else "")
+               for d, imp in dns_exact_imp.items() if d in dns_exact]
+        )
 
         # 域名条目: (domain, important, canonical)
         items = []
         for d in sorted(self._dom_imp):
             imp = self._dom_imp[d]
             canon = "||{}^".format(d) + ("$important" if imp else "")
-            if canon in bad:                    # 被 badfilter 击中 → 全输出剔除
+            raw = self._dom_raw.get(d)
+            # badfilter 按原文匹配: ||d 与 ||d^ 是两条不同规则。
+            if raw and raw in self._badfilter_raw:
                 continue
+            if canon in bad:
+                if not raw:
+                    continue
+                rp, rm = _split_modifiers(raw)
+                raw_key = _canon_key(rp, split_mod_tokens(rm))
+                if raw_key.lower() == canon.lower():
+                    continue
             items.append((d, imp, canon))
 
         # `$all` 兼容镜像 (见 _all_mirrors): 域镜像在折叠 / DNS 例外 / hosts
         # 裁决之前并入, 与普通拦截走同一条流水线; 网络镜像在消解之后追加
         # (它们带独立 pattern, 不在域名集合里)。
-        dom_mirrors, net_mirrors = self._all_mirrors(items, net_candidates)
+        dom_mirrors, net_mirrors = self._all_mirrors(items, net_candidates, bad)
         items.extend(dom_mirrors)
         items.sort()
 
@@ -1016,16 +1111,28 @@ class Merger:
         # 与 benchmark.py / live_benchmark.py 的 is_blocked 判定保持一致。
         survive = []
         for d, imp, canon in items:
-            if _excepted(d, dns_exc):
+            if _excepted(d, dns_broad) or d in dns_exact:
                 continue
             survive.append((d, imp, canon))
 
         # 子域折叠 (不向父域提升 $important): 两套裁决各自折叠, 互不影响。
         #   · 浏览器 items: 不剔例外 → all_blocks 保留全部拦截, 由客户端用
-        #     同文件里的 @@ 原文仲裁 ($document 即整站放行)。
+        #     同文件里的 @@ 原文仲裁 ($document 在 AdGuard/ABP 是整站例外,
+        #     uBO 不支持用它关闭过滤)。
         #   · DNS survive: 已剔例外 → adguard_blocks 与 hosts/domains 对齐。
         browser_items = self._fold_redundant(items)
-        res.all_blocks = [c for _, _, c in browser_items]
+        surviving_domains = {d for d, _, _ in browser_items}
+        # all.txt 保留 `||...` 原文 (尤其是 `||d`, 归一成 `||d^` 会丢失
+        # d.evil.com 覆盖); 没有原文的条目 ($all 镜像) 用规范化形式。
+        # 原文与 $important 状态不一致时 (同域另一条规则升级了优先级) 用
+        # 规范化形式, 避免丢掉 $important。
+        res.all_blocks = []
+        for d, imp, canon in browser_items:
+            raw = self._dom_raw.get(d)
+            if raw is not None and (("$important" in raw) == imp):
+                res.all_blocks.append(raw)
+            else:
+                res.all_blocks.append(canon)
         dns_kept = self._fold_redundant(survive)
 
         # 同域 type 消解 (高效拦截 + 省体积): 若域名 d 已被"全请求类型"拦截
@@ -1081,8 +1188,12 @@ class Merger:
             "dropped": self._stats_dropped,
             "dropped_dead_mods": self._dead_mod_dropped,
             "dropped_bare_exceptions": bare_whole_domain,
+            "dropped_global_exceptions": global_exceptions,
             "subsumed_type_rules": self._subsumed_count,
-            "all_compat_mirrors": len(dom_mirrors) + net_added,
+            # 只统计真正进入 all_blocks 的域镜像; 被父域折叠掉的不算。
+            "all_compat_mirrors": sum(
+                1 for d, _, _ in dom_mirrors if d in surviving_domains
+            ) + net_added,
             # 扩展建议 2: 规则质量门控 —— 未知修饰符 (客户端会丢弃整行)
             "unknown_mods_total": sum(self._unknown_mods.values()),
             "unknown_mods_top": dict(self._unknown_mods.most_common(10)),
@@ -1198,12 +1309,27 @@ def load_sources(path: str) -> List[dict]:
     else:
         data = json.loads(text)
 
+    if not isinstance(data, dict):
+        raise ValueError("配置文件顶层必须是对象/dict")
+    srcs = data.get("sources")
+    if not isinstance(srcs, list):
+        raise ValueError("config.sources 必须是数组")
+
     out, seen = [], set()
-    for src in data.get("sources", []):
-        if not src.get("enabled", True):
+    for src in srcs:
+        if not isinstance(src, dict):
+            raise ValueError("config.sources 的每一项必须是对象")
+        enabled = src.get("enabled", True)
+        if not isinstance(enabled, bool):
+            raise ValueError("source.enabled 必须是 true/false, 不能是字符串")
+        if not enabled:
             continue
         raw_url = src.get("url", "")
+        if not isinstance(raw_url, str):
+            raise ValueError("source.url 必须是字符串")
         url = sanitize_url(raw_url)
+        if not url.lower().startswith(("http://", "https://")):
+            raise ValueError(f"source.url 仅允许 http(s): {url!r}")
         if url != raw_url.strip():
             name = src.get("name") or url.rsplit("/", 1)[-1] or url
             print(f"[config warn] 源 '{name}' 的 URL 含多余字符, 已自动清洗: "
@@ -1213,6 +1339,8 @@ def load_sources(path: str) -> List[dict]:
         seen.add(url)
         out.append({"name": src.get("name") or url.rsplit("/", 1)[-1] or url,
                     "url": url})
+    if not out:
+        raise ValueError("config.sources 没有启用的源")
     return out
 
 
@@ -1226,14 +1354,23 @@ def _load_config_data(path: str) -> dict:
             import yaml
         except ImportError:
             raise RuntimeError("YAML 配置需要 pyyaml")
-        return yaml.safe_load(text) or {}
-    return json.loads(text)
+        data = yaml.safe_load(text) or {}
+    else:
+        data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("配置文件顶层必须是对象/dict")
+    return data
 
 
 def load_extra_rules(path: str) -> List[str]:
     """读取配置的 extra_rules: 本地补充规则 (上游未覆盖的缺口, 自主可控)。"""
+    rules = _load_config_data(path).get("extra_rules", [])
+    if not isinstance(rules, list):
+        raise ValueError("config.extra_rules 必须是数组")
     out = []
-    for ln in _load_config_data(path).get("extra_rules", []):
+    for ln in rules:
+        if not isinstance(ln, str):
+            raise ValueError("config.extra_rules 的每一项必须是字符串")
         ln = ln.strip()
         if ln and ln not in out:
             out.append(ln)
@@ -1288,8 +1425,9 @@ def load_scriptlet_rules(path: str) -> List[str]:
     """读取自研 scriptlet 文件 (config 的 scriptlet_file)。
 
     每行必须是 `<域名>` + `##+js(...)` / `#%#//scriptlet(...)`, 只允许调用
-    客户端内置 scriptlet。语法错误直接抛 ValueError —— 带病规则会让整份
-    订阅被扩展拒绝加载, 必须挡在合并之前。
+    客户端内置 scriptlet。无域名的通用 scriptlet 会报错 —— 这是本项目的
+    策略 (uBO 官方允许 `##+js(...)`), 用于避免全局误伤。语法错误直接抛
+    ValueError —— 带病规则会被客户端忽略 (等于没写), 必须在合并之前拦住。
     """
     if not path or not os.path.exists(path):
         return []
@@ -1297,6 +1435,11 @@ def load_scriptlet_rules(path: str) -> List[str]:
     with open(path, "r", encoding="utf-8") as f:
         for lineno, raw in enumerate(f, 1):
             ln = raw.strip()
+            # 无域名的通用 scriptlet: uBO 允许, 但本项目只接收域名级规则;
+            # 明确报错, 不要静默当成注释跳过。
+            if ln.startswith(("#%#//scriptlet(", "##+js")):
+                raise ValueError(
+                    f"{path}:{lineno} 缺少域名 (本项目要求 <域名>##+js(...)): {ln!r}")
             if not ln or ln.startswith("!") or ln.startswith("#"):
                 continue
             marker = next((m for m in SCRIPTLET_MARKERS if m in ln), None)
@@ -1322,7 +1465,10 @@ def load_scriptlet_file(config_path: str) -> List[str]:
     if not rel:
         return []
     base = os.path.dirname(os.path.abspath(config_path))
-    return load_scriptlet_rules(os.path.join(base, rel))
+    candidate = os.path.abspath(os.path.join(base, rel))
+    if os.path.commonpath([base, candidate]) != base:
+        raise ValueError(f"config.scriptlet_file 必须是配置目录内的相对路径: {rel!r}")
+    return load_scriptlet_rules(candidate)
 
 
 # ---------------------------------------------------------------------------
@@ -1343,6 +1489,8 @@ def now_bjt() -> str:
 def _header_lines(title: str, now: str, count: int, kind: str,
                   abp: bool = False) -> List[str]:
     title = title or "AdFilter Merge Base"   # 空 → 默认; 非空不作二次包装
+    # 标题里的换行/制表符会把下一行变成未注释的规则 (config 可控), 清掉。
+    title = re.sub(r"[\x00-\x1f\x7f]+", " ", title).strip()
     head = [ABP_HEADER] if abp else []       # ABP/uBO/AdGuard 认首行语法声明
     return head + [
         f"! Title: {title} · {kind}",
@@ -1591,7 +1739,10 @@ def run(config_path: str, *, outdir: str, transport=None,
         for fut in concurrent.futures.as_completed(futs):
             src = futs[fut]
             try:
-                texts[src["url"]] = fut.result()
+                text = fut.result()
+                if not text.strip():
+                    raise FetchError("源返回空内容")
+                texts[src["url"]] = text
             except FetchError as e:
                 failed.append({"name": src["name"], "error": str(e)})
                 print(f"[warn] 源下载失败, 跳过: {src['name']} — {e}",
@@ -1622,6 +1773,10 @@ def run(config_path: str, *, outdir: str, transport=None,
         merger.add_lines(scriptlets, source="local-scriptlets")
 
     res = merger.finalize()
+    total_rules = sum(res.stats.get(k, 0) for k in (
+        "domains_unique", "network_unique", "cosmetic_unique", "exceptions_unique"))
+    if total_rules == 0:
+        raise FetchError("合并结果为空 (全部源都没有可解析规则), 拒绝发布空列表")
     # 源统计并入 stats.json (订阅中心/徽章动态化数据源)
     res.stats["sources_total"] = len(sources)
     res.stats["sources_ok"] = len(ok)

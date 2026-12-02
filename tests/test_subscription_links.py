@@ -71,6 +71,13 @@ class SubscriptionLinksTest(unittest.TestCase):
                     int(claim), actual,
                     "%s 声称 %s 项测试, 实际 %d 项" % (name, claim, actual))
 
+    def test_readme_scale_points_to_stats(self):
+        """规模数字不得写死: 精确值统一指向 stats.json, 避免每次上游更新后漂移。"""
+        self.assertIn("output/stats.json", self.readme)
+        for stale in ("103.6 万", "59.8 万", "324 条"):
+            self.assertNotIn(stale, self.readme,
+                             "README 仍写死易漂移的规模数字: %r" % stale)
+
     def test_index_renders_parts_from_stats(self):
         """分卷数随体积变化: 订阅页必须从 stats.json 渲染, 不能写死文件名。"""
         self.assertNotIn("all-part-", self.index,
