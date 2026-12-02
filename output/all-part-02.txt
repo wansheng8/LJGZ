@@ -3,503 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 2/2
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-02 20:05:19 +0800
-! Last Modified: 2026-12-02 20:05:19 +0800 (北京时间 UTC+8)
+! Version: 2026-12-03 04:42:52 +0800
+! Last Modified: 2026-12-03 04:42:52 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 412667
+! Rules: 412194
 
-email.info.hspacemovement.com$image
-email.info.hstarssolutions.com$image
-email.info.htd2.com$image
-email.info.htprentals.com$image
-email.info.hubkor.com$image
-email.info.huboweb.com$image
-email.info.hudashealth.com$image
-email.info.hudsonvalleymedicaregroup.com$image
-email.info.hughesftc.com$image
-email.info.hughzaretsky.com$image
-email.info.humanitas.it$image
-email.info.humanlab-institute.com$image
-email.info.humanlabrat.com$image
-email.info.humansatscale.com$image
-email.info.huneetrading.com$image
-email.info.hunnylife.com$image
-email.info.hunteredcourse.com$image
-email.info.hurricaneboats.com$image
-email.info.hushit.co.in$image
-email.info.husseyco.com$image
-email.info.hustlercon.cz$image
-email.info.huzaifasiddiqui.uk$image
-email.info.hvac-bizassist.com$image
-email.info.hvacbyhayden.com$image
-email.info.hvacleadbooking.com$image
-email.info.hvacwolf.com$image
-email.info.hybridht.com$image
-email.info.hydraflook.com$image
-email.info.hydratenhustle.com$image
-email.info.hydravivewellness.com$image
-email.info.hyla-acquaria.it$image
-email.info.hypelegacygroup.com$image
-email.info.hyperactive.men$image
-email.info.hyperedgemarketing.com$image
-email.info.hyperlocalservices.com$image
-email.info.hyperperformances.com$image
-email.info.hypnostream.uk$image
-email.info.hyve.fitness$image
-email.info.hzadeducation.com$image
-email.info.i-mp.eu$image
-email.info.iabob.com$image
-email.info.iabomar.llc$image
-email.info.iafunneltools.com$image
-email.info.iagencymaster.com$image
-email.info.iambigk9.com$image
-email.info.iamcatherinefranklin.com$image
-email.info.iamclarita.com$image
-email.info.iamdeborahgriffin.net$image
-email.info.iamikojn.com$image
-email.info.iamimmersion.com$image
-email.info.iamjaumecasas.com$image
-email.info.iamjthetrader.com$image
-email.info.iamnatmartin.com$image
-email.info.iamqueenofinspiration.com$image
-email.info.iamrodrigotrades.com$image
-email.info.iamsharonlucas.com$image
-email.info.iamstaceywilson.com$image
-email.info.iamstudentoflife.com$image
-email.info.ianbudo.com$image
-email.info.ianst.com$image
-email.info.iaports.com$image
-email.info.iasissupport.com$image
-email.info.iasistente.tech$image
-email.info.iasteelmind.com$image
-email.info.ibam.org$image
-email.info.ibensoft.online$image
-email.info.ibeskar.com$image
-email.info.ibnusinawellness.com$image
-email.info.icanicandoit.com$image
-email.info.icefitstudio.com$image
-email.info.icoach-academy.de$image
-email.info.iconicchb.com$image
-email.info.iconicmarinegroup.com$image
-email.info.iconicmortgage.com$image
-email.info.iconmediaco.com$image
-email.info.icpiseverything.com$image
-email.info.icredofficial.com$image
-email.info.icyhutla.com$image
-email.info.idea-digital.io$image
-email.info.ideahubsolutions.com$image
-email.info.ideainsuranceagency.com$image
-email.info.idealhealthnyc.com$image
-email.info.idealinsulationsolutions.ca$image
-email.info.idealretirementsolutions.com$image
-email.info.idealstartllc.com$image
-email.info.idealweightlosscolorado.com$image
-email.info.ideatobusiness.net$image
-email.info.ideclarecurves.com$image
-email.info.identityrebuilder.com$image
-email.info.idf-em.com$image
-email.info.idolfluence.com$image
-email.info.iexs.it$image
-email.info.ifesinachicrystal.com$image
-email.info.iffcourbangardens.com$image
-email.info.ifp.mobi$image
-email.info.igabusiness.com$image
-email.info.ignitebusinesspartners.com$image
-email.info.igniteimprovement.co.uk$image
-email.info.ignitestudios.com$image
-email.info.ihaveamessage.org$image
-email.info.ihrsecurity.com$image
-email.info.ijustbet.co.za$image
-email.info.iketheinsuranceguy.com$image
-email.info.ikigaiconsultinghn.com$image
-email.info.ikonicbh.com$image
-email.info.ikonosystem.com$image
-email.info.iks-sport.it$image
-email.info.ilaisystems.com$image
-email.info.ilcate.com$image
-email.info.ilcustodedelpatrimonio.it$image
-email.info.ilearntohunt.com$image
-email.info.ilianacamposlawfirm.com$image
-email.info.ilka-rosar.com$image
-email.info.illumiarc.com$image
-email.info.ilm2imaan.com$image
-email.info.ilscampusstore.com$image
-email.info.imageinnovators.com$image
-email.info.imaginecamelbackaz.com$image
-email.info.imaginecoolidgeelementaryaz.com$image
-email.info.imagineprepcoolidgeaz.com$image
-email.info.imagineprepsurpriseaz.com$image
-email.info.imanoubou.ai$image
-email.info.imbcontrol.com$image
-email.info.imbentomasaganaacademy.com$image
-email.info.imbfinancial.com$image
-email.info.imeltechai.com$image
-email.info.imeqmostore.com$image
-email.info.imfreetoroam.com$image
-email.info.iminsurancemaket.com$image
-email.info.imluxurylashes.gr$image
-email.info.immensevalue.ai$image
-email.info.immersiveexperience360.com$image
-email.info.immersolution.de$image
-email.info.immoluxembourg.eu$image
-email.info.immpactleadership.com$image
-email.info.imnataliec.com$image
-email.info.impactnk.com$image
-email.info.impactopro.org$image
-email.info.impactsense.com$image
-email.info.impactweblabs.com$image
-email.info.impactwindowsofsouthflorida.com$image
-email.info.impaktethik.fr$image
-email.info.imperialbaron.com$image
-email.info.imperialequitysolutions.com$image
-email.info.imperialmoversyyc.com$image
-email.info.imperialskillsacademy.ca$image
-email.info.impladents.es$image
-email.info.implantologiaguidata.info$image
-email.info.impotsfpa.com$image
-email.info.imprenditoreinforma.it$image
-email.info.impulsercrm.com$image
-email.info.impulsio360.online$image
-email.info.in-motion-media.com$image
-email.info.in2outthriving.com$image
-email.info.inandoutnetworking.com$image
-email.info.income-rocket.com$image
-email.info.income-with-amy.com$image
-email.info.incomestackstudio.com$image
-email.info.independeceforever.com$image
-email.info.indexedwealthstrategies.net$image
-email.info.indianadanceco.com$image
-email.info.indianaequitybrokers.com$image
-email.info.indigaibusinessadvisory.com$image
-email.info.indishgroup.com$image
-email.info.indomitablevending.com$image
-email.info.industrialhr.com.au$image
-email.info.industrialsafetyacademyinc.com$image
-email.info.industry-rep.com$image
-email.info.indy-girl.com$image
-email.info.infectiousleadership.org$image
-email.info.infinitaconsciencia.com$image
-email.info.infinitelyelevated.com$image
-email.info.infinitepowercoach.com$image
-email.info.infiniteturing.ai$image
-email.info.infinitybrandsgroup.ca$image
-email.info.infinitycloser.com$image
-email.info.infinityenergyservices.com$image
-email.info.infinityinvesting.com$image
-email.info.infinityproject.fitness$image
-email.info.influence2.com$image
-email.info.influentialagentcoaching.com$image
-email.info.influentialenglish.com$image
-email.info.infoengine.ai$image
-email.info.infopasagency.com$image
-email.info.infoviajepronto.com$image
-email.info.infusionivlounge.com$image
-email.info.ingeniousgeneralconstructionca.com$image
-email.info.ingilterekonut.com$image
-email.info.inginuityhub.com$image
-email.info.ingramlaw-ny.com$image
-email.info.ingridburgos.com$image
-email.info.ingridhturner.com$image
-email.info.injuryattorneypascofl.com$image
-email.info.inkiostrosardegna.it$image
-email.info.inkywinky7.com$image
-email.info.inmodigital.eu$image
-email.info.inmohuelladigital.com$image
-email.info.inmueblesmacriver.com$image
-email.info.inn8tec.com.au$image
-email.info.inner-phc.com$image
-email.info.inneralphafitness.com$image
-email.info.innerarenaleadership.com$image
-email.info.innerexplorers.co.uk$image
-email.info.innerscore.co$image
-email.info.innevosoftware.online$image
-email.info.innocaba.com$image
-email.info.innovagen.pe$image
-email.info.innovapathsolutions.com$image
-email.info.innovations.house$image
-email.info.innovationslogistics.com$image
-email.info.innovationunbiased.com$image
-email.info.innovativeitss.com$image
-email.info.innovativek9training.com$image
-email.info.inovetix.net$image
-email.info.inpactogo.com$image
-email.info.inrprofit-4-inrpeace.com$image
-email.info.insessionmentalhealth.com$image
-email.info.insidestudios.co$image
-email.info.insight-infusion.com$image
-email.info.insightdesigner.com$image
-email.info.insightfuleye.com$image
-email.info.insightmedia.app$image
-email.info.insiteful.agency$image
-email.info.inspirafyec.com$image
-email.info.inspiralatam.academy$image
-email.info.inspirationridingacademy.com$image
-email.info.inspire-professional-solutions.com$image
-email.info.inspire-today.us.com$image
-email.info.inspiredfinance.co$image
-email.info.inspiredlifesolutionsllc.com$image
-email.info.inspiredmethod.com$image
-email.info.inspiredselflife.me$image
-email.info.inspiringchoices.au$image
-email.info.inspiringsolutions4u.com$image
-email.info.insside.co$image
-email.info.instaleadsystems.com$image
-email.info.instalube.com.au$image
-email.info.instant-gaming.com$image
-email.info.instantfibertoday.com$image
-email.info.instaresponse.ai$image
-email.info.instituteimage.com$image
-email.info.institutoestetica.pt$image
-email.info.institutofelicidadeinteligente.com$image
-email.info.institutoscheller.com$image
-email.info.institutourbanismo.es$image
-email.info.institutovilasboas.pt$image
-email.info.institutproderma.ca$image
-email.info.insulationaguilera.com$image
-email.info.insulinfriendlyliving.com$image
-email.info.insuranceag.net$image
-email.info.insuranceainow.com$image
-email.info.insurancehacker.us$image
-email.info.insuranceinsearch.com$image
-email.info.insurancespotok.com$image
-email.info.insurancewithjodie.com$image
-email.info.insuredbyjel.com$image
-email.info.insureleadengine.co$image
-email.info.insurenzo.com$image
-email.info.intalyx.com$image
-email.info.intechmedia247.com$image
-email.info.integrartconsciente.com$image
-email.info.integrasolutionsnow.com$image
-email.info.integratedmarketingpro.com$image
-email.info.integraunified.com$image
-email.info.integrityautoglass.com$image
-email.info.integrityloans.com$image
-email.info.integrityroofing.sprayfoamaudit.com$image
-email.info.intelicoreai.org$image
-email.info.intellecora.com$image
-email.info.intelliaiscales.com$image
-email.info.intelliamedia.com$image
-email.info.intelliboostsystems.com$image
-email.info.intellicast.ca$image
-email.info.intellifusion-inc.com$image
-email.info.intellifusioninc.com$image
-email.info.intelligentresourcing.co$image
-email.info.intellisite.com$image
-email.info.intelloworks.com$image
-email.info.intent91.co.uk$image
-email.info.intentionallyteachable.com$image
-email.info.interandean.com$image
-email.info.intercareergroup.com$image
-email.info.internationalexpatadvice.com$image
-email.info.internationalrg.com$image
-email.info.interno.ca$image
-email.info.interstellarleads.com$image
-email.info.interval-ai.com$image
-email.info.interviewcoach.us$image
-email.info.inthelightstrategies.com$image
-email.info.inthemoment101.com$image
-email.info.intjacks.com$image
-email.info.intoolsystems.com$image
-email.info.intothewildwithalex.co.uk$image
-email.info.intrepy.com$image
-email.info.intrinsicma.co.uk$image
-email.info.intrycks.com$image
-email.info.intuicja.org$image
-email.info.intuitiveweaning.com$image
-email.info.invermerc.com.mx$image
-email.info.invertmy.com$image
-email.info.investamerica.org$image
-email.info.investimentiperimprenditori.com$image
-email.info.investimentoslucrativos.pt$image
-email.info.investinblockchainaccounting.com$image
-email.info.investingin-you.com$image
-email.info.investingporto.com$image
-email.info.investinmountainv.com$image
-email.info.investinpropertyau.com.au$image
-email.info.investinyourleaders.com$image
-email.info.investmotonation.com$image
-email.info.investnextcollective.com$image
-email.info.investordata.ai$image
-email.info.investtankcapitalpartners.com$image
-email.info.investwithmigena.com$image
-email.info.invictusacademie.com$image
-email.info.invictusads.net$image
-email.info.invictusecommerce.com$image
-email.info.invigoratestemcells.com$image
-email.info.invincibleboats.com$image
-email.info.invirtiendogrow.com$image
-email.info.invisionwebdesign.com$image
-email.info.involvepr.com$image
-email.info.inwordmethod.com$image
-email.info.iorexglobal.com$image
-email.info.iperiomb.com$image
-email.info.ipikproject.com$image
-email.info.ipos.vn$image
-email.info.ippnhub.com$image
-email.info.ipsrva.co$image
-email.info.iqdoer.com$image
-email.info.ir-romania.ro$image
-email.info.irautosolutions.com$image
-email.info.irishfaris.com$image
-email.info.irmacast.com$image
-email.info.irmaparoneevents.com$image
-email.info.irondanny.com$image
-email.info.ironfleetmarketing.com$image
-email.info.ironickmedia.com$image
-email.info.ironlegacysolutionsgroup.com$image
-email.info.ironoak-construction.com$image
-email.info.ironpointlubbock.com$image
-email.info.ironwood.edu.au$image
-email.info.isaai.net$image
-email.info.isabelromeroinsurance.com$image
-email.info.isasaravia.com$image
-email.info.ischtvan.agency$image
-email.info.isendora.com$image
-email.info.isklart.dk$image
-email.info.islamlife.com$image
-email.info.islandboxing.ca$image
-email.info.islandshine.co$image
-email.info.ismaelcala.com$image
-email.info.ismaelreyreyes.com$image
-email.info.isokinetix.info$image
-email.info.isolinesystems.com$image
-email.info.issa-assaf.com$image
-email.info.it5280.com$image
-email.info.italiancenter.org$image
-email.info.itchypalmslandscapes.com.au$image
-email.info.itgcommunicationsgroup.com$image
-email.info.itgconsultantgroup.com$image
-email.info.itiger.com$image
-email.info.itsalexfranklin.com$image
-email.info.itsamytutu.com$image
-email.info.itsangiestorm.com$image
-email.info.itsapcosparty.com$image
-email.info.itsashleyanthony.com$image
-email.info.itsellalouise.com$image
-email.info.itsheatherbrown.com$image
-email.info.itsjess-marie.biz$image
-email.info.itsjessicarose.co.uk$image
-email.info.itsjillcapps.com$image
-email.info.itskellycampbell.com$image
-email.info.itskimk.com$image
-email.info.itsmtgtime.com$image
-email.info.itsnotover.net$image
-email.info.itsonsitestudios.com$image
-email.info.itsrichardmartinez.com$image
-email.info.itssandraatalla.com$image
-email.info.itsshannonwebb.com$image
-email.info.itssherrystafford.com$image
-email.info.itssuziegraham.com$image
-email.info.itstraffic.com$image
-email.info.itstrinarobin.com$image
-email.info.iva.de$image
-email.info.ivettegiraldorealtor.net$image
-email.info.ivleaguearizona.com$image
-email.info.ivolvsuperhuman.com$image
-email.info.ivoryplumbing.com$image
-email.info.ivy-co-studio.com$image
-email.info.ivychainmarketing.com$image
-email.info.ivynine.com$image
-email.info.iworkforheroes.com$image
-email.info.iwwoffice.com$image
-email.info.ixatrading.com$image
-email.info.izzys-mama.com$image
-email.info.j-everette.com$image
-email.info.j3mpiaisolutions.com$image
-email.info.j5thrivenow.com$image
-email.info.jac-digital-tech.com$image
-email.info.jackieloor.com$image
-email.info.jacksoninspire.com$image
-email.info.jacktutor.com$image
-email.info.jacobwilliam.com$image
-email.info.jadeguerra.com$image
-email.info.jadelectricalny.com$image
-email.info.jadenovahofficial.com$image
-email.info.jafarqaderi.ca$image
-email.info.jaffeinsuranceservices.com$image
-email.info.jagdemolition.com.au$image
-email.info.jagsingh.ca$image
-email.info.jaipurbazar.in$image
-email.info.jaipurwatches.com$image
-email.info.jamaicasleepwellness.com$image
-email.info.jamalimedia.com$image
-email.info.jamescooninsurance.com$image
-email.info.jamesfitnesscoach.com$image
-email.info.jamesmack.com$image
-email.info.jamiebodilycoaching.com$image
-email.info.jamiebudzyn-islandaffiliate.com$image
-email.info.jamiedanielsonmn.com$image
-email.info.jamieparrett.com$image
-email.info.jamvest.com$image
-email.info.janabullard.com$image
-email.info.janakerja.my$image
-email.info.janawhite.com$image
-email.info.janeshieldscoaching.com$image
-email.info.janetcreatesdiy.com$image
-email.info.janetnationrealtor.com$image
-email.info.janettehalligan.com$image
-email.info.jangobankless.online$image
-email.info.japseniorservicesllc.com$image
-email.info.jaredhurst.com$image
-email.info.jaricleemarketinggroup.com$image
-email.info.jarmelreece.com$image
-email.info.jarochem.co.za$image
-email.info.jarroduddin.com$image
-email.info.jasbirjaswal.com$image
-email.info.jascoaching.co.uk$image
-email.info.jasmorprop.com$image
-email.info.jasondshanks.com$image
-email.info.jasuites.salon$image
-email.info.jatnnajimenez.com$image
-email.info.jaunnaverhagen.com$image
-email.info.javierdelegido.es$image
-email.info.jawentertainment.ca$image
-email.info.jayagaddi.com$image
-email.info.jaynsteeleofficial.com$image
-email.info.jaypeesolutions.com$image
-email.info.jayssyntheticgrass.com.au$image
-email.info.jazzpartner.com$image
-email.info.jb-psykoterapi.dk$image
-email.info.jbcredithighscore.com$image
-email.info.jbmconcrete23.com$image
-email.info.jbmortgages.co$image
-email.info.jbobel.com$image
-email.info.jbrtsprojects.com$image
-email.info.jbsamericas.com$image
-email.info.jbxstrategies.com$image
-email.info.jccautomations.com$image
-email.info.jcrentals.in$image
-email.info.jcsmarketinginc.com$image
-email.info.jcsvote.com$image
-email.info.jdgcargo.com$image
-email.info.jdjinvestments.com$image
-email.info.jdlrefrigeration.pro$image
-email.info.jdmortel.com$image
-email.info.jeachellerollo.com$image
-email.info.jeafinances.com$image
-email.info.jeanettegfrealtor.com$image
-email.info.jeanettelowryacademy.com$image
-email.info.jeanineheslep.com$image
-email.info.jeannefortunebuilder.com$image
-email.info.jeanspot.net$image
-email.info.jedrenjak.rs$image
-email.info.jeetaiclinic.com$image
-email.info.jeetnursing.com$image
-email.info.jefe-consulting.com$image
-email.info.jeff-mccrary.com$image
-email.info.jeffbigby.com$image
-email.info.jefferson.se$image
-email.info.jenerationshealth.com$image
-email.info.jenesissoftware.net$image
-email.info.jeniferjune.com$image
-email.info.jenk3llc.com$image
-email.info.jennahastie.com$image
-email.info.jennasea3.com$image
-email.info.jennawentrcek.com$image
-email.info.jenncarassco.com$image
-email.info.jenndrummond.com$image
-email.info.jennfasano.com$image
-email.info.jennhiebert.ca$image
 email.info.jennie-handheldhearts.com$image
 email.info.jennieblake.com$image
 email.info.jenniferavanti.com$image
@@ -236738,6 +236246,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||i-gamer.net/promo_
 ||i-gamer.net^$domain=cartoonmad.com
 ||i-imgur-com.cdn.ampproject.org/i/s/s2.fastlycdn.xyz/$domain=xoilac23.net
+||i-loadzone.com/wp-admin/admin-ajax.php?action=ilz_ads_manager_
 ||i-moviehd.com/wp-content/uploads/*/*/*.gif
 ||i-part.com.tw/js2/newShineStar
 ||i-pclub.com/m/ama_$script
@@ -239857,6 +239366,9 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||ledger-wallet.gitlab.io^$all
 ||ledgerapp.created.app^$all
 ||ledgersso.created.app^$all
+||leeapk.com/cdn-cgi/speculation
+||leeapk.com/cdn-cgi/trace
+||leeapk.com/koko-analytics-collect.php
 ||leechpremium.link/iframe.php
 ||leetcode.com/api/banner/qd-submission-banner/
 ||leftnewsex.com/fb/fb_hilltopads.php
@@ -246147,6 +245659,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||portalwrc.pl/images/dodaj/reklama_bok2.jpg
 ||portalzuca.com/ads
 ||ports.co.za/banners/
+||portwatch-vi.xyz/assets/js/sponsor.js
 ||porzo.com/js/analytics
 ||poscigi.pl/wp-content/uploads/*/Baner_
 ||poshalim.
@@ -301171,8 +300684,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 160.com###w-btn-advertisement
 160by2.com##.g-offers
 161.97.70.5,acro.police.uk,aio.media,banggood.com,contabilizei.com.br,crocoblock.com,geni.com,jfservice.ru,loans-hub.com,medcentr-tula.ru,militecbrasil.com.br,museum-brandhorst.de,nasha-set.ru,pebmed.com.br,prenota.sanita.toscana.it,profsvar.com,restauracjaverona.pl,royalprestige.com,signum.ai,uvex-safety-shop.de,xn--80aa3ak5a.xn--p1ai,xn--b1addckdrqixje4a.xn--p1ai,xn--f1awi.xn--p1ai,zlimovel.com.br##.modal-cookie
-1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la#$#.banner-inner { display: block; width: 0 !important; }
-1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la#$#.banner.banner-captcha { height: 25px !important; }
 1614lnbz.la,clksz.com,oii.la,tpi.li,tvi.la,oko.sh#%#//scriptlet('set-constant', 'app_vars.force_disable_adblock', 'undefined')
 1616.net###stool
 1616.net###toplink
@@ -314919,7 +314430,6 @@ business-standard.com#%#//scriptlet('prevent-fetch', 'www3.doubleclick.net')
 business-standard.com#?#.show-on-mobile:has(> .stryadstp:only-child)
 business-standard.com,johncodeos.com##.hide-on-mobile
 business-standard.com,navitime.co.jp##.ad-height
-business-standard.com,odysee.com##button[aria-label="Share this content"]
 business-textbooks.com##.main_sns
 business.colmobil.co.il,hyundaimotors.co.il,jaecoo.co.il,omoda.co.il##div[class^="StyledPopupPrivacyCookies-"]
 business.financialpost.com###section_2 > .adsizewrapper
@@ -316771,7 +316281,7 @@ championmastery.gg##.responsiveAd
 championsleague.basketball##div[data-ad-unit-id]
 championsleague.basketball##div[data-contentful-field-id="body"] > div[class]:has(> button > span > svg > path[d^="M13 14H11C7.54202 14 4.53953 15.9502"])
 chamsko.pl##.main-banner
-chamsko.pl,theverge.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,letemsvetemapplem.eu,webdesignledger.com#$#body { overflow: auto !important; }
+chamsko.pl,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,letemsvetemapplem.eu,webdesignledger.com#$#body { overflow: auto !important; }
 chan.sankakucomplex.com##body.no-scroll:style(overflow: auto !important; position: static !important; width: unset !important;)
 chan.sankakucomplex.com##div[align="center"][class^="scad"]
 chan.sankakucomplex.com##iframe[src^="//c.otaserve.net"]
@@ -318278,6 +317788,8 @@ clk.ink,123link.pro##.box-main > .banner > .banner-inner
 clk.kim#%#//scriptlet('prevent-window-open')
 clk.wiki,clk.ink#%#//scriptlet("prevent-window-open")
 clkmein.com##body > div[style^="height:90px;width:100%;"]
+clksz.com##.banner-inner
+clksz.com#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', '/AdBlock/i')
 clocktab.com###fv_left-side
 closeload.com###clk_btn
 closermag.fr##.newsletter_widget
@@ -325728,7 +325240,6 @@ earlybirdbooks.com,openroadmedia.com,theportalist.com##.copyRight-div
 earlygame.com##.ad-slot-widget
 earlygame.com##.header__topbar
 earlygame.com##button.dropdown-toggle[data-target="#share-like"]
-earlygame.com,apteka.net.ua,mopo.de,ratings.fide.com,donga.com,ru.themoscowtimes.com,ogretmenlersitesi.com,siirthaberci.com,base.shop,ramen.community,cohenmilstein.com,vaterland.li,urm.lt,koko-soccer.com,hilife-group.com,otenki.com,adsoftheworld.com,vkplay.ru,democracynow.org,publico.es,65ymas.com,zch-vip.com,bestlifeonline.com,tuxcare.com,caliber.az,mapion.co.jp,avg.com,gametrade.jp,spec.tass.ru,greeeen.co.jp,magaseek.com,senior.ua,euro.hr,tubelion.com,netflixcehennemi.top,netatopi.jp,hopkinsmedicine.org,mac4ever.com,ototoy.jp,e-aidem.com,froma.com,sugoren.com,m.cafef.vn,thehill.com,kyoko-np.net,omocoro.jp,fashionsnap.com,asahi.com,vnnews.ru,soundofhope.org,autojournal.fr,dentsu-ho.com,parenting.pl,autokult.pl,linkcloud.mu,ntvspor.net,infokam.su,vogue.co.th,dp.ru,apihost.ru,diskunion.net,kaktutzhit.by,novostivl.ru,layton.jp,hobbystock.jp,mp3store.cc,cosme.net,j-books.shueisha.co.jp,foreks.com,onmsft.com,blog.feedly.com,news.de,buy-accs.ru,eda.ru,medscape.com,akamai.com,pit.pl,mobileringtone.online,animego.org,haijin-boys.com,nefisyemektarifleri.com,dialog.ua,yenicaggazetesi.com.tr,deathwithdignity.org,blog.jetbrains.com,fastcompany.com,news.rambler.ru,ants.tw,podrobnosti.ua,larende.com,aksarayhaber68.com,osthessen-news.de,tehmo.com,ping-test.net,online-fix.me,sefon.pro,mosgorzdrav.ru,lewica2019.pl,recyclemag.ru,syri.net,tudogostoso.com.br,pornokol.net,torrent-repack.club,reactgo.com,inmywordz.com,games.mail.ru,sosyalhalisaha.com,simashaber.com,repuls.io,antalyaguncel.com,youranshare.com,datanet.co.kr,video.foxbusiness.com,bb.lv,bigahavadis.com,newsnation.in,m-news-de.cdn.ampproject.org,basakgazetesi.com,nature.com,smak.ua,goodlocal.ru,fazaa.ru,mogilev.online,bugaga.ru,pctip.ru,phonearena.com,travelchannel.co.uk,autoturne.ru,milatgazetesi.com,lib.sale,ilfattoquotidiano.it,theperspective.com,xn----7sbab9bbkpdfty.xn--p1ai,eurogamer.de,tvigle.ru,thanhnien.vn,newsyou.info,mhealth.ru,haber.sol.org.tr,eurogamer.net,atresplayer.com,polizeinews.ch,kabeleinsdoku.de,prosieben.de,bo.de,ran.de,wallgif.com,politrussia.com,pcworld.com,clip2net.com,yasam.yeniakit.com.tr,10co.xyz,411.ca,about.com,aimonetti.net,alexa.com,alligator-sunglasses.com,amd.com,annarbor.com,aol.com,artsyspot.com,avira.com,backstage.com,bbc.com,belge.com.tr,bellurbis.com,benswann.com,bgo.com,bgr.com,billboard.com,billmoyers.com,blogspot.co.uk,bostonmagazine.com,breitbart.com,broadcast.app.net,businessinsider.com,businessinsider.com.au,businessweek.com,canonclast.com,catonmat.net,cc.com,cdw.com,cloudcomputing-news.net,cmu.edu,cnet.com,collectorsweekly.com,comicbookmovie.com,connectify.me,consequenceofsound.net,dailyhaha.com,dcist.com,developer-tech.com,di.fm,diet-blog.com,digitaltrends.com,dpreview.com,droid-life.com,duluthtrading.com,e3expo.com,etcanada.com,eurogamer.net,evilmilk.com,examiner.com,feld.com,fiercecable.com,fiercewireless.com,foodhub.co.nz,forbes.com,foreignpolicy.com,foxnews.com,freemypdf.com,fstoppers.com,funnyordie.com,galabingo.com,gamesradar.com,givemesport.com,goal.com,goodfood.com.au,gothamist.com,goutsa.com,greatist.com,greenbot.com,greencarreports.com,gsmdome.com,guildwars2.com,haber7.com,hawaii.com,healthychild.org,hightimes.com,hilton.com,hitfix.com,howwindows.ru,humblebundle.com,ibtimes.co.in,ibtimes.com,imdb.com,imgur.com,impresspages.org,indiegogo.com,informationweek.com,infoworld.com,intomobile.com,investopedia.com,isprime.com,itproportal.com,joblo.com,juancole.com,kde.org,ketknbc.com,lifehacker.com.au,littlethings.com,livescience.com,lovetoknow.com,m.news.de,macnn.com,macstories.net,makerstudios.com,marketingtechnews.net,mashable.com,mayoclinic.org,medicaldaily.com,metadefender.com,minikacocuk.com.tr,minikago.com.tr,mobileindustryreview.com,modernfarmer.com,mom.me,mophie.com,moviefone.com,mrskin.com,msn.com,muckrock.com,myrecipes.com,narrative.ly,nationalcareersweek.com,nationaljournal.com,networkworld.com,neustar.biz,newrepublic.com,nocamels.com,nplusonemag.com,npr.org,nster.com,nymag.com,nzherald.co.nz,opendns.com,openlogic.com,outsidexbox.com,pawnation.com,pbh2.com,pbs.org,penny-arcade.com,playboy.com,pocket-lint.com,pokernews.com,pomade.com,pootlepress.com,ppfinder.com,projekktor.com,prosiebenmaxx.de,psfk.com,qmul.ac.uk,qualcomm.com,reason.com,red-buzz.com,refinery29.com,retailmenot.com,reviewed.com,rickey.org,ropeofsilicon.com,rottentomatoes.com,rtcc.org,sabah.com.tr,searchmarketingexpo.com,seattletimes.com,sectionstudios.com,shacknews.com,shefinds.com,sheknows.com,sofarsogood.fr,softonic.com,solidfiles.com,space.com,sparknotes.com,spectator.org,spin.com,sucuri.net,t3.com,tablet-news.com,talkingpointsmemo.com,talkweb.eu,tarzgo.com,techeblog.com,techpowerup.com,techpp.com,techradar.com,telecomstechnews.com,theblemish.com,thebolditalic.com,thedissolve.com,theguardian.com,thestudenthousingcompany.com,ti.com,tickld.com,timesofindia.indiatimes.com,tmonews.com,tnr.com,trendhunter.com,troyhunt.com,tunein.com,tvline.com,typomaps.net,u.tv,ucl.ac.uk,udreview.com,uk-mkivs.net,urbanomnibus.net,usatoday.com,vg247.com,vice.com,victoriassecret.com,viralnova.com,virginmedia.com,vulture.com,wallpaper.com,washingtontimes.com,wbs-law.de,wearabletechnology-news.com,webref.ru,webs.com,weeklystandard.com,wegotthiscovered.com,wetpaint.com,whatculture.com,whowhatwear.com,windowsvalley.com,wn.com,woot.com,wunderground.com,x17online.com,xconomy.com,xsreviews.co.uk,yachtturkiye.com,znak.com,lxax.com##.social:not(body)
 earlysalary.com#?#div[class^="jss"]:contains(/^Share us on:$/)
 earlysalary.com#?#div[class^="jss"]:has(> button.react-share__ShareButton)
 earnhub.net##center ins
@@ -329293,12 +328804,14 @@ familytreenow.com##.ftn_detail_mid_one
 familytreenow.com##.ftn_detail_mid_two
 familytreenow.com,phoenixnewtimes.com###clym-widget-discrete
 familyxxxhd.com,datingsitespot.com,tips-and-tricks.co###text-11
+famitsu.com###__next [class$="headerBannerForSp"i]
 famitsu.com###socialBookMark
 famitsu.com###yahoo-banner
 famitsu.com##.banner-header-video-container
 famitsu.com##.banner-window-jack-wrapper
 famitsu.com##div[class$="_articleDetailJackBanner"]
 famitsu.com##div[class*="_container"]:has(> div[class$="_banner"] > div[id$="_gam"])
+famitsu.com##div[class*="_container"][class$="_normal"]:has(> div[class$="_banner"])
 famitsu.com##div[class^="ArticleDetailMiddleRectangle_container_"]
 famitsu.com##div[class^="ArticleDetail_articleMainFooter__"] > div[class^="CommonParts_commonPartsContainer__"] > div > div[style*="background-color: #fdf2f3;"]
 famitsu.com##div[class^="ArticleDetail_headerBanner"]
@@ -341300,8 +340813,12 @@ hz66.com##div[style="width: 300px; height: 250px; float: left; position: relativ
 i-cable.com#@#.video_ad
 i-dont-care-about-cookies.eu#?##sidebar > #donations_sidebar + .row > .text-center > .adsbygoogle:upward(2)
 i-iro.com##.link-share
+i-loadzone.com###download-btn-top
 i-loadzone.com###i-loadzone_com_678x280_main_top_responsive
+i-loadzone.com##.galaksion-ad
 i-loadzone.com##div[id^="custom_html-"][class^="widget_text widget"]
+i-loadzone.com#%#//scriptlet('remove-class', 'js-ilz-ads-popup', 'a[data-ilz-download-url]')
+i-loadzone.com#%#//scriptlet('set-attr', 'a[data-ilz-download-url]', 'href', '[data-ilz-download-url]')
 i-m-i.ru#?#div[type="article"] > div[class]:has(> div > span:contains(Поделиться))
 i-moviehd.com##div[id^="banner"]
 i-part.com.tw###AdBanner785
@@ -348142,6 +347659,7 @@ kompas.com##.kcm
 kompas.com##.native-wrap:has(> div[id^="div-gpt-ad"]:only-child)
 kompas.com##div[class^="ads-partner"]
 kompas.com##div[style="height: 225px"]
+kompas.com,earlygame.com,apteka.net.ua,mopo.de,ratings.fide.com,donga.com,ru.themoscowtimes.com,ogretmenlersitesi.com,siirthaberci.com,base.shop,ramen.community,cohenmilstein.com,vaterland.li,urm.lt,koko-soccer.com,hilife-group.com,otenki.com,adsoftheworld.com,vkplay.ru,democracynow.org,publico.es,65ymas.com,zch-vip.com,bestlifeonline.com,tuxcare.com,caliber.az,mapion.co.jp,avg.com,gametrade.jp,spec.tass.ru,greeeen.co.jp,magaseek.com,senior.ua,euro.hr,tubelion.com,netflixcehennemi.top,netatopi.jp,hopkinsmedicine.org,mac4ever.com,ototoy.jp,e-aidem.com,froma.com,sugoren.com,m.cafef.vn,thehill.com,kyoko-np.net,omocoro.jp,fashionsnap.com,asahi.com,vnnews.ru,soundofhope.org,autojournal.fr,dentsu-ho.com,parenting.pl,autokult.pl,linkcloud.mu,ntvspor.net,infokam.su,vogue.co.th,dp.ru,apihost.ru,diskunion.net,kaktutzhit.by,novostivl.ru,layton.jp,hobbystock.jp,mp3store.cc,cosme.net,j-books.shueisha.co.jp,foreks.com,onmsft.com,blog.feedly.com,news.de,buy-accs.ru,eda.ru,medscape.com,akamai.com,pit.pl,mobileringtone.online,animego.org,haijin-boys.com,nefisyemektarifleri.com,dialog.ua,yenicaggazetesi.com.tr,deathwithdignity.org,blog.jetbrains.com,fastcompany.com,news.rambler.ru,ants.tw,podrobnosti.ua,larende.com,aksarayhaber68.com,osthessen-news.de,tehmo.com,ping-test.net,online-fix.me,sefon.pro,mosgorzdrav.ru,lewica2019.pl,recyclemag.ru,syri.net,tudogostoso.com.br,pornokol.net,torrent-repack.club,reactgo.com,inmywordz.com,games.mail.ru,sosyalhalisaha.com,simashaber.com,repuls.io,antalyaguncel.com,youranshare.com,datanet.co.kr,video.foxbusiness.com,bb.lv,bigahavadis.com,newsnation.in,m-news-de.cdn.ampproject.org,basakgazetesi.com,nature.com,smak.ua,goodlocal.ru,fazaa.ru,mogilev.online,bugaga.ru,pctip.ru,phonearena.com,travelchannel.co.uk,autoturne.ru,milatgazetesi.com,lib.sale,ilfattoquotidiano.it,theperspective.com,xn----7sbab9bbkpdfty.xn--p1ai,eurogamer.de,tvigle.ru,thanhnien.vn,newsyou.info,mhealth.ru,haber.sol.org.tr,eurogamer.net,atresplayer.com,polizeinews.ch,kabeleinsdoku.de,prosieben.de,bo.de,ran.de,wallgif.com,politrussia.com,pcworld.com,clip2net.com,yasam.yeniakit.com.tr,10co.xyz,411.ca,about.com,aimonetti.net,alexa.com,alligator-sunglasses.com,amd.com,annarbor.com,aol.com,artsyspot.com,avira.com,backstage.com,bbc.com,belge.com.tr,bellurbis.com,benswann.com,bgo.com,bgr.com,billboard.com,billmoyers.com,blogspot.co.uk,bostonmagazine.com,breitbart.com,broadcast.app.net,businessinsider.com,businessinsider.com.au,businessweek.com,canonclast.com,catonmat.net,cc.com,cdw.com,cloudcomputing-news.net,cmu.edu,cnet.com,collectorsweekly.com,comicbookmovie.com,connectify.me,consequenceofsound.net,dailyhaha.com,dcist.com,developer-tech.com,di.fm,diet-blog.com,digitaltrends.com,dpreview.com,droid-life.com,duluthtrading.com,e3expo.com,etcanada.com,eurogamer.net,evilmilk.com,examiner.com,feld.com,fiercecable.com,fiercewireless.com,foodhub.co.nz,forbes.com,foreignpolicy.com,foxnews.com,freemypdf.com,fstoppers.com,funnyordie.com,galabingo.com,gamesradar.com,givemesport.com,goal.com,goodfood.com.au,gothamist.com,goutsa.com,greatist.com,greenbot.com,greencarreports.com,gsmdome.com,guildwars2.com,haber7.com,hawaii.com,healthychild.org,hightimes.com,hilton.com,hitfix.com,howwindows.ru,humblebundle.com,ibtimes.co.in,ibtimes.com,imdb.com,imgur.com,impresspages.org,indiegogo.com,informationweek.com,infoworld.com,intomobile.com,investopedia.com,isprime.com,itproportal.com,joblo.com,juancole.com,kde.org,ketknbc.com,lifehacker.com.au,littlethings.com,livescience.com,lovetoknow.com,m.news.de,macnn.com,macstories.net,makerstudios.com,marketingtechnews.net,mashable.com,mayoclinic.org,medicaldaily.com,metadefender.com,minikacocuk.com.tr,minikago.com.tr,mobileindustryreview.com,modernfarmer.com,mom.me,mophie.com,moviefone.com,mrskin.com,msn.com,muckrock.com,myrecipes.com,narrative.ly,nationalcareersweek.com,nationaljournal.com,networkworld.com,neustar.biz,newrepublic.com,nocamels.com,nplusonemag.com,npr.org,nster.com,nymag.com,nzherald.co.nz,opendns.com,openlogic.com,outsidexbox.com,pawnation.com,pbh2.com,pbs.org,penny-arcade.com,playboy.com,pocket-lint.com,pokernews.com,pomade.com,pootlepress.com,ppfinder.com,projekktor.com,prosiebenmaxx.de,psfk.com,qmul.ac.uk,qualcomm.com,reason.com,red-buzz.com,refinery29.com,retailmenot.com,reviewed.com,rickey.org,ropeofsilicon.com,rottentomatoes.com,rtcc.org,sabah.com.tr,searchmarketingexpo.com,seattletimes.com,sectionstudios.com,shacknews.com,shefinds.com,sheknows.com,sofarsogood.fr,softonic.com,solidfiles.com,space.com,sparknotes.com,spectator.org,spin.com,sucuri.net,t3.com,tablet-news.com,talkingpointsmemo.com,talkweb.eu,tarzgo.com,techeblog.com,techpowerup.com,techpp.com,techradar.com,telecomstechnews.com,theblemish.com,thebolditalic.com,thedissolve.com,theguardian.com,thestudenthousingcompany.com,ti.com,tickld.com,timesofindia.indiatimes.com,tmonews.com,tnr.com,trendhunter.com,troyhunt.com,tunein.com,tvline.com,typomaps.net,u.tv,ucl.ac.uk,udreview.com,uk-mkivs.net,urbanomnibus.net,usatoday.com,vg247.com,vice.com,victoriassecret.com,viralnova.com,virginmedia.com,vulture.com,wallpaper.com,washingtontimes.com,wbs-law.de,wearabletechnology-news.com,webref.ru,webs.com,weeklystandard.com,wegotthiscovered.com,wetpaint.com,whatculture.com,whowhatwear.com,windowsvalley.com,wn.com,woot.com,wunderground.com,x17online.com,xconomy.com,xsreviews.co.uk,yachtturkiye.com,znak.com,lxax.com##.social:not(body)
 kompas.com,gatesnotes.com,surabaya.kompas.com,thairath.co.th##.buttonShare
 kompas.id#?#.flex:has(> div.bg-black > svg.svg-inline--fa)
 kompas.id#?#span.flex:contains(Bagikan)
@@ -349637,6 +349155,8 @@ leeapk.com##.acrp-ad-box-1
 leeapk.com##.acrp-ad-box-2
 leeapk.com#$##acrp-adb-overlay { display: none !important; }
 leeapk.com#$#.acrp-adb-blur { overflow: auto !important; pointer-events: auto !important; }
+leeapk.com#%#//scriptlet('abort-current-inline-script', 'document.documentElement.innerHTML', 'Access Restricted')
+leeapk.com#%#//scriptlet('abort-on-property-write', '__lxCfg')
 leeapk.com#?#article > div.text-center:has(> ul.list-shares)
 leeapk.com,yrs.li,xurl.li,gameblog.in,cybermania.ws,irootapk.net,premierftp.net,xtremestream.xyz,osmanonline.me,ladkibahin.com,finnader.com,retireally.com,cryptomeloud.com,finveeally.com,finnanced.com,finviewvibes.com,moneysally.com,pikatees.com,itdmusics.com,mrfreemium.blogspot.com,userupload.in,xtremestream.co,pornleaks.in,viciante.com.br,zippyshare.cloud,note1s.com,coingraph.us,encurtareidog.top,casperhd.com,7hd.club,onehack.us,bitcotasks.com,itdmusic.com,bg-gledai.*,pepperlive.info,starlive.xyz,topsporter.net##body > style + div[id][class*=" "]
 leechall.*###adBanner:style(height:25px !important;left:-3000px !important;position:absolute !important)
@@ -349685,6 +349205,7 @@ legacy.com###topContent2
 legacy.com##.AdSlot__StandardAd-sc-2n7c64-0
 legacy.com##.displayOverlay1
 legacy.com#@#a[href^="http://pubads.g.doubleclick.net/"]
+legacy.com,business-standard.com,odysee.com##button[aria-label="Share this content"]
 legalbird.de##.css-1tbvhrn.jss86
 legalfutures.co.uk##.button-wrap-large
 leganerd.com##.LNPocket
@@ -351539,6 +351060,8 @@ lowcygier.pl#$#html > body[class] .content-wrapper header.intro { margin-bottom:
 lowcygier.pl#$?#.content-wrapper > div:is([id], [class]):has(> a[href^="https://lowcygier.pl/r/"][rel]) { remove: true; }
 lowcytrofeow.pl,home.morele.net,gniezno24.com##.code-block
 lowellsun.com##+js(nostif, , 1)
+lowendbox.com###menu > .bsa-rectangle-block
+lowendbox.com##.sidebar-ad-stack
 lowendspirit.com##div[class$="banners-holder"]
 lowendtalk.com###Foot > a[href] > img
 lowendtalk.com##.Row > #Panel > div:not([class]):not([id]) > a[href] > img
@@ -353161,8 +352684,8 @@ mahlerundco.ch##.webzeit-cookiebanner
 mahoako-anime.com,ensemble-stars.jp,zom100.com,notepm.jp,mushikaburihime.com,kuronoshokanshi.com,anime.cf-vanguard.com,hanabichan.com,popipa-movie.bang-dream.com,kumo-anime.com,jojo-portal.com,cssreference.io##.footer-share
 mahouka.jp###sns > ul > li
 mahouritsu.com###shareArea
-mahsunsports51.xyz,mahsunsports52.xyz,mahsunsports63.xyz##.floating-telegram
-mahsunsports51.xyz,mahsunsports52.xyz,mahsunsports63.xyz##.floating-x
+mahsunsports51.xyz,mahsunsports52.xyz,mahsunsports64.xyz##.floating-telegram
+mahsunsports51.xyz,mahsunsports52.xyz,mahsunsports64.xyz##.floating-x
 mahua.com##.hidden_ab
 maiche.com##a.some-img
 maid.my.id##.iniiklan
@@ -372493,6 +372016,7 @@ rediff.com##a[onmousedown^="return enc(this,'https://track.rediff.com"]:remove-a
 rediff.com##div[id^="div_ad_"]
 redircdn.com##.al
 redirect.khsm.io,re.two.re,noon.khsm.io##.ads
+redirectchecker.com##.ad-container-center
 redirectchecker.io##main > div > div.w-full:has(> div.mx-auto > p.tracking-wide)
 redis.io##+js(remove-cookie, rdsTracking, when, scroll keydown)
 redis.io,haberturk.com,kinsta.com,bombardir.ru##.widget-share
@@ -380005,6 +379529,8 @@ srbijasport.net##.res-action-share
 srdrylmz.com##.post_share_container
 sreality.cz###top-brand
 srf.ch##.sharing-bar__container > a:not(.sharing-bar__button--comment)
+srnky.com,1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la#$#.banner-inner { display: block; width: 0 !important; }
+srnky.com,1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la#$#.banner.banner-captcha { height: 25px !important; }
 srnky.com,clksz.com,oii.la,tpi.li,tvi.la,oei.la,tii.la,iir.ai###link-view a[target="_blank"] > img
 srnky.com,clksz.com,payskip.org,oii.la,tpi.li,tvi.la,oei.la,tii.la,cutw.in##.box-main > a[target="_blank"] > img
 srnnews.com##.followBox
@@ -385436,7 +384962,7 @@ thestandard.com.hk##.sidebar__lrec-container
 thestar.co.uk##.gOoqzH
 thestar.com###modal-dialog-dismiss
 thestar.com###sticky-ad-2
-thestar.com,thespec.com,therecord.com,thepeterboroughexaminer.com,stcatharinesstandard.ca,niagarafallsreview.ca,wellandtribune.ca,bramptonguardian.com,caledonenterprise.com,cambridgetimes.ca,durhamregion.com,flamboroughreview.com,guelphmercury.com,hamiltonnews.com,insidehalton.com,insideottawavalley.com,mississauga.com,muskokaregion.com,mykawartha.com,newhamburgindependent.ca,niagarathisweek.com,northbaynipissing.com,northumberlandnews.com,orangeville.com,ourwindsor.ca,parrysound.com,sachem.ca,simcoe.com,theifp.ca,toronto.com,waterloochronicle.ca,yorkregion.com,legacy.com,edition.pagesuite-professional.co.uk,hub.metroland.com###tncms-region-article_container_bottom:has(> div[data-lpos$="-partners"])
+thestar.com,thespec.com,therecord.com,thepeterboroughexaminer.com,stcatharinesstandard.ca,niagarafallsreview.ca,wellandtribune.ca,bramptonguardian.com,caledonenterprise.com,cambridgetimes.ca,durhamregion.com,flamboroughreview.com,guelphmercury.com,hamiltonnews.com,insidehalton.com,insideottawavalley.com,mississauga.com,muskokaregion.com,mykawartha.com,newhamburgindependent.ca,niagarathisweek.com,northbaynipissing.com,northumberlandnews.com,orangeville.com,ourwindsor.ca,parrysound.com,sachem.ca,simcoe.com,theifp.ca,toronto.com,waterloochronicle.ca,yorkregion.com,legacy.com,edition.pagesuite-professional.co.uk,hub.metroland.com###tncms-region-article_container_bottom > div:has(div.tnt-ads-container)
 thestar.com,thespec.com,therecord.com,thepeterboroughexaminer.com,stcatharinesstandard.ca,niagarafallsreview.ca,wellandtribune.ca,bramptonguardian.com,caledonenterprise.com,cambridgetimes.ca,durhamregion.com,flamboroughreview.com,guelphmercury.com,hamiltonnews.com,insidehalton.com,insideottawavalley.com,mississauga.com,muskokaregion.com,mykawartha.com,newhamburgindependent.ca,niagarathisweek.com,northbaynipissing.com,northumberlandnews.com,orangeville.com,ourwindsor.ca,parrysound.com,sachem.ca,simcoe.com,theifp.ca,toronto.com,waterloochronicle.ca,yorkregion.com,legacy.com,edition.pagesuite-professional.co.uk,hub.metroland.com##.adLabelWrapper
 thestar.com,thespec.com,therecord.com,thepeterboroughexaminer.com,stcatharinesstandard.ca,niagarafallsreview.ca,wellandtribune.ca,bramptonguardian.com,caledonenterprise.com,cambridgetimes.ca,durhamregion.com,flamboroughreview.com,guelphmercury.com,hamiltonnews.com,insidehalton.com,insideottawavalley.com,mississauga.com,muskokaregion.com,mykawartha.com,newhamburgindependent.ca,niagarathisweek.com,northbaynipissing.com,northumberlandnews.com,orangeville.com,ourwindsor.ca,parrysound.com,sachem.ca,simcoe.com,theifp.ca,toronto.com,waterloochronicle.ca,yorkregion.com,legacy.com,edition.pagesuite-professional.co.uk,hub.metroland.com##.adLabelWrapperManual
 thestar.com,thespec.com,therecord.com,thepeterboroughexaminer.com,stcatharinesstandard.ca,niagarafallsreview.ca,wellandtribune.ca,bramptonguardian.com,caledonenterprise.com,cambridgetimes.ca,durhamregion.com,flamboroughreview.com,guelphmercury.com,hamiltonnews.com,insidehalton.com,insideottawavalley.com,mississauga.com,muskokaregion.com,mykawartha.com,newhamburgindependent.ca,niagarathisweek.com,northbaynipissing.com,northumberlandnews.com,orangeville.com,ourwindsor.ca,parrysound.com,sachem.ca,simcoe.com,theifp.ca,toronto.com,waterloochronicle.ca,yorkregion.com,legacy.com,edition.pagesuite-professional.co.uk,hub.metroland.com##.polarBlock
@@ -389447,6 +388973,7 @@ u.gg###af-all:style(margin-top: 4em;)
 u.gg###af-click > .af-left
 u.gg###af-header-link
 u.gg##.champion-recommended-build > .media-query
+u.gg##.content-side-padding > div.mt-4:has(> div.flex > div > a[href^="/plus?utm_source"])
 u.gg##.h-\[48px\]
 u.gg##.media-query_MOBILE_SMALL__MOBILE_LARGE:has(> div > div.h-\[300px\])
 u.gg##.top-0.fixed > div.overflow-y-hidden > div.relative:has(> img[src^="https://static.bigbrain.gg/assets/ugg/cta/personal-stats-banner.png"])
@@ -390618,7 +390145,7 @@ uschovna.cz##.branding:upward([target="_blank"])
 uschovna.cz##body:style(background-image:none !important)
 uschovna.cz#@#body:style(background:none !important;)
 usconcealedcarry.com##div[class^="simplePayloadBanner_container"]
-uscoutfor.com,mgviagrtoomuch.com,melidonium.com,mahsunsports51.xyz,filmyfocus.com,maketecheasier.com,thehealthsite.com,india.com,nnchaber.com,cricxtasy.com,sonichits.com,broadwayworld.com,m.brigitte.de,mahsunsports81.xyz,mahsunsports82.xyz,mahsunsports80.xyz,mahsunsports52.xyz,mahsunsports53.xyz,mahsunsports54.xyz,mahsunsports55.xyz,mahsunsports56.xyz,mahsunsports57.xyz,mahsunsports58.xyz,mahsunsports59.xyz,mahsunsports60.xyz,mahsunsports61.xyz,mahsunsports62.xyz,mahsunsports63.xyz##.social-icon
+uscoutfor.com,mgviagrtoomuch.com,melidonium.com,mahsunsports51.xyz,filmyfocus.com,maketecheasier.com,thehealthsite.com,india.com,nnchaber.com,cricxtasy.com,sonichits.com,broadwayworld.com,m.brigitte.de,mahsunsports81.xyz,mahsunsports82.xyz,mahsunsports80.xyz,mahsunsports52.xyz,mahsunsports53.xyz,mahsunsports54.xyz,mahsunsports55.xyz,mahsunsports56.xyz,mahsunsports57.xyz,mahsunsports58.xyz,mahsunsports59.xyz,mahsunsports60.xyz,mahsunsports61.xyz,mahsunsports62.xyz,mahsunsports63.xyz,mahsunsports64.xyz##.social-icon
 uscreditcardguide.com###sidebar > div[id^="custom_html-"]:has(> div > p + div script)
 usdoku.com##[id^="usdoku-com_"]
 usedalberni.com#@#.ad-container
