@@ -1,7 +1,7 @@
-﻿# LJGZ 拦截规则完整质量报告
+# LJGZ 拦截规则完整质量报告
 
-**生成时间**: 2026-11-24  
-**依据**: `output/all.txt`（1,035,746 条规则）、`benchmarks/expectations.json`、`tests/data/adblock-tester.html` 离线快照、267 项单元测试  
+**生成时间**: 2026-11-24（快照）  
+**依据**: `output/all.txt`（1,035,746 条规则，2026-11-24 快照）、`benchmarks/expectations.json`、`tests/data/adblock-tester.html` 离线快照、292 项单元测试；规模数字为快照值，最新值见 `output/stats.json`  
 **引擎覆盖**: AdGuard Home / uBlock Origin / AdGuard Browser Extension / Pi-hole / Hosts
 
 ---
@@ -45,7 +45,7 @@
 | `$removeparam` | 2,902 | uBO/AdGuard 官方（URL Tracking 源） |
 | `$third-party` | 2,747 | 通用 |
 | `$stealth` | 1,770 | AdGuard Stealth 模式专有 |
-| `$all` | 1,605 | **AdGuard 专有** |
+| `$all` | 1,605 | **AdGuard / uBO 1.20+**（ABP 不支持） |
 | `$redirect` | 1,444 | uBO/AdGuard |
 | `$cookie` | 1,136 | AdGuard 专有 |
 
@@ -115,7 +115,7 @@ adblock-tester.com##embed[src*="banners"]:             ✓ 匹配 1 个元素
 
 ### 2.3 单元测试
 
-**267/267 全过**。覆盖范围：
+**292/292 全过**。覆盖范围：
 
 | 测试套件 | 覆盖 |
 |---|---|
@@ -205,4 +205,4 @@ dropped              = 48,988  (其中死修饰符规则 6 条)
 unknown_mods_total   = 0
 ```
 
-所有数字来自 `output/stats.json`，与 `output/all.txt` 实际行数一致。
+以上为 2026-11-24 快照；最新数字以 `output/stats.json` 为准（与 `output/all.txt` 实际行数一致）。

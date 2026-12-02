@@ -2,7 +2,7 @@
 """自研 scriptlet 规则: 加载、语法校验、合并进输出。
 
 订阅只能调用客户端内置 scriptlet, 无法下发任意 JS —— 本测试锁定这条边界,
-并确保语法错误的规则在合并前就报错, 而不是让整份订阅被扩展拒绝加载。
+并确保语法错误的规则在合并前就报错 (客户端只会忽略该条, 但静默失效同样不可接受)。
 """
 import json
 import os
@@ -34,9 +34,10 @@ class TestScriptletLoader(unittest.TestCase):
             mf.load_scriptlet_rules(path))
 
     def test_rejects_non_scriptlet_line(self):
-        path = self._write("||example.com^\n")
-        with self.assertRaises(ValueError):
-            mf.load_scriptlet_rules(path)
+        for text in ("||example.com^\n", "##+js(json-prune, playerAds)\n"):
+            path = self._write(text)
+            with self.assertRaises(ValueError):
+                mf.load_scriptlet_rules(path)
 
     def test_rejects_unbalanced_parens(self):
         path = self._write("youtube.com##+js(json-prune, a b\n")

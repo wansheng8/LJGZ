@@ -25,8 +25,22 @@ DEFAULT_EXPECT = os.path.join(HERE, "benchmarks", "expectations.json")
 # ---------------------------------------------------------------------------
 
 def load_rules(path):
-    """返回 (纯域名拦截, 带修饰符的域名规则, 例外域名)。"""
-    pure, mod, exc = set(), set(), set()
+    """返回 (纯域名拦截, 带拦截修饰符的域名, 整域例外, 精确主机例外)。
+
+    - 纯域名: ||d^ / ||d / ||d^|, 无修饰符。
+    - 带修饰符: ||d^$..., 只收真正会拦截请求的规则;
+      $removeparam / $cookie / $csp / $header / $rewrite 等
+      不改变是否拦截的修饰符不能算命中。
+    - 整域例外: @@||d^ (无修饰符 / $all / $important), 含子域。
+    - 精确例外: @@|d^| (无修饰符 / $important), 只放行该主机。
+    """
+    pure, mod, exc, exact = set(), set(), set(), set()
+    non_block = {
+        "removeparam", "cookie", "csp", "header", "removeheader",
+        "badfilter", "rewrite", "replace", "uritransform", "permissions", "jsinject",
+        "urlblock", "specifichide", "shide", "generichide", "ghide",
+        "elemhide", "ehide", "genericblock",
+    }
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.strip()
@@ -35,24 +49,37 @@ def load_rules(path):
             if line.startswith("@@"):
                 m = re.match(r"^@@\|\|([a-z0-9.-]+)\^(\$.*)?$", line, re.I)
                 if m:
-                    # 只有"无条件例外"才整域放行。$document / $all / $important
-                    # 都是整域语义; 一旦混进 domain= / 内容类型等收窄修饰符, 就
-                    # 只放行特定场景, 不能算作该域已放行。
                     mods = {t.strip().lower()
                             for t in (m.group(2) or "").lstrip("$").split(",")
                             if t.strip()}
-                    if not mods or mods <= {"document", "doc", "all", "important"}:
+                    if not mods or mods <= {"all", "important"}:
                         exc.add(m.group(1).lower())
+                    continue
+                m = re.match(r"^@@\|([a-z0-9.-]+)\^?\|?(\$.*)?$", line, re.I)
+                if m:
+                    mods = {t.strip().lower()
+                            for t in (m.group(2) or "").lstrip("$").split(",")
+                            if t.strip()}
+                    if not mods or mods <= {"important"}:
+                        exact.add(m.group(1).lower())
                 continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)\^$", line, re.I)
+            m = re.match(r"^\|\|([a-z0-9.-]+)\^(\$.*)$", line, re.I)
+            if m:
+                keys = {t.split("=", 1)[0].lstrip("~").strip().lower()
+                        for t in m.group(2).lstrip("$").split(",") if t.strip()}
+                if keys and keys <= non_block:
+                    continue
+                # 只有 $important / $all (且没有 domain=/类型收窄) 等价于
+                # “整域所有请求都拦”; 带 $script 等类型的是窄规则。
+                if not keys or keys <= {"important", "all"}:
+                    pure.add(m.group(1).lower())
+                else:
+                    mod.add(m.group(1).lower())
+                continue
+            m = re.match(r"^\|\|([a-z0-9.-]+)\^?\|?$", line, re.I)
             if m:
                 pure.add(m.group(1).lower())
-                continue
-            m = re.match(r"^\|\|([a-z0-9.-]+)\^\$", line, re.I)
-            if m:
-                mod.add(m.group(1).lower())
-    return pure, mod, exc
-
+    return pure, mod, exc, exact
 
 def _suffixes(domain):
     """自身及各级上级域, 从最长到最短 (不含单标签 TLD)。"""
@@ -60,18 +87,27 @@ def _suffixes(domain):
     return [".".join(parts[i:]) for i in range(len(parts) - 1)]
 
 
-def is_blocked_any(domain, pure, mod, exc):
-    """同 is_blocked, 但带修饰符的域名规则也算命中 (真实客户端的拦截范围)。"""
-    suffixes = _suffixes(domain)
+def is_blocked_any(domain, pure, mod, exc, exact=()):
+    """同 is_blocked, 但带拦截修饰符的域名规则也算命中。
+
+    exc 是整域例外 (含子域); exact 是精确主机例外 (只放行该主机)。
+    """
+    d = domain.lower()
+    if d in exact:
+        return False
+    suffixes = _suffixes(d)
     # 例外优先: 任一上级域在例外集中即放行, 与 merge_filters._excepted 一致
     if any(s in exc for s in suffixes):
         return False
     return any(s in pure or s in mod for s in suffixes)
 
 
-def is_blocked(domain, pure, exc):
+def is_blocked(domain, pure, exc, exact=()):
     """||d^ 会连带拦截子域: 自身或任一上级域命中即视为已拦; 例外同理。"""
-    suffixes = _suffixes(domain)
+    d = domain.lower()
+    if d in exact:
+        return False
+    suffixes = _suffixes(d)
     if any(s in exc for s in suffixes):
         return False
     return any(s in pure for s in suffixes)
@@ -180,14 +216,17 @@ def _rate(hit, total):
 
 
 def evaluate(all_path, expect_path=DEFAULT_EXPECT, snapshot=None):
-    pure, mod, exc = load_rules(all_path)
+    pure, mod, exc, exact = load_rules(all_path)
+    errors = []
     with open(expect_path, encoding="utf-8") as f:
         exp = json.load(f)
 
     must_block = [d.lower() for d in exp.get("must_block", [])]
     must_not = [d.lower() for d in exp.get("must_not_block", [])]
-    blocked = [d for d in must_block if is_blocked(d, pure, exc)]
-    false_pos = [d for d in must_not if is_blocked(d, pure, exc)]
+    blocked = [d for d in must_block
+               if is_blocked_any(d, pure, mod, exc, exact)]
+    # 安全率只统计“整域拦截”; 路径/类型/domain= 的窄规则不算整域误伤。
+    false_pos = [d for d in must_not if is_blocked(d, pure, exc, exact)]
 
     proxy_total = proxy_hit = 0
     snapshot_json = exp.get("proxy_snapshot")
@@ -199,7 +238,10 @@ def evaluate(all_path, expect_path=DEFAULT_EXPECT, snapshot=None):
             exclude = {d.lower() for d in exp.get("proxy_exclude", [])}
             targets = [d for d in cases if d not in exclude]
             proxy_total = len(targets)
-            proxy_hit = sum(1 for d in targets if is_blocked_any(d, pure, mod, exc))
+            proxy_hit = sum(1 for d in targets
+                            if is_blocked_any(d, pure, mod, exc, exact))
+        else:
+            errors.append("proxy_snapshot 不存在: " + snap)
 
     block_rate = _rate(len(blocked), len(must_block))
     safe_rate = _rate(len(must_not) - len(false_pos), len(must_not))
@@ -213,6 +255,8 @@ def evaluate(all_path, expect_path=DEFAULT_EXPECT, snapshot=None):
     snap_path = snapshot or exp.get("snapshot")
     if selector_rules and snap_path:
         full = os.path.join(HERE, snap_path) if not os.path.isabs(snap_path) else snap_path
+        if not os.path.exists(full):
+            errors.append("selector snapshot 不存在: " + full)
         if os.path.exists(full):
             snap_tags = parse_snapshot(full)
             for item in selector_rules:
@@ -220,6 +264,8 @@ def evaluate(all_path, expect_path=DEFAULT_EXPECT, snapshot=None):
                 expected_min = item.get("expect_min", 1)
                 got = selector_hit_count(snap_tags, sel)
                 selector_total += 1
+                if got < 0:
+                    errors.append("选择器无法解析: " + sel)
                 if got >= expected_min:
                     selector_hits += 1
                     selector_results.append({"selector": sel,
@@ -262,6 +308,7 @@ def evaluate(all_path, expect_path=DEFAULT_EXPECT, snapshot=None):
             "miss": [r for r in selector_results if not r["ok"]],
             "all": selector_results,
         },
+        "errors": errors,
         "rules": {
             "pure_domains": len(pure),
             "modifier_domains": len(mod),
@@ -286,7 +333,7 @@ def main(argv=None):
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(text + "\n")
     print(text)
-    return 0
+    return 1 if result.get("errors") else 0
 
 
 if __name__ == "__main__":

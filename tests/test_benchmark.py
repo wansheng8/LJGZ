@@ -60,10 +60,14 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(45.0, res["score"])
 
     def test_parent_exception_covers_blocked_subdomain(self):
-        """父域例外优先于子域拦截, 与合并引擎的整域放行语义一致。"""
-        res = self._evaluate("||metrics.huntington.com^\n@@||huntington.com^$document\n",
+        """父域 $important 例外优先于子域拦截, 与合并引擎的整域放行语义一致。"""
+        res = self._evaluate("||metrics.huntington.com^\n@@||huntington.com^$important\n",
                              {"must_block": [], "must_not_block": ["metrics.huntington.com"]})
         self.assertEqual([], res["safety"]["false_positives"])
+        # $document 是浏览器内容层例外, 不能当作网络整域放行。
+        res2 = self._evaluate("||metrics.huntington.com^\n@@||huntington.com^$document\n",
+                              {"must_block": [], "must_not_block": ["metrics.huntington.com"]})
+        self.assertEqual(["metrics.huntington.com"], res2["safety"]["false_positives"])
 
     def test_missing_domains_reported(self):
         res = self._evaluate("||ad.test^\n", {"must_block": ["ad.test", "gone.test"]})

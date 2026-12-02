@@ -4,7 +4,9 @@ name: Issue Triage
 # 只做初筛, 不修改规则。
 on:
   issues:
-    types: [opened]
+    # labeled 让“先建 Issue 后补标签”也能重新触发; 否则新 fork 上
+    # 模板标签不存在时 job 永远不跑。
+    types: [opened, labeled]
 
 permissions:
   contents: read
@@ -13,8 +15,14 @@ permissions:
 jobs:
   triage:
     if: >-
-      contains(github.event.issue.labels.*.name, 'false-positive') ||
-      contains(github.event.issue.labels.*.name, 'missed-ad')
+      (github.event.action == 'opened' && (
+        contains(github.event.issue.labels.*.name, 'false-positive') ||
+        contains(github.event.issue.labels.*.name, 'missed-ad') ||
+        startsWith(github.event.issue.title, '[误杀]') ||
+        startsWith(github.event.issue.title, '[漏拦]'))) ||
+      (github.event.action == 'labeled' && (
+        github.event.label.name == 'false-positive' ||
+        github.event.label.name == 'missed-ad'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -28,11 +36,21 @@ jobs:
         id: kind
         env:
           LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          TITLE: ${{ github.event.issue.title }}
         run: |
-          if [[ "$LABELS" == *"false-positive"* ]]; then
+          if [[ "$LABELS" == *"false-positive"* || "$TITLE" == "[误杀]"* ]]; then
             echo "kind=false-positive" >> "$GITHUB_OUTPUT"
           else
             echo "kind=missed-ad" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 拉取最新订阅 (失败回退仓库产物)
+        run: |
+          curl -fsSL --max-time 60 https://wansheng8.github.io/LJGZ/all.txt \
+            -o latest-all.txt || true
+          if ! head -c 200 latest-all.txt 2>/dev/null | grep -q '\[Adblock'; then
+            echo "::warning::Pages all.txt 不可用, 回退仓库 output/all.txt"
+            cp output/all.txt latest-all.txt
           fi
 
       - name: 初筛
@@ -41,6 +59,7 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           python tools/triage_issue.py \
+            --all latest-all.txt \
             --kind "${{ steps.kind.outputs.kind }}" \
             --comment-out triage-comment.md \
             --labels-out triage-labels.txt

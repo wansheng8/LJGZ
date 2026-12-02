@@ -108,8 +108,8 @@ class TestExceptionProtection(unittest.TestCase):
         self.assertEqual(res.domains, ["other.com"])
 
     def test_whitelist_anchor_is_double_pipe(self):
-        """白名单必须写 `@@||d^`: 单竖线 `@@|d^` 锚定 URL 开头, 客户端匹配
-        的是 `https://d/...`, 该条会成为死规则 (自家跑分脚本也只认 `@@||d^`)。"""
+        """整域白名单写 `@@||d^` (含子域); 单竖线 `|d^|` 是精确主机语义,
+        不能改写成 `||` (会连带放行子域), 见 test_p0_semantics。"""
         res = merge("||ads.com^", "@@||ads.com^$important")
         self.assertEqual(res.whitelist, ["@@||ads.com^$important"])
         self.assertNotIn("@@|ads.com^", res.whitelist)
@@ -331,7 +331,7 @@ class TestTypeRuleSubsumption(unittest.TestCase):
         self.assertEqual(res.all_network, ["||ads.com^$all"])
 
     def test_all_modifier_mirrored_as_plain_domain_rule(self):
-        """$all 只有 AdGuard 认; uBO/ABP 会丢整行 → 补裸 ||d^ 镜像。
+        """$all 由 AdGuard/uBO 1.20+ 支持; ABP 不认 → 补裸 ||d^ 镜像。
 
         镜像不用 $important: 强度与 $all 相同 (全请求类型), 但站点 `@@`
         仍可放行, 不抬高优先级。

@@ -111,7 +111,8 @@ class SafeTrackingDomainsTest(unittest.TestCase):
                           "追踪规则 %r 必须带 $important, 否则会被上游例外架空" % r)
 
     def test_no_third_party_only_rules(self):
-        """$third-party / $~third-party 不适用于同域或无 referer 场景。"""
+        """3p 依赖文档上下文（不是 Referer），且上游例外可能反制；
+        本项目只在 extra_rules 禁用 third-party 修饰符。"""
         for r in self.rules:
             self.assertNotIn("third-party", r,
                              "规则 %r 使用了 third-party 修饰符" % r)
