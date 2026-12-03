@@ -3,9 +3,29 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — DNS 白名单
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-02 17:42:12 +0800
-! Last Modified: 2026-12-02 17:42:12 +0800 (北京时间 UTC+8)
+! Version: 2026-12-03 14:53:14 +0800
+! Last Modified: 2026-12-03 14:53:14 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 1
+! Rules: 21
 
+@@|ads.adsterra.com^|
+@@|adsterra.com^|
+@@|affiliate.notion.so^|
+@@|affiliates.adsterra.com^|
+@@|api.taboola.com^|
+@@|app.crazyegg.com^|
+@@|beta.affiliates.adsterra.com^|
+@@|beta.partners.adsterra.com^|
+@@|beta.publishers.adsterra.com^|
+@@|cdn.taboola.com^|
+@@|core.crazyegg.com^|
+@@|daraz.com^|
+@@|ezodn.com^|
+@@|ftp.bmp.ovh^|
+@@|help-advertisers.adsterra.com^|
+@@|partners.adsterra.com^|
+@@|publishers.adsterra.com^|
+@@|statcounter.com^|
+@@|www.daraz.pk^|
+@@|www3.doubleclick.net^|
 @@||connectivitycheck.gstatic.com^$important
