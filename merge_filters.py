@@ -709,8 +709,9 @@ _OFFICIAL_MODS = {
     "csspath", "replace", "uritransform", "css", "inline-script",
     "network", "permission", "app", "all-other", "all-redirect",
     "ipaddress", "urlskip", "to", "from",
-    # uBO 专有: 例外规则里绕过 CNAME 反解拦截 (Firefox MV2-only)
-    "cname",
+    # uBO 专有: 例外规则里绕过 CNAME 反解拦截 (Firefox MV2-only);
+    # $empty 是 uBO 的 "重定向到空资源" 简写 (xinggsf mv 等中文列表在用)
+    "cname", "empty",
 }
 
 # 合法修饰符 token 形状: 可选 ~ 取反 + 名称, 或 name=value。
