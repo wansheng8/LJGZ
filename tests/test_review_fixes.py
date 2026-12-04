@@ -74,6 +74,13 @@ class MergeFixesTest(unittest.TestCase):
         self.assertNotIn("@@*$document", res.all_exceptions)
         self.assertEqual(res.stats["dropped_global_exceptions"], 1)
 
+    def test_global_exception_with_host_wildcard_dropped(self):
+        """`@@||*^$document` 等价于全局放行, 同样不能进入订阅。"""
+        res = merge("||ads.com^", "@@||*^$document", "@@||*$document")
+        self.assertNotIn("@@||*^", res.all_exceptions)
+        self.assertNotIn("@@||*", res.all_exceptions)
+        self.assertEqual(res.stats["dropped_global_exceptions"], 2)
+
     def test_exact_non_important_exception_cannot_override_important_block(self):
         """普通精确例外不能压过 $important 拦截, 否则 hosts 与 AGH 会互相矛盾。"""
         res = merge("||ads.com^$important", "@@|ads.com^|")

@@ -1053,7 +1053,11 @@ class Merger:
         # 整个订阅, 不允许上游用一行规则把所有人的拦截清零。
         for r in list(self._exc.values()):
             keys = {m.split("=", 1)[0] for m in split_mod_tokens(r.modifiers.lower())}
-            if r.pattern.strip() in ("", "*") and keys <= {"document", "doc", "all"}:
+            pat = r.pattern.strip()
+            # `||*` / `||*^` 与 `*` 等价, 同样匹配任意主机; 只认 `*` 会漏掉
+            # 这种写法, 让一行 `@@||*^$document` 把整个订阅放行。
+            if (pat in ("", "*") or re.fullmatch(r"\|{0,2}\*(?:\^)?\|?", pat)) \
+                    and keys <= {"document", "doc", "all"}:
                 del self._exc[r.raw]
                 global_exceptions += 1
 
