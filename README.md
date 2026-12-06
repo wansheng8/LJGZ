@@ -4,7 +4,7 @@
 
 # LJGZ · 广告过滤规则聚合
 
-**36 个上游每日聚合 · 语义级去重 · 一份订阅覆盖全场景**
+**42 个上游每日聚合 · 语义级去重 · 一份订阅覆盖全场景**
 
 <img src="https://wansheng8.github.io/LJGZ/badge-rules.svg" alt="规则总数"/>
 <img src="https://wansheng8.github.io/LJGZ/badge-domains.svg" alt="拦截域名"/>
@@ -38,7 +38,7 @@
 
 | 指标 | 当前值 |
 |---|---|
-| 上游源 | **36 个**（全部成功才发布） |
+| 上游源 | **42 个**（全部成功才发布） |
 | 拦截域名 | **约 60 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
 | 规则总数 | **100 万+**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
 | 全格式文件 | **约 35MB**（以实际文件为准；分卷见订阅页） |
@@ -52,7 +52,7 @@
 
 ```mermaid
 flowchart LR
-    A["36 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
+    A["42 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
     B["并发下载<br/>6 线程 · 退避重试"]
     C["parse_line()<br/>八类词法分诊"]
     D["Merger<br/>语义去重 · badfilter · 例外仲裁"]
@@ -191,7 +191,7 @@ flowchart LR
 ### 校验与失败策略
 
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
-- **源下载** — 36 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
+- **源下载** — 42 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
 - **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 297 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **零依赖** — 纯 stdlib 单文件，`python merge_filters.py` 即跑。
@@ -200,7 +200,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：297 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 36 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：297 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 42 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -310,8 +310,8 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 
 | 上游 | 覆盖 |
 |---|---|
-| [EasyList](https://easylist.to/) · EasyList China · EasyPrivacy · Fanboy Annoyance · Fanboy Social | 通用广告、中文广告、隐私追踪、烦恼元素 |
-| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes） | 广告、恶意软件、隐私、破站修复 |
+| [EasyList](https://easylist.to/) · EasyList China · EasyPrivacy · EasyList Cookie · Fanboy Annoyance · Fanboy Social | 通用广告、中文广告、隐私追踪、Cookie 提示、烦恼元素 |
+| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes / annoyances-cookies / annoyances-others） | 广告、恶意软件、隐私、破站修复、Cookie 与页面烦恼元素 |
 | [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters)（Base / Tracking / Chinese）· [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 广告、追踪、中文、DNS |
 | [OISD](https://oisd.nl/) Full / Basic | DNS 综合拦截（Basic 更轻量） |
 | [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 中文广告 / 追踪域名 |
@@ -325,9 +325,11 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 | [jiekouAD](https://github.com/damengzhu/banad) | 移动端盗版站点广告 |
 | [AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | 中文移动端广告 |
 | [Dan Pollock's hosts](https://someonewhocares.org/hosts/) | 经典广告 / 追踪 hosts |
+| [AdAway](https://github.com/AdAway/adaway.github.io) | 移动端广告 / 分析 hosts |
+| [malware-filter](https://gitlab.com/malware-filter)（URLhaus / Phishing） | 恶意软件与钓鱼域名 |
 | [Blackbook](https://github.com/stamparm/blackbook) | 恶意软件 / 钓鱼 |
 | [NoCoin](https://github.com/hoshsadiq/adblock-nocoin-list) | 挖矿脚本 |
-| [Adblock Plus anti-adblock filters](https://easylist-downloads.adblockplus.org/antiadblockfilters.txt) | 反广告拦截对抗 |
+| [Adblock Plus（AdBlocker）anti-adblock filters](https://easylist-downloads.adblockplus.org/antiadblockfilters.txt) | 反广告拦截对抗 |
 | [Adblock Tester](https://adblock-tester.com/) | 页面级跑分样本（本地快照 `tests/data/adblock-tester.html`） |
 
 **各列表的许可证以各自文件头部的声明为准**（部分为 GPL / CC BY-SA 等，具体以原文为准）。下游再分发或商用前请逐一核对这些声明。本仓库的引擎代码与文档仅用于聚合上述列表。
