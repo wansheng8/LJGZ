@@ -101,7 +101,7 @@ jobs:
           # 从未生效 (实测 240 次提交里 182 次是这种噪音提交)。
           # -I 忽略时间戳行 + 排除 badge-updated.* 之后, 才等价于"规则真的变了"。
           if git diff --cached --quiet \
-               -I 'Version:' -I 'Last Modified:' -- output/ \
+               -I '^! Version:' -I '^! Last Modified:' -- output/ \
                ':(exclude)output/badge-updated.json' \
                ':(exclude)output/badge-updated.svg'; then
             echo "规则无变化, 跳过提交"

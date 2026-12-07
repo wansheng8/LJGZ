@@ -49,10 +49,11 @@ def analyze(domain, all_path):
             return {"verdict": "excepted", "matched": suffix,
                     "message": f"已被无条件例外放行：`@@||{suffix}^`"}
     lines = []
+    # 域名边界: 避免把 `||example.com.evil.net^` 当成 example.com 的规则。
+    want = re.compile(r"^\|\|" + re.escape(domain) + r"(?:[\^/$|]|$)", re.I)
     with open(all_path, encoding="utf-8", errors="replace") as f:
-        want = "||" + domain
         for line in f:
-            if line.startswith(want):
+            if want.match(line):
                 lines.append(line.strip())
                 if len(lines) >= 5:
                     break

@@ -81,17 +81,127 @@ class MergeFixesTest(unittest.TestCase):
         self.assertNotIn("@@||*", res.all_exceptions)
         self.assertEqual(res.stats["dropped_global_exceptions"], 2)
 
+    def test_global_exception_modifier_variants_dropped(self):
+        """`$document,important` / `$all,important` / `~third-party` 仍是全局放行。"""
+        res = merge("||ads.com^",
+                    "@@*$document,important",
+                    "@@||*^$all,important",
+                    "@@*$document,~third-party",
+                    "@@*$document,domain=keep.test")
+        for raw in ("@@*$document,important",
+                    "@@||*^$all,important",
+                    "@@*$document,~third-party"):
+            self.assertNotIn(raw, res.all_exceptions)
+        self.assertIn("@@*$document,domain=keep.test", res.all_exceptions)
+        self.assertEqual(3, res.stats["dropped_global_exceptions"])
+
+    def test_no_caret_all_mirror_is_canonical_in_dns(self):
+        """`||d$all` 的 DNS 镜像必须是 ||d^, 不能输出无 ^ 的 ||d。"""
+        res = merge("||a.com$all")
+        self.assertIn("||a.com$all", res.all_network)
+        self.assertEqual(["||a.com^"], res.all_blocks)
+        self.assertEqual(["||a.com^"], res.adguard_blocks)
+
+    def test_global_important_and_type_exceptions_dropped(self):
+        """无域名限定的 `$important` / `$~third-party` 例外也不能全局放行。"""
+        res = merge("||ads.com^", "@@*$important", "@@||*^$important",
+                    "@@*$~third-party")
+        self.assertEqual([], res.all_exceptions)
+        self.assertEqual(3, res.stats["dropped_global_exceptions"])
+        self.assertIn("ads.com", res.domains)
+
+    def test_local_global_exception_is_kept(self):
+        m = mf.Merger()
+        m.add_lines(["||ads.com^"], source="upstream")
+        m.add_lines(["@@*$important"], source="local-additions")
+        res = m.finalize()
+        self.assertIn("@@*$important", res.all_exceptions)
+
+    def test_all_important_domain_enters_dns_output(self):
+        """`$all,important` 是整域重要拦截, 不能只停留在浏览器产物。"""
+        res = merge("||ads.com^$all,important")
+        self.assertIn("ads.com", res.domains)
+        self.assertIn("||ads.com^$important", res.adguard_blocks)
+        upgraded = merge("||ads.com^", "||ads.com^$all,important")
+        self.assertEqual(["||ads.com^$important"], upgraded.adguard_blocks)
+
+    def test_domain_tld_cannot_end_with_hyphen(self):
+        self.assertFalse(mf._is_domain("example.c-"))
+        self.assertFalse(mf._is_domain("example.xn--"))
+        self.assertTrue(mf._is_domain("example.co"))
+        too_long = ".".join(["a" * 63] * 4) + ".com"
+        self.assertFalse(mf._is_domain(too_long))
+
+    def test_domain_modifier_value_case_and_order_insensitive(self):
+        """`$domain=` 的域名大小写/顺序无语义, badfilter 应能命中。"""
+        res = merge("||a.com^$domain=Example.com|b.com",
+                    "||a.com^$domain=b.com|example.com,badfilter")
+        self.assertEqual([], res.all_network)
+
+    def test_scoped_badfilter_does_not_cancel_bare_domain(self):
+        """`||d^$script,badfilter` 只能取消窄规则, 不能连 `||d^` 一起取消。"""
+        res = merge("||a.com^", "||a.com^$script,badfilter")
+        self.assertIn("a.com", res.domains)
+        self.assertIn("||a.com^", res.all_blocks)
+        res2 = merge("||a.com^", "||a.com^$domain=x.com,badfilter")
+        self.assertIn("a.com", res2.domains)
+        res3 = merge("||a.com^", "||a.com^$badfilter")
+        self.assertNotIn("a.com", res3.domains)
+
+    def test_badfilter_modifier_names_case_insensitive(self):
+        res = merge("||a.com^$ALL", "||a.com^$all,badfilter")
+        self.assertEqual([], res.all_network)
+        res2 = merge("||b.com^$SCRIPT", "||b.com^$script,badfilter")
+        self.assertEqual([], res2.all_network)
+
     def test_exact_non_important_exception_cannot_override_important_block(self):
         """普通精确例外不能压过 $important 拦截, 否则 hosts 与 AGH 会互相矛盾。"""
         res = merge("||ads.com^$important", "@@|ads.com^|")
         self.assertIn("ads.com", res.domains)
         self.assertIn("0.0.0.0 ads.com", res.hosts)
+        self.assertNotIn("@@|ads.com^|", res.whitelist)
+
+    def test_exact_important_exception_keeps_subdomain_block(self):
+        """精确例外只放行该主机: 不能删掉整条域名拦截, 否则子域一并放行。"""
+        res = merge("||ads.com^$important", "@@|ads.com^|$important")
+        self.assertIn("ads.com", res.domains)
+        self.assertIn("||ads.com^$important", res.adguard_blocks)
+        self.assertIn("@@|ads.com^|$important", res.whitelist)
+
+    def test_plain_exact_exception_keeps_subdomain_block(self):
+        """普通精确例外同样只写精确白名单, DNS 拦截保留以保护子域。"""
+        res = merge("||ads.com^", "@@|ads.com^|")
+        self.assertIn("ads.com", res.domains)
+        self.assertIn("||ads.com^", res.adguard_blocks)
         self.assertIn("@@|ads.com^|", res.whitelist)
 
-    def test_exact_important_exception_overrides_important_block(self):
-        res = merge("||ads.com^$important", "@@|ads.com^|$important")
-        self.assertNotIn("ads.com", res.domains)
-        self.assertIn("@@|ads.com^|$important", res.whitelist)
+    def test_global_exception_with_negated_domain_dropped(self):
+        """`domain=~keep.com` 是"除该域外全部", 仍属全局例外。"""
+        res = merge("||ads.com^", "@@*$document,domain=~keep.com")
+        self.assertEqual([], res.all_exceptions)
+        self.assertEqual(1, res.stats["dropped_global_exceptions"])
+        kept = merge("||ads.com^", "@@*$document,domain=~a.com|keep.com")
+        self.assertIn("@@*$document,domain=~a.com|keep.com", kept.all_exceptions)
+
+    def test_uppercase_ipv6_hosts_line_keeps_domain(self):
+        """hosts 行的 IPv6 前缀大小写不敏感, 不能整行丢弃域名。"""
+        res = merge("FE80::1 ads.com")
+        self.assertIn("ads.com", res.domains)
+
+    def test_wildcard_all_enters_dns_output(self):
+        """`*.d^$all` / `*.d^$all,important` 与 `||d^` 一样归并进 DNS。"""
+        res = merge("*.a.com^$all")
+        self.assertIn("a.com", res.domains)
+        self.assertIn("||a.com^", res.adguard_blocks)
+        imp = merge("*.a.com^$all,important")
+        self.assertIn("a.com", imp.domains)
+        self.assertIn("||a.com^$important", imp.adguard_blocks)
+
+    def test_pure_all_then_important_upgrades_mirror(self):
+        """同域先出现纯 `$all` 再出现 `$all,important` 时, 镜像必须升级。"""
+        res = merge("||a.com^$all", "||a.com^$all,important")
+        self.assertEqual(["a.com"], res.domains)
+        self.assertEqual(["||a.com^$important"], res.adguard_blocks)
 
 
 class BenchmarkFixesTest(unittest.TestCase):

@@ -24,13 +24,13 @@
 
 | 场景 | 首选 (GitHub Pages) | 备选 (jsDelivr / CDN) | 备用 (raw) |
 |---|---|---|---|
-| 🧩 **浏览器扩展**<br><sub>uBlock Origin · AdGuard · Adblock Plus</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>全量版 · 约 35MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) + [2](https://wansheng8.github.io/LJGZ/all-part-02.txt) + …（卷数随体积变化，以订阅页为准）</sub> | [all.txt](https://cdn.statically.io/gh/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
+| 🧩 **浏览器扩展**<br><sub>uBlock Origin · AdGuard · Adblock Plus</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>全量版 · 约 36MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) + [2](https://wansheng8.github.io/LJGZ/all-part-02.txt) + …（卷数随体积变化，以订阅页为准）</sub> | [all.txt](https://cdn.statically.io/gh/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
 | 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
 | 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
 | 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
 | ✅ **DNS 白名单**<br><sub>整域/精确例外 · 非通用兜底</sub> | [whitelist.txt](https://wansheng8.github.io/LJGZ/whitelist.txt) | [whitelist.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/whitelist.txt) | [whitelist.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/whitelist.txt) |
 
-> **浏览器扩展优先用 Pages 的 `all.txt`（唯一完整单文件）。** 全量版约 35MB，超出 jsDelivr 单文件 20MB 上限（会返回 `Failed to fetch`），备选改用 statically 单文件镜像。客户端限制单文件大小时，把 Pages 上的**全部分卷**（`all-part-NN.txt`，卷数随体积变化）一起加，缺一卷会少一部分规则。分卷同样不要走 jsDelivr——实测 18MB 分卷也会返回 `Failed to fetch`。
+> **浏览器扩展优先用 Pages 的 `all.txt`（唯一完整单文件）。** 全量版约 36MB，超出 jsDelivr 单文件 20MB 上限（会返回 `Failed to fetch`），备选改用 statically 单文件镜像。客户端限制单文件大小时，把 Pages 上的**全部分卷**（`all-part-NN.txt`，卷数随体积变化）一起加，缺一卷会少一部分规则。分卷同样不要走 jsDelivr——实测 18MB 分卷也会返回 `Failed to fetch`。
 
 > **whitelist.txt 不是通用兜底。** 只收录上游 DNS 可兑现的整域/精确例外（当前约 20 条）；裸 `@@||d^` 与浏览器例外不会进来。误杀请优先在客户端加自定义例外。
 
@@ -41,7 +41,7 @@
 | 上游源 | **42 个**（全部成功才发布） |
 | 拦截域名 | **约 60 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
 | 规则总数 | **100 万+**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
-| 全格式文件 | **约 35MB**（以实际文件为准；分卷见订阅页） |
+| 全格式文件 | **约 36MB**（以实际文件为准；分卷见订阅页） |
 | 更新时间 | **每日北京时间 08:00 / 20:00** |
 
 口径说明：「拦截域名」= `domains_lines`，即去重后的主机名数量，与 `domains.txt` / `hosts.txt` 的规则行数一致（不含文件头注释），可直接对着文件数出来。「规则总数」四类之和 = `all.txt` 头部 `! Rules` 所报行数；其中 `domains_unique` 是**折叠后**的域名规则条数，比 `domains_lines` 少的正是被父域覆盖掉的子域。具体数值以 `output/stats.json` 为准，本文不逐字复刻。
@@ -70,7 +70,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 297 项测试 → ABP 订阅语法检查（阻断）→ 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 316 项测试 → ABP 订阅语法检查（阻断）→ 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -144,7 +144,7 @@ flowchart LR
 |---|---|---|
 | 裸整域例外 `@@\|\|d^` | 直接删除 | 会全盘架空该域的拦截，是"订阅了却拦不住"的首要原因（单轮实测 300+ 条，精确值见 `stats.dropped_bare_exceptions`） |
 | `@@` 与 `\|\|d^` 冲突 | 浏览器层：例外优先（客户端自仲裁）；DNS 层：只有 `$important` 例外能移出该域 | `$document` / `$doc` 属于浏览器层：AdGuard/ABP 下会关闭该站全部过滤（含子请求），uBO 不支持用它关闭过滤；DNS 没有浏览器上下文，不能升级为整域放行 |
-| DNS 例外命中（`@@\|\|d^$important`） | 从 hosts、domains、adguard 中移除该域及其子域（单竖线精确例外只移除该主机）并写入白名单；all.txt 保留 `\|\|d^`，由客户端用同文件里的 `@@` 原文仲裁 | 两层各算各的：浏览器端 `$document` 是整站例外（AdGuard/ABP），DNS 端没有内容类型概念，不剔域会"声明放行却仍在拦" |
+| DNS 例外命中（`@@\|\|d^$important`） | 从 hosts、domains、adguard 中移除该域及其子域并写入整域白名单；单竖线精确例外不删拦截，只在白名单写 `@@\|d^\|`（hosts/domains 无法表达单主机放行，保留拦截以保护子域）；all.txt 保留 `\|\|d^`，由客户端用同文件里的 `@@` 原文仲裁 | 两层各算各的：浏览器端 `$document` 是整站例外（AdGuard/ABP），DNS 端没有内容类型概念，不剔域会"声明放行却仍在拦"；删整域会连带放行子域（fail-open） |
 | `@@\|\|d^$document` / `$doc` | 只原样进 all.txt；不剔 DNS 域、不进白名单 | 属浏览器层语义；升级成整域 DNS 放行会连带放开同域接口 / 图片。uBO 下该例外并不能关闭过滤 |
 | DNS 白名单输出 | 整域例外写 `@@\|\|d^$important`（含子域）；精确例外写 `@@\|d^\|`（只放行该主机） | 两种锚点语义不同，不能互相改写：`|` 是 AdGuard Home 的主机名首/尾锚点，改成 `||` 会连带放行子域 |
 | 父域已被拦 | 父域已有同等强度拦截时子域折叠；父域只有裸 `\|\|d^` 时，带 `$important` 的子域保留，不折叠 | 折叠不向父域提升 `$important`；提升会把整域升级为 important 拦截，连带压过兄弟子域的 `@@` 例外 |
@@ -193,14 +193,14 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载** — 42 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 297 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 316 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **零依赖** — 纯 stdlib 单文件，`python merge_filters.py` 即跑。
 
 <details>
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：297 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 42 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：316 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 42 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -225,7 +225,7 @@ tools/live_benchmark.py        # 真实 Chromium 页面级跑分
 tools/triage_issue.py          # Issue 自动初筛
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 297 项测试, 全部无网络
+tests/                         # 316 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   test_parsing.py              #   词法分类
@@ -268,7 +268,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 297 项测试
+python -m unittest discover -s tests         # 316 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```
@@ -291,7 +291,7 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 </details>
 
 <details>
-<summary><b>为什么 `all.txt` 有 35MB？</b></summary>
+<summary><b>为什么 `all.txt` 有 36MB？</b></summary>
 
 全格式包含全部域名（精确域集合与子域折叠后的条数以 `stats.json` 为准）、网络规则、元素隐藏与例外，且不再做域名截断。首次导入较慢，之后按 `! Expires: 12 hours` 增量检查。
 

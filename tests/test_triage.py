@@ -39,6 +39,11 @@ class TestAnalyze(unittest.TestCase):
         path = self._all(["||example.com^$script"])
         self.assertEqual("partial", ti.analyze("example.com", path)["verdict"])
 
+    def test_similar_prefix_is_not_partial(self):
+        """`||example.com.evil.net^` 不是 example.com 的规则。"""
+        path = self._all(["||example.com.evil.net^"])
+        self.assertEqual("none", ti.analyze("example.com", path)["verdict"])
+
     def test_none(self):
         path = self._all(["||other.com^"])
         self.assertEqual("none", ti.analyze("example.com", path)["verdict"])

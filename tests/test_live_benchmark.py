@@ -86,6 +86,21 @@ class TestRuleMatching(unittest.TestCase):
             self.assertFalse(lb.is_blocked("https://tracker.test/p", pure, paths, exc,
                                            scoped, "script", "https://c.test/"))
 
+    def test_document_exception_is_not_whole_domain(self):
+        """`@@||d^$document` 只放行文档请求, 不能放行该域的脚本/图片。"""
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "all.txt")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("||tracker.test^\n@@||tracker.test^$document\n")
+            pure, paths, scoped, exc, exc_scoped = lb.load_blocklist(p)
+        self.assertNotIn("tracker.test", exc)
+        self.assertTrue(lb.is_blocked("https://tracker.test/a.js",
+                                      pure, paths, exc, scoped, "script",
+                                      "https://site.test/", exc_scoped))
+        self.assertFalse(lb.is_blocked("https://tracker.test/",
+                                       pure, paths, exc, scoped, "document",
+                                       "https://site.test/", exc_scoped))
+
     def test_parent_exception_covers_blocked_subdomain(self):
         """父域例外优先级高于子域拦截, 与 merge_filters._excepted 一致。"""
         self.assertFalse(lb.is_blocked("https://smetrics.huntington.com/x",
