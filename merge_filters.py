@@ -81,12 +81,12 @@ _HOSTS_LOCAL_NAMES = {
 _LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
 _HOST_RE = re.compile(rf"^{_LABEL}(?:\.{_LABEL})*$")
 # 严格域名: ≥2 个标签, TLD 以字母开头且 ≥2 字符 (排除裸 IP)
-_TLD = r"[a-z][a-z0-9-]{1,62}"
+_TLD = r"[a-z][a-z0-9-]{0,61}[a-z0-9]"
 # 严格域名: 首标签 + 0..n 个中间标签 + TLD (即 ≥2 标签), TLD 以字母开头 (排除裸 IP)
 _DOMAIN_RE = re.compile(rf"^{_LABEL}(?:\.{_LABEL})*\.{_TLD}$")
 
 _IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
-_IPV6ISH_RE = re.compile(r"^[0-9a-f:.%]+$")
+_IPV6ISH_RE = re.compile(r"^[0-9a-f:.%]+$", re.IGNORECASE)
 
 # ||domain^ 或 ||domain — 纯域名锚点形式 (含 AdGuard 的 ||domain^|)
 _ANCHOR_RE = re.compile(r"^\|\|([a-z0-9.-]+?)(\^|\|\^)?\|?$", re.IGNORECASE)
@@ -147,12 +147,12 @@ class Rule:
 
 def _is_host(s: str) -> bool:
     """宽松主机名校验 (用于元素隐藏的域名前缀): 允许单标签。"""
-    return bool(s) and bool(_HOST_RE.match(s))
+    return bool(s) and len(s) <= 253 and bool(_HOST_RE.match(s))
 
 
 def _is_domain(s: str) -> bool:
     """严格域名校验: ≥2 标签 + 字母开头 TLD (排除 IP 形如 1.2.3.4)。"""
-    return bool(s) and bool(_DOMAIN_RE.match(s))
+    return bool(s) and len(s) <= 253 and bool(_DOMAIN_RE.match(s))
 
 
 def norm_domain(d: str) -> str:
@@ -738,11 +738,24 @@ _SUBSUME_OK_MODS = {
 _TYPERULE_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.I)
 
 
+def _norm_mod_token(t: str) -> str:
+    """修饰符名大小写不敏感, 值保持原样 (replace=/Foo/ 区分大小写)。
+
+    `$domain=` / `$denyallow=` 的值是域名集合, 大小写与顺序都无语义,
+    因此排序并小写, 让 badfilter / 去重能正确命中。
+    """
+    name, sep, value = t.partition("=")
+    name = name.lower()
+    if sep and name.lstrip("~") in {"domain", "denyallow"}:
+        value = "|".join(sorted(p.lower() for p in value.split("|")))
+    return name + (sep + value if sep else "")
+
+
 def _canon_key(pattern: str, mod_tokens) -> str:
     """规则语义键: pattern + 规范化(排序)修饰符。修饰符顺序无关 → 同键去重。"""
     if not mod_tokens:
         return pattern
-    return pattern + "$" + ",".join(sorted(mod_tokens))
+    return pattern + "$" + ",".join(sorted(_norm_mod_token(t) for t in mod_tokens))
 
 
 def _net_canon_key(rule: Rule) -> str:
@@ -847,7 +860,10 @@ class Merger:
                 # 本项目按排序键匹配, 文档已限定该差异。
                 keep = [t for t in split_mod_tokens(rule.modifiers) if t.lower() != "badfilter"]
                 self._badfilter_targets.add(_canon_key(rule.pattern, keep))
-                self._badfilter_raw.add(rule.pattern)
+                # 只有"裸 badfilter"(没有其它修饰符)才按原文精确取消;
+                # `||d^$script,badfilter` 只取消 ||d^$script, 不能连 ||d^ 一起删。
+                if not keep:
+                    self._badfilter_raw.add(rule.pattern)
             else:
                 self._net.setdefault(_net_canon_key(rule), rule.raw)
         elif rule.kind == K_COSMETIC:
@@ -967,7 +983,9 @@ class Merger:
         返回 (域名镜像, 网络镜像)。
         """
         blocked = {d for d, _, _ in items}
+        index = {d: i for i, (d, _, _) in enumerate(items)}
         dom_mirrors = []
+        mirrored = {}                    # 域名 → dom_mirrors 下标 (用于 important 升级)
         net_mirrors = []
         seen_net = set()
         pure_all_total = 0
@@ -982,16 +1000,45 @@ class Merger:
             rest = [t for t in toks
                     if t.split("=", 1)[0].strip().lower() != "all"]
             body = ",".join(rest).strip()
-            m = _ANCHOR_RE.match(pattern)
+            # 纯域形态两种: `||d^$all` 与 `*.d^$all`; 后者在别的产物里
+            # 同样归并为 d, `$all` 不能让它从 DNS 产物里消失。
+            m = _ANCHOR_RE.match(pattern) or _WILD_PREFIX_RE.match(pattern)
+            if m and body.lower() == "important":
+                # `||d^$all,important` 是整域重要拦截, 与纯 `$all` 一样
+                # 必须进入 DNS 产物; 已有普通条目则升级为 $important。
+                d = norm_domain(m.group(1))
+                if d in index:
+                    dd, old_imp, _ = items[index[d]]
+                    if not old_imp:
+                        items[index[d]] = (dd, True,
+                                           "||{}^$important".format(dd))
+                elif d in mirrored:
+                    # 同域先出现过纯 `$all` 镜像 → 升级为 important,
+                    # 否则排序靠前的纯 $all 会吞掉后面的 important 语义。
+                    mi = mirrored[d]
+                    dd, old_imp, _ = dom_mirrors[mi]
+                    if not old_imp:
+                        dom_mirrors[mi] = (dd, True,
+                                           "||{}^$important".format(dd))
+                elif _is_domain(d) and not self._has_numeric_label(d) \
+                        and not _covered(d, blocked):
+                    mirror = "||{}^$important".format(d)
+                    if _canon_key(mirror, []) not in bad:
+                        mirrored[d] = len(dom_mirrors)
+                        dom_mirrors.append((d, True, mirror))
+                        blocked.add(d)
+                continue
             if m and not body:
                 d = norm_domain(m.group(1))
                 pure_all_total += 1
                 if _covered(d, blocked):
                     pure_all_covered += 1
                 elif _is_domain(d) and not self._has_numeric_label(d):
-                    # 保留原始锚点 (||d 与 ||d^ 语义不同), 不强行补 ^
-                    mirror = pattern
+                    # DNS 产物统一用 ||d^; 原文 ||d$all 仍保留在 all_network,
+                    # 浏览器层不会丢失 `$all` 规则本身的语义。
+                    mirror = "||{}^".format(d)
                     if _canon_key(mirror, []) not in bad:
+                        mirrored[d] = len(dom_mirrors)
                         dom_mirrors.append((d, False, mirror))
                         blocked.add(d)          # 去重: 后续同域 $all 视为已覆盖
                         pure_all_mirrored += 1
@@ -1022,9 +1069,10 @@ class Merger:
         #      客户端自己仲裁; 拦截规则不因例外剔除 —— $document 在 uBO /
         #      AdGuard 里本就是整站放行, 客户端算得比我们猜更准。
         #   ② DNS 层 (adguard / hosts / domains / whitelist): DNS 端没有内容
-        #      类型概念, 只认 $important 例外; 命中才把该域从 DNS 拦截产物
-        #      剔除并写入白名单。$document / $doc 只作用于浏览器层, 不升级
-        #      为整域 DNS 放行 (否则同域接口/图片会一起被放开)。
+        #      类型概念。整域例外 (`@@||d^$important`) 把该域从 DNS 拦截产物
+        #      剔除并写整域白名单; 精确例外 (`@@|d^|`) 只写精确白名单, 不剔
+        #      拦截 (域名条目含子域语义, 剔除会连带放行子域)。$document /
+        #      $doc 只作用于浏览器层, 不升级为整域 DNS 放行。
         # 裸整域例外 (无修饰符的 @@||d^) 两层都不认: 它会全盘架空对应域的
         # 拦截, 且常来自上游"放行合法点击链接"的误判 (实测 314 条中 25 个域
         # 的全部拦截被打穿, 是"订阅了却拦不住"的根因)。
@@ -1049,15 +1097,29 @@ class Merger:
                     and r.raw.startswith("@@||")):
                 del self._exc[r.raw]
                 bare_whole_domain += 1
-        # 全局例外 `@@*$document` / `@@$document` / `@@*$all` 会一次关闭
-        # 整个订阅, 不允许上游用一行规则把所有人的拦截清零。
+        # 全局例外 `@@*$important` / `@@*$document` / `@@||*^$~third-party`
+        # 都会一次放行所有站点, 不允许上游用一行规则把所有人的拦截清零。
+        # 本地 extra_rules 例外, 这是使用者自己的显式覆盖。
         for r in list(self._exc.values()):
-            keys = {m.split("=", 1)[0] for m in split_mod_tokens(r.modifiers.lower())}
             pat = r.pattern.strip()
             # `||*` / `||*^` 与 `*` 等价, 同样匹配任意主机; 只认 `*` 会漏掉
             # 这种写法, 让一行 `@@||*^$document` 把整个订阅放行。
-            if (pat in ("", "*") or re.fullmatch(r"\|{0,2}\*(?:\^)?\|?", pat)) \
-                    and keys <= {"document", "doc", "all"}:
+            is_global = (pat in ("", "*")
+                         or bool(re.fullmatch(r"\|{0,2}\*(?:\^)?\|?", pat)))
+            # 只有带正的白名单值 (domain=/client=/ctag=/sitekey=) 才算收窄;
+            # 纯否定集合 (`domain=~keep.com`) 是"除该域外全部站点", 仍是
+            # 全局放行; `$important` / `$document` / `$~third-party` 也不收窄。
+            scoped = False
+            for tok in split_mod_tokens(r.modifiers.lower()):
+                name, sep, val = tok.partition("=")
+                name = name.lstrip("~")
+                if not sep or name not in {"domain", "client", "ctag", "sitekey"}:
+                    continue
+                if any(p and not p.startswith("~")
+                       for p in re.split(r"[|;]", val)):
+                    scoped = True
+                    break
+            if (r.source != "local-additions" and is_global and not scoped):
                 del self._exc[r.raw]
                 global_exceptions += 1
 
@@ -1077,11 +1139,6 @@ class Merger:
                 dns_exact_imp[r.domain] = (
                     dns_exact_imp.get(r.domain, False) or r.important)
         dns_exact = set(dns_exact_imp) - dns_broad
-        res.whitelist = sorted(
-            ["@@||{}^$important".format(d) for d in dns_broad]
-            + ["@@|{}^|{}".format(d, "$important" if imp else "")
-               for d, imp in dns_exact_imp.items() if d in dns_exact]
-        )
 
         # 域名条目: (domain, important, canonical)
         items = []
@@ -1108,22 +1165,35 @@ class Merger:
         items.extend(dom_mirrors)
         items.sort()
 
-        # DNS 输出裁决 (只看 DNS 层, 浏览器层不引用): 命中 $important 例外
-        # 的域从 hosts / domains / adguard 剔除。结果只影响 DNS 产物。
+        # DNS 输出裁决 (只看 DNS 层, 浏览器层不引用): 命中整域 $important
+        # 例外的域从 hosts / domains / adguard 剔除。结果只影响 DNS 产物。
         # 裁决沿祖先链继承: `||d^` 的拦截本身含子域语义, 例外必须对称地覆盖
         # 子域 —— 否则 hosts / domains 这种没有 @@ 机制的格式里, "放行 d" 会被
         # 上游仍在拦的 sub.d 打败, 白名单形同虚设 (声明放行却仍在拦)。
-        # 与 benchmark.py / live_benchmark.py 的 is_blocked 判定保持一致。
-        # $important 优先级: 精确例外若本身不带 $important, 不能压过
-        # $important 拦截 (AdGuard/uBO 里 important 拦截优先于普通例外)。
-        # 否则 hosts/domains 会放行一个 AGH 仍在拦的域, 两套产物互相矛盾。
+        # 精确例外 (`@@|d^|`) 例外: 它只放行 d 这一个主机, 不能把整条 `||d^`
+        # 从 DNS 产物删掉 —— domains / adguard 的域名条目含子域语义, 删掉会
+        # 连带放行 sub.d (fail-open)。保留拦截并写精确白名单, 让 AGH 精确放行。
         survive = []
         for d, imp, canon in items:
             if _excepted(d, dns_broad):
                 continue
-            if d in dns_exact and (not imp or dns_exact_imp.get(d, False)):
-                continue
             survive.append((d, imp, canon))
+
+        # 白名单只列真正生效的例外: 普通精确例外若被 $important 拦截
+        # (自身或祖先) 压过, 仍写进白名单会与 adguard.txt 里的拦截自相矛盾。
+        surviving_imp = {d for d, imp, _ in survive if imp}
+
+        def _imp_covered(domain: str) -> bool:
+            parts = domain.split(".")
+            return any(".".join(parts[k:]) in surviving_imp
+                       for k in range(len(parts)))
+
+        res.whitelist = sorted(
+            ["@@||{}^$important".format(d) for d in dns_broad]
+            + ["@@|{}^|{}".format(d, "$important" if imp else "")
+               for d, imp in dns_exact_imp.items()
+               if d in dns_exact and (imp or not _imp_covered(d))]
+        )
 
         # 子域折叠 (不向父域提升 $important): 两套裁决各自折叠, 互不影响。
         #   · 浏览器 items: 不剔例外 → all_blocks 保留全部拦截, 由客户端用

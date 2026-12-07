@@ -36,12 +36,38 @@ class TestScoring(unittest.TestCase):
                              {"must_block": [], "must_not_block": ["a.example.com"]})
         self.assertEqual([], res["safety"]["false_positives"])
 
+    def test_broad_exception_without_caret_or_with_trailing_pipe(self):
+        """`@@||d$important` / `@@||d^|` 也是整域例外; 路径例外不能算整域。"""
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "rules.txt")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("@@||ads.test$important\n"
+                        "@@||track.test^|\n"
+                        "@@||path.test/x\n")
+            _pure, _mod, exc, _exact = benchmark.load_rules(p)
+        self.assertEqual({"ads.test", "track.test"}, exc)
+
     def test_important_exception_counts_as_unblock(self):
         """DNS 白名单现在的唯一形式是 `@@||d^$important` (merge 端只输出这个),
         跑分必须把它当放行, 否则白名单在跑分里等于不存在。"""
         res = self._evaluate("||example.com^$important\n@@||example.com^$important\n",
                              {"must_block": [], "must_not_block": ["a.example.com"]})
         self.assertEqual([], res["safety"]["false_positives"])
+
+    def test_non_important_exact_exception_cannot_override_important_block(self):
+        res = self._evaluate("||ads.test^$important\n@@|ads.test^|\n",
+                             {"must_block": ["ads.test"]})
+        self.assertEqual(1, res["coverage"]["hit"])
+        res2 = self._evaluate(
+            "||ads.test^$important\n@@|ads.test^|$important\n",
+            {"must_block": ["ads.test"]})
+        self.assertEqual(0, res2["coverage"]["hit"])
+
+    def test_non_blocking_modifier_mixed_with_type_is_not_a_block(self):
+        """`$removeparam=...,script` 仍是改写规则, 不是拦截规则。"""
+        res = self._evaluate("||clean.test^$removeparam=utm,script\n",
+                             {"must_block": ["clean.test"]})
+        self.assertEqual(0, res["coverage"]["hit"])
 
     def test_scoped_exception_is_not_whole_domain(self):
         """带收窄修饰符的例外 (domain= / $script) 只放行特定场景, 不算整域放行。"""

@@ -23,13 +23,13 @@ class P0SemanticsTest(unittest.TestCase):
         self.assertIn("||ads.com^$document", res.all_network)
 
     def test_single_pipe_exact_exception_kept_and_exact(self):
-        """@@|d^| 只放行精确主机, 不连带放行子域, 且进入 DNS 白名单。"""
+        """@@|d^| 只放行精确主机, 不连带放行子域: 保留 DNS 拦截 + 精确白名单。"""
         res = merge("||ads.com^", "||sub.ads.com^", "@@|ads.com^|")
         self.assertIn("@@|ads.com^|", res.all_exceptions)
         self.assertIn("@@|ads.com^|", res.whitelist)
-        self.assertNotIn("ads.com", res.domains)
+        self.assertIn("ads.com", res.domains)
         self.assertIn("sub.ads.com", res.domains)
-        self.assertIn("||sub.ads.com^", res.adguard_blocks)
+        self.assertIn("||ads.com^", res.adguard_blocks)
         self.assertEqual(res.dropped_bare_exceptions, 0)
 
     def test_single_pipe_important_exception_preserves_important(self):

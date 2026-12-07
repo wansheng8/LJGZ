@@ -35,6 +35,7 @@ def load_rules(path):
     - 精确例外: @@|d^| (无修饰符 / $important), 只放行该主机。
     """
     pure, mod, exc, exact = set(), set(), set(), set()
+    pure_imp, exact_imp = set(), set()
     non_block = {
         "removeparam", "cookie", "csp", "header", "removeheader",
         "badfilter", "rewrite", "replace", "uritransform", "permissions", "jsinject",
@@ -47,7 +48,9 @@ def load_rules(path):
             if not line or line.startswith(("!", "[Adblock", "#")):
                 continue
             if line.startswith("@@"):
-                m = re.match(r"^@@\|\|([a-z0-9.-]+)\^(\$.*)?$", line, re.I)
+                # `@@||d$important` / `@@||d^|` 与 `@@||d^` 同为整域例外;
+                # 只认带 `^` 的写法会漏掉这两种合法形式。
+                m = re.match(r"^@@\|\|([a-z0-9.-]+)\^?\|?(\$.*)?$", line, re.I)
                 if m:
                     mods = {t.strip().lower()
                             for t in (m.group(2) or "").lstrip("$").split(",")
@@ -61,7 +64,10 @@ def load_rules(path):
                             for t in (m.group(2) or "").lstrip("$").split(",")
                             if t.strip()}
                     if not mods or mods <= {"important"}:
-                        exact.add(m.group(1).lower())
+                        d = m.group(1).lower()
+                        exact.add(d)
+                        if "important" in mods:
+                            exact_imp.add(d)
                 continue
             # `||d$mods` (不带 ^) 同样是合法规则; 漏掉会把整域 $important
             # 拦截当成未命中 (产物里现有 315 条这种写法)。
@@ -73,18 +79,26 @@ def load_rules(path):
                 # $script,badfilter) 也只是取消别的规则, 不能算作命中。
                 if "badfilter" in keys:
                     continue
-                if keys and keys <= non_block:
+                # 只要含 $removeparam/$csp 等非拦截修饰符, 这条规则就不是
+                # 拦截规则 (即使同时写了 $script 之类的类型收窄)。
+                if keys & non_block:
                     continue
                 # 只有 $important / $all (且没有 domain=/类型收窄) 等价于
                 # “整域所有请求都拦”; 带 $script 等类型的是窄规则。
                 if not keys or keys <= {"important", "all"}:
-                    pure.add(m.group(1).lower())
+                    d = m.group(1).lower()
+                    pure.add(d)
+                    if "important" in keys:
+                        pure_imp.add(d)
                 else:
                     mod.add(m.group(1).lower())
                 continue
             m = re.match(r"^\|\|([a-z0-9.-]+)\^?\|?$", line, re.I)
             if m:
                 pure.add(m.group(1).lower())
+    # 非 important 的精确例外压不过 $important 拦截 (与 merge_filters
+    # DNS 优先级一致); 否则这里会误判为"未拦"。
+    exact = {d for d in exact if d not in pure_imp or d in exact_imp}
     return pure, mod, exc, exact
 
 def _suffixes(domain):

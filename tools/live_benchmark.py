@@ -100,8 +100,9 @@ REQUEST_MOD_KEYS = {
     "ping", "other", "all", "important", "third-party", "3p",
     "first-party", "1p", "domain",
 }
-# 整域放行例外: 只带这些修饰符时按"整个域名放行"处理 (与 benchmark 同口径)
-WHOLE_DOMAIN_EXC_MODS = {"document", "doc", "all", "important"}
+# 整域放行例外: 只带这些修饰符时按"整个域名放行"处理 (与 benchmark 同口径)。
+# $document/$doc 只放行文档请求本身, 不能升级为整域放行。
+WHOLE_DOMAIN_EXC_MODS = {"all", "important"}
 
 
 def load_blocklist(path):
