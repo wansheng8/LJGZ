@@ -326,8 +326,8 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 | 上游 | 覆盖 |
 |---|---|
 | [EasyList](https://easylist.to/) · EasyList China · EasyPrivacy · EasyList Cookie · Fanboy Annoyance · Fanboy Social | 通用广告、中文广告、隐私追踪、Cookie 提示、烦恼元素 |
-| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes / resource-abuse / annoyances-cookies / annoyances-others / annoyances-overlays） | 广告、恶意软件、算力滥用、隐私、破站修复、Cookie 与弹窗遮罩烦恼元素 |
-| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters)（Base / Tracking / Chinese / Mobile / URL Tracking / Social / Popups）· [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 广告、追踪、中文、移动、弹窗、DNS |
+| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes / resource-abuse / annoyances-cookies / annoyances-others） | 广告、恶意软件、算力滥用、隐私、破站修复、Cookie 与页面烦恼元素 |
+| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters)（Base / Tracking / Chinese / Mobile / URL Tracking / Social / Popups / Annoyances）· [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 广告、追踪、中文、移动、弹窗、遮罩烦恼元素、DNS |
 | [OISD](https://oisd.nl/) Full | DNS 综合拦截（Full 完整版） |
 | [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 中文广告 / 追踪域名 |
 | [StevenBlack hosts](https://github.com/StevenBlack/hosts) | 综合 hosts |
