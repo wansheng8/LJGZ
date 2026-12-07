@@ -63,7 +63,7 @@ class MergeFixesTest(unittest.TestCase):
 
     def test_header_title_cannot_inject_rule(self):
         lines = mf._header_lines("x\n0.0.0.0 evil.example.com", "now", 1, "hosts")
-        self.assertFalse(any(l.strip().startswith("0.0.0.0 evil") for l in lines))
+        self.assertFalse(any(line.strip().startswith("0.0.0.0 evil") for line in lines))
 
     def test_ip_mask_not_in_dns_output(self):
         res = merge("||9.9.9.9^$important")

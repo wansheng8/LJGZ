@@ -407,6 +407,37 @@ class TestBadfilterOnExceptions(unittest.TestCase):
         self.assertEqual(["@@||other.test^$document"], res.all_exceptions)
 
 
+class TestHtmlFilteringAndRegexSpaces(unittest.TestCase):
+    """AdGuard $$ / $@$ 多域与通用前缀 + 含空格 /regex/ 规则解析。"""
+
+    def test_html_filtering_prefixes(self):
+        for rule in (
+            '$$script:contains(ads)',
+            'a.com,b.com$$div[id="ad"]',
+            '~a.com$$script[tag-content="ad"]',
+            '*.example.org$$script',
+            'a.com,b.com$@$script:contains(ads)',
+        ):
+            r = mf.parse_line(rule)
+            self.assertEqual(r.kind, mf.K_COSMETIC, rule)
+            self.assertFalse(r.dropped, rule)
+
+    def test_empty_html_selector_dropped(self):
+        for rule in ("$$", "a.com$$", "a.com$@$   "):
+            r = mf.parse_line(rule)
+            self.assertTrue(r.dropped, rule)
+
+    def test_url_with_double_dollar_not_cosmetic(self):
+        r = mf.parse_line("||example.com/a$$b")
+        self.assertNotEqual(r.kind, mf.K_COSMETIC)
+
+    def test_regex_with_spaces_preserved(self):
+        for rule in ("/ad banner/", "/ad banner/$script"):
+            r = mf.parse_line(rule)
+            self.assertEqual(r.kind, mf.K_NETWORK, rule)
+            self.assertFalse(r.dropped, rule)
+
+
 class TestSelftest(unittest.TestCase):
     def test_selftest_passes(self):
         self.assertEqual(0, mf._selftest())

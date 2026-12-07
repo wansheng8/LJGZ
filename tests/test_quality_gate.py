@@ -36,8 +36,9 @@ class TestOfficialModsWhitelist(unittest.TestCase):
 
     def test_common_mods_recognized(self):
         known = [
-            "script", "image", "xmlhttprequest", "frame", "popup",
+            "script", "image", "xmlhttprequest", "xhr", "frame", "popup",
             "third-party", "important", "all", "redirect", "domain=foo.com",
+            "xmlprune", "hls", "urltransform", "uritransform", "mp4",
             "~third-party", "~script",    # 否定前缀
         ]
         for tok in known:

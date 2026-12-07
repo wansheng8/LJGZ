@@ -1,0 +1,13 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",  # 行长暂不强制截断，保留现有规则注释与长正则可读性
+]
+
+[tool.ruff.lint.per-file-ignores]
+"merge_filters.py" = ["F401", "F403", "F405"]  # 兼容门面重导出 ljgz.*
+"tests/*.py" = ["E402"]

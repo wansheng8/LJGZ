@@ -56,6 +56,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 安装并运行 Ruff 静态检查
+        run: |
+          pip install --quiet ruff
+          ruff check .
+
       - name: 运行测试
         run: python -m unittest discover -s tests -v
 
