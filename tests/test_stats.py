@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """stats 口径回归测试: 四类计数之和必须等于 all.txt 的实际规则行数。"""
-import os
 import json
+import os
 import sys
 import tempfile
 import unittest

@@ -70,6 +70,11 @@
       "enabled": true
     },
     {
+      "name": "ubo-resource-abuse",
+      "url": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt",
+      "enabled": true
+    },
+    {
       "name": "adguard-base",
       "url": "https://filters.adtidy.org/extension/chromium/filters/2.txt",
       "enabled": true
@@ -100,6 +105,11 @@
       "enabled": true
     },
     {
+      "name": "adguard-popups",
+      "url": "https://filters.adtidy.org/extension/chromium/filters/19.txt",
+      "enabled": true
+    },
+    {
       "name": "fanboy-annoyance",
       "url": "https://easylist.to/easylist/fanboy-annoyance.txt",
       "enabled": true
@@ -120,8 +130,13 @@
       "enabled": true
     },
     {
-      "name": "hagezi-pro",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt",
+      "name": "hagezi-pro-plus",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
+      "enabled": true
+    },
+    {
+      "name": "hagezi-tif",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt",
       "enabled": true
     },
     {
@@ -140,11 +155,6 @@
       "enabled": true
     },
     {
-      "name": "hagezi-pro-plus",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
-      "enabled": true
-    },
-    {
       "name": "mvps-hosts",
       "url": "https://winhelp2002.mvps.org/hosts.txt",
       "enabled": true
@@ -155,8 +165,18 @@
       "enabled": true
     },
     {
+      "name": "adrules-adblock",
+      "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock.txt",
+      "enabled": true
+    },
+    {
       "name": "xinggsf-mv",
       "url": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/mv.txt",
+      "enabled": true
+    },
+    {
+      "name": "xinggsf-rule",
+      "url": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt",
       "enabled": true
     },
     {
@@ -167,16 +187,6 @@
     {
       "name": "awavenue-ads",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
-      "enabled": true
-    },
-    {
-      "name": "oisd-basic",
-      "url": "https://small.oisd.nl/domainswild",
-      "enabled": true
-    },
-    {
-      "name": "hagezi-pro-mini",
-      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt",
       "enabled": true
     },
     {
@@ -202,6 +212,11 @@
     {
       "name": "ubo-annoyances-others",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssetsCDN/main/filters/annoyances-others.txt",
+      "enabled": true
+    },
+    {
+      "name": "ubo-annoyances-overlays",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssetsCDN/main/filters/annoyances-overlays.txt",
       "enabled": true
     },
     {

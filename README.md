@@ -1,28 +1,41 @@
-﻿<div align="center">
+﻿﻿<div align="center">
 
-<img src="docs/logo.svg" width="104" alt="LJGZ Logo"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090218,45:3b0764,80:ff007f,100:00f0ff&height=180&section=header&text=LJGZ%20//%20CYBER%20FILTER%20NET&fontSize=28&fontColor=00f0ff&fontFamily=Courier&animation=fadeIn" width="100%" alt="LJGZ Cyberpunk Banner"/>
 
-# LJGZ · 广告过滤规则聚合
+<a href="https://wansheng8.github.io/LJGZ/">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=19&duration=2600&pause=900&color=FF007F&center=true&vCenter=true&width=660&height=44&lines=%3E+BOOTING_NEURAL_FILTER_MATRIX...;%3E+ARBITRATION_ENGINE%3A+%5BONLINE+%2F%2F+ZERO_LEAK%5D;%3E+TARGETS%3A+uBO+%2F+AdGuard+%2F+Pi-hole+%2F+DNS;%3E+AUTO_SYNC+%40+08%3A00+%26+20%3A00+UTC%2B8" alt="Typing SVG"/>
+</a>
 
-**42 个上游每日聚合 · 语义级去重 · 一份订阅覆盖全场景**
+<p>
+  <img src="https://wansheng8.github.io/LJGZ/badge-rules.svg" alt="规则总数"/>
+  <img src="https://wansheng8.github.io/LJGZ/badge-domains.svg" alt="拦截域名"/>
+  <img src="https://wansheng8.github.io/LJGZ/badge-updated.svg" alt="北京时间更新"/>
+  <img src="https://wansheng8.github.io/LJGZ/badge-cadence.svg" alt="更新节奏"/>
+</p>
+<p>
+  <img src="https://wansheng8.github.io/LJGZ/badge-compat.svg" alt="兼容"/>
+  <img src="https://github.com/wansheng8/LJGZ/actions/workflows/update.yml/badge.svg" alt="工作流"/>
+</p>
 
-<img src="https://wansheng8.github.io/LJGZ/badge-rules.svg" alt="规则总数"/>
-<img src="https://wansheng8.github.io/LJGZ/badge-domains.svg" alt="拦截域名"/>
-<img src="https://wansheng8.github.io/LJGZ/badge-updated.svg" alt="北京时间更新"/>
-<img src="https://wansheng8.github.io/LJGZ/badge-cadence.svg" alt="更新节奏"/>
-<br/>
-<img src="https://wansheng8.github.io/LJGZ/badge-compat.svg" alt="兼容"/>
-<img src="https://github.com/wansheng8/LJGZ/actions/workflows/update.yml/badge.svg" alt="工作流"/>
-
-**🌐 [在线订阅中心](https://wansheng8.github.io/LJGZ/)** — 点开即复制，无需读文档
+**🌐 [广告过滤订阅终端](https://wansheng8.github.io/LJGZ/)** — 点开即复制，无需读文档
 
 </div>
 
+```text
+root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
+╔══════════════════════════════════════════════════════════════════════╗
+║ KERNEL    :: ljgz (parser · merger · fetcher · output)               ║
+║ PROTOCOL  :: ABP / uBO / AdGuard / Pi-hole / Hosts / Plain Domains   ║
+║ TELEMETRY :: 320 Unit Tests · Ruff Lint · 100/100 Benchmark          ║
+║ UPLINK    :: 08:00 & 20:00 UTC+8 (Auto-Build · Quality Gate · Pages) ║
+╚══════════════════════════════════════════════════════════════════════╝
+```
+
 ---
 
-## 订阅
+## `> 01 //` 快速订阅端点
 
-| 场景 | 首选 (GitHub Pages) | 备选 (jsDelivr / CDN) | 备用 (raw) |
+| 场景 | 首选 (GitHub Pages) | 备选 (jsDelivr / CDN) | 备用 (Raw) |
 |---|---|---|---|
 | 🧩 **浏览器扩展**<br><sub>uBlock Origin · AdGuard · Adblock Plus</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>全量版 · 约 36MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) + [2](https://wansheng8.github.io/LJGZ/all-part-02.txt) + …（卷数随体积变化，以订阅页为准）</sub> | [all.txt](https://cdn.statically.io/gh/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
 | 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
@@ -30,15 +43,17 @@
 | 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
 | ✅ **DNS 白名单**<br><sub>整域/精确例外 · 非通用兜底</sub> | [whitelist.txt](https://wansheng8.github.io/LJGZ/whitelist.txt) | [whitelist.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/whitelist.txt) | [whitelist.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/whitelist.txt) |
 
+> [!IMPORTANT]
 > **浏览器扩展优先用 Pages 的 `all.txt`（唯一完整单文件）。** 全量版约 36MB，超出 jsDelivr 单文件 20MB 上限（会返回 `Failed to fetch`），备选改用 statically 单文件镜像。客户端限制单文件大小时，把 Pages 上的**全部分卷**（`all-part-NN.txt`，卷数随体积变化）一起加，缺一卷会少一部分规则。分卷同样不要走 jsDelivr——实测 18MB 分卷也会返回 `Failed to fetch`。
 
+> [!NOTE]
 > **whitelist.txt 不是通用兜底。** 只收录上游 DNS 可兑现的整域/精确例外（当前约 20 条）；裸 `@@||d^` 与浏览器例外不会进来。误杀请优先在客户端加自定义例外。
 
-## 规模
+## `> 02 //` 规模与覆盖
 
 | 指标 | 当前值 |
 |---|---|
-| 上游源 | **42 个**（全部成功才发布） |
+| 上游源 | **45 个**（全部成功才发布） |
 | 拦截域名 | **约 60 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
 | 规则总数 | **100 万+**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
 | 全格式文件 | **约 36MB**（以实际文件为准；分卷见订阅页） |
@@ -48,11 +63,11 @@
 
 覆盖广告、隐私追踪、恶意软件、钓鱼、挖矿、烦恼元素、移动广告与中文专项。
 
-## 工作原理
+## `> 03 //` 核心管线架构
 
 ```mermaid
 flowchart LR
-    A["42 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
+    A["45 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
     B["并发下载<br/>6 线程 · 退避重试"]
     C["parse_line()<br/>八类词法分诊"]
     D["Merger<br/>语义去重 · badfilter · 例外仲裁"]
@@ -70,7 +85,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 316 项测试 → ABP 订阅语法检查（阻断）→ 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 320 项测试 → ABP 订阅语法检查（阻断）→ 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -191,16 +206,16 @@ flowchart LR
 ### 校验与失败策略
 
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
-- **源下载** — 42 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
+- **源下载** — 45 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 316 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 320 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **零依赖** — 纯 stdlib 单文件，`python merge_filters.py` 即跑。
 
 <details>
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：316 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 42 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：320 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -225,7 +240,7 @@ tools/live_benchmark.py        # 真实 Chromium 页面级跑分
 tools/triage_issue.py          # Issue 自动初筛
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 316 项测试, 全部无网络
+tests/                         # 320 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   test_parsing.py              #   词法分类
@@ -268,7 +283,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 316 项测试
+python -m unittest discover -s tests         # 320 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```
@@ -311,17 +326,17 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 | 上游 | 覆盖 |
 |---|---|
 | [EasyList](https://easylist.to/) · EasyList China · EasyPrivacy · EasyList Cookie · Fanboy Annoyance · Fanboy Social | 通用广告、中文广告、隐私追踪、Cookie 提示、烦恼元素 |
-| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes / annoyances-cookies / annoyances-others） | 广告、恶意软件、隐私、破站修复、Cookie 与页面烦恼元素 |
-| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters)（Base / Tracking / Chinese）· [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 广告、追踪、中文、DNS |
-| [OISD](https://oisd.nl/) Full / Basic | DNS 综合拦截（Basic 更轻量） |
+| [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets)（filters / badware / privacy / unbreak / quick-fixes / resource-abuse / annoyances-cookies / annoyances-others / annoyances-overlays） | 广告、恶意软件、算力滥用、隐私、破站修复、Cookie 与弹窗遮罩烦恼元素 |
+| [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters)（Base / Tracking / Chinese / Mobile / URL Tracking / Social / Popups）· [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 广告、追踪、中文、移动、弹窗、DNS |
+| [OISD](https://oisd.nl/) Full | DNS 综合拦截（Full 完整版） |
 | [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 中文广告 / 追踪域名 |
 | [StevenBlack hosts](https://github.com/StevenBlack/hosts) | 综合 hosts |
-| [hagezi DNS blocklists](https://github.com/hagezi/dns-blocklists) Pro / Pro++ / Pro mini | DNS 综合拦截（Pro++ 更激进，Pro mini 面向内存受限设备） |
+| [hagezi DNS blocklists](https://github.com/hagezi/dns-blocklists) Pro++ / TIF | DNS 综合拦截（Pro++）与恶意/钓鱼/C2 威胁情报（TIF） |
 | [Peter Lowe's Ad and tracking server list](https://pgl.yoyo.org/adservers/) | 经典广告 / 追踪 hosts |
 | [MVPS Hosts](https://winhelp2002.mvps.org/hosts.htm) | 经典广告 hosts |
 | [CJX list](https://github.com/cjx82630/cjxlist) | 中文烦恼元素 |
-| [AdRules](https://github.com/Cats-Team/AdRules) DNS List | 中文广告 / 追踪 / 恶意软件（DNS） |
-| [xinggsf Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) mv | 中文视频站点广告 |
+| [AdRules](https://github.com/Cats-Team/AdRules) DNS / Adblock | 中文广告 / 追踪 / 恶意软件（DNS + 完整浏览器规则） |
+| [xinggsf Adblock-Plus-Rule](https://github.com/xinggsf/Adblock-Plus-Rule) rule / mv | 国内常规网页广告与视频站点广告 |
 | [jiekouAD](https://github.com/damengzhu/banad) | 移动端盗版站点广告 |
 | [AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | 中文移动端广告 |
 | [Dan Pollock's hosts](https://someonewhocares.org/hosts/) | 经典广告 / 追踪 hosts |
@@ -340,8 +355,10 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 
 <div align="center">
 
-**⭐ 觉得有用请给个 Star！**
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:090218,30:ff007f,70:00f0ff,100:090218&height=3&section=footer" width="100%"/>
 
-本项目仅做聚合与去重；除 README 已列出的语义变更外，不改变规则语义 · 上游列表版权归各作者，许可证以各列表头部声明为准
+<p><code>[NEURAL_UPLINK_SECURED // LJGZ_CYBER_ENGINE // STAR_TO_BOOST ⭐]</code></p>
+
+<sub>本项目仅做聚合与去重；除 README 已列出的语义变更外，不改变规则语义 · 上游列表版权归各作者，许可证以各列表头部声明为准</sub>
 
 </div>

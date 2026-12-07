@@ -13,7 +13,6 @@ import json
 import os
 import re
 import sys
-
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))

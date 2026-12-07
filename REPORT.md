@@ -1,4 +1,4 @@
-﻿# LJGZ 拦截规则完整质量报告
+﻿﻿# LJGZ 拦截规则完整质量报告
 
 **生成时间**: 2026-11-24（快照）  
 **依据**: `output/all.txt`（1,035,746 条规则，2026-11-24 快照）、`benchmarks/expectations.json`、`tests/data/adblock-tester.html` 离线快照、316 项单元测试；规模数字为快照值，最新值见 `output/stats.json`  
