@@ -7,11 +7,16 @@ from typing import Dict, Iterable, List, Set, Tuple
 
 from .parser import (
     _ANCHOR_RE,
+    _DNS_HOST_MASK_RE,
     _WILD_PREFIX_RE,
+    K_COMMENT,
     K_COSMETIC,
     K_DOMAIN,
     K_EXCEPTION,
+    K_HEADER,
+    K_INVALID,
     K_NETWORK,
+    K_PREPROC,
     Rule,
     _covered,
     _is_dns_pattern,
@@ -46,8 +51,9 @@ _OFFICIAL_MODS = {
     "generichide", "ghide", "elemhide", "ehide", "stealth",
     "genericblock",
     # ABP 官方扩展选项: sitekey 例外常写作 @@$document,sitekey=... (无 pattern);
-    # object-subrequest 是 ABP 旧版资源类型别名, inline-font 为 uBO 类型。
-    "sitekey", "object-subrequest", "inline-font",
+    # object-subrequest 是 ABP 旧版资源类型别名, inline-font 为 uBO 类型;
+    # addheader 是 ABP 4.32.0 新增的响应/请求头注入修饰符。
+    "sitekey", "object-subrequest", "inline-font", "addheader",
     # uBO / AdGuard
     "referrerpolicy", "removeparam", "queryprune", "jsonprune", "hidemethod",
     "strict1p", "strict3p", "method", "header", "removeheader", "permissions",
@@ -164,6 +170,13 @@ class Merger:
         self._local_count = 0
         self._subsumed_count = 0
         self._unknown_mods: Counter = Counter()   # 未知修饰符 token → 出现次数
+        # AST 解析门禁: 上游非空行总数 / 不可解析行数 / 逐源不可解析行数。
+        # 不可解析率是硬性语法红线, 与 Linter 的"可解析但违规"分开统计。
+        self._upstream_lines = 0
+        self._upstream_candidates = 0
+        self._upstream_invalid = 0
+        self._upstream_rules = 0
+        self._invalid_by_source: Counter = Counter()
         # $all 镜像覆盖率: 默认全 0, 让 stats 字段始终存在 (质量门控据此判断
         # 指标缺失, 而不是把缺失当成"0 缺口"静默放行)
         self._all_coverage: Dict[str, int] = {
@@ -174,10 +187,11 @@ class Merger:
         }
 
     # -- 收集 ------------------------------------------------------------
-    def add_rule(self, rule: Rule) -> None:
+    def add_rule(self, rule: Rule) -> bool:
+        """合入一条规则; 返回是否真正进入候选集合 (供逐源规则数统计)。"""
         if rule.dropped:
             self._stats_dropped += 1
-            return
+            return False
         # 修饰符名称含 / * 空格 反斜杠 → 上游 URL 里的字面 $ 被误当分隔符,
         # 客户端解析后修饰符非法、整行丢弃, 我们同样不保留
         if rule.modifiers and rule.kind in (K_NETWORK, K_EXCEPTION):
@@ -185,7 +199,7 @@ class Merger:
             if any(not _MOD_KEY_RE.match(m.split("=", 1)[0].strip()) for m in toks):
                 self._stats_dropped += 1
                 self._dead_mod_dropped += 1
-                return
+                return False
         # 未知修饰符统计: 只对网络规则 + 例外规则做 (cosmetic / domain 无修饰符)
         if rule.modifiers and rule.kind in (K_NETWORK, K_EXCEPTION):
             for m in split_mod_tokens(rule.modifiers.lower()):
@@ -226,12 +240,44 @@ class Merger:
                 keep = [t for t in toks if t.split("=", 1)[0] != "badfilter"]
                 self._badfilter_exc_targets.add(
                     _canon_key(rule.pattern.lower(), keep))
-                return
+                # 本行不产出任何产物, 但本身是可解析规则, 仍计入逐源规则数。
+                return True
             self._exc.setdefault(rule.raw, rule)
+        return True
 
-    def add_lines(self, lines: Iterable[str], source: str = "") -> None:
+    def add_lines(self, lines: Iterable[str], source: str = "") -> dict:
+        """逐行容错解析并合入; 返回该源的 {lines, candidates, invalid, rules}。
+
+        `lines` 只计非空行, `candidates` 再排除注释/预指令/表头, `invalid`
+        是 parse_line 判定为 K_INVALID 的候选行数 (AST 不可解析)。注释等
+        合法但被丢弃的行不进入不可解析率分母, 否则会稀释该指标。
+        """
+        summary = {"lines": 0, "candidates": 0, "invalid": 0, "rules": 0}
         for ln in lines:
-            self.add_rule(parse_line(ln, source))
+            if not ln.strip():
+                # 空行仍交给 add_rule 计数 (dropped 统计的历史语义), 但不进入
+                # AST 门禁的分子/分母。
+                self.add_rule(parse_line(ln, source))
+                continue
+            summary["lines"] += 1
+            rule = parse_line(ln, source)
+            if rule.kind in (K_COMMENT, K_HEADER, K_PREPROC):
+                self.add_rule(rule)
+                continue
+            summary["candidates"] += 1
+            if rule.kind == K_INVALID:
+                summary["invalid"] += 1
+                self._invalid_by_source[source] += 1
+                self.add_rule(rule)
+            elif self.add_rule(rule):
+                # 只有真正入池的规则才计入: 死修饰符 (整行会被客户端丢弃)
+                # 不算"可解析规则", 否则逐源完整性基线会系统性偏高。
+                summary["rules"] += 1
+        self._upstream_lines += summary["lines"]
+        self._upstream_candidates += summary["candidates"]
+        self._upstream_invalid += summary["invalid"]
+        self._upstream_rules += summary["rules"]
+        return summary
 
     @staticmethod
     def _has_numeric_label(d: str) -> bool:
@@ -431,26 +477,29 @@ class Merger:
         # 先执行例外层的 badfilter 抵消: 被 `@@...$badfilter` 明确取消的例外
         # 不得出现在任何产物里 (否则不支持该修饰符的客户端会继续放行)。
         cancelled_exceptions = 0
+        # 例外裁决在副本上进行: finalize() 不改写 Merger 状态, 可重复调用
+        # (第二次调用仍能得到相同的产物与统计)。
+        exc = dict(self._exc)
         if self._badfilter_exc_targets:
-            for raw, r in list(self._exc.items()):
+            for raw, r in list(exc.items()):
                 key = _canon_key(r.pattern.lower(),
                                  split_mod_tokens(r.modifiers.lower()))
                 if key in self._badfilter_exc_targets:
-                    del self._exc[raw]
+                    del exc[raw]
                     cancelled_exceptions += 1
-        for r in list(self._exc.values()):
+        for r in list(exc.values()):
             # 只清理"双竖线整域"裸例外; 单竖线 |d^| 只放行一个精确主机,
             # 不会架空整域 (含子域), 不应按整域例外删除。
             if (r.source != "local-additions"
                     and r.dns_relevant and not r.exact and not r.important
                     and not r.modifiers.strip()
                     and r.raw.startswith("@@||")):
-                del self._exc[r.raw]
+                del exc[r.raw]
                 bare_whole_domain += 1
         # 全局例外 `@@*$important` / `@@*$document` / `@@||*^$~third-party`
         # 都会一次放行所有站点, 不允许上游用一行规则把所有人的拦截清零。
         # 本地 extra_rules 例外, 这是使用者自己的显式覆盖。
-        for r in list(self._exc.values()):
+        for r in list(exc.values()):
             pat = r.pattern.strip()
             # `||*` / `||*^` 与 `*` 等价, 同样匹配任意主机; 只认 `*` 会漏掉
             # 这种写法, 让一行 `@@||*^$document` 把整个订阅放行。
@@ -470,21 +519,21 @@ class Merger:
                     scoped = True
                     break
             if (r.source != "local-additions" and is_global and not scoped):
-                del self._exc[r.raw]
+                del exc[r.raw]
                 global_exceptions += 1
 
         # ① 浏览器层: 例外原样输出 (含 $document 等, 由客户端仲裁)
-        res.all_exceptions = sorted(self._exc)
+        res.all_exceptions = sorted(exc)
         res.dropped_bare_exceptions = bare_whole_domain
 
         # ② DNS 层: 独立计算可兑现例外 + 白名单
         # 双竖线 `@@||d^` 是整域语义 (含子域); 单竖线 `@@|d^|` 是精确主机
         # 语义 (AdGuard Home 的 `|` 锚定主机名首/尾), 两者不能互相改写。
         # $document / $doc 属浏览器层, 不进白名单, 也不从 DNS 拦截产物剔除。
-        dns_broad: Set[str] = {r.domain for r in self._exc.values()
+        dns_broad: Set[str] = {r.domain for r in exc.values()
                                if r.dns_relevant and not r.exact}
         dns_exact_imp: Dict[str, bool] = {}
-        for r in self._exc.values():
+        for r in exc.values():
             if r.dns_relevant and r.exact:
                 dns_exact_imp[r.domain] = (
                     dns_exact_imp.get(r.domain, False) or r.important)
@@ -624,6 +673,15 @@ class Merger:
             "all_compat_mirrors": sum(
                 1 for d, _, _ in dom_mirrors if d in surviving_domains
             ) + net_added,
+            # AST 解析门禁: 不可解析行占比 (硬语法红线, 与 Linter 警告分开)
+            "upstream_lines": self._upstream_lines,
+            "upstream_candidates": self._upstream_candidates,
+            "upstream_rules": self._upstream_rules,
+            "upstream_invalid": self._upstream_invalid,
+            "upstream_invalid_rate": (
+                round(self._upstream_invalid / self._upstream_candidates, 6)
+                if self._upstream_candidates else 0.0),
+            "invalid_by_source": dict(self._invalid_by_source.most_common(10)),
             # 扩展建议 2: 规则质量门控 —— 未知修饰符 (客户端会丢弃整行)
             "unknown_mods_total": sum(self._unknown_mods.values()),
             "unknown_mods_top": dict(self._unknown_mods.most_common(10)),
@@ -633,19 +691,38 @@ class Merger:
         return res
 
     def _dns_capable_network(self, bad: Set[str]) -> List[str]:
-        """修饰符属于 AGH 支持集, 且 pattern 是主机名掩码或 /regex/ 的网络规则。"""
+        """修饰符属于 AGH 支持集、pattern 是主机名掩码或 /regex/ 的网络规则。
+
+        无修饰符时只收主机名掩码 (`||*.d^` 等): 这类规则不会被归并为
+        K_DOMAIN, 若这里再丢掉, AGH 订阅就会漏拦; 裸正则/子串规则不一定是
+        主机名形状, 仍交给浏览器层, 不塞进 DNS 订阅。
+        """
         out, seen = [], set()
         for key, raw in self._net.items():
             if key in bad or key in seen:
                 continue
             pattern, mods = _split_modifiers(raw)
             keys = {m.split("=", 1)[0] for m in split_mod_tokens(mods.lower())}
-            if not keys or not keys <= _DNS_NET_MODS:
+            if keys:
+                if not keys <= _DNS_NET_MODS:
+                    continue
+            elif not self._is_safe_host_mask(pattern):
                 continue
             if not _is_dns_pattern(pattern):
                 continue
             seen.add(key)
             out.append(raw)
         return sorted(out)
+
+    @staticmethod
+    def _is_safe_host_mask(pattern: str) -> bool:
+        """无修饰符时只收"含真实 label"的主机名掩码。
+
+        防止上游一行 `||*^` / `||*.*^` 被当成 AGH 全局拦截写进 DNS 订阅;
+        `||*.d^` 这类带实际 label 的掩码原样保留, 与浏览器层语义一致。
+        """
+        if not _DNS_HOST_MASK_RE.match(pattern):
+            return False
+        return bool(re.search(r"[a-z0-9]", pattern[2:].rstrip("^|")))
 
 

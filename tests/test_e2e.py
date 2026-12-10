@@ -93,6 +93,14 @@ class TestRunEndToEnd(unittest.TestCase):
         # 报告含每源统计
         self.assertEqual(report["sources_ok"], 3)
         self.assertEqual(report["sources_failed"], 0)
+        # 新增门禁字段必须随 stats.json 产出, 供 pipeline_gate 消费。
+        stats = report["stats"]
+        self.assertEqual(stats["sources_total"], 3)
+        self.assertEqual(set(stats["source_rule_counts"]),
+                         {"easylist", "hosts", "bare"})
+        self.assertEqual(stats["integrity_warnings"], [])
+        self.assertGreater(stats["upstream_lines"], 0)
+        self.assertIn("source_invalid_counts", stats)
 
     def test_failed_source_does_not_crash_run(self):
         t = _FakeTransport({
