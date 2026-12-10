@@ -9,8 +9,10 @@ merge_filters — 广告过滤规则收集·转换·合并·去重引擎
 """
 from __future__ import annotations
 
+import json as _json
 import os
 import sys
+from typing import Dict
 
 from ljgz import __version__
 from ljgz.fetcher import *  # noqa: F401, F403
@@ -26,6 +28,47 @@ from ljgz.parser import _is_domain, _split_modifiers, _split_mods_raw  # noqa: F
 # 6. 主流程: run() + CLI
 # ---------------------------------------------------------------------------
 
+# 上游完整性: 单源可解析规则数较上一版下跌超过该比例, 视为疑似截断。
+# 广告列表的典型损坏是"行边界截断" —— 语法仍合法, AST / Linter 都发现不了,
+# 只能靠与上一版规则数对比在下载入口拦截。阈值留足正常增删空间。
+_INTEGRITY_DROP_RATIO = 0.3
+_INTEGRITY_MIN_RULES = 200
+
+
+def _load_prev_stats(outdir: str) -> dict:
+    """读取上一版 stats.json (无文件/损坏时返回空 dict, 首次运行不误报)。"""
+    path = os.path.join(outdir, "stats.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = _json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def upstream_integrity_warnings(prev_stats: dict, current: dict) -> list:
+    """对比逐源可解析规则数, 返回疑似截断的源。
+
+    current: {源名: 本次可解析规则行数}
+    判据: 上一版该源 ≥ _INTEGRITY_MIN_RULES 且本次跌幅 > _INTEGRITY_DROP_RATIO。
+    新源 / 上版无记录 / 小源不参与比较, 避免把配置变更误判成截断。
+    """
+    prev = (prev_stats or {}).get("source_rule_counts") or {}
+    warnings = []
+    for name, cur in sorted(current.items()):
+        old = prev.get(name)
+        if not isinstance(old, int) or old < _INTEGRITY_MIN_RULES:
+            continue
+        if cur < old * (1 - _INTEGRITY_DROP_RATIO):
+            warnings.append({
+                "name": name,
+                "previous": old,
+                "current": cur,
+                "drop_ratio": round(1 - cur / old, 3),
+            })
+    return warnings
+
+
 def run(config_path: str, *, outdir: str, transport=None,
         retries: int = 3, retry_delay: float = 2.0,
         max_workers: int = 6) -> dict:
@@ -39,6 +82,7 @@ def run(config_path: str, *, outdir: str, transport=None,
     import concurrent.futures
 
     sources = load_sources(config_path)
+    prev_stats = _load_prev_stats(outdir)   # 上游完整性基线 (上一版产物)
     texts: Dict[str, str] = {}       # url → 下载文本
     failed = []
 
@@ -63,15 +107,27 @@ def run(config_path: str, *, outdir: str, transport=None,
 
     merger = Merger()
     ok = []
+    source_rule_counts = {}                 # 源名 → 可解析规则行数 (完整性基线)
+    source_invalid_counts = {}              # 源名 → AST 不可解析行数
     for src in sources:                          # 按源序合并, 报告保序
         if src["url"] not in texts:
             continue
         n_before = len(merger._dom_imp) + len(merger._net) + \
             len(merger._cosmetic) + len(merger._exc)
-        merger.add_lines(texts[src["url"]].splitlines(), source=src["name"])
+        summary = merger.add_lines(texts[src["url"]].splitlines(),
+                                   source=src["name"])
         n_after = len(merger._dom_imp) + len(merger._net) + \
             len(merger._cosmetic) + len(merger._exc)
-        ok.append({"name": src["name"], "rules_added": n_after - n_before})
+        source_rule_counts[src["name"]] = summary["rules"]
+        if summary["invalid"]:
+            source_invalid_counts[src["name"]] = summary["invalid"]
+        ok.append({
+            "name": src["name"],
+            "rules_added": n_after - n_before,
+            "rules_parsed": summary["rules"],
+            "lines": summary["lines"],
+            "invalid": summary["invalid"],
+        })
 
     # 本地补充规则 (config 的 extra_rules) — 最后合入, 优先级最高
     extras = load_extra_rules(config_path)
@@ -91,6 +147,17 @@ def run(config_path: str, *, outdir: str, transport=None,
     res.stats["sources_total"] = len(sources)
     res.stats["sources_ok"] = len(ok)
     res.stats["sources_failed"] = len(failed)
+    # 逐源 AST / 完整性指标: 供 pipeline_gate 与人工审计定位具体源。
+    # 只记录网络源, 本地补充规则不参与上游截断判定。
+    res.stats["source_rule_counts"] = source_rule_counts
+    res.stats["source_invalid_counts"] = source_invalid_counts
+    integrity = upstream_integrity_warnings(prev_stats, source_rule_counts)
+    res.stats["integrity_warnings"] = integrity
+    for w in integrity:
+        print("[warn] 上游疑似截断: %(name)s 规则数 %(previous)d → %(current)d "
+              "(下降 %(drop_ratio).1f%%)" % {
+                  **w, "drop_ratio": w["drop_ratio"] * 100},
+              file=sys.stderr)
     res.stats["scriptlet_rules"] = sum(
         1 for ln in res.all_cosmetic
         if any(m in ln for m in SCRIPTLET_MARKERS))
@@ -109,7 +176,6 @@ def run(config_path: str, *, outdir: str, transport=None,
 
 def main(argv=None) -> int:
     import argparse
-    import json as _json
 
     ap = argparse.ArgumentParser(
         prog="merge_filters",
@@ -164,7 +230,6 @@ def _selftest() -> int:
     m = Merger()
     m.add_lines(sample)
     res = m.finalize()
-    import json as _json
     print(_json.dumps(res.stats, ensure_ascii=False, indent=2))
     print(f"domains={res.domains}")
 
@@ -183,6 +248,12 @@ def _selftest() -> int:
         problems.append("$badfilter 未取消目标例外")
     if any("badfilter" in e.lower() for e in res.all_exceptions):
         problems.append("产物残留 badfilter 例外行")
+    if "||example.com^" not in res.adguard_dns:
+        problems.append("adguard 产物缺少域名拦截: ||example.com^")
+    if "@@||good.com^$document" in res.adguard_dns:
+        problems.append("$document 例外不应进入 DNS 产物")
+    if res.whitelist:
+        problems.append("无 DNS 可兑现例外时白名单应为空: " + repr(res.whitelist))
 
     if problems:
         print("selftest FAILED:\n  " + "\n  ".join(problems))

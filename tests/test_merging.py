@@ -193,6 +193,20 @@ class TestOutputsSplit(unittest.TestCase):
                     "||*serror*.wo.com.cn^$dnstype=A|CNAME")
         self.assertEqual(len(res.adguard_dns), 2)
 
+    def test_bare_wildcard_host_mask_goes_to_dns(self):
+        """无修饰符的 `||*.d^` 也是 AGH 合法主机名掩码, 不能只留在 all.txt。"""
+        res = merge("||*.wild.example^")
+        self.assertEqual(res.all_network, ["||*.wild.example^"])
+        self.assertEqual(res.adguard_dns, ["||*.wild.example^"])
+        self.assertEqual(res.domains, [])
+
+    def test_global_wildcard_never_enters_dns_outputs(self):
+        """`||*^` 这类无 label 掩码不得被放进 DNS 订阅 (否则等于全局拦截)。"""
+        for raw in ("||*^", "||*.*^"):
+            res = merge(raw)
+            self.assertEqual(res.all_network, [raw])
+            self.assertEqual(res.adguard_dns, [], raw)
+
     def test_sorted_domain_output(self):
         res = merge("||b.com^", "||a.com^", "||c.com^")
         self.assertEqual(res.domains, ["a.com", "b.com", "c.com"])

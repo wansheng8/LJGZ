@@ -1,0 +1,31 @@
+name: 夜间模糊测试
+
+# 异步鲁棒性反馈回路: 不阻塞日常提交, 但发现解析器/合并器崩溃或状态不一致
+# 时以失败结束, 边界用例应反哺 tests/test_rule_lint.py 与 AST 门禁测试集。
+on:
+  schedule:
+    # 每天北京时间 03:00 (UTC 19:00)
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fuzz-parse
+  cancel-in-progress: false
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      # 以合法规则为种子做语法微变异 (修饰符取值边界、通配符位置偏移、
+      # 锚定符缺失/冗余), 断言 parse_line 不抛异常、类别合法、结果稳定,
+      # 且 Merger 能吞下变异批量输入。
+      - name: 解析器与合并器模糊测试
+        # run_number 作为种子: 每天探索不同变异路径, 失败日志可凭种子复现
+        run: python tools/fuzz_parse.py --iterations 50000 --seed ${{ github.run_number }}

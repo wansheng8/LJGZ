@@ -1,0 +1,26 @@
+# 匹配回归数据集: 已知广告 URL (block) 与正常站点 URL (allow)。
+# 列: <url>\t<资源类型>\t<block|allow>\t<备注>
+# 探针只覆盖域名锚定规则 ||d^ 与 @@||d^, 因此样本必须能被域名级语义判定。
+# 维护: 若确认是上游撤掉了对应拦截/例外 (而非引擎回退), 请注释该样本并
+# 在备注写明原因与日期后提交; 不要通过放宽 CI 门禁来消除失败。
+
+# —— 已知广告/追踪端点 (子域继承父域拦截) ——
+https://ad.doubleclick.net/ddm/ad	document	block	父域 ||doubleclick.net^
+https://securepubads.g.doubleclick.net/tag/js/gpt.js	script	block	父域 ||doubleclick.net^
+https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js	script	block	父域 ||googlesyndication.com^
+https://www.googleadservices.com/pagead/conversion.js	script	block	父域 ||googleadservices.com^
+https://sb.scorecardresearch.com/beacon.js	script	block	父域 ||scorecardresearch.com^
+https://adservice.google.com/adsid/integrator.js	script	block	专有域拦截
+
+# —— 例外规则: 只放行被明确豁免的主机, 不影响兄弟子域 ——
+https://go.redirectingat.com/?id=1	document	allow	@@||go.redirectingat.com^$document 覆盖父域拦截
+https://foo.redirectingat.com/ad.js	script	block	例外只作用于 go 子域
+https://publisher.adservice.com/	document	allow	@@||publisher.adservice.com^$document
+https://foo.adservice.com/x.js	script	block	例外只作用于 publisher 子域
+
+# —— 正常站点 (负样本, 防止误拦截) ——
+https://example.com/	document	allow	保留域名
+https://www.wikipedia.org/wiki/Main_Page	document	allow	百科
+https://developer.mozilla.org/en-US/	document	allow	开发文档
+https://github.com/wansheng8/LJGZ	document	allow	代码托管
+https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js	script	allow	公共 CDN

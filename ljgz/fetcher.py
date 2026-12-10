@@ -35,12 +35,10 @@ def _urllib_transport(url: str, timeout: float = 30) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": DEFAULT_UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
-    for enc in ("utf-8", "utf-8-sig", "latin-1"):
-        try:
-            return raw.decode(enc)
-        except UnicodeDecodeError:
-            continue
-    return raw.decode("utf-8", errors="replace")
+    try:
+        return raw.decode("utf-8-sig")      # 兼容 BOM; 普通 UTF-8 同样可解
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")        # 非 UTF-8 列表: 按字节直通, 不丢字符
 
 
 def _urllib_status_error(exc: urllib.error.HTTPError) -> HTTPStatusError:
@@ -124,7 +122,7 @@ def load_sources(path: str) -> List[dict]:
             name = src.get("name") or url.rsplit("/", 1)[-1] or url
             print(f"[config warn] 源 '{name}' 的 URL 含多余字符, 已自动清洗: "
                   f"{raw_url!r} → {url!r}", file=sys.stderr)
-        if not url or url in seen:
+        if url in seen:
             continue
         seen.add(url)
         out.append({"name": src.get("name") or url.rsplit("/", 1)[-1] or url,
@@ -256,7 +254,11 @@ def load_scriptlet_file(config_path: str) -> List[str]:
         return []
     base = os.path.dirname(os.path.abspath(config_path))
     candidate = os.path.abspath(os.path.join(base, rel))
-    if os.path.commonpath([base, candidate]) != base:
+    try:
+        inside = os.path.commonpath([base, candidate]) == base
+    except ValueError:                       # Windows 跨盘符: 必然在目录外
+        inside = False
+    if not inside:
         raise ValueError(f"config.scriptlet_file 必须是配置目录内的相对路径: {rel!r}")
     return load_scriptlet_rules(candidate)
 

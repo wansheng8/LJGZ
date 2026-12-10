@@ -72,6 +72,19 @@ class TestStatsSemantics(unittest.TestCase):
                     "", "||a.com^")
         self.assertEqual(res.stats["dropped"], 4)
 
+    def test_finalize_is_idempotent(self):
+        """finalize() 不得改写 Merger 状态: 连续调用两次产物与统计一致。"""
+        m = mf.Merger()
+        m.add_lines(["||a.com^", "@@||a.com^", "@@||*^$document"])
+        r1 = m.finalize()
+        r2 = m.finalize()
+        self.assertEqual(r1.domains, r2.domains)
+        self.assertEqual(r1.all_exceptions, r2.all_exceptions)
+        self.assertEqual(r1.stats["dropped_bare_exceptions"],
+                         r2.stats["dropped_bare_exceptions"])
+        self.assertEqual(r1.stats["dropped_global_exceptions"],
+                         r2.stats["dropped_global_exceptions"])
+
 
 if __name__ == "__main__":
     unittest.main()

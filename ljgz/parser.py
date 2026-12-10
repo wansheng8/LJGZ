@@ -623,9 +623,21 @@ def parse_line(line: str, source: str = "") -> Rule:
     if s[0] in "!#":
         return Rule(raw=s, kind=K_COMMENT, dropped=True, source=source)
 
+    # 例外规则唯一合法前缀是 @@。单个 @ 会被客户端当成普通子串模式, 但该
+    # 模式以 @ 开头, 实际不会命中正常 URL (上游偶见 @@ 漏写的笔误) → 丢弃。
+    if s.startswith("@") and not s.startswith("@@"):
+        return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
+
+    # AdGuard HTML 过滤例外 (@@||d^$$sel / @@||d^$@$sel): `$$` / `$@$` 之后是
+    # 选择器而不是 $ 修饰符, 必须按元素隐藏规则原样保留 —— 否则会被拆成
+    # `$script[...]` / `@$div` 这类"死修饰符"整行丢弃, 让上游取消 HTML 过滤
+    # 的例外失效 (元素仍被隐藏)。
+    if s.startswith("@@") and ("$$" in s or "$@$" in s):
+        return Rule(raw=s, kind=K_COSMETIC, source=source)
+
     # 例外规则 (@@) — 先于杂行扫描: 修饰符值可含空格
     if s.startswith("@@"):
-        return _parse_exception(s, source)
+        return _parse_exception(s, source=source)
 
     # AdGuard HTML 过滤: domain$$selector / 例外 domain$@$selector / 通用 $$selector
     if "$@$" in s or "$$" in s:

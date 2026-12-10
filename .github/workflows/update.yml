@@ -19,6 +19,7 @@ on:
     branches: [ main ]
     paths:
       - "merge_filters.py"
+      - "ljgz/**"
       - "config.json"
       - "docs/**"
       - "tests/**"
@@ -72,16 +73,48 @@ jobs:
       - name: 下载并合并规则
         run: python merge_filters.py --config config.json --outdir output
 
+      # 门禁 1: AST 解析 + 上游完整性 —— 依赖 stats.json 的逐源指标, 必须在
+      # merge 之后、任何发布动作之前。不可解析率是硬语法红线; 逐源规则数
+      # 较上一版暴跌说明上游在行边界截断 (语法合法, AST/Lint 都发现不了)。
+      - name: AST 解析与上游完整性门禁 (阻断)
+        run: python tools/pipeline_gate.py output/stats.json --max-invalid-rate 0.02
+
       # 扩展建议 2: 规则质量门控 —— 依赖 output/stats.json, 必须在 merge 之后
       # 跑。门限硬约束: 超过即 fail → 阻断推送。
       - name: 规则质量门控 (阻断)
         run: python -m unittest tests.test_quality_gate.TestQualityGate -v
 
+      # 静态语法 + 语义完备性 lint: 逐条容错解析产物, 报告不可解析行、未知/
+      # 空/重复修饰符、hosts 格式、空选择器、死规则与冗余通配符。未知修饰符
+      # 沿用质量门控的 ≤10 阈值, 其余类别要求为 0。
+      - name: 规则静态 lint (阻断)
+        run: python tools/rule_lint.py output/all.txt --max-unknown 10 --json /tmp/lint.json
+
+      # 门禁 2: 差分 —— 与上一版已提交产物比较。新增例外覆盖既有拦截即
+      # 语义回退 (max-regression 0); 移除规则占比异常说明上游/合并逻辑
+      # 出现大面积回退 (max-removed-ratio 0.2)。首次运行无基线则跳过。
+      - name: 版本差分门禁 (阻断)
+        run: |
+          if git cat-file -e HEAD:output/all.txt 2>/dev/null; then
+            git show HEAD:output/all.txt > /tmp/all-baseline.txt
+            python tools/rule_lint.py output/all.txt \
+              --baseline /tmp/all-baseline.txt \
+              --max-unknown 10 --max-regression 0 \
+              --max-removed-ratio 0.2 --json /tmp/lint-diff.json
+          else
+            echo "无历史输出, 跳过差分门禁"
+          fi
+
+      # 门禁 3: 匹配回归 —— 用策划的正/负样本验证发布前规则集的最终判定,
+      # 防止"语法合法但语义不可达/误放行"的规则进入 Pages。
+      - name: 匹配回归门禁 (阻断)
+        run: python tools/match_probe.py output/all.txt tests/data/regressions.tsv --json /tmp/regressions.json
+
       - name: 新鲜产物下限 (阻断)
         run: |
           python -c "import json; s=json.load(open('output/stats.json', encoding='utf-8')); total=sum(s[k] for k in ('domains_unique','network_unique','cosmetic_unique','exceptions_unique')); assert s['sources_failed']==0 and total>500000, (s['sources_failed'], total); print('fresh stats OK:', total)"
 
-      - name: 离线覆盖率跑分 (阻断)
+      - name: 离线覆盖率跑分 (仅错误阻断)
         run: python benchmark.py --all output/all.txt --out output/benchmark.json
 
       - name: 提交并推送 (带重试, 防非快进竞态)

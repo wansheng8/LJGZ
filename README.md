@@ -1,4 +1,4 @@
-﻿﻿<div align="center">
+﻿﻿﻿﻿<div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090218,45:3b0764,80:ff007f,100:00f0ff&height=180&section=header&text=LJGZ%20//%20CYBER%20FILTER%20NET&fontSize=28&fontColor=00f0ff&fontFamily=Courier&animation=fadeIn" width="100%" alt="LJGZ Cyberpunk Banner"/>
 
@@ -26,7 +26,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 ╔══════════════════════════════════════════════════════════════════════╗
 ║ KERNEL    :: ljgz (parser · merger · fetcher · output)               ║
 ║ PROTOCOL  :: ABP / uBO / AdGuard / Pi-hole / Hosts / Plain Domains   ║
-║ TELEMETRY :: 320 Unit Tests · Ruff Lint · 100/100 Benchmark          ║
+║ TELEMETRY :: 350 Unit Tests · Ruff Lint · 100/100 Benchmark          ║
 ║ UPLINK    :: 08:00 & 20:00 UTC+8 (Auto-Build · Quality Gate · Pages) ║
 ╚══════════════════════════════════════════════════════════════════════╝
 ```
@@ -68,24 +68,26 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 ```mermaid
 flowchart LR
     A["45 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
-    B["并发下载<br/>6 线程 · 退避重试"]
-    C["parse_line()<br/>八类词法分诊"]
+    B["并发下载<br/>6 线程 · 退避重试<br/>+ 上游完整性基线"]
+    C["AST 解析门禁<br/>不可解析 → InvalidRule"]
+    C2["parse_line()<br/>八类词法分诊"]
     D["Merger<br/>语义去重 · badfilter · 例外仲裁"]
     E["finalize()<br/>子域折叠 · type 消解 · 例外裁决"]
+    E2["匹配回归<br/>data/regressions.tsv"]
     F["write_outputs()<br/>5 种订阅格式 + 徽章"]
-    G["GitHub Actions<br/>测试 → 提交 → Pages"]
+    G["GitHub Actions<br/>静态/差分/语义门禁 → Pages"]
 
-    A --> B --> C --> D --> E --> F --> G
+    A --> B --> C --> C2 --> D --> E --> E2 --> F --> G
 ```
 
 | 阶段 | 代码 | 职责 |
 |---|---|---|
 | ① 下载 | `fetch_text()` | urllib 零依赖，并行 6 路，指数退避；400/401/403/404/405/406/410 不重试，429 等仍重试 |
-| ② 解析 | `parse_line()` | 一行分成 8 类：注释 / 预指令 / 表头 / 元素隐藏 / 纯域名 / 网络规则 / `@@` 例外 / 无法解析（丢弃） |
+| ② 解析 | `parse_line()` | 一行分成 8 类：注释 / 预指令 / 表头 / 元素隐藏 / 纯域名 / 网络规则 / `@@` 例外 / 无法解析（丢弃）；逐源统计不可解析率，超阈值由 `pipeline_gate.py` 阻断 |
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 320 项测试 → ABP 订阅语法检查（阻断）→ 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 350 项测试 → ABP 订阅语法检查（阻断）→ 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -208,14 +210,19 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载** — 45 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 320 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
-- **零依赖** — 纯 stdlib 单文件，`python merge_filters.py` 即跑。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 350 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **规则静态 lint** — `tools/rule_lint.py` 对产物逐条容错解析：不可解析行、未知/空/重复修饰符、hosts 格式、元素隐藏空选择器、死规则、重复/近似重复与冗余通配符，均带 `文件:行号`；支持 `--baseline` 做版本 diff 与例外覆盖回归检测。CI 对 `output/all.txt` 执行，除未知修饰符（沿用 ≤10 阈值）外全部要求为 0。
+- **AST 与上游完整性门禁** — `tools/pipeline_gate.py` 读取 `stats.json`：AST 不可解析率 > 2% 即阻断；逐源可解析规则数较上一版跌幅 > 30%（且上版 ≥200 条）视为疑似行边界截断（语法仍合法，只有完整性对比能发现），同样阻断。
+- **差分门禁** — CI 用 `git show HEAD:output/all.txt` 作为上一版基线，`rule_lint --baseline` 要求新增例外覆盖既有拦截数 = 0、移除规则占比 ≤ 20%，防止版本间语义回退。
+- **匹配回归门禁** — `tools/match_probe.py` 以 `tests/data/regressions.tsv` 的已知广告/正常 URL 正负样本验证发布前规则集的最终判定（域名锚定、子域继承、`@@` 例外、`$important` 优先级），任一误判即阻断发布。样本是策划数据：若确认上游撤掉了对应拦截/例外（而非引擎回退），应更新样本并在备注写明原因与日期，不要放宽门禁。
+- **夜间模糊测试** — `.github/workflows/fuzz.yml` 每天北京时间 03:00 对 `parse_line()` / `Merger` 注入确定性语法变异（5 万次），断言不崩溃、类别合法、结果稳定；异步反馈，不阻塞日常更新。
+- **零依赖** — 核心引擎纯 stdlib（`merge_filters.py` 入口 + `ljgz/` 包），无第三方运行依赖，`python merge_filters.py` 即跑；仅可选的 `tools/live_benchmark.py` 使用 Playwright。
 
 <details>
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：320 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → 质量门控 / 新鲜产物门限 / 跑分（均阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：350 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -238,11 +245,17 @@ scriptlets/custom.txt          # 自研 scriptlet 规则
 benchmarks/expectations.json   # 跑分样本与排除项
 tools/live_benchmark.py        # 真实 Chromium 页面级跑分
 tools/triage_issue.py          # Issue 自动初筛
+tools/abp_testpages_check.py   # ABP 官方测试订阅语法检查
+tools/rule_lint.py             # 静态语法 / 语义 lint + 版本差分门禁
+tools/pipeline_gate.py         # AST 不可解析率 + 上游完整性门禁
+tools/match_probe.py           # 域名锚定匹配回归探针
+tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 320 项测试, 全部无网络
+tests/                         # 350 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
+  data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
   test_parsing.py              #   词法分类
   test_merging.py              #   合并 / 去重 / 仲裁
   test_edge.py                 #   裸 IP / 尾随 $ 边界
@@ -266,11 +279,14 @@ tests/                         # 320 项测试, 全部无网络
   test_safe_tracking_domains.py#   追踪域安全边界
   test_abp_testpages.py       #   ABP 官方测试页语法回归
   test_quality_gate.py        #   未知修饰符 / $all 覆盖率门控
+  test_rule_lint.py           #   静态 lint / 差分 / 模糊容错
+  test_pipeline_gates.py      #   AST / 完整性 / 差分 / 匹配回归门禁
   test_p0_semantics.py        #   P0 语义回归
   test_review_fixes.py        #   代码审查问题回归
 .github/workflows/update.yml   # 每日更新 + Pages 部署
 .github/workflows/live-benchmark.yml  # 每周真实浏览器跑分 (非阻断)
 .github/workflows/issue-triage.yml    # Issue 自动初筛
+.github/workflows/fuzz.yml     # 夜间模糊测试 (异步反馈)
 .github/ISSUE_TEMPLATE/        # 误杀 / 漏拦表单
 LICENSE                        # 本仓库代码许可证 (MIT)
 output/                        # 订阅文件 (CI 自动重新生成)
@@ -283,7 +299,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 320 项测试
+python -m unittest discover -s tests         # 350 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```

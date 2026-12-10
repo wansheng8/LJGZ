@@ -427,6 +427,24 @@ class TestHtmlFilteringAndRegexSpaces(unittest.TestCase):
             r = mf.parse_line(rule)
             self.assertTrue(r.dropped, rule)
 
+    def test_html_filtering_exceptions_preserved(self):
+        """`@@` HTML 过滤例外 (`$$` / `$@$`) 必须原样保留, 不能被当死修饰符丢弃。"""
+        lines = [
+            '@@||example.org^$$script[tag-content="banner"]',
+            "@@||example.org^$@$div.ad",
+        ]
+        for line in lines:
+            r = mf.parse_line(line)
+            self.assertEqual(r.kind, mf.K_COSMETIC, line)
+            self.assertFalse(r.dropped, line)
+        m = mf.Merger()
+        m.add_lines(lines)
+        res = m.finalize()
+        for line in lines:
+            self.assertIn(line, res.all_cosmetic)
+        self.assertEqual(res.all_exceptions, [])
+        self.assertEqual(res.stats["dropped_dead_mods"], 0)
+
     def test_url_with_double_dollar_not_cosmetic(self):
         r = mf.parse_line("||example.com/a$$b")
         self.assertNotEqual(r.kind, mf.K_COSMETIC)
