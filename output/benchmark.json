@@ -1,0 +1,81 @@
+{
+  "coverage": {
+    "hit": 34,
+    "missing": [],
+    "rate": 100.0,
+    "total": 34
+  },
+  "errors": [],
+  "proxy_missed": {
+    "hit": 31,
+    "rate": 100.0,
+    "total": 31
+  },
+  "rules": {
+    "exceptions": 1,
+    "modifier_domains": 7007,
+    "pure_domains": 1278651
+  },
+  "safety": {
+    "false_positives": [],
+    "rate": 100.0,
+    "total": 35
+  },
+  "score": 100.0,
+  "selectors": {
+    "all": [
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": ".adsbygoogle"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "div[data-ads=\"\"]"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "object[type=\"application/x-shockwave-flash\"]"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "embed[type=\"application/x-shockwave-flash\"]"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "param[name=\"movie\"][value*=\"banners\"]"
+      },
+      {
+        "expect_min": 2,
+        "got": 2,
+        "ok": true,
+        "selector": "img[src*=\"banners/\"]"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "object[data*=\"banners\"]"
+      },
+      {
+        "expect_min": 1,
+        "got": 1,
+        "ok": true,
+        "selector": "embed[src*=\"banners\"]"
+      }
+    ],
+    "hit": 8,
+    "miss": [],
+    "rate": 100.0,
+    "total": 8
+  }
+}
