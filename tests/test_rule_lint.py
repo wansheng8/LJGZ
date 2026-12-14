@@ -126,6 +126,50 @@ class TestSemanticCompleteness(unittest.TestCase):
         diff = rl._diff(new, old)
         self.assertEqual(diff["regressions"], [])
 
+    def test_diff_ignores_narrowing_party_exception(self):
+        """$~third-party / $~3p 例外只放行 first-party, 不构成整域拦截回退。"""
+        for mods in ("~third-party", "~3p"):
+            old = _scan(["||advertising.yahoo.com^"])
+            new = _scan(["||advertising.yahoo.com^",
+                         "@@||advertising.yahoo.com^$%s" % mods])
+            diff = rl._diff(new, old)
+            self.assertEqual(diff["regressions"], [],
+                             "例外 $%s 不应被误判为整域拦截回退" % mods)
+
+    def test_diff_ignores_narrowing_domain_exception(self):
+        """$domain= 白名单例外交给特定上下文, 不构成整域拦截回退。"""
+        old = _scan(["||ads.example.com^"])
+        new = _scan(["||ads.example.com^",
+                     "@@||ads.example.com^$domain=good.example.com"])
+        diff = rl._diff(new, old)
+        self.assertEqual(diff["regressions"], [])
+
+    def test_diff_still_flags_plain_exception(self):
+        """无收窄修饰符的整域例外仍是回归 (与旧行为一致)。"""
+        old = _scan(["||ads.example.com^"])
+        new = _scan(["||ads.example.com^", "@@||ads.example.com^"])
+        diff = rl._diff(new, old)
+        self.assertEqual(diff["regressions"],
+                         ["@@||ads.example.com^"])
+
+    def test_diff_still_flags_document_exception(self):
+        """$document 例外放行整站文档, 仍视为对整域拦截的覆盖。"""
+        old = _scan(["||ads.example.com^"])
+        new = _scan(["||ads.example.com^",
+                     "@@||ads.example.com^$document"])
+        diff = rl._diff(new, old)
+        self.assertEqual(diff["regressions"],
+                         ["@@||ads.example.com^$document"])
+
+    def test_diff_positive_third_party_not_narrowing(self):
+        """正向 $third-party (只拦第三方) 例外不是收窄, 仍需报警。"""
+        old = _scan(["||ads.example.com^"])
+        new = _scan(["||ads.example.com^",
+                     "@@||ads.example.com^$third-party"])
+        diff = rl._diff(new, old)
+        self.assertEqual(diff["regressions"],
+                         ["@@||ads.example.com^$third-party"])
+
 
 class TestParserFuzz(unittest.TestCase):
     """语法变异输入只能被判定为无效, 不能让容错解析器抛异常。"""
