@@ -120,12 +120,12 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 
 | 客户端 | 订阅文件 | 依据 | 当前状态（2026-12-14 实测） |
 |---|---|---|---|
-| uBlock Origin（含 Lite MV3） | `output/ubo.txt` + `ubo-part-NN.txt` | uBO 认 `##+js` / `#$#{css}` / `##^`；不认 `#%#` 裸 JS、`#?#` 的 ABP 伪类、`#$#snippet`（已改写为 `##+js`） | 已发布：Pages **200** / 59,115,747 B（2026-12-14 14:07） |
-| AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三种方言的超集，`all.txt` 原样喂 | 已发布：Pages **200** / 60,295,855 B（2026-12-14 14:07） |
-| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | ABP 无 `##+js` / `#%#` / `##^`；`#$#` 是 **snippet**（保留），CSS 注入丢弃 | 已发布：Pages **200** / 54,883,378 B（2026-12-14 14:07） |
-| Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只吃 `0.0.0.0 domain` | 已发布：36,034,294 B |
-| AdGuard Home / AdGuard DNS | `output/adguard.txt` | 吃 `||d^$dnsrewrite` 等 DNS 语法 | 已发布：27,435,564 B |
-| Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名 | 已发布：25,354,814 B |
+| uBlock Origin（含 Lite MV3） | `output/ubo.txt` + `ubo-part-NN.txt` | uBO 认 `##+js` / `#$#{css}` / `##^`；不认 `#%#` 裸 JS、`#?#` 的 ABP 伪类、`#$#snippet`（已改写为 `##+js`） | 已发布：Pages **200** / 59,136,277 B（2026-12-14 14:58，CI #419） |
+| AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三种方言的超集，`all.txt` 原样喂 | 已发布：Pages **200** / 60,296,965 B（同上） |
+| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | ABP 无 `##+js` / `#%#` / `##^`；`#$#` 是 **snippet**（保留 2,236 条），CSS 注入丢弃 | 已发布：Pages **200** / 55,349,715 B（同上） |
+| Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只吃 `0.0.0.0 domain` | 已发布：37,349,760 B |
+| AdGuard Home / AdGuard DNS | `output/adguard.txt` | 吃 `||d^$dnsrewrite` 等 DNS 语法 | 已发布：28,681,425 B |
+| Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名 | 已发布：26,676,040 B |
 | DNS 白名单 | `output/whitelist.txt` | `@@||d^$important` / `@@|d^|` | 已发布：941 B / 21 条 |
 
 **CDN 上限（实测）**：jsDelivr 对单文件 >20 MB 直接 `403 File size exceeded the configured limit of 20 MB`——`all.txt` 403、`hosts.txt` 403；同一仓库的 `all-part-01.txt`（17,996,328 B）与 `all-part-03.txt` 均 **200**，`output/whitelist.txt` 200。结论：走 jsDelivr 只能订阅**分卷**，不能订阅整份大文件；Pages（`wansheng8.github.io/LJGZ/*.txt`）与 `raw.githubusercontent.com` 无此限制，`ghproxy.net` 可作国内镜像。

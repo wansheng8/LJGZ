@@ -48,8 +48,8 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 > [!IMPORTANT]
 > **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
 >
-> **发布状态（2026-12-14 14:07 实测，CI run #418 成功后）**：`ubo.txt` 200 / 59,115,747 B、`abp.txt` 200 / 54,883,378 B、`all.txt` 200 / 60,295,855 B，Pages 已部署；分卷 `ubo-part-01..04`、`abp-part-01..03`、`all-part-01..04` 同样已发布，每卷 < 20MB。
-> ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `ubo-part-01.txt`（18,827,071 B）/ `abp-part-01.txt`（18,827,091 B）/ `whitelist.txt` 实测 200（2026-12-14 14:10）—— 需要 jsDelivr 时请订阅分卷，别订阅整份。
+> **发布状态（2026-12-14 14:58 实测，CI run #419 成功后）**：`ubo.txt` 200 / 59,136,277 B、`abp.txt` 200 / 55,349,715 B（`#$#` snippet 已保留，比上一版多 466 KB）、`all.txt` 200 / 60,296,965 B，Pages 已部署；分卷 `ubo-part-01..04`、`abp-part-01..03`、`all-part-01..04` 同样已发布，每卷 < 20MB。`ubo.txt` 用 uBO 官方解析器复校：1,951,811 条规则里 526 条被 uBO 判无效（0.027%，全部来自上游畸形规则），比上一版的 2,740 条降了 81%。
+> ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `ubo-part-01.txt`（18,827,075 B）/ `abp-part-01.txt`（18,827,104 B）/ `whitelist.txt` 实测 200（2026-12-14 14:58）—— 需要 jsDelivr 时请订阅分卷，别订阅整份。
 
 > [!NOTE]
 > **whitelist.txt 不是通用兜底。** 只收录上游 DNS 可兑现的整域/精确例外（当前约 20 条）；裸 `@@||d^` 与浏览器例外不会进来。误杀请优先在客户端加自定义例外。
