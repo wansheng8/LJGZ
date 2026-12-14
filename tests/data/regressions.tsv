@@ -1,16 +1,134 @@
 # 匹配回归数据集: 已知广告 URL (block) 与正常站点 URL (allow)。
-# 列: <url>\t<资源类型>\t<block|allow>\t<备注>
-# 探针只覆盖域名锚定规则 ||d^ 与 @@||d^, 因此样本必须能被域名级语义判定。
+# 列: <url> <TAB> <资源类型> <TAB> <block|allow> <TAB> <备注>
+# 页面层样本: <url> :: <selector|scriptlet>  <TAB> cosmetic|scriptlet  <TAB> ...
+#
+# 覆盖语义 (探针 tools/match_probe.py 可判定的子集):
+#   · 域名锚定 ||d^ 与子域继承、例外 @@||d^ 只作用于指定子域
+#   · URL 模式: 子串 / 通配 / ^ 分隔符 (依据 abp2.html:1043-1106, ag.html:220)
+#   · 页面层: host##selector 归属(含子域继承)、host##+js(name) 归属
+#
+# 页面层样本由 tools/match_probe.py 的 RuleSet 从产物里抽取, 限定在长期稳定
+# 的知名站点上 —— 随机冷门站点的规则会被上游删除, 那会把 CI 变成噪音源。
+#
 # 维护: 若确认是上游撤掉了对应拦截/例外 (而非引擎回退), 请注释该样本并
 # 在备注写明原因与日期后提交; 不要通过放宽 CI 门禁来消除失败。
 
-# —— 已知广告/追踪端点 (子域继承父域拦截) ——
-https://ad.doubleclick.net/ddm/ad	document	block	父域 ||doubleclick.net^
-https://securepubads.g.doubleclick.net/tag/js/gpt.js	script	block	父域 ||doubleclick.net^
-https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js	script	block	父域 ||googlesyndication.com^
-https://www.googleadservices.com/pagead/conversion.js	script	block	父域 ||googleadservices.com^
-https://sb.scorecardresearch.com/beacon.js	script	block	父域 ||scorecardresearch.com^
-https://adservice.google.com/adsid/integrator.js	script	block	专有域拦截
+# —— 已知广告/追踪域 (域名锚定, 子域继承) ——
+https://doubleclick.net/ads/x.js	script	block	doubleclick.net 在拦截列表中
+https://googlesyndication.com/ads/x.js	script	block	googlesyndication.com 在拦截列表中
+https://google-analytics.com/ads/x.js	script	block	google-analytics.com 在拦截列表中
+https://googletagmanager.com/ads/x.js	script	block	googletagmanager.com 在拦截列表中
+https://googleadservices.com/ads/x.js	script	block	googleadservices.com 在拦截列表中
+https://adservice.google.com/ads/x.js	script	block	adservice.google.com 在拦截列表中
+https://criteo.com/ads/x.js	script	block	criteo.com 在拦截列表中
+https://criteo.net/ads/x.js	script	block	criteo.net 在拦截列表中
+https://taboola.com/ads/x.js	script	block	taboola.com 在拦截列表中
+https://outbrain.com/ads/x.js	script	block	outbrain.com 在拦截列表中
+https://scorecardresearch.com/ads/x.js	script	block	scorecardresearch.com 在拦截列表中
+https://quantserve.com/ads/x.js	script	block	quantserve.com 在拦截列表中
+https://chartbeat.com/ads/x.js	script	block	chartbeat.com 在拦截列表中
+https://hotjar.com/ads/x.js	script	block	hotjar.com 在拦截列表中
+https://mixpanel.com/ads/x.js	script	block	mixpanel.com 在拦截列表中
+https://segment.com/ads/x.js	script	block	segment.com 在拦截列表中
+https://amplitude.com/ads/x.js	script	block	amplitude.com 在拦截列表中
+https://heap.io/ads/x.js	script	block	heap.io 在拦截列表中
+https://fullstory.com/ads/x.js	script	block	fullstory.com 在拦截列表中
+https://optimizely.com/ads/x.js	script	block	optimizely.com 在拦截列表中
+https://crazyegg.com/ads/x.js	script	block	crazyegg.com 在拦截列表中
+https://mouseflow.com/ads/x.js	script	block	mouseflow.com 在拦截列表中
+https://inspectlet.com/ads/x.js	script	block	inspectlet.com 在拦截列表中
+https://adsrvr.org/ads/x.js	script	block	adsrvr.org 在拦截列表中
+https://rubiconproject.com/ads/x.js	script	block	rubiconproject.com 在拦截列表中
+https://pubmatic.com/ads/x.js	script	block	pubmatic.com 在拦截列表中
+https://openx.net/ads/x.js	script	block	openx.net 在拦截列表中
+https://appnexus.com/ads/x.js	script	block	appnexus.com 在拦截列表中
+https://casalemedia.com/ads/x.js	script	block	casalemedia.com 在拦截列表中
+https://33across.com/ads/x.js	script	block	33across.com 在拦截列表中
+https://sharethrough.com/ads/x.js	script	block	sharethrough.com 在拦截列表中
+https://sovrn.com/ads/x.js	script	block	sovrn.com 在拦截列表中
+https://indexww.com/ads/x.js	script	block	indexww.com 在拦截列表中
+https://adform.net/ads/x.js	script	block	adform.net 在拦截列表中
+https://adnxs.com/ads/x.js	script	block	adnxs.com 在拦截列表中
+https://moatads.com/ads/x.js	script	block	moatads.com 在拦截列表中
+https://adcolony.com/ads/x.js	script	block	adcolony.com 在拦截列表中
+https://applovin.com/ads/x.js	script	block	applovin.com 在拦截列表中
+https://bidswitch.net/ads/x.js	script	block	bidswitch.net 在拦截列表中
+https://gumgum.com/ads/x.js	script	block	gumgum.com 在拦截列表中
+https://lijit.com/ads/x.js	script	block	lijit.com 在拦截列表中
+https://loopme.me/ads/x.js	script	block	loopme.me 在拦截列表中
+https://media.net/ads/x.js	script	block	media.net 在拦截列表中
+https://mgid.com/ads/x.js	script	block	mgid.com 在拦截列表中
+https://pippio.com/ads/x.js	script	block	pippio.com 在拦截列表中
+https://revcontent.com/ads/x.js	script	block	revcontent.com 在拦截列表中
+https://teads.tv/ads/x.js	script	block	teads.tv 在拦截列表中
+https://triplelift.com/ads/x.js	script	block	triplelift.com 在拦截列表中
+https://yieldmo.com/ads/x.js	script	block	yieldmo.com 在拦截列表中
+https://demdex.net/ads/x.js	script	block	demdex.net 在拦截列表中
+https://everesttech.net/ads/x.js	script	block	everesttech.net 在拦截列表中
+https://krxd.net/ads/x.js	script	block	krxd.net 在拦截列表中
+https://omtrdc.net/ads/x.js	script	block	omtrdc.net 在拦截列表中
+https://rlcdn.com/ads/x.js	script	block	rlcdn.com 在拦截列表中
+https://tapad.com/ads/x.js	script	block	tapad.com 在拦截列表中
+https://tribalfusion.com/ads/x.js	script	block	tribalfusion.com 在拦截列表中
+https://bluekai.com/ads/x.js	script	block	bluekai.com 在拦截列表中
+
+# —— 主流站点 (负样本: 整域规则不得误伤) ——
+https://www.baidu.com/	document	allow	baidu.com 必须放行
+https://www.bilibili.com/	document	allow	bilibili.com 必须放行
+https://www.hdslb.com/	document	allow	hdslb.com 必须放行
+https://www.qq.com/	document	allow	qq.com 必须放行
+https://www.iqiyi.com/	document	allow	iqiyi.com 必须放行
+https://www.youku.com/	document	allow	youku.com 必须放行
+https://www.mgtv.com/	document	allow	mgtv.com 必须放行
+https://www.zhihu.com/	document	allow	zhihu.com 必须放行
+https://www.jd.com/	document	allow	jd.com 必须放行
+https://www.taobao.com/	document	allow	taobao.com 必须放行
+https://www.tmall.com/	document	allow	tmall.com 必须放行
+https://www.douban.com/	document	allow	douban.com 必须放行
+https://www.weibo.com/	document	allow	weibo.com 必须放行
+https://www.sina.com.cn/	document	allow	sina.com.cn 必须放行
+https://www.163.com/	document	allow	163.com 必须放行
+https://www.sohu.com/	document	allow	sohu.com 必须放行
+https://www.toutiao.com/	document	allow	toutiao.com 必须放行
+https://www.alipay.com/	document	allow	alipay.com 必须放行
+https://www.csdn.net/	document	allow	csdn.net 必须放行
+https://www.cnblogs.com/	document	allow	cnblogs.com 必须放行
+https://www.wikipedia.org/	document	allow	wikipedia.org 必须放行
+https://www.github.com/	document	allow	github.com 必须放行
+https://www.gitlab.com/	document	allow	gitlab.com 必须放行
+https://www.stackoverflow.com/	document	allow	stackoverflow.com 必须放行
+https://www.npmjs.com/	document	allow	npmjs.com 必须放行
+https://www.cloudflare.com/	document	allow	cloudflare.com 必须放行
+https://www.mozilla.org/	document	allow	mozilla.org 必须放行
+https://www.apple.com/	document	allow	apple.com 必须放行
+https://www.microsoft.com/	document	allow	microsoft.com 必须放行
+https://www.amazon.com/	document	allow	amazon.com 必须放行
+https://www.youtube.com/	document	allow	youtube.com 必须放行
+https://www.google.com/	document	allow	google.com 必须放行
+https://www.twitter.com/	document	allow	twitter.com 必须放行
+https://www.reddit.com/	document	allow	reddit.com 必须放行
+https://www.netflix.com/	document	allow	netflix.com 必须放行
+https://www.twitch.tv/	document	allow	twitch.tv 必须放行
+https://www.bbc.com/	document	allow	bbc.com 必须放行
+https://www.nytimes.com/	document	allow	nytimes.com 必须放行
+https://www.medium.com/	document	allow	medium.com 必须放行
+https://www.imgur.com/	document	allow	imgur.com 必须放行
+https://www.dropbox.com/	document	allow	dropbox.com 必须放行
+https://www.python.org/	document	allow	python.org 必须放行
+https://www.nodejs.org/	document	allow	nodejs.org 必须放行
+https://www.rust-lang.org/	document	allow	rust-lang.org 必须放行
+https://www.go.dev/	document	allow	go.dev 必须放行
+https://www.kernel.org/	document	allow	kernel.org 必须放行
+https://www.docker.com/	document	allow	docker.com 必须放行
+https://www.kubernetes.io/	document	allow	kubernetes.io 必须放行
+https://www.aliyun.com/	document	allow	aliyun.com 必须放行
+https://www.tencent.com/	document	allow	tencent.com 必须放行
+https://www.huawei.com/	document	allow	huawei.com 必须放行
+https://www.meituan.com/	document	allow	meituan.com 必须放行
+https://www.gov.cn/	document	allow	gov.cn 必须放行
+https://www.people.com.cn/	document	allow	people.com.cn 必须放行
+https://www.w3.org/	document	allow	w3.org 必须放行
+https://www.ietf.org/	document	allow	ietf.org 必须放行
 
 # —— 例外规则: 只放行被明确豁免的主机, 不影响兄弟子域 ——
 https://go.redirectingat.com/?id=1	document	allow	@@||go.redirectingat.com^$document 覆盖父域拦截
@@ -18,9 +136,54 @@ https://foo.redirectingat.com/ad.js	script	block	例外只作用于 go 子域
 https://publisher.adservice.com/	document	allow	@@||publisher.adservice.com^$document
 https://foo.adservice.com/x.js	script	block	例外只作用于 publisher 子域
 
-# —— 正常站点 (负样本, 防止误拦截) ——
-https://example.com/	document	allow	保留域名
-https://www.wikipedia.org/wiki/Main_Page	document	allow	百科
-https://developer.mozilla.org/en-US/	document	allow	开发文档
-https://github.com/wansheng8/LJGZ	document	allow	代码托管
-https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js	script	allow	公共 CDN
+# —— URL 模式 (非域名锚定): 子串 / 通配 / ^ 分隔符 ——
+https://example.com/ads.js	script	block	全局子串规则 /ads.js
+https://ads.example.org/banner.jpg	image	block	宽泛 ads 子域规则
+https://notdoubleclick.net/	document	allow	相邻域名不得被子串规则误伤
+https://example.com/banner/img.gif	image	allow	ABP 官方反例: /banner/*/img^ 不该命中 .gif
+
+# —— 页面层: 元素隐藏 (block = 产物里确有该 host 的选择器) ——
+https://163.com/ :: #bobo	cosmetic	block	163.com###bobo
+https://2.taobao.com/ :: .download-layer	cosmetic	block	2.taobao.com##.download-layer
+https://3g.163.com/ :: .backflow-floating.js-open-app	cosmetic	block	3g.163.com##.backflow-floating.js-open-app
+https://3g.qq.com/ :: #header-mlcz	cosmetic	block	3g.qq.com###header-mlcz
+https://ac.qq.com/ :: #qgirlRefreshLead	cosmetic	block	ac.qq.com###qgirlRefreshLead
+https://advertising.amazon.com/ :: #ccb-exists	cosmetic	block	advertising.amazon.com###ccb-exists
+https://aiqicha.baidu.com/ :: .float-banner	cosmetic	block	aiqicha.baidu.com##.float-banner
+https://amazon.com/ :: #ape_Detail_dp-ads-center-promo_Desktop_placement	cosmetic	block	amazon.com###ape_Detail_dp-ads-center-promo_Desktop_plac
+https://amp.reddit.com/ :: .UpsellModal	cosmetic	block	amp.reddit.com##.UpsellModal
+https://auto.163.com/ :: div[class^="ga ga"]	cosmetic	block	auto.163.com##div[class^="ga ga"]
+https://auto.qq.com/ :: #tips	cosmetic	block	auto.qq.com###tips
+https://aws.amazon.com/ :: [data-id="awsccc-cb"]	cosmetic	block	aws.amazon.com##[data-id="awsccc-cb"]
+https://baidu.com/ :: #J-super-layer-promote	cosmetic	block	baidu.com###J-super-layer-promote
+https://baijiahao.baidu.com/ :: .contentPadding.bottomTTSStruct	cosmetic	block	baijiahao.baidu.com##.contentPadding.bottomTTSStruct
+https://baike.baidu.com/ :: #J-attention-wrapper	cosmetic	block	baike.baidu.com###J-attention-wrapper
+https://baobao.baidu.com/ :: .qb-relate-box	cosmetic	block	baobao.baidu.com##.qb-relate-box
+
+# —— 页面层: host 归属 (allow = 该选择器属于别的 host, 不得串味) ——
+https://2.taobao.com/ :: #bobo	cosmetic	allow	选择器属于 163.com
+https://3g.163.com/ :: .download-layer	cosmetic	allow	选择器属于 2.taobao.com
+https://ac.qq.com/ :: .backflow-floating.js-open-app	cosmetic	allow	选择器属于 3g.163.com
+https://ac.qq.com/ :: #header-mlcz	cosmetic	allow	选择器属于 3g.qq.com
+https://advertising.amazon.com/ :: #qgirlRefreshLead	cosmetic	allow	选择器属于 ac.qq.com
+https://aiqicha.baidu.com/ :: #ccb-exists	cosmetic	allow	选择器属于 advertising.amazon.com
+https://amazon.com/ :: .float-banner	cosmetic	allow	选择器属于 aiqicha.baidu.com
+https://auto.163.com/ :: #ape_Detail_dp-ads-center-promo_Desktop_placement	cosmetic	allow	选择器属于 amazon.com
+https://auto.163.com/ :: .UpsellModal	cosmetic	allow	选择器属于 amp.reddit.com
+https://aws.amazon.com/ :: div[class^="ga ga"]	cosmetic	allow	选择器属于 auto.163.com
+https://aws.amazon.com/ :: #tips	cosmetic	allow	选择器属于 auto.qq.com
+https://baijiahao.baidu.com/ :: [data-id="awsccc-cb"]	cosmetic	allow	选择器属于 aws.amazon.com
+https://blog.163.com/ :: #J-super-layer-promote	cosmetic	allow	选择器属于 baidu.com
+https://baobao.baidu.com/ :: .contentPadding.bottomTTSStruct	cosmetic	allow	选择器属于 baijiahao.baidu.com
+https://bilibili.com/ :: #J-attention-wrapper	cosmetic	allow	选择器属于 baike.baidu.com
+https://blog.163.com/ :: .qb-relate-box	cosmetic	allow	选择器属于 baobao.baidu.com
+
+# —— 页面层: scriptlet (block = 产物里确有该 host 的 ##+js) ——
+https://bilibili.com/ :: aeld	scriptlet	block	bilibili.com##+js(aeld, copy)
+https://blog.csdn.net/ :: aeld	scriptlet	block	blog.csdn.net##+js(aeld, copy, preventDefault)
+https://consent.youtube.com/ :: trusted-click-element	scriptlet	block	consent.youtube.com##+js(trusted-click-element, [action=
+https://ds.163.com/ :: set	scriptlet	block	ds.163.com##+js(set, Sentry, {})
+https://dushu.qq.com/ :: aopr	scriptlet	block	dushu.qq.com##+js(aopr, document.oncontextmenu)
+https://iqiyi.com/ :: adjust-setInterval	scriptlet	block	iqiyi.com##+js(adjust-setInterval, adUI, 1000, 0.02)
+https://m.iqiyi.com/ :: set	scriptlet	block	m.iqiyi.com##+js(set, Object.prototype.adPlayerId, '')
+https://m.youtube.com/ :: aeld	scriptlet	block	m.youtube.com##+js(aeld, visibilitychange, /bgmobile|\{\

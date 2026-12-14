@@ -7,11 +7,13 @@
     {
       "name": "easylist",
       "url": "https://easylist.to/easylist/easylist.txt",
+      "critical": true,
       "enabled": true
     },
     {
       "name": "easylistchina",
       "url": "https://raw.githubusercontent.com/easylist/easylistchina/master/easylistchina.txt",
+      "critical": true,
       "enabled": true
     },
     {
@@ -22,6 +24,7 @@
     {
       "name": "adguard-dns-filter",
       "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "critical": true,
       "enabled": true
     },
     {
@@ -32,6 +35,7 @@
     {
       "name": "anti-ad-china",
       "url": "https://anti-ad.net/easylist.txt",
+      "critical": true,
       "enabled": true
     },
     {
@@ -47,6 +51,7 @@
     {
       "name": "ubo-filters",
       "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+      "critical": true,
       "enabled": true
     },
     {
@@ -77,6 +82,7 @@
     {
       "name": "adguard-base",
       "url": "https://filters.adtidy.org/extension/chromium/filters/2.txt",
+      "critical": true,
       "enabled": true
     },
     {
@@ -87,6 +93,7 @@
     {
       "name": "adguard-chinese",
       "url": "https://filters.adtidy.org/extension/chromium/filters/224.txt",
+      "critical": true,
       "enabled": true
     },
     {

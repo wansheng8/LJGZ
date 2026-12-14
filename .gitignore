@@ -1,5 +1,23 @@
+# 源内容缓存 —— CI 用 actions/cache 持久化, 不进版本库。
+# 进版本库会让"每个源上次的内容"随产物一起膨胀, 与 P0 体积问题同源。
+.cache/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# 本地临时/调试
+*.log
+tmp/
+scratch/
+
+# 编辑器/系统
+.vscode/
+.idea/
 .DS_Store
-output/live-benchmark.png
-output/live-benchmark.json
+Thumbs.db

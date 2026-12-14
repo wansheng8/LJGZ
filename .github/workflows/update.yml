@@ -57,6 +57,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 源内容缓存: 上一次成功的每个源内容, 供本轮下载失败时兜底 (merge_filters
+      # 里 status 会标成 stale)。key 带 run_id 保证每次保存新缓存, restore-keys
+      # 前缀命中最近一份 —— 这是"加源不给发布增加风险"的关键一环。
+      - name: 恢复源内容缓存 (下载失败兜底)
+        uses: actions/cache@v4
+        with:
+          path: .cache/sources
+          key: sources-${{ github.run_id }}
+          restore-keys: |
+            sources-
+
       - name: 安装并运行 Ruff 静态检查
         run: |
           pip install --quiet ruff
@@ -73,6 +84,13 @@ jobs:
       - name: 下载并合并规则
         run: python merge_filters.py --config config.json --outdir output
 
+      # 源体检表: 只记录不判定 (是否阻断由下面的门禁决定)。失败的源、走缓存
+      # 兜底的源、最慢的源都会出现在 job summary 里, 不必翻日志找原因。
+      # always() + hashFiles 保护: 即便 merge 中途失败也不影响其余摘要。
+      - name: 源体检表 (仅记录)
+        if: always() && hashFiles('output/stats.json') != ''
+        run: python tools/source_summary.py output/stats.json >> "$GITHUB_STEP_SUMMARY"
+
       # 门禁 1: AST 解析 + 上游完整性 —— 依赖 stats.json 的逐源指标, 必须在
       # merge 之后、任何发布动作之前。不可解析率是硬语法红线; 逐源规则数
       # 较上一版暴跌说明上游在行边界截断 (语法合法, AST/Lint 都发现不了)。
@@ -84,11 +102,9 @@ jobs:
       - name: 规则质量门控 (阻断)
         run: python -m unittest tests.test_quality_gate.TestQualityGate -v
 
-      # 静态语法 + 语义完备性 lint: 逐条容错解析产物, 报告不可解析行、未知/
-      # 空/重复修饰符、hosts 格式、空选择器、死规则与冗余通配符。未知修饰符
-      # 沿用质量门控的 ≤10 阈值, 其余类别要求为 0。
-      - name: 规则静态 lint (阻断)
-        run: python tools/rule_lint.py output/all.txt --max-unknown 10 --json /tmp/lint.json
+      # 静态语法 + 语义完备性 lint 与版本差分合并为一次全量解析 (原本 all.txt
+      # 被完整解析两遍: 静态一次、差分一次, 白烧约 25s)。`--baseline` 模式下
+      # scan(files) 本来就做完整静态检查, 独立那次是纯冗余。
       # 分客户端方言自检: ubo.txt 不得残留 AdGuard 专有分隔符; abp.txt 不得
       # 残留 AdGuard/uBO 专有分隔符与脚本注入 (依据见 ljgz/dialects.py 头部)。
       - name: 分客户端方言自检 (阻断)
@@ -120,8 +136,9 @@ jobs:
 
       # 门禁 2: 差分 —— 与上一版已提交产物比较。新增例外覆盖既有拦截即
       # 语义回退 (max-regression 0); 移除规则占比异常说明上游/合并逻辑
-      # 出现大面积回退 (max-removed-ratio 0.2)。首次运行无基线则跳过。
-      - name: 版本差分门禁 (阻断)
+      # 出现大面积回退 (max-removed-ratio 0.2)。首次运行无基线则只做静态 lint。
+      # 未知修饰符沿用质量门控的 ≤10 阈值, 其余类别要求为 0。
+      - name: 规则静态 lint 与版本差分门禁 (阻断)
         run: |
           if git cat-file -e HEAD:output/all.txt 2>/dev/null; then
             git show HEAD:output/all.txt > /tmp/all-baseline.txt
@@ -130,7 +147,9 @@ jobs:
               --max-unknown 10 --max-regression 0 \
               --max-removed-ratio 0.2 --json /tmp/lint-diff.json
           else
-            echo "无历史输出, 跳过差分门禁"
+            echo "无历史输出, 仅做静态 lint"
+            python tools/rule_lint.py output/all.txt \
+              --max-unknown 10 --json /tmp/lint.json
           fi
 
       # 门禁 3: 匹配回归 —— 用策划的正/负样本验证发布前规则集的最终判定,
@@ -138,9 +157,20 @@ jobs:
       - name: 匹配回归门禁 (阻断)
         run: python tools/match_probe.py output/all.txt tests/data/regressions.tsv --json /tmp/regressions.json
 
-      - name: 新鲜产物下限 (阻断)
+      # 门禁 4: 源分级 + 产物体积相对下限 (口径集中在 ljgz/gate.py, 可本地复跑)。
+      # 源: 只有 critical 源失败才阻断; 普通源失败 ≤3 或走缓存兜底则放行 ——
+      #     这样"新增一个上游链接"最坏只是它自己被跳过, 不会拖垮整轮发布。
+      # 体积: 规则总数不得低于上一版的 90%。旧的绝对下限 (50 万条) 在容忍了
+      #     失败源之后会静默放行大幅缩水, 属于"发布了但没人发现少了东西"。
+      - name: 源分级与体积门禁 (阻断)
         run: |
-          python -c "import json; s=json.load(open('output/stats.json', encoding='utf-8')); total=sum(s[k] for k in ('domains_unique','network_unique','cosmetic_unique','exceptions_unique')); assert s['sources_failed']==0 and total>500000, (s['sources_failed'], total); print('fresh stats OK:', total)"
+          if git cat-file -e HEAD:output/stats.json 2>/dev/null; then
+            git show HEAD:output/stats.json > /tmp/prev-stats.json
+            python -m ljgz.gate output/stats.json --prev /tmp/prev-stats.json --json /tmp/gate.json
+          else
+            echo "无上一版 stats.json, 跳过体积比较"
+            python -m ljgz.gate output/stats.json --json /tmp/gate.json
+          fi
 
       - name: 离线覆盖率跑分 (仅错误阻断)
         run: python benchmark.py --all output/all.txt --out output/benchmark.json

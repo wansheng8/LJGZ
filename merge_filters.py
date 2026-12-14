@@ -14,9 +14,10 @@ import os
 import sys
 from typing import Dict
 
-from ljgz import __version__
+from ljgz import __version__, sourcecache
 from ljgz.fetcher import *  # noqa: F401, F403
 from ljgz.fetcher import _load_config_data  # noqa: F401
+from ljgz.gate import source_gate_verdict
 from ljgz.merger import *  # noqa: F401, F403
 from ljgz.merger import _OFFICIAL_MODS  # noqa: F401
 from ljgz.output import *  # noqa: F401, F403
@@ -71,7 +72,7 @@ def upstream_integrity_warnings(prev_stats: dict, current: dict) -> list:
 
 def run(config_path: str, *, outdir: str, transport=None,
         retries: int = 3, retry_delay: float = 2.0,
-        max_workers: int = 6) -> dict:
+        max_workers: int = 6, cache_dir: str = None) -> dict:
     """下载全部源 → 解析合并 → 写出输出。返回运行报告 dict。
 
     下载阶段并行 (ThreadPoolExecutor, 默认 6 worker): 串行时 22 源 × 最坏
@@ -83,24 +84,44 @@ def run(config_path: str, *, outdir: str, transport=None,
 
     sources = load_sources(config_path)
     prev_stats = _load_prev_stats(outdir)   # 上游完整性基线 (上一版产物)
+    # 源内容缓存: 某个源抖动时退化成"用上次成功的内容", 不拖垮整轮发布。
+    # 默认放在 config 同级的 .cache/sources, CI 用 actions/cache 持久化。
+    if cache_dir is None:
+        cache_dir = os.environ.get("LJGZ_SOURCE_CACHE") or os.path.join(
+            os.path.dirname(os.path.abspath(config_path)), ".cache", "sources")
+    cache_max_age = sourcecache.load_max_age_from_env()
+    if retries != DEFAULT_RETRIES:          # 显式传参时全局覆盖源级配置
+        sources = [{**s, "retries": retries} for s in sources]
     texts: Dict[str, str] = {}       # url → 下载文本
-    failed = []
+    reports: Dict[str, dict] = {}    # 源名 → 逐源体检明细 (含 text)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = {pool.submit(fetch_text, src["url"], transport=transport,
-                            retries=retries, retry_delay=retry_delay): src
+        futs = {pool.submit(fetch_source, src, transport=transport,
+                            retry_delay=retry_delay): src
                 for src in sources}
         for fut in concurrent.futures.as_completed(futs):
             src = futs[fut]
-            try:
-                text = fut.result()
-                if not text.strip():
-                    raise FetchError("源返回空内容")
-                texts[src["url"]] = text
-            except FetchError as e:
-                failed.append({"name": src["name"], "error": str(e)})
-                print(f"[warn] 源下载失败, 跳过: {src['name']} — {e}",
-                      file=sys.stderr)
+            rep = fut.result()
+            reports[src["name"]] = rep
+            if rep["status"] == "ok":
+                texts[src["url"]] = rep["text"]
+                sourcecache.save(cache_dir, src["name"], rep["text"])
+            else:
+                cached = sourcecache.load(cache_dir, src["name"], cache_max_age)
+                if cached is not None:
+                    rep["status"] = "stale"
+                    rep["stale"] = True
+                    rep["text"] = cached
+                    rep["bytes"] = len(cached.encode("utf-8", "surrogatepass"))
+                    texts[src["url"]] = cached
+                    print(f"[warn] 源下载失败, 用缓存兜底: {src['name']} "
+                          f"— {rep['error']}", file=sys.stderr)
+                else:
+                    print(f"[warn] 源下载失败, 跳过: {src['name']} "
+                          f"— {rep['error']}", file=sys.stderr)
+
+    failed = [{"name": rep["name"], "error": rep["error"]}
+              for rep in reports.values() if rep["status"] == "failed"]
 
     if not texts:
         raise FetchError("所有上游源均下载失败, 拒绝生成空列表")
@@ -147,6 +168,17 @@ def run(config_path: str, *, outdir: str, transport=None,
     res.stats["sources_total"] = len(sources)
     res.stats["sources_ok"] = len(ok)
     res.stats["sources_failed"] = len(failed)
+    # 走缓存兜底的源: 本轮内容不是新的, 但发布继续。连续多轮 stale = 该换源。
+    res.stats["sources_stale"] = sum(
+        1 for rep in reports.values() if rep.get("stale"))
+    # 逐源体检明细: CI Step Summary 与跨 run 追踪某个源健康趋势的唯一数据源。
+    # 顺序与 config.json 一致; 白名单字段, 刻意不含 text (否则 stats.json 会涨到 MB 级)。
+    _src_fields = ("name", "url", "status", "http_code", "bytes",
+                   "elapsed_ms", "attempts", "stale", "critical", "error")
+    res.stats["sources"] = [
+        {k: reports[s["name"]].get(k) for k in _src_fields}
+        for s in sources if s["name"] in reports
+    ]
     # 逐源 AST / 完整性指标: 供 pipeline_gate 与人工审计定位具体源。
     # 只记录网络源, 本地补充规则不参与上游截断判定。
     res.stats["source_rule_counts"] = source_rule_counts
@@ -213,7 +245,15 @@ def main(argv=None) -> int:
         "now_bjt": report["now_bjt"],
         "paths": report["paths"],
     }, ensure_ascii=False, indent=2))
-    return 0 if report["sources_failed"] == 0 else 1
+    # 退出码只回答"这一轮能不能出包"。是否允许发布由门禁分级判定: 只有
+    # critical 源失败或失败面过大才阻断 —— 单个普通源抖动不该让后面 10 道
+    # 门禁根本没机会跑 (旧行为: sources_failed>0 直接 exit 1)。
+    verdict = source_gate_verdict(report["stats"])
+    for msg in verdict["warnings"]:
+        print(f"[warn] {msg}", file=sys.stderr)
+    for msg in verdict["blockers"]:
+        print(f"[error] {msg}", file=sys.stderr)
+    return 0 if verdict["ok"] else 1
 
 
 def _selftest() -> int:
