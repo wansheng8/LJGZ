@@ -60,6 +60,10 @@ _OFFICIAL_MODS = {
     # AdGuard 内容修饰符 (DNS 过滤站不兑现, 但属官方语法, 不是无效 token)
     "content", "extension", "jsinject", "urlblock", "specifichide", "shide",
     # AdGuard 专有 (DNS + 高级)
+    # `$reason` / `$strict-first-party` / `$strict-third-party` 见 AdGuard KB
+    # "Create your own filters" 的 #reason-modifier / #strict-first-party-modifier;
+    # 早期漏列, 会把官方写法误判成脏 token。
+    "reason", "strict-first-party", "strict-third-party",
     "cookie", "dnsrewrite", "dnstype", "denyallow", "client", "ctag",
     "csspath", "replace", "uritransform", "urltransform", "css", "inline-script",
     "network", "permission", "app", "all-other", "all-redirect",

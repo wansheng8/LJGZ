@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<div align="center">
+<div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090218,45:3b0764,80:ff007f,100:00f0ff&height=180&section=header&text=LJGZ%20//%20CYBER%20FILTER%20NET&fontSize=28&fontColor=00f0ff&fontFamily=Courier&animation=fadeIn" width="100%" alt="LJGZ Cyberpunk Banner"/>
 
@@ -35,16 +35,21 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 ## `> 01 //` 快速订阅端点
 
-| 场景 | 首选 (GitHub Pages) | 备选 (jsDelivr / CDN) | 备用 (Raw) |
+| 场景 | 首选 (GitHub Pages) | 备选 (ghproxy 镜像；jsDelivr 仅白名单) | 备用 (Raw) |
 |---|---|---|---|
-| 🧩 **浏览器扩展**<br><sub>uBlock Origin · AdGuard · Adblock Plus</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>全量版 · 约 36MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) + [2](https://wansheng8.github.io/LJGZ/all-part-02.txt) + …（卷数随体积变化，以订阅页为准）</sub> | [all.txt](https://cdn.statically.io/gh/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
-| 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
-| 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
-| 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
+| 🧩 **uBlock Origin**<br><sub>uBO · uBO Lite (MV3)</sub> | [**ubo.txt**](https://wansheng8.github.io/LJGZ/ubo.txt)<br><sub>脚本注入已转 `##+js(...)` · 约 57MB</sub> | [ubo.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) | [ubo.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) |
+| 🧩 **AdGuard 浏览器扩展**<br><sub>AdGuard for Chrome / Edge / Firefox</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>AdGuard 方言超集 · 约 58MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) 起，卷数以订阅页为准</sub> | [all.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
+| 🧩 **Adblock Plus**<br><sub>ABP 4.x · 不支持脚本注入</sub> | [**abp.txt**](https://wansheng8.github.io/LJGZ/abp.txt)<br><sub>已剥离 `#%#` / `#$#` / `##+js` · 约 53MB</sub> | [abp.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) | [abp.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) |
+| 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
+| 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
+| 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
 | ✅ **DNS 白名单**<br><sub>整域/精确例外 · 非通用兜底</sub> | [whitelist.txt](https://wansheng8.github.io/LJGZ/whitelist.txt) | [whitelist.txt](https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/whitelist.txt) | [whitelist.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/whitelist.txt) |
 
 > [!IMPORTANT]
-> **浏览器扩展优先用 Pages 的 `all.txt`（唯一完整单文件）。** 全量版约 36MB，超出 jsDelivr 单文件 20MB 上限（会返回 `Failed to fetch`），备选改用 statically 单文件镜像。客户端限制单文件大小时，把 Pages 上的**全部分卷**（`all-part-NN.txt`，卷数随体积变化）一起加，缺一卷会少一部分规则。分卷同样不要走 jsDelivr——实测 18MB 分卷也会返回 `Failed to fetch`。
+> **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
+>
+> **发布状态（2026-12-14 实测）**：`ubo.txt` / `abp.txt` 及两套分卷目前在新流水线里生成，Pages / raw / jsDelivr 上还是 404；跑完一轮 `update.yml` 并 push 后才可用。在此之前 uBO 用户只能临时订阅 `all.txt`（会损失上表所列方言规则），ABP 用户建议等产物发布。
+> ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `all-part-01.txt`（17,996,328 B）/ `all-part-03.txt` 实测 200，`whitelist.txt` 200 —— 需要 jsDelivr 时请订阅分卷，别订阅整份。
 
 > [!NOTE]
 > **whitelist.txt 不是通用兜底。** 只收录上游 DNS 可兑现的整域/精确例外（当前约 20 条）；裸 `@@||d^` 与浏览器例外不会进来。误杀请优先在客户端加自定义例外。
@@ -54,9 +59,11 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 | 指标 | 当前值 |
 |---|---|
 | 上游源 | **45 个**（全部成功才发布） |
-| 拦截域名 | **约 60 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
-| 规则总数 | **100 万+**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
-| 全格式文件 | **约 36MB**（以实际文件为准；分卷见订阅页） |
+| 拦截域名 | **约 133 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
+| 规则总数 | **约 196 万**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
+| uBO 专用 | **约 195 万条**（`ubo.txt`：脚本注入已归一到 `##+js(...)`） |
+| ABP 专用 | **约 191 万条**（`abp.txt`：已剥离 AdGuard/uBO 专有语法） |
+| 全格式文件 | **约 58MB**（`all.txt`；以实际文件为准，分卷见订阅页） |
 | 更新时间 | **每日北京时间 08:00 / 20:00** |
 
 口径说明：「拦截域名」= `domains_lines`，即去重后的主机名数量，与 `domains.txt` / `hosts.txt` 的规则行数一致（不含文件头注释），可直接对着文件数出来。「规则总数」四类之和 = `all.txt` 头部 `! Rules` 所报行数；其中 `domains_unique` 是**折叠后**的域名规则条数，比 `domains_lines` 少的正是被父域覆盖掉的子域。具体数值以 `output/stats.json` 为准，本文不逐字复刻。
@@ -87,7 +94,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 350 项测试 → ABP 订阅语法检查（阻断）→ 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 389 项测试 → ABP 订阅语法检查（阻断）→ 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -95,6 +102,8 @@ flowchart LR
 |---|---|---|---|
 | `all.txt` | ABP / uBO / AdGuard | 浏览器扩展 | 全语法版，保留规则原文（少数例外/死规则/预处理处理见“会主动改写”表），**不做域名截断** |
 | `all-part-NN.txt` | ABP 分卷 | 限制单文件体积的客户端 | `all.txt` 按约 18MB 切卷（卷数随体积变化），各卷自带完整头部；全部分卷一起订阅 == 完整版 |
+| `ubo.txt` / `ubo-part-NN.txt` | uBlock Origin | uBO / uBO Lite | 在 `all.txt` 基础上按 uBO wiki 口径归一：`#%#//scriptlet()` → `##+js()`、`#?#` → `##`、`#@?#` → `#@#`，丢弃 uBO 不认的 `#%#` 裸 JS、`$stealth`、`$cookie`、`$genericblock`、`$webrtc`、无域名的 `##+js()` |
+| `abp.txt` / `abp-part-NN.txt` | Adblock Plus | ABP 4.x | 剥离 ABP 不支持的脚本/CSS 注入（`##+js`、`#%#`、`#@%#`、`#$#`、`#$?#`、`##^`）与 `$removeparam`/`$redirect`/`$all`/`$stealth`/`$cookie`；别名归一为文档写法（`doc`→`document`、`xhr`→`xmlhttprequest`、`frame`→`subdocument`、`ehide`→`elemhide`、`ghide`→`generichide`），保留 `$csp`（ABP 3.1+）与 `$rewrite=abp-resource:`（ABP 3.5+） |
 | `adguard.txt` | AdGuard Home | DNS 服务器 | 子域折叠 + `$dnstype` / `$denyallow` 等 DNS 修饰符规则 + 白名单 |
 | `hosts.txt` | hosts | Pi-hole / 路由器 | `0.0.0.0 domain`，按主机名精确匹配（子域各自单独成条） |
 | `domains.txt` | 纯域名 | Cloudflare / NextDNS | 一行一域，排序去重 |
@@ -109,6 +118,8 @@ flowchart LR
 > **输入按客户端语法分诊，输出按订阅场景分层。** 浏览器扩展拿到的 `all.txt` 保留规则原文；DNS 类产物只保留能被 `||domain^` 兑现的部分。凡是会改变行为的处理，下面逐条列出；未列出的处理不应存在。仍需注意：同一写法在不同客户端的语义并不相同（见下方“词法判定细节”第 2 条）。
 
 ### 语法支持矩阵
+
+> 完整口径（逐条官方原文行号 + 已知缺口 + 订阅端点实测）见 [`docs/syntax-matrix.md`](docs/syntax-matrix.md)；改语法判断前先改那份表。
 
 | 输入写法 | 词法归类 | all.txt | adguard.txt | hosts / domains | whitelist.txt |
 |---|---|:-:|:-:|:-:|:-:|
@@ -132,11 +143,16 @@ flowchart LR
 
 **客户端支持度速查（同一写法并非三家都支持）**：
 
-- `$all`：AdGuard、uBO 1.20+ 支持；ABP 不支持。
+- `$all`：AdGuard、uBO 支持；ABP 不支持。
 - `$document`（例外）：AdGuard/ABP 支持整站例外；uBO 不支持用它关闭过滤。
-- `##+js()`：uBO 原生；`#%#//scriptlet()`：AdGuard 原生；不要假设另一家一定支持。
-- `$$`：AdGuard HTML 过滤；`##^`：uBO（及部分 ABP 版本）的 HTML 过滤，按客户端版本确认。
+- `##+js()`：uBO 原生（无域名会被 uBO 忽略）；`#%#//scriptlet()`：AdGuard 原生。ABP 两者都不支持，AdGuard 文档也未列 `##+js`。
+- `$$`：AdGuard HTML 过滤；`##^`：uBO 的 HTML 过滤（wiki「HTML filtering」）；ABP 文档里 `##^` 出现 0 次，按不支持处理。
+- `$csp=`：三家都支持（ABP 3.1+ 起，见 help 页 `csp=`）；语义是改写响应头/注入 CSP，不是阻断请求。
+- `$rewrite=abp-resource:`：ABP 3.5+ 专有（uBO 用 `$redirect`，AdGuard 用 `$redirect`/`$replace`）。
+- `$genericblock`：AdGuard、ABP 支持；uBO wiki 明写 *"It is not supported."*
+- `$webrtc`：uBO 已划掉、AdGuard 标注 *"no longer supported"*，仅 ABP cheatsheet 仍列。
 - `$stealth` / `$cookie`：AdGuard 专有。
+- `$reason` / `$strict-first-party` / `$strict-third-party`：AdGuard 专有（曾漏在 `_OFFICIAL_MODS` 外，已补）。
 
 > 注：`[$domain=…]` / `[$path=…]` / `[$url=…]` 是 AdGuard 系客户端的元素隐藏前置修饰符写法（上游当前约 81 条）。`all.txt` 原样保留，ABP / uBO 不识别该前缀，会把整行当无效规则跳过，不影响同列表其他规则；另有一条上游原文 `[$path]f95zone.to##…` 缺 `=值`，属源列表笔误，任何客户端都不生效。这类行词法上被归为**网络规则**（`[$path` 中的 `$` 先被当作修饰符分隔符），因此落在 `all.txt` 的网络规则段而非元素隐藏段；原文完整，AdGuard 系客户端仍按前置修饰符生效。
 
@@ -210,7 +226,7 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载** — 45 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 350 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 389 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **规则静态 lint** — `tools/rule_lint.py` 对产物逐条容错解析：不可解析行、未知/空/重复修饰符、hosts 格式、元素隐藏空选择器、死规则、重复/近似重复与冗余通配符，均带 `文件:行号`；支持 `--baseline` 做版本 diff 与例外覆盖回归检测。CI 对 `output/all.txt` 执行，除未知修饰符（沿用 ≤10 阈值）外全部要求为 0。
 - **AST 与上游完整性门禁** — `tools/pipeline_gate.py` 读取 `stats.json`：AST 不可解析率 > 2% 即阻断；逐源可解析规则数较上一版跌幅 > 30%（且上版 ≥200 条）视为疑似行边界截断（语法仍合法，只有完整性对比能发现），同样阻断。
 - **差分门禁** — CI 用 `git show HEAD:output/all.txt` 作为上一版基线，`rule_lint --baseline` 要求新增例外覆盖既有拦截数 = 0、移除规则占比 ≤ 20%，防止版本间语义回退。
@@ -222,7 +238,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：350 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：389 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -252,7 +268,7 @@ tools/match_probe.py           # 域名锚定匹配回归探针
 tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 350 项测试, 全部无网络
+tests/                         # 389 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
@@ -299,7 +315,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 350 项测试
+python -m unittest discover -s tests         # 389 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```
@@ -317,14 +333,14 @@ python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 <details>
 <summary><b>订阅后规则数明显偏少 / 不拦截？</b></summary>
 
-先确认用的是 GitHub Pages 的 `all.txt`。jsDelivr 超 20MB 会返回 `Failed to fetch`，此时改用 statically 镜像。旧版订阅需在扩展里手动「立即更新」才会拉取新内容。
+先确认用的是 GitHub Pages 的 `all.txt`。jsDelivr 超 20MB 会返回 `Failed to fetch`，此时改用 ghproxy 镜像（`https://ghproxy.net/https://raw.githubusercontent.com/...`）。旧版订阅需在扩展里手动「立即更新」才会拉取新内容。
 
 </details>
 
 <details>
-<summary><b>为什么 `all.txt` 有 36MB？</b></summary>
+<summary><b>为什么 `all.txt` 有 58MB？</b></summary>
 
-全格式包含全部域名（精确域集合与子域折叠后的条数以 `stats.json` 为准）、网络规则、元素隐藏与例外，且不再做域名截断。首次导入较慢，之后按 `! Expires: 12 hours` 增量检查。
+全格式包含全部域名（精确域集合与子域折叠后的条数以 `stats.json` 为准；`ubo.txt` / `abp.txt` 是它按客户端方言裁剪后的子集）、网络规则、元素隐藏与例外，且不再做域名截断。首次导入较慢，之后按 `! Expires: 12 hours` 增量检查。
 
 </details>
 

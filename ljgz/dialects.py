@@ -1,0 +1,366 @@
+"""分客户端方言构建: 从 AdGuard 超集 (all.txt) 派生 uBO / ABP 可用的子集。
+
+依据的三份官方文档 (语法归属以它们为准, 不凭经验):
+
+· uBO  https://github.com/gorhill/uBlock/wiki/Static-filter-syntax
+       - "Supported options" 一表即选项白名单; 无 `$stealth` / `$cookie` /
+         `$dnstype` / `$dnsrewrite` / `$app` / `$network` / `$hls` 等 AdGuard 或
+         DNS 层专有项 (全表见 UBO_OPTIONS)
+       - `#%#` / `#$#` / `#?#` 三种分隔符在 wiki 全文出现 0 次; 脚本注入的
+         官方写法是 `##+js(...)`, 例外是 `#@#+js(...)`
+       - **`#$#selector{decl}` 与 `{remove: true;}` uBO 会内部转换**:
+         "uBO can transparently convert and use the AG CSS injection rules" /
+         "`{ remove: true; }` will be converted to uBO's `:remove()` operator
+         internally" → 这类规则原样保留, 不改写
+       - `#?#` 未见于 wiki → 转成 `##` (纯 CSS / uBO procedural 均可解析),
+         含 `:contains(` / `:-abp-*` 的 ABP 专有伪类则整条丢弃
+       - 支持 `##^` HTML 过滤 与 `:style()` / `:remove()` 动作算子
+· AdGuard https://adguard.com/kb/general/ad-filtering/create-own-filters/
+       - `#%#//scriptlet(...)` / `#$#` / `#?#` / `##^` / `$stealth` / `$cookie`
+       - 明确 "also support syntax of uBO and ABP" → all.txt 以 AdGuard 为超集
+· ABP  https://adblockplus.org/filter-cheatsheet
+       - 元素隐藏只有 `##` / `#@#`; 扩展 CSS 为 `#?#` (+ `:-abp-has()` /
+         `:-abp-contains()` / `:-abp-properties()`)
+       - `#$#` 是 **snippet** 分隔符 (不是 CSS 注入), 与本库语义冲突 → 丢弃
+       - 无 `#%#` / `##^` / `:style()`; 选项表只有 document/elemhide/
+         generichide/genericblock/third-party/first-party/domain/sitekey/
+         资源类型, 无 removeparam/redirect/csp/all/stealth/cookie/to/header
+
+转换策略一律"只删不改语义": 丢弃永远不会制造误拦, 只有等价改写才动手。
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Tuple
+
+from .parser import COSMETIC_SEPS, _find_cosmetic, _split_modifiers, parse_line, split_mod_tokens
+
+# ---------------------------------------------------------------------------
+# 选项白名单 (逐项对照上面两份官方文档的选项表)
+# ---------------------------------------------------------------------------
+
+# uBO wiki 选项表 (Static-filter-syntax, 逐条 `#### \`name\`` 小节)
+# 注: `_` 是 wiki 第 175 行 `- [_](#_-aka-noop) _(aka "noop")_` 的占位选项,
+#     用于消除 `$removeparam=/.../ ` 与正则规则之间的歧义, 必须算官方选项;
+#     `webrtc` 在 wiki 第 212 行已是删除线 (`~~$webrtc~~`), 故不列入。
+UBO_OPTIONS = frozenset({
+    "_",
+    "1p", "first-party", "3p", "third-party",
+    "all", "badfilter", "cname", "css", "stylesheet", "denyallow",
+    "document", "doc", "domain", "from", "elemhide", "ehide", "font", "frame",
+    "subdocument", "generichide", "ghide", "header", "image", "important",
+    "inline-script", "inline-font", "ipaddress", "match-case", "media",
+    "method", "object", "other", "permissions", "ping", "popunder", "popup",
+    "script", "specifichide", "shide", "strict1p", "strict3p", "to", "top",
+    "websocket", "xhr", "xmlhttprequest", "csp", "empty", "mp4", "redirect",
+    "redirect-rule", "removeparam", "replace", "uritransform", "urlskip",
+})
+
+# ABP 选项表: cheatsheet 选项表 + help.adblockplus.org 高级选项
+#   `$csp=`  — ABP 3.1+, "Injects a Content Security Policy header into the response
+#              for a page or frame the filter matches"; 例外规则带同一选项可覆盖
+#   `$rewrite=` — ABP 3.5+, 写作 `abp-resource:name` (空占位资源)
+#   `$addheader=`/`$header` — ABP 4.32+, 但语料里 0 条, 暂不列入以免误判
+ABP_OPTIONS = frozenset({
+    "document", "doc", "elemhide", "ehide", "generichide", "ghide",
+    "genericblock", "third-party", "thirdparty", "3p", "first-party",
+    "firstparty", "1p", "match-case", "domain", "sitekey", "image", "media",
+    "object", "object-subrequest", "script", "stylesheet", "subdocument",
+    "frame", "xmlhttprequest", "xhr", "font", "websocket", "ping", "other",
+    "popup", "csp", "rewrite",
+})
+
+# 同一语义的别名改写: uBO 专有别名 → ABP 文档里的正式写法
+# (cheatsheet 选项表只列 document/elemhide/generichide/xmlhttprequest/subdocument/stylesheet)
+ABP_RENAME = {
+    "from": "domain",
+    "css": "stylesheet",
+    "doc": "document",
+    "ehide": "elemhide",
+    "ghide": "generichide",
+    "xhr": "xmlhttprequest",
+    "frame": "subdocument",
+}
+
+# ABP 无优先级概念, 但去掉 `$important` 语义不变 (仍拦, 例外仍优先) → 剥离而非丢弃
+_ABP_STRIPPABLE = frozenset({"important"})
+
+# ABP `#?#` 允许的扩展伪类 (cheatsheet 的 "Extended CSS" 一节)
+_ABP_EXT_OK = re.compile(r":(-abp-has|-abp-contains|-abp-properties|has|contains|not)\(", re.I)
+_ABP_EXT_BAD = re.compile(r":(style|remove|remove-attr|remove-class|xpath|matches-css|"
+                          r"matches-attr|matches-prop|matches-path|has-text|upward|"
+                          r"nth-ancestor|min-text-length|watch-attr|if|others)\(", re.I)
+
+# uBO 不认识、只属于 ABP 扩展 CSS 的伪类 (`:-abp-has` 例外, 它可等价改写成 `:has`)
+_UBO_EXT_BAD = re.compile(r":(-abp|contains)", re.I)
+
+
+@dataclass
+class DialectStats:
+    total: int = 0
+    kept: int = 0
+    converted: int = 0
+    dropped: int = 0
+    reasons: Dict[str, int] = field(default_factory=dict)
+
+    def drop(self, why: str) -> None:
+        self.dropped += 1
+        self.reasons[why] = self.reasons.get(why, 0) + 1
+
+    def as_dict(self) -> Dict[str, object]:
+        return {"total": self.total, "kept": self.kept,
+                "converted": self.converted, "dropped": self.dropped,
+                "reasons": dict(sorted(self.reasons.items()))}
+
+
+# ---------------------------------------------------------------------------
+# 通用小工具
+# ---------------------------------------------------------------------------
+
+def _split_cosmetic(line: str) -> Optional[Tuple[str, str, str]]:
+    """`domains##body` → (domains, sep, body); 非元素隐藏行返回 None。"""
+    idx = _find_cosmetic(line)
+    if idx is None:
+        return None
+    sep = next((s for s in COSMETIC_SEPS if line.startswith(s, idx)), "")
+    if not sep:
+        return None
+    return line[:idx], sep, line[idx + len(sep):]
+
+
+def _token_name(tok: str) -> str:
+    return tok.lstrip("~").split("=", 1)[0].strip().lower()
+
+
+def _split_args_quoted(s: str) -> List[str]:
+    """按顶层逗号切分参数, 引号内的逗号不切。"""
+    out, cur, quote, esc = [], [], "", False
+    for ch in s:
+        if esc:
+            cur.append(ch)
+            esc = False
+            continue
+        if ch == "\\":
+            cur.append(ch)
+            esc = True
+            continue
+        if quote:
+            cur.append(ch)
+            if ch == quote:
+                quote = ""
+            continue
+        if ch in "'\"":
+            quote = ch
+            cur.append(ch)
+            continue
+        if ch == ",":
+            out.append("".join(cur))
+            cur = []
+            continue
+        cur.append(ch)
+    out.append("".join(cur))
+    return [a.strip() for a in out if a.strip()]
+
+
+def _scriptlet_args_to_js(args: str) -> str:
+    """AdGuard `//scriptlet('a', 'b')` 的参数 → uBO `+js(a, b)` 的参数。
+
+    uBO 文档 (Static-filter-syntax "Scriptlet injection"): 参数用逗号分隔,
+    参数**内部**的逗号必须用反斜杠转义; 引号只是"解析器难以解析时的兜底",
+    故这里剥掉包裹引号, 并把剩余逗号转义成 `\\,`。
+    """
+    parts = []
+    for a in _split_args_quoted(args):
+        if len(a) >= 2 and a[0] == a[-1] and a[0] in "'\"":
+            a = a[1:-1].replace("\\" + a[0], a[0]).replace("\\\\", "\\")
+        parts.append(a.replace(",", "\\,"))
+    return ", ".join(parts)
+
+
+def _looks_like_mods(mods: str) -> bool:
+    """`$` 后不全是合法选项名时, 说明 `$` 属于正则/URL 正文, 不是修饰符。
+
+    `_` (uBO 的 noop 占位符) 以下划线开头, 需单独放行, 否则整行会绕过选项校验
+    原样进产物 (对不认识 `$_` 的客户端等于静默失效)。
+    """
+    names = [_token_name(t) for t in split_mod_tokens(mods)]
+    return bool(names) and all(n == "_" or re.fullmatch(r"[a-z0-9][a-z0-9_-]*", n)
+                               for n in names)
+
+
+# ---------------------------------------------------------------------------
+# uBO
+# ---------------------------------------------------------------------------
+
+def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
+    """返回 (新行 | None, 原因)。"""
+    if sep in ("#%#", "#@%#"):
+        if not body.startswith("//scriptlet(") or not body.endswith(")"):
+            return None, "adguard-js-injection"     # uBO 无裸 JS 注入
+        if dom in ("", "*"):
+            # wiki: "Generic +js filters are ignored: those filters must be
+            # specific" → 无域名的脚本注入在 uBO 里是空操作
+            return None, "generic-scriptlet-ignored"
+        args = body[len("//scriptlet("):-1]
+        target = "#@#" if sep == "#@%#" else "##"
+        js_args = _scriptlet_args_to_js(args)
+        new = f"{dom}{target}+js({js_args})"
+        if parse_line(new).kind == "invalid":
+            # 源 scriptlet 参数里带不配对括号 / 非法片段 (实测 ~137 条, 形如
+            # `##+js(prevent-addEventListener, mousedown, )]){return)`) →
+            # 本项目解析器与 uBO 都判无效, 不写进产物
+            return None, "unbalanced-scriptlet-args"
+        return new, "scriptlet-to-+js"
+
+    if sep in ("#$#", "#@$#", "#$?#", "#@$?#"):
+        # wiki: uBO 内部会把 AG 的 CSS 注入 (含 {remove:true;}) 转成
+        # :style() / :remove(), 故原样保留即可
+        return f"{dom}{sep}{body}", "kept"
+
+    if sep in ("#?#", "#@?#"):
+        # ABP 的 :-abp-has(x) 与 uBO 的 :has(x) 同义 → 先改写再校验
+        fixed = re.sub(r":-abp-has\(", ":has(", body, flags=re.I)
+        if _UBO_EXT_BAD.search(fixed):
+            return None, "abp-extended-pseudo"
+        target = "#@#" if sep == "#@?#" else "##"
+        if fixed != body:
+            return f"{dom}{target}{fixed}", "abp-has-to-has"
+        return f"{dom}{target}{body}", "extended-css-to-##"
+
+    if body.startswith("+js(") and body.endswith(")"):
+        # 上游自带的 `##+js(...)` 也有括号不配对 / 非法片段 (实测 36 条)
+        # → 本项目解析器与 uBO 都判无效, 不写进产物
+        if parse_line(f"{dom}{sep}{body}").kind == "invalid":
+            return None, "unbalanced-scriptlet-args"
+        if dom in ("", "*"):
+            # wiki (Static-filter-syntax, "Procedural cosmetic filters" 末段):
+            # "Generic `+js` filters are ignored: those filters must be specific"
+            return None, "generic-scriptlet-ignored"
+
+    return f"{dom}{sep}{body}", "kept"
+
+
+def to_ubo(lines: List[str]) -> Tuple[List[str], DialectStats]:
+    st = DialectStats()
+    out: List[str] = []
+    for raw in lines:
+        line = raw.rstrip("\r\n")
+        if not line or line.startswith("!"):
+            out.append(line)          # 注释/头部原样保留, 不计入规则数
+            continue
+        st.total += 1
+
+        cos = _split_cosmetic(line)
+        if cos is not None:
+            dom, sep, body = cos
+            new, why = _cosmetic_to_ubo(dom, sep, body)
+            if new is None:
+                st.drop(why)
+                continue
+            out.append(new)
+            if why == "kept":
+                st.kept += 1
+            else:
+                st.converted += 1
+            continue
+
+        pattern, mods = _split_modifiers(line)
+        if not mods or not _looks_like_mods(mods):
+            out.append(line)
+            st.kept += 1
+            continue
+        bad = next((n for n in map(_token_name, split_mod_tokens(mods))
+                    if n not in UBO_OPTIONS), None)
+        if bad:
+            st.drop("option:" + bad)
+            continue
+        out.append(line)
+        st.kept += 1
+    return out, st
+
+
+# ---------------------------------------------------------------------------
+# ABP
+# ---------------------------------------------------------------------------
+
+def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
+    if sep in ("##", "#@#"):
+        if body.startswith("+js(") or body.startswith("^"):
+            # `+js(...)` 在 ABP 里是非法选择器; `##^` 是 uBO/AdGuard 的 HTML 过滤
+            return None, "not-abp-syntax"
+        if _ABP_EXT_BAD.search(body):
+            # `:style(...)` / `:remove()` 等 uBO/AdGuard 动作算子, ABP 不认
+            return None, "not-abp-extended-css"
+        return f"{dom}{sep}{body}", "kept"
+    if sep in ("#?#", "#@?#"):
+        if _ABP_EXT_BAD.search(body):
+            return None, "not-abp-extended-css"
+        if sep == "#@?#":
+            # cheatsheet 给出的扩展 CSS 例外写法就是 `#@#`:
+            #   exception.example.com#@#div:-abp-has(> div > img.advert)
+            # `#@?#` 在 ABP 文档出现 0 次 → 归一成文档写法, 语义不变
+            return f"{dom}#@#{body}", "ext-css-exception-to-#@#"
+        return f"{dom}{sep}{body}", "kept"    # ABP 的扩展 CSS
+    if sep in ("#$#", "#@$#", "#$?#", "#@$?#"):
+        return None, "abp-snippet-conflict"   # ABP 的 `#$#` 是 snippet, 语义冲突
+    return None, "not-abp-syntax"
+
+
+def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
+    st = DialectStats()
+    out: List[str] = []
+    for raw in lines:
+        line = raw.rstrip("\r\n")
+        if not line or line.startswith("!"):
+            out.append(line)
+            continue
+        st.total += 1
+
+        cos = _split_cosmetic(line)
+        if cos is not None:
+            dom, sep, body = cos
+            new, why = _cosmetic_to_abp(dom, sep, body)
+            if new is None:
+                st.drop(why)
+                continue
+            out.append(new)
+            if why == "kept":
+                st.kept += 1
+            else:
+                st.converted += 1
+            continue
+
+        pattern, mods = _split_modifiers(line)
+        if not mods or not _looks_like_mods(mods):
+            out.append(line)
+            st.kept += 1
+            continue
+        tokens = split_mod_tokens(mods)
+        names = [_token_name(t) for t in tokens]
+        bad = next((n for n in names
+                    if n not in ABP_OPTIONS and n not in ABP_RENAME
+                    and n not in _ABP_STRIPPABLE), None)
+        if bad:
+            st.drop("option:" + bad)
+            continue
+        kept, renamed = [], 0
+        for tok in tokens:
+            name = _token_name(tok)
+            if name in _ABP_STRIPPABLE:
+                renamed += 1                     # `$important` 直接剥离
+                continue
+            new_name = ABP_RENAME.get(name, name)
+            if new_name != name:
+                val = tok.split("=", 1)[1] if "=" in tok else None
+                kept.append(new_name if val is None else f"{new_name}={val}")
+                renamed += 1
+            else:
+                kept.append(tok)
+        out.append(f"{pattern}${','.join(kept)}" if kept else pattern)
+        if renamed:
+            st.converted += 1
+        else:
+            st.kept += 1
+    return out, st

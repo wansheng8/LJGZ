@@ -89,6 +89,28 @@ jobs:
       # 沿用质量门控的 ≤10 阈值, 其余类别要求为 0。
       - name: 规则静态 lint (阻断)
         run: python tools/rule_lint.py output/all.txt --max-unknown 10 --json /tmp/lint.json
+      # 分客户端方言自检: ubo.txt 不得残留 AdGuard 专有分隔符; abp.txt 不得
+      # 残留 AdGuard/uBO 专有分隔符与脚本注入 (依据见 ljgz/dialects.py 头部)。
+      - name: 分客户端方言自检 (阻断)
+        run: |
+          if grep -q '#%#' output/ubo.txt; then echo "ubo.txt 残留 AdGuard 脚本注入 #%#"; exit 1; fi
+          if grep -q '#@%#' output/ubo.txt; then echo "ubo.txt 残留 scriptlet 例外 #@%#"; exit 1; fi
+          if grep -qE '#\?#|#@\?#' output/ubo.txt; then echo "ubo.txt 残留扩展 CSS 分隔符"; exit 1; fi
+          if grep -qE '^#@?#\+js\(' output/ubo.txt; then echo "ubo.txt 存在无域名 ##+js(...), uBO 会忽略"; exit 1; fi
+          if grep -qE '\$(~)?(stealth|cookie|genericblock|webrtc)\b' output/ubo.txt; then
+            echo "ubo.txt 残留 uBO 不认的选项"; exit 1; fi
+          if grep -qE '#\$#|#@\$#|#@\?#|#\$\?#' output/abp.txt; then echo "abp.txt 残留 CSS 注入 / 扩展注入分隔符"; exit 1; fi
+          if grep -q '##+js(' output/abp.txt; then echo "abp.txt 残留 uBO 脚本注入 ##+js"; exit 1; fi
+          if grep -q '##^' output/abp.txt; then echo "abp.txt 残留 HTML 过滤 ##^"; exit 1; fi
+          if grep -qE '\$(~)?(removeparam|redirect|all|stealth|cookie|specifichide|sitekey)\b' output/abp.txt; then
+            echo "abp.txt 残留 ABP 不支持的选项"; exit 1; fi
+          python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s['ubo_rules']>0 and s['abp_rules']>0;print('dialect stats OK:',s['ubo_rules'],s['abp_rules'])"
+      # 分客户端产物本身也要过语法 lint (本轮修正: scriptlet 参数括号不配对会产生
+      # 137 条 invalid 规则, 客户端静默忽略 → 等于死规则)
+      - name: 分客户端产物语法 lint (阻断)
+        run: |
+          python tools/rule_lint.py output/ubo.txt --max-unknown 10
+          python tools/rule_lint.py output/abp.txt --max-unknown 10
 
       # 门禁 2: 差分 —— 与上一版已提交产物比较。新增例外覆盖既有拦截即
       # 语义回退 (max-regression 0); 移除规则占比异常说明上游/合并逻辑

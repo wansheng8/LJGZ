@@ -157,6 +157,15 @@ def _split_modifiers(s: str) -> Tuple[str, str]:
                     return s, ""
                 break                      # 斜杠后还有路径 → 不是正则字面量
             i += 1
+    # `@@/正则/$选项`: 例外前缀 + 正则字面量。不处理的话, 正则在 `$` 锚点处被切开,
+    # `$` 后的 "/match-case,..." 又不像修饰符, 整行会被当成"$_属于正文"原样放过,
+    # AdGuard 专有选项 ($stealth 等) 就会跟着进 uBO/ABP 产物 (实测 29 条)。
+    if s.startswith("@@/") and len(s) > 3:
+        inner, mods = _split_modifiers(s[2:])
+        if mods:
+            return "@@" + inner, mods
+        if inner == s[2:] and inner.endswith("/"):
+            return s, ""                   # 闭合 `/` 在行尾: 无选项的例外正则
     # 普通模式: 第一个未转义 $
     i = 0
     while i < len(s):

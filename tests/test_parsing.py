@@ -380,6 +380,26 @@ class TestPathRuleNotTruncated(unittest.TestCase):
         self.assertEqual(mf._split_modifiers("/a/b/$script"),
                          ("/a/b/", "script"))
 
+    def test_exception_regex_options_split(self):
+        """`@@/正则/$选项`: 正则里的 `$` 锚点不能被当成修饰符起点。
+
+        源头实测 29 条这种行 (如 `@@/\\/\\d{5,7}$/$domain=...`、`.../$match-case,stealth=...`)。
+        按第一个 `$` 切会把 "/match-case,..." 当正文, 整行跳过选项校验,
+        AdGuard 专有的 $stealth 就漏进 uBO/ABP 产物。
+        """
+        self.assertEqual(
+            mf._split_modifiers("@@/\\/\\d{5,7}$/$domain=mylink.*|my1ink.*"),
+            ("@@/\\/\\d{5,7}$/", "domain=mylink.*|my1ink.*"))
+        self.assertEqual(
+            mf._split_modifiers("@@/^https?:\\/\\/a\\.com\\/x$/$match-case,stealth=referrer"),
+            ("@@/^https?:\\/\\/a\\.com\\/x$/", "match-case,stealth=referrer"))
+        # 没有选项的例外正则不能被改动
+        self.assertEqual(mf._split_modifiers("@@/^https?:\\/\\/a\\.com\\/x$/"),
+                         ("@@/^https?:\\/\\/a\\.com\\/x$/", ""))
+        # 路径型例外规则 (`@@/ad/getban?$script`) 仍按原语义切分
+        self.assertEqual(mf._split_modifiers("@@/ad/getban?$script"),
+                         ("@@/ad/getban?", "script"))
+
     def test_distinct_path_rules_are_all_kept(self):
         m = mf.Merger()
         m.add_lines(["/ad/getban?$script", "/ad/image/*$image", "/ad/*"])

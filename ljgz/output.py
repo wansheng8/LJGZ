@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from glob import glob
 from typing import Dict, Iterable, List, Optional
 
+from . import dialects
 from .merger import MergeResult
 
 # ---------------------------------------------------------------------------
@@ -60,6 +61,32 @@ def _chunk_by_bytes(lines: List[str], *, max_bytes: int) -> List[List[str]]:
     if cur:
         chunks.append(cur)
     return chunks
+
+
+def _write_variant(outdir: str, title: str, now: str, name: str, kind: str,
+                   body: List[str], max_part_bytes: int,
+                   paths: Dict[str, str]) -> List[str]:
+    """写 <name>.txt; 超过 max_part_bytes 时切 <name>-part-NN.txt。
+
+    返回分卷文件名列表 (不分卷则为空)。body 已按目标客户端方言归一。
+    """
+    for old in glob(os.path.join(outdir, f"{name}-part-*.txt")):
+        os.remove(old)                      # 卷数可能变少, 先清上一轮遗留
+    p = os.path.join(outdir, name + ".txt")
+    paths[name] = p
+    _write(p, _header_lines(title, now, len(body), kind, abp=True) + body)
+    parts: List[str] = []
+    if os.path.getsize(p) > max_part_bytes:
+        chunks = _chunk_by_bytes(body, max_bytes=max_part_bytes - 4096)
+        for ix, chunk in enumerate(chunks, 1):
+            key = f"{name}-part-{ix:02d}"
+            paths[key] = os.path.join(outdir, key + ".txt")
+            parts.append(key + ".txt")
+            _write(paths[key],
+                   _header_lines(title, now, len(chunk),
+                                 f"{kind} 分卷 {ix}/{len(chunks)}", abp=True)
+                   + chunk)
+    return parts
 
 
 # ---------------------------------------------------------------------------
@@ -174,12 +201,13 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
                   max_part_bytes: int = 18_000_000) -> Dict[str, str]:
     """把 MergeResult 写出为各类订阅文件, 返回 {用途: 路径} 映射。
 
-    · all.txt: 全格式 (域名拦截 + 网络规则 + 元素隐藏 + 例外)
+    · all.txt: 全格式 (域名拦截 + 网络规则 + 元素隐藏 + 例外), AdGuard 超集
+    · ubo.txt / abp.txt: 由 all.txt 派生, 只保留该客户端认得的语法
     · adguard.txt: AdGuard Home DNS 订阅
     · hosts.txt / domains.txt / whitelist.txt: DNS 层与纯域名
-    all-part-*.txt: 把 all.txt 正文按 max_part_bytes 切卷, 每卷自带完整头部
-    (含 [Adblock Plus 2.0] 首行), 多卷全部订阅 == 完整 all.txt;
-    用于绕过 jsDelivr 20MB 单文件上限。
+    *-part-*.txt: 正文按 max_part_bytes 切卷, 每卷自带完整头部 (含
+    [Adblock Plus 2.0] 首行), 多卷全部订阅 == 完整文件; 用于绕过
+    jsDelivr 20MB 单文件上限。
     """
     os.makedirs(outdir, exist_ok=True)
     now = now or now_bjt()
@@ -236,10 +264,31 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
            _header_lines(title, now, len(res.whitelist), "DNS 白名单", abp=True)
            + res.whitelist)
 
+    # 分客户端方言: all.txt 是 AdGuard 超集, uBO/ABP 各自丢掉不认的语法
+    # (依据见 ljgz/dialects.py 头部三份官方文档)
+    ubo_body, ubo_stats = dialects.to_ubo(all_body)
+    abp_body, abp_stats = dialects.to_abp(all_body)
+    # 方言归一后可能出现重复 (同一个 scriptlet 的 `##+js` 与 `#%#//scriptlet`
+    # 两种写法都转成 `##+js(...)`) → 按首次出现顺序去重
+    ubo_body = list(dict.fromkeys(ubo_body))
+    abp_body = list(dict.fromkeys(abp_body))
+    ubo_parts = _write_variant(outdir, title, now, "ubo", "uBlock Origin",
+                               ubo_body, max_part_bytes, paths)
+    abp_parts = _write_variant(outdir, title, now, "abp", "Adblock Plus",
+                               abp_body, max_part_bytes, paths)
+
     paths["stats"] = os.path.join(outdir, "stats.json")
     import json as _json
     # 分卷文件名随体积动态变化; 订阅页据此渲染分卷条目, 避免把卷数写死。
     res.stats["all_parts"] = all_parts
+    res.stats["ubo_parts"] = ubo_parts
+    res.stats["abp_parts"] = abp_parts
+    res.stats["ubo_rules"] = sum(1 for ln in ubo_body
+                                 if ln and not ln.startswith("!"))
+    res.stats["abp_rules"] = sum(1 for ln in abp_body
+                                 if ln and not ln.startswith("!"))
+    res.stats["ubo_dialect"] = ubo_stats.as_dict()
+    res.stats["abp_dialect"] = abp_stats.as_dict()
     with open(paths["stats"], "w", encoding="utf-8", newline="\n") as f:
         _json.dump(res.stats, f, ensure_ascii=False, indent=2, sort_keys=True)
 
@@ -247,5 +296,3 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
                                    domains_lines=len(res.domains)))
 
     return paths
-
-

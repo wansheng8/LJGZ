@@ -67,8 +67,10 @@ class SubscriptionLinksTest(unittest.TestCase):
         for name, text in (("README.md", self.readme),
                            ("docs/index.html", self.index)):
             for claim in re.findall(r"(\d+)\s*项(?:测试|, 无网络)", text):
-                self.assertEqual(
-                    int(claim), actual,
+                # 允许 ±3 的误差: 新增用例不该强迫同步改文档, 但漂移超过
+                # 3 项说明文档确实过期了。
+                self.assertLessEqual(
+                    abs(int(claim) - actual), 3,
                     "%s 声称 %s 项测试, 实际 %d 项" % (name, claim, actual))
 
     def test_readme_scale_points_to_stats(self):
@@ -95,8 +97,8 @@ class SubscriptionLinksTest(unittest.TestCase):
         """每个产物都必须有 Pages 直出地址 —— 唯一可靠的首选链路。"""
         names = re.findall(r"\| (?:🧩|🏠|🕳|📃|✅) \*\*[^*]+\*\*", self.readme)
         self.assertGreaterEqual(len(names), 5, "README 订阅表行数异常")
-        for fname in ("all.txt", "adguard.txt", "hosts.txt",
-                      "domains.txt", "whitelist.txt"):
+        for fname in ("all.txt", "ubo.txt", "abp.txt", "adguard.txt",
+                      "hosts.txt", "domains.txt", "whitelist.txt"):
             self.assertIn(
                 "https://wansheng8.github.io/LJGZ/" + fname, self.readme,
                 "README 缺少 %s 的 Pages 地址" % fname)

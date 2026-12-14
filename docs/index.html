@@ -302,26 +302,37 @@ footer a:hover{color:var(--pink);text-decoration:underline}
 const CDN  = 'https://cdn.jsdelivr.net/gh/wansheng8/LJGZ@main/output/';
 const PAGES= 'https://wansheng8.github.io/LJGZ/';
 const RAW  = 'https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/';
+const MIR  = 'https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/';
 const P = [
- {i:'🧩', n:'浏览器扩展', a:'uBlock Origin · AdGuard · Adblock Plus', f:'all.txt',
-  d:'网络规则 + 元素隐藏 + 脚本注入 + 例外，全格式订阅（完整规则）。',
+ {i:'🧩', n:'uBlock Origin', a:'uBlock Origin · uBO Lite (MV3)', f:'ubo.txt',
+  d:'脚本注入已归一到 ##+js(...)；#$# CSS 注入由 uBO 内部转换，原样保留。',
+  u:[['★ 首选 完整版', PAGES+'ubo.txt'],
+     ['镜像 · ghproxy', MIR+'ubo.txt'],
+     ['备用 Raw', RAW+'ubo.txt']],
+  t:'uBO 请订阅 ubo.txt，不要用 all.txt —— uBO 不认 #%# / #$# / #?# 分隔符，直接订阅 all.txt 会静默丢掉数万条规则。'},
+ {i:'🧩', n:'AdGuard 浏览器扩展', a:'AdGuard for Chrome / Edge / Firefox', f:'all.txt',
+  d:'AdGuard 方言超集：网络规则 + 元素隐藏 + 脚本注入 + HTML 过滤 + 例外。',
   u:[['★ 首选 完整版', PAGES+'all.txt'],
-     ['CDN · statically', 'https://cdn.statically.io/gh/wansheng8/LJGZ/main/output/all.txt'],
-     ['CDN · githack', 'https://raw.githack.com/wansheng8/LJGZ/main/output/all.txt'],
-     ['CDN · ghproxy', 'https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt'],
+     ['镜像 · ghproxy', MIR+'all.txt'],
      ['备用 Raw', RAW+'all.txt']],
-  t:'首选 GitHub Pages 直出（约 36MB 全量规则，以实际文件为准）。网络受限时用三个 CDN 单文件镜像；jsDelivr 超出 20MB 上限不可用。客户端限制单文件大小时，把下方动态列出的 Pages 分卷全部一起订阅，缺一卷会少一部分规则。'},
+  t:'首选 GitHub Pages 直出（约 58MB，以实际文件为准）。jsDelivr 超出 20MB 上限会返回 Failed to fetch；cdn.statically.io 与 raw.githack.com 实测不可达，已移除。客户端限制单文件大小时，把下方动态列出的 Pages 分卷全部一起订阅，缺一卷会少一部分规则。'},
+ {i:'🧩', n:'Adblock Plus', a:'ABP 4.x · 无脚本注入', f:'abp.txt',
+  d:'已剥离 #%# / #$# / ##^ / ##+js，以及 ABP 不认的修饰符（removeparam / redirect / csp 等）。',
+  u:[['★ 首选 完整版', PAGES+'abp.txt'],
+     ['镜像 · ghproxy', MIR+'abp.txt'],
+     ['备用 Raw', RAW+'abp.txt']],
+  t:'ABP 没有脚本注入能力，abp.txt 是把这类规则整条去掉的结果；直接订阅 all.txt 会让 ABP 丢弃大量规则并拖慢解析。'},
  {i:'🏠', n:'AdGuard Home', a:'AdGuard Home · AdGuard DNS · 私人 DNS', f:'adguard.txt',
   d:'子域折叠后的 DNS 拦截规则 + $dnstype / $denyallow 等 DNS 修饰符规则 + DNS 白名单。',
-  u:[['CDN 备选', CDN+'adguard.txt'], ['Pages 最短', PAGES+'adguard.txt'], ['备用 Raw', RAW+'adguard.txt']],
+  u:[['★ 首选', PAGES+'adguard.txt'], ['镜像 · ghproxy', MIR+'adguard.txt'], ['备用 Raw', RAW+'adguard.txt']],
   t:'过滤器 → DNS 拦截 → 添加过滤器，粘贴任一地址即可'},
  {i:'🕳', n:'Pi-hole / hosts', a:'Pi-hole · SwitchHosts · 路由器 / NAS', f:'hosts.txt',
   d:'0.0.0.0 域名 格式，精确匹配语义，含子域条目。',
-  u:[['CDN 备选', CDN+'hosts.txt'], ['Pages 最短', PAGES+'hosts.txt'], ['备用 Raw', RAW+'hosts.txt']],
+  u:[['★ 首选', PAGES+'hosts.txt'], ['镜像 · ghproxy', MIR+'hosts.txt'], ['备用 Raw', RAW+'hosts.txt']],
   t:'Pi-hole 以 hosts 方式导入；路由器 / NAS 可直接作为 hosts 源'},
  {i:'📃', n:'纯域名列表', a:'Cloudflare Gateway · NextDNS · 各类固件', f:'domains.txt',
   d:'一行一域，已排序去重，适用一切纯域名场景。',
-  u:[['CDN 备选', CDN+'domains.txt'], ['Pages 最短', PAGES+'domains.txt'], ['备用 Raw', RAW+'domains.txt']],
+  u:[['★ 首选', PAGES+'domains.txt'], ['镜像 · ghproxy', MIR+'domains.txt'], ['备用 Raw', RAW+'domains.txt']],
   t:'直接粘贴或导入任意支持纯域名列表的工具'},
  {i:'✅', n:'DNS 白名单', a:'整域/精确例外 · 非通用兜底', f:'whitelist.txt',
   d:'收录整域 @@||d^$important 例外（子域随父域一并放行）与精确主机 @@|d^| 例外；$document 等浏览器例外留在 all.txt 由客户端仲裁。',
@@ -329,6 +340,7 @@ const P = [
   t:'在 AdGuard Home 中作为第二个过滤器订阅（类型：精确/例外）；只覆盖上游例外，不是通用误杀兜底'},
 ];
 const grid = document.getElementById('grid');
+const partBox = {};   // 文件名 → 该卡片的地址容器, 分卷要渲染到对应卡片
 for (const p of P) {
   const c = document.createElement('div'); c.className = 'card';
   let rows = '';
@@ -345,22 +357,23 @@ for (const p of P) {
     `<div class="url">${rows}</div>` +
     `<div class="tip">${p.d}<br>▸ ${p.t}</div>` +
     `</div>`;
+  partBox[p.f] = c.querySelector('.url');
   grid.appendChild(c);
 }
-// 分卷数随 all.txt 体积动态变化, 由 stats.json 的 all_parts 渲染,
-// 不在页面里写死卷数 (否则出现第 3 卷时订阅者会漏规则)。
-const extUrls = grid.querySelector('.url');
-function renderParts(parts) {
-  if (!extUrls || !Array.isArray(parts)) return;
-  extUrls.querySelectorAll('.part-row').forEach(n => n.remove());
-  const ref = extUrls.children[1] || null;
+// 分卷数随体积动态变化, 由 stats.json 的 all_parts / ubo_parts / abp_parts 渲染,
+// 不在页面里写死卷数 (否则出现第 N 卷时订阅者会漏规则)。
+function renderParts(fname, parts) {
+  const box = partBox[fname];
+  if (!box || !Array.isArray(parts) || !parts.length) return;
+  box.querySelectorAll('.part-row').forEach(n => n.remove());
+  const ref = box.children[1] || null;
   parts.forEach((name, i) => {
     const d = document.createElement('div');
     d.className = 'row part-row';
     d.innerHTML = `<span class="tag alt">分卷 ${i + 1}/${parts.length}</span>` +
       `<span class="addr" title="${PAGES + name}">${PAGES + name}</span>` +
       `<button data-u="${PAGES + name}">[COPY]</button>`;
-    extUrls.insertBefore(d, ref);
+    box.insertBefore(d, ref);
   });
 }
 const toast = document.getElementById('toast');
@@ -392,7 +405,9 @@ fetch('stats.json').then(r => {
   return r.json();
 }).then(s => {
   const el = document.getElementById('stats'); el.hidden = false;
-  renderParts(s.all_parts);
+  renderParts('all.txt', s.all_parts);
+  renderParts('ubo.txt', s.ubo_parts);
+  renderParts('abp.txt', s.abp_parts);
   const f = n => n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n);
   const total = (s.domains_unique || 0) + (s.network_unique || 0) +
                  (s.cosmetic_unique || 0) + (s.exceptions_unique || 0);

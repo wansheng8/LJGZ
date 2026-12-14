@@ -49,10 +49,18 @@ class TestOfficialModsWhitelist(unittest.TestCase):
                           f"官方修饰符 '{tok}' 漏在白名单外")
 
     def test_fabricated_token_not_in_whitelist(self):
-        for fake in ["_____", "reason=tracker", "xyzzy", "foobar123"]:
+        # `reason` 曾是本用例的"假 token", 但 AdGuard KB 明确有 #reason-modifier
+        # → 已改为官方修饰符; 这里只留真正不存在的拼写。
+        for fake in ["_____", "reasonz=tracker", "xyzzy", "foobar123"]:
             key = fake.split("=", 1)[0].strip()
             self.assertNotIn(key, mf._OFFICIAL_MODS,
                              f"疑似脏 token '{fake}' 应不在白名单里")
+
+    def test_adguard_only_mods_documented(self):
+        """AdGuard KB 的 $reason / $strict-*-party 必须算官方修饰符。"""
+        for tok in ["reason", "strict-first-party", "strict-third-party"]:
+            self.assertIn(tok, mf._OFFICIAL_MODS,
+                          f"AdGuard 官方修饰符 '{tok}' 漏在白名单外")
 
     def test_merger_counts_unknown_mods(self):
         """未知修饰符在 add_rule 里被计数 (绕过 _sanitize_modifiers 已清洗的 token)。"""
