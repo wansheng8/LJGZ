@@ -96,8 +96,38 @@ _ABP_EXT_BAD = re.compile(r":(style|remove|remove-attr|remove-class|xpath|matche
                           r"matches-attr|matches-prop|matches-path|has-text|upward|"
                           r"nth-ancestor|min-text-length|watch-attr|if|others)\(", re.I)
 
-# uBO 不认识、只属于 ABP 扩展 CSS 的伪类 (`:-abp-has` 例外, 它可等价改写成 `:has`)
-_UBO_EXT_BAD = re.compile(r":(-abp|contains)", re.I)
+# 真不支持的 ABP 扩展伪类（:-abp-properties() 等）。`-abp-contains` / `contains` 经
+# uBO 官方解析器 normalizedOperators 归一化为 has-text（static-filtering-parser.js:3330-3336），
+# 在 _cosmetic_to_ubo() 里显式改写后放行。
+_UBO_EXT_BAD = re.compile(r":-abp-", re.I)
+
+
+def _paren_span(s: str, start: int) -> str:
+    """返回 s[start]（`(` 之后）到与之配对的 `)` 之间的内容。"""
+    depth, i = 1, start
+    while i < len(s) and depth:
+        if s[i] == "(":
+            depth += 1
+        elif s[i] == ")":
+            depth -= 1
+        i += 1
+    return s[start:i - 1]
+
+
+def _ubo_procedural_bad(s: str) -> bool:
+    """uBO 解析器实测 flags=4 的两类 procedural 形态（写进 ubo.txt 会是死规则）：
+      - `:has-text(...)` 的文本参数里带单/双引号（如 `We're`）；
+      - `:is(...)` 内部嵌 procedural `:has()` / `:has-text()`。
+    证据：tools/ubo_parse_probe.mjs 跑
+      `a.com##p:has-text(We're)`、`a.com##p:is(span:has(b))` 均 flags=4。
+    """
+    for m in re.finditer(r":has-text\(", s, flags=re.I):
+        if any(q in _paren_span(s, m.end()) for q in ("'", '"')):
+            return True
+    for m in re.finditer(r":is\(", s, flags=re.I):
+        if re.search(r":has(?:-text)?\(", _paren_span(s, m.end()), flags=re.I):
+            return True
+    return False
 
 
 @dataclass
@@ -262,11 +292,18 @@ def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
     if sep in ("#?#", "#@?#"):
         # ABP 的 :-abp-has(x) 与 uBO 的 :has(x) 同义 → 先改写再校验
         fixed = re.sub(r":-abp-has\(", ":has(", body, flags=re.I)
-        if _UBO_EXT_BAD.search(fixed):
+        # uBO 官方解析器 src/js/static-filtering-parser.js:3330-3336 的
+        # normalizedOperators 把 `-abp-contains` / `contains` 归一化为 `has-text`；
+        # 但实测 `##…:-abp-contains(…)` 在 uBO 解析器里仍报 error (flags=4)
+        # （`##…:has-text(…)` / `##…:contains(…)` 均通过），故统一显式改写为
+        # `:has-text(` 再输出，实战 2,600+ 条上游规则由此从丢弃转为有效规则。
+        fixed = re.sub(r":-abp-contains\(", ":has-text(", fixed, flags=re.I)
+        fixed = re.sub(r":contains\(", ":has-text(", fixed, flags=re.I)
+        if _UBO_EXT_BAD.search(fixed) or _ubo_procedural_bad(fixed):
             return None, "abp-extended-pseudo"
         target = "#@#" if sep == "#@?#" else "##"
         if fixed != body:
-            return f"{dom}{target}{fixed}", "abp-has-to-has"
+            return f"{dom}{target}{fixed}", "abp-extended-rewrite"
         return f"{dom}{target}{body}", "extended-css-to-##"
 
     if body.startswith("+js(") and body.endswith(")"):

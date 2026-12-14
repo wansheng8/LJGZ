@@ -6,7 +6,7 @@ name: 清理仓库历史 (控制体积)
 #
 # 做法: 每月把历史里所有 output/ 旧版本清掉, 只保留当前最新一份。
 #   - 订阅 URL 完全不变 (raw / jsDelivr / Pages 仍然指向 main 的 output/)
-#   - 清理后 .git 回落到 ~60 MB 量级
+#   - 清理后 .git 回落到 ~327 MiB 量级 (一份产物的打包体积, 不可再降)
 #   - 代价: main 历史被重写一次 (force push), 本地 clone 需要重新 fetch
 on:
   schedule:
@@ -40,6 +40,7 @@ jobs:
       - name: 清理 output/ 历史并保留当前产物快照
         run: |
           set -euo pipefail
+          git checkout -B main
           before=$(du -sh .git | cut -f1)
           # filter-repo 会把工作树里的 output/ 一起移除, 先存一份
           mkdir -p /tmp/snap && cp -r output/. /tmp/snap/
@@ -52,8 +53,11 @@ jobs:
           git count-objects -vH | grep -E "size-pack|count:"
           echo "清理前 .git 体积: $before"
 
-      - name: 推送 (force)
+      - name: 推送 (force-with-lease)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-          git push --force origin main
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git push --force-with-lease="main:${GITHUB_SHA}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main

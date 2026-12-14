@@ -12,13 +12,14 @@
 ```
 每日 00:00 / 12:00 UTC → update job（14 步）→ 推 output/ → deploy-pages → 三路分发
 每日 06:00 / 18:00 UTC → cleanup-actions（保留最新 3 条 run）
+每月 1 日 03:00 UTC    → gc-history（清 output/ 历史，订阅 URL 不变）
 ```
 
 | 频率 | 看什么 | 触发动作的门槛 |
 |---|---|---|
 | 每次 run | Actions 页面的「源体检」表（`tools/source_summary.py` 生成） | 出现 `❌ failed` 或有 `🕒 stale` |
 | 每周 | `stats.json` 的 `sources[]` / `sources_stale` | 同一源连续 3 轮 stale → 换源 |
-| 每月 | `git count-objects -vH` 的 pack 体积 | 增量 > 100 MB → 执行 T3 |
+| 每月 | `gc-history` 那次 run 是否 success + `git count-objects -vH` | 失败 → 手动 `workflow_dispatch`；pack > 600 MiB → 查是否有新源带进大文件 |
 
 **门禁失败时的处理顺序**：先看源体检表定位是哪个源 → 再看 `stats.json` 的 `integrity_warnings` → 只有确认是上游规则本身变了才动配置，不要放宽门禁。
 
@@ -66,9 +67,9 @@
 | **T2.1** | 体积改相对下限 | `ljgz/gate.py` `volume_gate_verdict()` + `update.yml` | 规则数 < 上一版 90% → 阻断 | ✅ |
 | **T4.1** | 回归样本 20 → 161 条 | `tests/data/regressions.tsv` + `tools/match_probe.py` | 161 条全 PASS，含 URL 模式与页面层 | ✅ |
 | **T5.1** | `rule_lint` 4 次 → 3 次 | `update.yml` | 实测省 25.6s（64.4s → 38.8s） | ✅ |
-| **T3.1** | 清理历史 `output/` blob | `git filter-repo` + force push | `.git` < 100MB 且 raw URL 仍 200 | ⏳ 需确认（重写 main 历史） |
-| **T3.2** | 改发 orphan `gh-pages` | `update.yml` + Pages 源 + README | 连发 3 次分支仍 1 个 commit | ⏳ 依赖 T3.1 |
-| **T6.1** | 页面层补强（scriptlet / `##^`） | `scriptlets/custom.txt` + `extra_rules` | `ubo_parse_probe` 无新增 error | ⏳ 等护栏跑稳 |
+| **T3.1** | 清理历史 `output/` 并把清理自动化 | `git filter-repo` + `.github/workflows/gc-history.yml` | 实测 481→98 提交、836.57→**327.20 MiB**（下限 = 一份产物 ≈ 423 MB raw 的打包体积）；订阅 URL 不变；每月 1 日 03:00 UTC 自动清理 | ✅ |
+| **T3.2** | 改发 orphan `gh-pages` | — | **放弃**：`raw.githubusercontent.com/…/main/output/*.txt` 与 `@main` 是硬约束（README 30+ 处、docs/index.html、jsDelivr），改分支 = 每个订阅者都要改地址；每月清历史已达同一目标（体积封顶） | ⛔ 改走 T3.1 定期清理 |
+| **T6.1** | 页面层补强（回收 ABP 扩展 CSS） | `ljgz/dialects.py` `_cosmetic_to_ubo()` + `_ubo_procedural_bad()` | 原丢 2,444 条的 `#?#` 里 `:-abp-contains`/`:contains` 改写 `:has-text(` 后生效（uBO 官方解析器 `normalizedOperators` static-filtering-parser.js:3330-3336；实测 `##…:has-text(…)` flags=0、`##…:-abp-contains(…)` flags=4）；参数带引号/`:is()` 嵌 `:has()` 的 21 条仍丢。**回收 2,423 条**，`ubo.txt` 1,952,044 → 1,954,243；三产物 lint OK、161 样本 PASS | ✅ |
 
 ### T1.2 的分级规则（"加源不炸"的核心）
 
@@ -90,9 +91,9 @@
 |---|---|---|---|
 | **M1 可度量** | T0.1–T0.3 | 每次 run 能看到逐源体检表 | ✅ |
 | **M2 加源不炸** | T1.1–T1.3, T2.1 | 坏源 run 仍 success；critical 源坏必 fail | ✅ |
-| **M3 体积恒定** | T3.1–T3.2 | `.git` < 100MB 且不再增长 | ⏳ |
+| **M3 体积可控** | T3.1（T3.2 放弃） | `.git` 基线 ≈327 MiB（一份产物，不可再降）、每月自动回落，离 1 GB 软限 ≥ 600 MiB 余量 | ✅ |
 | **M4 敢改规则** | T4.1 | 161 条双向样本全 PASS | ✅ |
-| **M5 更快更强** | T5.1, T6.1 | CI 省 25.6s；页面层有护栏支撑 | 部分 ✅ |
+| **M5 更快更强** | T5.1, T6.1 | CI 省 25.6s；页面层有护栏支撑 | ✅ |
 
 ---
 

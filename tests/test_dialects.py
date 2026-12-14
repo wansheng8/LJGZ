@@ -71,10 +71,27 @@ class TestUboDialect(unittest.TestCase):
         self.assertEqual(self._ubo("a.com#?#div:-abp-has(> img)")[0],
                          ["a.com##div:has(> img)"])
 
-    def test_abp_contains_dropped(self):
-        out, st = self._ubo("a.com#?#div:contains(Ad)")
+    def test_abp_contains_rewritten(self):
+        # uBO 官方解析器 normalizedOperators (static-filtering-parser.js:3330-3336)
+        # 认识 -abp-contains / contains；但 `##…:-abp-contains(…)` 实测 flags=4，
+        # 故统一改写成 :has-text( 再输出（ubo_parse_probe 实测有效）
+        for body in ("div:contains(Ad)", "div:-abp-contains(Ad)"):
+            out, st = self._ubo(f"a.com#?#{body}")
+            self.assertEqual(out, ["a.com##div:has-text(Ad)"], body)
+            self.assertEqual(st.converted, 1, body)
+            self.assertEqual(st.dropped, 0, body)
+
+    def test_abp_properties_still_dropped(self):
+        out, st = self._ubo("a.com#?#div:-abp-properties(color: red)")
         self.assertEqual(out, [])
         self.assertEqual(st.reasons.get("abp-extended-pseudo"), 1)
+
+    def test_ubo_procedural_bad_dropped(self):
+        # uBO 解析器实测 flags=4：has-text 文本参数带引号（We're）、:is() 内嵌 :has()
+        for body in ("div:contains(We're)", "div:is(span:has(b))"):
+            out, st = self._ubo(f"a.com#?#{body}")
+            self.assertEqual(out, [], body)
+            self.assertEqual(st.reasons.get("abp-extended-pseudo"), 1, body)
 
     # --- 选项白名单 -------------------------------------------------------
     def test_unsupported_options_dropped(self):

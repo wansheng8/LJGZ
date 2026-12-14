@@ -107,7 +107,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 
 | 现象 | 条数 | 原因与处理 |
 |---|---|---|
-| uBO 丢 `abp-extended-pseudo` | 2,341 | `#?#` 里含 `:-abp-contains` / `:contains` 等 ABP 专有伪类，uBO 无对应写法；`:-abp-has` 已改写为 `:has`，其余丢弃 |
+| uBO 丢 `abp-extended-pseudo` | 21（原 2,444 → 回收 2,423） | `#?#` 里只剩 `:-abp-properties()`、`:has-text(…We're…)`（参数带引号，uBO flags=4）、`:is(…:has(…)…)`（procedural 不能嵌进 `:is()`，flags=4）等 uBO 确实不接受的形态，由 `dialects._ubo_procedural_bad()` 挡掉。**`:-abp-contains` / `:contains` 现已改写为 `:has-text(`**：uBO 官方解析器 `normalizedOperators`（`src/js/static-filtering-parser.js:3330-3336`）把两者归一为 `has-text`；但实测 `##…:-abp-contains(…)` 仍判 flags=4、`##…:has-text(…)` flags=0（`tools/ubo_parse_probe.mjs`），故显式改写。`ubo.txt` 1,952,044 → **1,954,243** 行 |
 | uBO 丢 `adguard-js-injection` | 439 | `#%#` 裸 JS 注入（无 `//scriptlet(` 包裹），uBO 只能执行内置脚本，不能下发任意 JS；`#%#//scriptlet(...)` 形式是例外（解析器原生识别，见 §4 第 9 项） |
 | uBO 原样保留 `#$?#` | 638 | uBO 文档无此分隔符，客户端会忽略该行。理论上可转 `##sel:style(decl)`，但需要拆 `{decl}` 并校验选择器可否 procedural，本轮不做（宁缺勿错） |
 | ABP 丢 `not-abp-syntax` | 19,461 | 脚本注入 / CSS 注入，ABP 能力外的部分 |
