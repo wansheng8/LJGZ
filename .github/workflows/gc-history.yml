@@ -1,0 +1,59 @@
+name: 清理仓库历史 (控制体积)
+
+# 为什么需要: 产物每天两次提交回 main, 实测 .git 以约 10 MB/天 增长 (78 天到
+# 800 MB)。GitHub 软限 1 GB、硬限 5 GB、单文件 100 MB —— 长期无人值守必然
+# 撞线, 撞线后 push 失败 → 产物停更、订阅者拿旧文件且无人知晓。
+#
+# 做法: 每月把历史里所有 output/ 旧版本清掉, 只保留当前最新一份。
+#   - 订阅 URL 完全不变 (raw / jsDelivr / Pages 仍然指向 main 的 output/)
+#   - 清理后 .git 回落到 ~60 MB 量级
+#   - 代价: main 历史被重写一次 (force push), 本地 clone 需要重新 fetch
+on:
+  schedule:
+    - cron: '0 3 1 * *'          # 每月 1 日 03:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: gc-history
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: 安装 git-filter-repo
+        run: pip install --quiet git-filter-repo
+
+      - name: 清理 output/ 历史并保留当前产物快照
+        run: |
+          set -euo pipefail
+          before=$(du -sh .git | cut -f1)
+          # filter-repo 会把工作树里的 output/ 一起移除, 先存一份
+          mkdir -p /tmp/snap && cp -r output/. /tmp/snap/
+          python -m git_filter_repo --path output/ --invert-paths --force
+          cp -r /tmp/snap/. output/
+          git add -A -- output/
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "chore: 清理 output/ 历史, 保留当前产物快照 ($(date -u +%F))"
+          git count-objects -vH | grep -E "size-pack|count:"
+          echo "清理前 .git 体积: $before"
+
+      - name: 推送 (force)
+        run: |
+          set -euo pipefail
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin main
