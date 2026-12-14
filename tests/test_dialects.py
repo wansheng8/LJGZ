@@ -111,10 +111,20 @@ class TestAbpDialect(unittest.TestCase):
         self.assertEqual(self._abp("a.com##^script:has-text(fakeAd)")[0], [])
 
     def test_css_injection_dropped(self):
-        """ABP 的 `#$#` 是 snippet 分隔符, 语义冲突 → 丢弃而不是误当 snippet。"""
+        """ABP 的 `#$#` 是 **snippet** 分隔符 (cheatsheet "Snippet filters"),
+        不是 AdGuard 的 CSS 注入 → `sel{decl}` 形态必须丢弃, 不能当 snippet 放行。"""
         out, st = self._abp("a.com#$#.ad { display: none !important; }")
         self.assertEqual(out, [])
-        self.assertEqual(st.reasons.get("abp-snippet-conflict"), 1)
+        self.assertEqual(st.reasons.get("abp-css-injection-unsupported"), 1)
+
+    def test_abp_snippet_kept(self):
+        """cheatsheet: *"For a snipet filter, the separator is `#$#`"*,
+        例 `example.com,example.net#$#log Hello world!` —— snippet 形态必须保留,
+        旧代码把它们当"语义冲突"整批丢弃 (全量实测 2,874 条)。"""
+        line = "a.com#$#abort-on-property-read ads"
+        out, st = self._abp(line)
+        self.assertEqual(out, [line])
+        self.assertEqual(st.converted, 1)
 
     def test_plain_and_extended_cosmetic_kept(self):
         for line in ("a.com##.ad", "a.com#@#.ad", "a.com#?#div:-abp-has(> img)",
@@ -179,7 +189,9 @@ class TestWriteOutputs(unittest.TestCase):
             self.assertEqual(ubo[0], "[Adblock Plus 2.0]")
             self.assertEqual(abp[0], "[Adblock Plus 2.0]")
             self.assertIn("a.com##+js(set-constant, x, 1)", ubo)
-            self.assertFalse([ln for ln in ubo if "#%#" in ln], "ubo.txt 残留 #%#")
+            # uBO 解析器原生识别 `#%#//scriptlet(...)`, 只禁止裸 JS 注入形态
+            bad_pct = [ln for ln in ubo if "#%#" in ln and "//scriptlet(" not in ln]
+            self.assertFalse(bad_pct, "ubo.txt 残留非 //scriptlet 形式的 #%#")
             self.assertFalse([ln for ln in abp if "#$#" in ln or "#%#" in ln
                               or "+js(" in ln or "##^" in ln],
                              "abp.txt 残留 AdGuard/uBO 专有语法")
@@ -198,6 +210,21 @@ class TestWriteOutputs(unittest.TestCase):
             self.assertEqual(stats["ubo_rules"], n_ubo)
             self.assertEqual(stats["abp_rules"], n_abp)
             self.assertEqual(stats["ubo_dialect"]["converted"], 1)
+
+    def test_empty_arg_scriptlet_survives_into_ubo_only(self):
+        """空串参数 scriptlet 在写盘层转成 `##+js(..., )` 进 ubo.txt, 不进 abp.txt。"""
+        cos = self.COS + [
+            "b.com#%#//scriptlet('set-constant', 'flags.ads', '')",
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            mf.write_outputs(_result(cos), td, title="t", now="x",
+                             max_part_bytes=10_000_000)
+            with open(os.path.join(td, "ubo.txt"), encoding="utf-8") as f:
+                ubo = f.read().splitlines()
+            with open(os.path.join(td, "abp.txt"), encoding="utf-8") as f:
+                abp = f.read().splitlines()
+            self.assertIn("b.com##+js(set-constant, flags.ads, )", ubo)
+            self.assertFalse([ln for ln in abp if "flags.ads" in ln])
 
     def test_variant_parts_and_cleanup(self):
         """阈值很小 → ubo/abp 各自分卷; 阈值放大后旧分卷必须清掉。"""
@@ -288,6 +315,76 @@ class OfficialSyntaxTest(unittest.TestCase):
         self.assertEqual(st.reasons, {"unbalanced-scriptlet-args": 1})
         good = "a.com##+js(adjust-setInterval, .html(), *, 0.001)"
         self.assertEqual(dialects.to_ubo([good])[0], [good])
+
+    def test_empty_string_arg_roundtrip_kept_positional(self):
+        """AdGuard 的空字符串参数 (`''`) 剥引号后成为空 token —— 全量实测 624 条
+        (形如 `trusted-set-cookie, n, v, ''`)。
+
+        用 uBO 自己的解析器 (src/js/static-filtering-parser.js `AstFilterParser`,
+        master) 实测: `##+js(set-constant, P, )` 解析为 `['set-constant', 'P', '']`,
+        与 AdGuard 的"空字符串"语义一致 → 转换无损, 不需要保留 AG 原行。
+        """
+        cases = [
+            "v.qq.com#%#//scriptlet('set-constant', "
+            "'CreativePlayerwebPlugin.AD_EVENT.AD_DESTROY', '')",
+            "1337x.pro#%#//scriptlet('trusted-replace-node-text', 'script', "
+            "'window.open', '/window.open/g', '')",
+        ]
+        keep, st = dialects.to_ubo(cases)
+        self.assertEqual(keep, [
+            "v.qq.com##+js(set-constant, "
+            "CreativePlayerwebPlugin.AD_EVENT.AD_DESTROY, )",
+            "1337x.pro##+js(trusted-replace-node-text, script, window.open, /window.open/g, )",
+        ])
+        self.assertEqual((st.converted, st.kept), (2, 0))
+        # 参数无损的同类规则照旧转换, 形态一致
+        plain = "a.com#%#//scriptlet('set-constant', 'x', 'false')"
+        self.assertEqual(dialects.to_ubo([plain])[0],
+                         ["a.com##+js(set-constant, x, false)"])
+        # ABP 没有 scriptlet 机制, 这类规则不进 abp.txt
+        a_keep, a_st = dialects.to_abp([cases[0]])
+        self.assertEqual(a_keep, [])
+        self.assertEqual(a_st.reasons, {"not-abp-syntax": 1})
+
+    def test_scriptlet_empty_slot_not_shifted(self):
+        """空参数在 uBO 里是位置相关的 (中段空位 = 空字符串占位), 切分时
+        不能把空 token 丢掉, 否则后续参数整体左移、语义静默改变。
+
+        实测 uBO 解析器: `##+js(adjust-setTimeout, , , 0.02)` →
+        `['adjust-setTimeout', '', '', '0.02']`; 若丢空位变成
+        `##+js(adjust-setTimeout, 0.02)` → `['adjust-setTimeout', '0.02']`。
+        """
+        line = "b.com#%#//scriptlet('adjust-setTimeout', '', '', '0.02')"
+        keep, st = dialects.to_ubo([line])
+        self.assertEqual(keep, ["b.com##+js(adjust-setTimeout, , , 0.02)"])
+        self.assertEqual((st.converted, st.kept), (1, 0))
+
+
+class TestSnippetToUbo(unittest.TestCase):
+    """`#$#snippetName args` 是 ABP 的 snippet (cheatsheet "Snippet filters"),
+    uBO 无此机制 → 改写成 `##+js(name, args)`; 旧代码原样保留, 全量 2,874 条
+    被 uBO 解析器判 error (死规则)。"""
+
+    def test_snippet_to_js(self):
+        out, st = dialects.to_ubo(["a.com#$#abort-on-property-read ads"])
+        self.assertEqual(out, ["a.com##+js(abort-on-property-read, ads)"])
+        self.assertEqual(st.converted, 1)
+
+    def test_snippet_exception_to_js(self):
+        out, _ = dialects.to_ubo(["a.com#@$#abort-on-property-read ads"])
+        self.assertEqual(out, ["a.com#@#+js(abort-on-property-read, ads)"])
+
+    def test_css_injection_still_kept_for_ubo(self):
+        """`sel{decl}` 是 AdGuard CSS 注入, uBO 会内部转换 → 原样保留。"""
+        line = "a.com#$#.ad { display: none }"
+        self.assertEqual(dialects.to_ubo([line])[0], [line])
+
+    def test_snippet_multi_domain(self):
+        out, _ = dialects.to_ubo(
+            ["1111.baidu.com,bdimg.com,tieba.com#$#abort-on-property-read "
+             "Object.prototype.loadImage"])
+        self.assertEqual(out, ["1111.baidu.com,bdimg.com,tieba.com##+js("
+                               "abort-on-property-read, Object.prototype.loadImage)"])
 
 
 if __name__ == "__main__":

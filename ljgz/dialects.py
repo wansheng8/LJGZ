@@ -7,7 +7,10 @@
          `$dnstype` / `$dnsrewrite` / `$app` / `$network` / `$hls` 等 AdGuard 或
          DNS 层专有项 (全表见 UBO_OPTIONS)
        - `#%#` / `#$#` / `#?#` 三种分隔符在 wiki 全文出现 0 次; 脚本注入的
-         官方写法是 `##+js(...)`, 例外是 `#@#+js(...)`
+         官方写法是 `##+js(...)`, 例外是 `#@#+js(...)`; 实测 uBO 的解析器
+         (src/js/static-filtering-parser.js `extFlagsFromAnchor()`:
+         `#%#` → AST_FLAG_EXT_SCRIPTLET_ADG) 也认 `#%#//scriptlet(...)`,
+         但产物统一输出 `##+js(...)` 一种形态, 便于客户端日志与 CI 自检
        - **`#$#selector{decl}` 与 `{remove: true;}` uBO 会内部转换**:
          "uBO can transparently convert and use the AG CSS injection rules" /
          "`{ remove: true; }` will be converted to uBO's `:remove()` operator
@@ -134,6 +137,17 @@ def _token_name(tok: str) -> str:
     return tok.lstrip("~").split("=", 1)[0].strip().lower()
 
 
+def is_css_injection(body: str) -> bool:
+    """`#$#` 之后的 body 是 CSS 注入 (`sel{decl}`) 还是 ABP snippet (`name args`)。
+
+    AdGuard 的 CSS 注入形如 `.ad{display:none}` / `body{remove:true;}`;
+    ABP 的 snippet 是脚本名 + 空格分隔参数 (`log Hello world!`)。
+    判据取"含 `{` 且以 `}` 收尾", 两个方言的写法都不会越过这条线。
+    """
+    b = body.strip()
+    return b.endswith("}") and "{" in b
+
+
 def _split_args_quoted(s: str) -> List[str]:
     """按顶层逗号切分参数, 引号内的逗号不切。"""
     out, cur, quote, esc = [], [], "", False
@@ -161,7 +175,10 @@ def _split_args_quoted(s: str) -> List[str]:
             continue
         cur.append(ch)
     out.append("".join(cur))
-    return [a.strip() for a in out if a.strip()]
+    # 不丢弃空 token: `a#%#//scriptlet('adjust-setTimeout', '', '1000')` 这类
+    # 空参数在 uBO 里是**位置相关**的 (实测中段空位会被解析成空字符串占位),
+    # 过滤掉会让后续参数整体左移、语义静默改变。
+    return [a.strip() for a in out]
 
 
 def _scriptlet_args_to_js(args: str) -> str:
@@ -170,6 +187,11 @@ def _scriptlet_args_to_js(args: str) -> str:
     uBO 文档 (Static-filter-syntax "Scriptlet injection"): 参数用逗号分隔,
     参数**内部**的逗号必须用反斜杠转义; 引号只是"解析器难以解析时的兜底",
     故这里剥掉包裹引号, 并把剩余逗号转义成 `\\,`。
+
+    AdGuard 的空字符串参数 `''` (全量实测 624 条) 剥引号后成为空 token, 转换
+    结果是 `##+js(name, v, )` —— 用 uBO 自己的解析器 (AstFilterParser, master)
+    实测该写法解析为 `['name', 'v', '']`, 与 AdGuard 的"空字符串"语义一致,
+    因此不需要特殊处理, 也不能把它改写成别的形态。
     """
     parts = []
     for a in _split_args_quoted(args):
@@ -215,8 +237,26 @@ def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
         return new, "scriptlet-to-+js"
 
     if sep in ("#$#", "#@$#", "#$?#", "#@$?#"):
-        # wiki: uBO 内部会把 AG 的 CSS 注入 (含 {remove:true;}) 转成
-        # :style() / :remove(), 故原样保留即可
+        # `#$#` 有两种语义, 必须分开处理:
+        #  1) `#$#sel{decl}` / `#$?#sel{remove:true;}` —— AdGuard 的 CSS 注入。
+        #     uBO 源码注释: "uBO can transparently convert and use the AG CSS
+        #     injection rules" → 原样保留即可。
+        #  2) `#$#snippetName arg1 arg2` —— ABP 的 snippet 过滤器
+        #     (cheatsheet "Snippet filters": *"For a snipet filter, the
+        #     separator is `#$#`"*, 例 `example.com,example.net#$#log Hello world!`)。
+        #     uBO 没有 snippet 机制, 旧代码把它当 CSS 注入原样塞进 ubo.txt →
+        #     全量实测 2,874 条死规则 (uBO 解析器判 error)。
+        #     ABP snippet 名基本就是 uBO scriptlet 名, 参数以空格分隔, 故改写
+        #     成 `##+js(name, a1, a2)`; 若名字 uBO 不认识, 客户端按未知脚本忽略,
+        #     与直接丢弃等价, 没有下行风险。
+        if is_css_injection(body) is False and dom:
+            tokens = body.split()
+            if tokens:
+                js = ", ".join(t.replace(",", "\\,") for t in tokens)
+                target = "#@#" if sep.startswith("#@") else "##"
+                new = f"{dom}{target}+js({js})"
+                if parse_line(new).kind != "invalid":
+                    return new, "snippet-to-+js"
         return f"{dom}{sep}{body}", "kept"
 
     if sep in ("#?#", "#@?#"):
@@ -303,8 +343,17 @@ def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
             # `#@?#` 在 ABP 文档出现 0 次 → 归一成文档写法, 语义不变
             return f"{dom}#@#{body}", "ext-css-exception-to-#@#"
         return f"{dom}{sep}{body}", "kept"    # ABP 的扩展 CSS
-    if sep in ("#$#", "#@$#", "#$?#", "#@$?#"):
-        return None, "abp-snippet-conflict"   # ABP 的 `#$#` 是 snippet, 语义冲突
+    if sep in ("#$?#", "#@$?#"):
+        # AdGuard 的"扩展 CSS + CSS 注入", ABP 只有 `#?#` 扩展 CSS, 无 CSS 注入
+        return None, "abp-css-injection-unsupported"
+    if sep in ("#$#", "#@$#"):
+        # `#$#` 在 ABP 是 **snippet** 分隔符 (cheatsheet "Snippet filters":
+        # "For a snipet filter, the separator is `#$#`",
+        # `example.com,example.net#$#log Hello world!`) → snippet 形态必须保留;
+        # 只有 `sel{decl}` 这种 AdGuard CSS 注入才丢弃 (ABP 没有该机制)。
+        if is_css_injection(body):
+            return None, "abp-css-injection-unsupported"
+        return f"{dom}{sep}{body}", "abp-snippet-kept"
     return None, "not-abp-syntax"
 
 

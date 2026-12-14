@@ -99,7 +99,13 @@ jobs:
           if grep -qE '^#@?#\+js\(' output/ubo.txt; then echo "ubo.txt 存在无域名 ##+js(...), uBO 会忽略"; exit 1; fi
           if grep -qE '\$(~)?(stealth|cookie|genericblock|webrtc)\b' output/ubo.txt; then
             echo "ubo.txt 残留 uBO 不认的选项"; exit 1; fi
-          if grep -qE '#\$#|#@\$#|#@\?#|#\$\?#' output/abp.txt; then echo "abp.txt 残留 CSS 注入 / 扩展注入分隔符"; exit 1; fi
+          # `#$#scriptletName args` 是 ABP 官方 snippet 语法 (cheatsheet
+          # "Snippet filters": "For a snipet filter, the separator is #$#"),
+          # 允许保留; 只有 `sel{decl}` 形态的 AdGuard CSS 注入与 `#$?#` 必须为 0。
+          bad_css=$(grep -E '#@?\$@?\?#.*\{.*\}$' output/abp.txt | wc -l)
+          if [ "${bad_css:-0}" -gt 0 ]; then
+            echo "abp.txt 残留 CSS 注入 $bad_css 条"; exit 1; fi
+          if grep -qE '#@\?#|#\$\?#' output/abp.txt; then echo "abp.txt 残留扩展注入分隔符"; exit 1; fi
           if grep -q '##+js(' output/abp.txt; then echo "abp.txt 残留 uBO 脚本注入 ##+js"; exit 1; fi
           if grep -q '##^' output/abp.txt; then echo "abp.txt 残留 HTML 过滤 ##^"; exit 1; fi
           if grep -qE '\$(~)?(removeparam|redirect|all|stealth|cookie|specifichide|sitekey)\b' output/abp.txt; then

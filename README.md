@@ -39,7 +39,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 |---|---|---|---|
 | 🧩 **uBlock Origin**<br><sub>uBO · uBO Lite (MV3)</sub> | [**ubo.txt**](https://wansheng8.github.io/LJGZ/ubo.txt)<br><sub>脚本注入已转 `##+js(...)` · 约 57MB</sub> | [ubo.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) | [ubo.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) |
 | 🧩 **AdGuard 浏览器扩展**<br><sub>AdGuard for Chrome / Edge / Firefox</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>AdGuard 方言超集 · 约 58MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) 起，卷数以订阅页为准</sub> | [all.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
-| 🧩 **Adblock Plus**<br><sub>ABP 4.x · 不支持脚本注入</sub> | [**abp.txt**](https://wansheng8.github.io/LJGZ/abp.txt)<br><sub>已剥离 `#%#` / `#$#` / `##+js` · 约 53MB</sub> | [abp.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) | [abp.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) |
+| 🧩 **Adblock Plus**<br><sub>ABP 4.x · 不支持脚本注入</sub> | [**abp.txt**](https://wansheng8.github.io/LJGZ/abp.txt)<br><sub>已剥离 `#%#` / `##+js` / CSS 注入 · 保留 ABP snippet · 约 53MB</sub> | [abp.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) | [abp.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) |
 | 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
 | 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
 | 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
@@ -94,7 +94,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 389 项测试 → ABP 订阅语法检查（阻断）→ 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 397 项测试 → ABP 订阅语法检查（阻断）→ 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -102,8 +102,8 @@ flowchart LR
 |---|---|---|---|
 | `all.txt` | ABP / uBO / AdGuard | 浏览器扩展 | 全语法版，保留规则原文（少数例外/死规则/预处理处理见“会主动改写”表），**不做域名截断** |
 | `all-part-NN.txt` | ABP 分卷 | 限制单文件体积的客户端 | `all.txt` 按约 18MB 切卷（卷数随体积变化），各卷自带完整头部；全部分卷一起订阅 == 完整版 |
-| `ubo.txt` / `ubo-part-NN.txt` | uBlock Origin | uBO / uBO Lite | 在 `all.txt` 基础上按 uBO wiki 口径归一：`#%#//scriptlet()` → `##+js()`、`#?#` → `##`、`#@?#` → `#@#`，丢弃 uBO 不认的 `#%#` 裸 JS、`$stealth`、`$cookie`、`$genericblock`、`$webrtc`、无域名的 `##+js()` |
-| `abp.txt` / `abp-part-NN.txt` | Adblock Plus | ABP 4.x | 剥离 ABP 不支持的脚本/CSS 注入（`##+js`、`#%#`、`#@%#`、`#$#`、`#$?#`、`##^`）与 `$removeparam`/`$redirect`/`$all`/`$stealth`/`$cookie`；别名归一为文档写法（`doc`→`document`、`xhr`→`xmlhttprequest`、`frame`→`subdocument`、`ehide`→`elemhide`、`ghide`→`generichide`），保留 `$csp`（ABP 3.1+）与 `$rewrite=abp-resource:`（ABP 3.5+） |
+| `ubo.txt` / `ubo-part-NN.txt` | uBlock Origin | uBO / uBO Lite | 在 `all.txt` 基础上按 uBO wiki 口径归一：`#%#//scriptlet()` → `##+js()`、`#?#` → `##`、`#@?#` → `#@#`、ABP snippet `#$#name args` → `##+js(name, args)`，丢弃 uBO 不认的 `#%#` 裸 JS、`$stealth`、`$cookie`、`$genericblock`、`$webrtc`、无域名的 `##+js()`；AdGuard CSS 注入 `#$#sel{decl}` 原样保留（uBO 会内部转换） |
+| `abp.txt` / `abp-part-NN.txt` | Adblock Plus | ABP 4.x | 剥离 ABP 不支持的脚本/CSS 注入（`##+js`、`#%#`、`#@%#`、AdGuard CSS 注入 `#$#sel{decl}`、`#$?#`、`##^`）与 `$removeparam`/`$redirect`/`$all`/`$stealth`/`$cookie`；**保留 ABP 官方 snippet 语法 `domains#$#scriptletName args`**（cheatsheet "Snippet filters"）；别名归一为文档写法（`doc`→`document`、`xhr`→`xmlhttprequest`、`frame`→`subdocument`、`ehide`→`elemhide`、`ghide`→`generichide`），保留 `$csp`（ABP 3.1+）与 `$rewrite=abp-resource:`（ABP 3.5+） |
 | `adguard.txt` | AdGuard Home | DNS 服务器 | 子域折叠 + `$dnstype` / `$denyallow` 等 DNS 修饰符规则 + 白名单 |
 | `hosts.txt` | hosts | Pi-hole / 路由器 | `0.0.0.0 domain`，按主机名精确匹配（子域各自单独成条） |
 | `domains.txt` | 纯域名 | Cloudflare / NextDNS | 一行一域，排序去重 |
@@ -120,6 +120,8 @@ flowchart LR
 ### 语法支持矩阵
 
 > 完整口径（逐条官方原文行号 + 已知缺口 + 订阅端点实测）见 [`docs/syntax-matrix.md`](docs/syntax-matrix.md)；改语法判断前先改那份表。
+>
+> **哪些问题改规则也修不掉**（同域一手广告 / 贴片、源抓取稳定性、客户端侧还能开什么）见 [`docs/blocking-limits.md`](docs/blocking-limits.md)——那份文档只写事实与机制，不承诺"再改改就能拦"。
 
 | 输入写法 | 词法归类 | all.txt | adguard.txt | hosts / domains | whitelist.txt |
 |---|---|:-:|:-:|:-:|:-:|
@@ -226,7 +228,7 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载** — 45 个上游全部成功才发布（CLI 在 `sources_failed > 0` 时退出 1；`run()` 本身允许部分失败）；400/401/403/404/405/406/410 不重试，429 等网络错误指数退避重试。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 389 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 397 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **规则静态 lint** — `tools/rule_lint.py` 对产物逐条容错解析：不可解析行、未知/空/重复修饰符、hosts 格式、元素隐藏空选择器、死规则、重复/近似重复与冗余通配符，均带 `文件:行号`；支持 `--baseline` 做版本 diff 与例外覆盖回归检测。CI 对 `output/all.txt` 执行，除未知修饰符（沿用 ≤10 阈值）外全部要求为 0。
 - **AST 与上游完整性门禁** — `tools/pipeline_gate.py` 读取 `stats.json`：AST 不可解析率 > 2% 即阻断；逐源可解析规则数较上一版跌幅 > 30%（且上版 ≥200 条）视为疑似行边界截断（语法仍合法，只有完整性对比能发现），同样阻断。
 - **差分门禁** — CI 用 `git show HEAD:output/all.txt` 作为上一版基线，`rule_lint --baseline` 要求新增例外覆盖既有拦截数 = 0、移除规则占比 ≤ 20%，防止版本间语义回退。
@@ -238,7 +240,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：389 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：397 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 下载 45 源 → 合并 → AST/完整性 / 质量 / 静态 lint / 差分 / 匹配回归 / 新鲜产物（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -268,7 +270,7 @@ tools/match_probe.py           # 域名锚定匹配回归探针
 tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 389 项测试, 全部无网络
+tests/                         # 397 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
@@ -315,7 +317,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 389 项测试
+python -m unittest discover -s tests         # 397 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```
