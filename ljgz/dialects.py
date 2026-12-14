@@ -38,7 +38,14 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from .parser import COSMETIC_SEPS, _find_cosmetic, _split_modifiers, parse_line, split_mod_tokens
+from .parser import (
+    COSMETIC_SEPS,
+    _find_cosmetic,
+    _split_modifiers,
+    _valid_cosmetic_prefix,
+    parse_line,
+    split_mod_tokens,
+)
 
 # ---------------------------------------------------------------------------
 # 选项白名单 (逐项对照上面两份官方文档的选项表)
@@ -243,14 +250,73 @@ def _looks_like_mods(mods: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# AdGuard HTML 过滤 (`$$` / `$@$`) → uBO `##^`
+# ---------------------------------------------------------------------------
+# 官方依据:
+#   AdGuard KB "HTML filtering rules":
+#     `example.org$$script[tag-content="banner"]` / `$$div:contains(banner)`
+#     / `example.com$@$script[tag-content="banner"]` (例外)
+#     tag-content 定义: "limits selection with those elements whose innerHTML
+#     code contains the specified substring"
+#   uBO wiki Static-filter-syntax:1371-1372 (HTML filters):
+#     `example.com##^.badstuff` / `example.com##^script:has-text(...)`
+#     :1388 `script:contains(...)` "now deprecated and internally converted
+#     into an equivalent `##^script:has-text(...)` HTML filter"
+# 只做等价改写; uBO 没有对应语法的 (wildcard / min-length / max-length /
+# `$@$` 例外) 一律丢弃 —— 丢弃不制造误拦, 改写错才会。
+_ADG_HTML_TAGCONTENT = re.compile(r'^([^\[\]()]+)\[tag-content="((?:[^"]|"")*)"\]$')
+_ADG_HTML_CONTAINS = re.compile(r"^([^\[\]()]+):contains\((.+)\)$")
+_ADG_HTML_UNSUPPORTED = re.compile(r"\[(?:wildcard|min-length|max-length)\b")
+
+
+def _split_adg_html(line: str) -> Optional[Tuple[str, str, str]]:
+    """`domains$$selector` / `domains$@$selector` → (domains, sep, body)。"""
+    if "#" in line or "(" in line.split("$$", 1)[0]:
+        return None
+    for sep in ("$@$", "$$"):
+        idx = line.find(sep)
+        if idx < 0:
+            continue
+        dom, body = line[:idx], line[idx + len(sep):]
+        if not body.strip():
+            return None
+        if dom.startswith("@@") or sep == "$@$":
+            return dom, sep, body          # 例外行, 由调用方丢弃
+        if _valid_cosmetic_prefix(dom):
+            return dom, sep, body
+        return None
+    return None
+
+
+def _adg_html_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
+    if dom.startswith("@@") or sep == "$@$":
+        return None, "adguard-html-filter-exception"
+    if dom.strip() in ("", "*"):
+        return None, "generic-html-filter-ignored"
+    b = body.strip()
+    m = _ADG_HTML_TAGCONTENT.match(b)
+    if m:
+        sel, text = m.group(1), m.group(2).replace('""', '"')
+        return f"{dom}##^{sel}:has-text({text})", "html-filter-to-##^"
+    m = _ADG_HTML_CONTAINS.match(b)
+    if m:
+        return f"{dom}##^{m.group(1)}:has-text({m.group(2)})", "html-filter-to-##^"
+    if _ADG_HTML_UNSUPPORTED.search(b) or "tag-content" in b or "(" in b:
+        return None, "adguard-html-filter-unsupported"
+    return f"{dom}##^{b}", "html-filter-to-##^"
+
+
+# ---------------------------------------------------------------------------
 # uBO
 # ---------------------------------------------------------------------------
 
 def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
     """返回 (新行 | None, 原因)。"""
     if sep in ("#%#", "#@%#"):
-        if not body.startswith("//scriptlet(") or not body.endswith(")"):
+        if not body.startswith("//scriptlet("):
             return None, "adguard-js-injection"     # uBO 无裸 JS 注入
+        if not body.endswith(")"):
+            return None, "unbalanced-scriptlet-args"   # 整行被截断 (无闭合 `)`)
         if dom in ("", "*"):
             # wiki: "Generic +js filters are ignored: those filters must be
             # specific" → 无域名的脚本注入在 uBO 里是空操作
@@ -260,9 +326,11 @@ def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
         js_args = _scriptlet_args_to_js(args)
         new = f"{dom}{target}+js({js_args})"
         if parse_line(new).kind == "invalid":
-            # 源 scriptlet 参数里带不配对括号 / 非法片段 (实测 ~137 条, 形如
-            # `##+js(prevent-addEventListener, mousedown, )]){return)`) →
-            # 本项目解析器与 uBO 都判无效, 不写进产物
+            # 整行不以 `)` 收尾 (被截断) → 丢弃。uBO 的 scriptlet 口径是贪婪正则
+            # `/^\+js\(.*\)$/` (src/js/static-filtering-parser.js:2393), 参数
+            # 内部的括号不参与配对; 276 条上游规则 (形如
+            # `##+js(prevent-addEventListener, mousedown, )]){return)`) 经 uBO
+            # 解析器实测 0 error, 因此不再因参数内括号不配对丢弃。
             return None, "unbalanced-scriptlet-args"
         return new, "scriptlet-to-+js"
 
@@ -307,8 +375,9 @@ def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
         return f"{dom}{target}{body}", "extended-css-to-##"
 
     if body.startswith("+js(") and body.endswith(")"):
-        # 上游自带的 `##+js(...)` 也有括号不配对 / 非法片段 (实测 36 条)
-        # → 本项目解析器与 uBO 都判无效, 不写进产物
+        # 上游自带的 `##+js(...)` 只有被截断 (不以 `)` 收尾) 才算无效;
+        # 参数内括号不配对按 uBO `^\+js\(.*\)$` (static-filtering-parser.js:2393)
+        # 仍属合法 scriptlet, 实测 276 条 (原 137 + 36 口径) 已被回收。
         if parse_line(f"{dom}{sep}{body}").kind == "invalid":
             return None, "unbalanced-scriptlet-args"
         if dom in ("", "*"):
@@ -328,6 +397,17 @@ def to_ubo(lines: List[str]) -> Tuple[List[str], DialectStats]:
             out.append(line)          # 注释/头部原样保留, 不计入规则数
             continue
         st.total += 1
+
+        html = _split_adg_html(line)
+        if html is not None:
+            dom, sep, body = html
+            new, why = _adg_html_to_ubo(dom, sep, body)
+            if new is None:
+                st.drop(why)
+                continue
+            out.append(new)
+            st.converted += 1
+            continue
 
         cos = _split_cosmetic(line)
         if cos is not None:
@@ -403,6 +483,11 @@ def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
             out.append(line)
             continue
         st.total += 1
+
+        if _split_adg_html(line) is not None:
+            # ABP 没有 HTML 过滤语法 (`$$` 是 AdGuard 专有)
+            st.drop("not-abp-html-filter")
+            continue
 
         cos = _split_cosmetic(line)
         if cos is not None:

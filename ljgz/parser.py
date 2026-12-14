@@ -611,7 +611,13 @@ def parse_line(line: str, source: str = "") -> Rule:
             # `##` / `domain##` 这类空选择器客户端会整行忽略; 直接丢弃。
             return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
         # scriptlet (##+js, #%#//scriptlet) 与 HTML 过滤 (##^) 含 JS 片段参数,
-        # 括号/引号不配对的截断规则客户端会整体跳过, 留着只占体积。
+        # 截断的规则客户端会整体跳过, 留着只占体积。
+        # scriptlet 的合法性按 uBO 自己的口径: static-filtering-parser.js:2393
+        # (`/^\+js\(.*\)$/`) 与 :2401 (`/^\/\/scriptlet\(.*\)$/`) 都是贪婪匹配到
+        # 行尾的 `)`, 参数内部的括号不参与配对 (如 `prevent-setTimeout, show(`)。
+        # 所以只要求整行以 `)` 收尾; 用 _parens_balanced 整行验会把 276 条 uBO
+        # 解析器判 0 error 的上游规则误杀 (见 docs/syntax-matrix.md)。
+        # HTML 过滤 (##^) 仍走 _parens_balanced — 它没有 `^...$` 贪婪正则兜底。
         # 普通 CSS 选择器 (##, #$#, #?#, $@# 等) 不做这层校验 — _parens_balanced
         # 会把 :has-text(/\(/) 这种含括号的正则字面量里的括号当成规则括号计数,
         # 那会误杀合法规则。
@@ -619,8 +625,12 @@ def parse_line(line: str, source: str = "") -> Rule:
                                    "#%#//scriptlet(", "##^")
                        if m in s), None)
         if marker is not None:
-            from .fetcher import _parens_balanced
-            if not _parens_balanced(s):
+            if marker == "##^":
+                from .fetcher import _parens_balanced
+                ok = _parens_balanced(s)
+            else:
+                ok = s.endswith(")")
+            if not ok:
                 return Rule(raw=s, kind=K_INVALID, dropped=True, source=source)
         return Rule(raw=s, kind=K_COSMETIC, source=source)
 

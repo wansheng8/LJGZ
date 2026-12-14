@@ -94,7 +94,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 460 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 463 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -228,7 +228,7 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载（源级契约 + 分级容错）** — `config.json` 里每个源除 `name` / `url` 外可声明 `critical` / `timeout` / `retries` / `max_bytes`，**不写就用全局默认（30s / 3 次 / 32MB）**，新增上游只改配置不动代码。失败先用 `.cache/sources` 里上一次成功的内容兜底并标 `stale`（CI 用 `actions/cache` 持久化，默认 7 天过期后不再接受）；只有 `critical` 源无兜底失败、或普通源失败超过 3 个才阻断发布，其余情况照常出包。400/401/403/404/405/406/410 不重试，429 等网络错误指数退避；响应超过 `max_bytes` 或返回 HTML 错误页一律拒绝，避免上游异常把产物污染成垃圾。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 460 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 463 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **规则静态 lint** — `tools/rule_lint.py` 对产物逐条容错解析：不可解析行、未知/空/重复修饰符、hosts 格式、元素隐藏空选择器、死规则、重复/近似重复与冗余通配符，均带 `文件:行号`；支持 `--baseline` 做版本 diff 与例外覆盖回归检测。CI 把静态检查与版本差分合并成**一次** `output/all.txt` 全量解析（`--baseline` 模式下 `scan()` 本就包含完整静态检查，原先后跑两遍白烧约 25s），除未知修饰符（沿用 ≤10 阈值）外全部要求为 0。
 - **AST 与上游完整性门禁** — `tools/pipeline_gate.py` 读取 `stats.json`：AST 不可解析率 > 2% 即阻断；逐源可解析规则数较上一版跌幅 > 30%（且上版 ≥200 条）视为疑似行边界截断（语法仍合法，只有完整性对比能发现），同样阻断。
 - **差分门禁** — CI 用 `git show HEAD:output/all.txt` 作为上一版基线，`rule_lint --baseline` 要求新增例外覆盖既有拦截数 = 0、移除规则占比 ≤ 20%，防止版本间语义回退。
@@ -242,7 +242,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：460 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 45 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：463 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 45 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -272,7 +272,7 @@ tools/match_probe.py           # 域名锚定匹配回归探针
 tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 460 项测试, 全部无网络
+tests/                         # 463 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
@@ -319,7 +319,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 460 项测试
+python -m unittest discover -s tests         # 463 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```

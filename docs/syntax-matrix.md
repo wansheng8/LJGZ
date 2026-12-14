@@ -88,11 +88,12 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | 4 | ABP 扩展 CSS 例外 | `#@?#` 原样 | 归一为 `#@#`（21 条） | cheatsheet 示例 `exception.example.com#@#div:-abp-has(...)` |
 | 5 | `merger._OFFICIAL_MODS` | 缺 `reason` / `strict-first-party` / `strict-third-party`，旧测试还把 `reason` 当假 token | 补入并改测试 | AdGuard KB `:3137` `#reason-modifier`、`:759` `#strict-first-party-modifier` |
 | 6 | `parser._split_modifiers` | `@@/正则/$选项` 在正则的 `$` 锚点处被切开，`$` 后 `/match-case,…` 不像修饰符 → 整行原样放过 | 先剥 `@@` 再按正则字面量切分（29 条规则重新接受选项校验，`$stealth` 因此被正确剔除） | 客户端语法：正则规则写作 `/regex/$options`；实测样例 `@@/\/\d{5,7}$/$domain=…` |
-| 7 | `dialects.to_ubo` scriptlet 分支 | `#%#//scriptlet(...)` → `##+js(...)` 后不校验参数，137 条参数括号不配对的规则进了 `ubo.txt`（rule_lint 判 invalid） | 用本项目 `parse_line()` 复核，`invalid` 即丢弃（`unbalanced-scriptlet-args`），上游自带的坏 `##+js` 同样处理（36 条） | `tools/rule_lint.py` 对 `ubo.txt` 现为 0 invalid / 0 duplicate |
+| 7 | `dialects.to_ubo` scriptlet 分支 | 曾要求 scriptlet 参数括号全配对，276 条（137+36，去重后 `##+js` 净增 271 条）被误杀 | 按 uBO 官方口径只要求整行以 `)` 收尾：`/^\+js\(.*\)$/`（`static-filtering-parser.js:2393`）、`/^\/\/scriptlet\(.*\)$/`（`:2401`）都是贪婪匹配到行尾，参数内部括号不参与配对 → `ljgz/parser.py` 放宽、276 条回收（`unbalanced-scriptlet-args` 现 0）；被截断（行尾无 `)`）与 `##^` HTML 过滤仍按 `_parens_balanced` 丢弃 | node 跑 uBO `AstFilterParser` 对 276 条转换后规则实测 **0 error**；`tools/rule_lint.py` 三产物全 OK；截断样例（`##+js(prevent-setTimeout, show(` 等）仍判 invalid |
 | 8 | `output.write_outputs` | 归一后可能产生重复行；`stats.ubo_rules` 用 `len(body)` 把注释算进去 | 归一后按首次出现顺序去重；`*_rules` 只数非注释行（与 `rule_lint` 的"规则"口径一致） | `ubo_rules` 1,059,640、`abp_rules` 1,023,089，两文件 lint 均 OK |
 | 9 | `dialects._split_args_quoted` | 切分 AG `//scriptlet(...)` 参数时 `if a.strip()` 丢掉空 token：`('adjust-setTimeout', '', '', '0.02')` 被切成 `adjust-setTimeout, 0.02`——参数整体左移，语义静默改变（全量实测 AG 侧 `, ,` 空位 0 条、`''` 空串 624 条，前者是同类隐患） | 保留空 token：`''` 仍按 `##+js(name, v, )` 输出，中间空位原样留下 | 用 uBO **自己的解析器**实测（`src/js/static-filtering-parser.js` `AstFilterParser`，master）：`##+js(adjust-setTimeout, , , 0.02)` → `['adjust-setTimeout','','','0.02']`；`##+js(set-constant, P, )` → `['set-constant','P','']` —— 空位/空串与 AdGuard 语义一致，故 `''` 转 `##+js(..., )` **无损**，不必保留 AG 原行（解析器虽也识别 `#%#//scriptlet`，产物统一 `##+js` 便于客户端日志与 CI 自检） |
 | 10 | `dialects._cosmetic_to_abp` | `#$#` 一律丢弃（原因 `abp-snippet-conflict`，10,464 条量级）—— 但 `#$#name args` 本来就是 ABP **官方 snippet 语法**，等于把 ABP 自己的功能删了 | 用 `is_css_injection()` 分流：`sel{decl}` / `#$?#` → 丢弃（`abp-css-injection-unsupported`）；`name args` → **保留**（`abp-snippet-kept`） | ABP cheatsheet "Snippet filters" 原文：*"For a snipet filter, the separator is `#$#`"*，示例 `example.com,example.net#$#log Hello world!`（`abp.html` 第 1054 行区段） |
 | 11 | `dialects._cosmetic_to_ubo` | 同一批 `#$#name args` 被当 CSS 注入原样写进 `ubo.txt` —— uBO 只认 `#$#sel{decl}`，这 2,874 条在客户端是死规则 | snippet 形态改写为 `##+js(name, a1, a2)`（参数由空格改逗号，`\,` 转义）；`sel{decl}` 仍原样保留 | 用 uBO 自己的解析器（`AstFilterParser`）跑全量 `ubo.txt`：1,951,773 行中 **2,740 行 hasError**；改后同一语料重跑降到 **526 行（−2,214）**，与 `ubo_dialect.converted` 的增量 2,214 完全吻合；`##+js(...)` 解析通过 |
+| 12 | `dialects.to_ubo` / `to_abp` 缺 HTML 过滤分支 | AdGuard `$$` / `$@$` 行在两家产物里**原样透传**（uBO、ABP 都不认 `$$`，是死规则） | 新增 `_split_adg_html()` + `_adg_html_to_ubo()`：`$$sel[tag-content="X"]` → `##^sel:has-text(X)`、`$$sel:contains(X)` → `##^sel:has-text(X)`、`$$sel` / `$$sel[attr="v"]` → `##^sel`；`$@$` 例外 / `@@…$$` / wildcard / min-length / max-length / 无序通用 `$$` 丢弃（`adguard-html-filter-exception` / `adguard-html-filter-unsupported` / `generic-html-filter-ignored`）；ABP 侧一律丢弃（`not-abp-html-filter`） | AdGuard KB "HTML filtering rules"（`example.org$$script[tag-content="banner"]`、`$$div:contains(banner)`、`example.com$@$script[tag-content="banner"]`）；uBO wiki `:1371-1372`（`##^` 语法）与 `:1388`（`:contains` "now deprecated and internally converted into an equivalent `##^script:has-text(...)`"）。实测 45 源中真实 `$$` 规则 **0 条**（命中全是 scriptlet 参数里的 `'$$$'` 之类），故现有产物行数不变；uBO 解析器（`canFilterResponseBody: true`）对改写后的 4 种形态实测 0 error |
 
 对真实语料的净效果（38MB `all.txt` / 1,065,713 条，修订前后各跑一遍完整 `write_outputs`）：
 
@@ -108,11 +109,13 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | 现象 | 条数 | 原因与处理 |
 |---|---|---|
 | uBO 丢 `abp-extended-pseudo` | 21（原 2,444 → 回收 2,423） | `#?#` 里只剩 `:-abp-properties()`、`:has-text(…We're…)`（参数带引号，uBO flags=4）、`:is(…:has(…)…)`（procedural 不能嵌进 `:is()`，flags=4）等 uBO 确实不接受的形态，由 `dialects._ubo_procedural_bad()` 挡掉。**`:-abp-contains` / `:contains` 现已改写为 `:has-text(`**：uBO 官方解析器 `normalizedOperators`（`src/js/static-filtering-parser.js:3330-3336`）把两者归一为 `has-text`；但实测 `##…:-abp-contains(…)` 仍判 flags=4、`##…:has-text(…)` flags=0（`tools/ubo_parse_probe.mjs`），故显式改写。`ubo.txt` 1,952,044 → **1,954,243** 行 |
-| uBO 丢 `adguard-js-injection` | 439 | `#%#` 裸 JS 注入（无 `//scriptlet(` 包裹），uBO 只能执行内置脚本，不能下发任意 JS；`#%#//scriptlet(...)` 形式是例外（解析器原生识别，见 §4 第 9 项） |
+| uBO 丢 `adguard-js-injection` | 440 | `#%#` 裸 JS 注入（无 `//scriptlet(` 包裹），uBO 只能执行内置脚本，不能下发任意 JS；`#%#//scriptlet(...)` 形式是例外（解析器原生识别，见 §4 第 9 项） |
+| uBO 丢 `adguard-html-filter-*` / 通用 `$$` | 45 源实测 0 条 | AdGuard `$$` HTML 过滤缺等价写法时丢弃（`$@$` 例外、wildcard/min-length/max-length）；能改写的一律改（见 §4 第 12 项）。源里目前没有真实 `$$` 规则，属于为后续加源上的保险 |
+| uBO 报错的 29 条标记为上游畸形 | 29 | `:-abp-properties(...)`（`abp-extended-pseudo` 挡不住的原样形态）、`:matches-property(...)` 里含未转义引号/斜杠、`##...! url:` 注释尾巴粘在规则上——均为上游质量问题，不做二次改写 |
 | uBO 原样保留 `#$?#` | 638 | uBO 文档无此分隔符，客户端会忽略该行。理论上可转 `##sel:style(decl)`，但需要拆 `{decl}` 并校验选择器可否 procedural，本轮不做（宁缺勿错） |
 | ABP 丢 `not-abp-syntax` | 19,461 | 脚本注入 / CSS 注入，ABP 能力外的部分 |
 | ABP 丢 `abp-css-injection-unsupported` | 10,463 | `#$#sel{decl}` / `#$?#` 是 AdGuard 的 CSS 注入，ABP 只有 `#?#` 扩展 CSS、没有注入机制。**`#$#name args`（ABP 官方 snippet）已改为保留**——旧版把它整批当"语义冲突"丢弃是错的，见 §4 第 10 项 |
-| uBO 残留上游畸形规则 | 526 | 用 uBO 官方解析器跑全量 `ubo.txt`：`replace=`/`uritransform=` 值缺锚点、`?x=$option` 查询串歧义、行首 `$` 前置修饰符、114 条 `##^` 语法不被接受——都来自上游列表本身，占比 0.027%，属规则质量问题，不做二次改写（改错比丢更糟）。对比：修 §4 第 11 项之前是 2,740 条 |
+| uBO 残留上游畸形规则 | 386 | 用 uBO 官方解析器跑全量 `ubo.txt`（1,954,279 条）：`uritransform=`/`urlskip=` 238、其它 61、`replace=` 55、元素隐藏 29、行首 `$` 3 —— 都来自上游列表本身，占比 0.020%，属规则质量问题，不做二次改写（改错比丢更糟）。对比：修 §4 第 11 项之前是 2,740 条。注：早前口径 526 里的 **115 条 `##^` 是探针误报**，`AstFilterParser` 默认 options 缺 `canFilterResponseBody`（`static-filtering-parser.js:2415-2418` 记 `AST_ERROR_CAPABILITY`），已在 `tools/ubo_parse_probe.mjs` 打开 |
 | ABP 丢 `option:removeparam` / `$all` / `$redirect` | 2,927 / 1,515 / 1,594 | ABP 无这些选项；`$redirect=noop.js` 理论上可映射到 `$rewrite=abp-resource:blank-js`，但内置资源名不一一对应，不做 |
 | ABP 丢 `option:stealth` / `option:cookie` | 1,882 / 1,143 | AdGuard 专有 |
 
@@ -138,7 +141,8 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | 正则规则 `@@/regex/$options` 切分 | `ljgz/parser.py` `_split_modifiers()` | `tests/test_parsing.py::test_exception_regex_options_split` |
 | uBO 选项白名单 | `ljgz/dialects.py` `UBO_OPTIONS` | `tests/test_dialects.py::OfficialSyntaxTest` |
 | ABP 选项白名单 / 别名 | `ljgz/dialects.py` `ABP_OPTIONS` / `ABP_RENAME` | 同上 |
-| scriptlet 参数合法性 | `ljgz/dialects.py` `to_ubo()` + `parse_line()` | `test_unbalanced_scriptlet_args_dropped` / `test_upstream_unbalanced_js_dropped` |
+| scriptlet 参数合法性 | `ljgz/parser.py` `parse_line()` + `ljgz/dialects.py` `to_ubo()` | `test_scriptlet_inner_unbalanced_parens_kept` / `test_upstream_unbalanced_js_kept` / `test_truncated_scriptlet_still_dropped`（uBO 口径：`static-filtering-parser.js:2393` / `:2401` 只要求整行以 `)` 收尾） |
+| AdGuard HTML 过滤 `$$` → `##^` | `ljgz/dialects.py` `_split_adg_html()` / `_adg_html_to_ubo()` | `test_adguard_html_filter_to_ubo` / `test_adguard_html_filter_dropped_when_unsupported` |
 | `#$#` 两种语义分流（CSS 注入 vs ABP snippet） | `ljgz/dialects.py` `is_css_injection()` | `TestSnippetToUbo` / `test_abp_snippet_kept` / `test_css_injection_dropped` |
 | scriptlet 空参/空位保真 | `ljgz/dialects.py` `_split_args_quoted()` | `test_scriptlet_empty_slot_not_shifted` / `test_empty_string_arg_roundtrip_kept_positional` |
 | uBO 官方解析器交叉验证（离线工具） | `tools/ubo_parse_probe.mjs` | 人工执行；本文件 §5「uBO 残留上游畸形规则」即其输出 |

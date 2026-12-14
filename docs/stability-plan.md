@@ -70,6 +70,7 @@
 | **T3.1** | 清理历史 `output/` 并把清理自动化 | `git filter-repo` + `.github/workflows/gc-history.yml` | 实测 481→98 提交、836.57→**327.20 MiB**（下限 = 一份产物 ≈ 423 MB raw 的打包体积）；订阅 URL 不变；每月 1 日 03:00 UTC 自动清理 | ✅ |
 | **T3.2** | 改发 orphan `gh-pages` | — | **放弃**：`raw.githubusercontent.com/…/main/output/*.txt` 与 `@main` 是硬约束（README 30+ 处、docs/index.html、jsDelivr），改分支 = 每个订阅者都要改地址；每月清历史已达同一目标（体积封顶） | ⛔ 改走 T3.1 定期清理 |
 | **T6.1** | 页面层补强（回收 ABP 扩展 CSS） | `ljgz/dialects.py` `_cosmetic_to_ubo()` + `_ubo_procedural_bad()` | 原丢 2,444 条的 `#?#` 里 `:-abp-contains`/`:contains` 改写 `:has-text(` 后生效（uBO 官方解析器 `normalizedOperators` static-filtering-parser.js:3330-3336；实测 `##…:has-text(…)` flags=0、`##…:-abp-contains(…)` flags=4）；参数带引号/`:is()` 嵌 `:has()` 的 21 条仍丢。**回收 2,423 条**，`ubo.txt` 1,952,044 → 1,954,243；三产物 lint OK、161 样本 PASS | ✅ |
+| **T6.2** | scriptlet 回收 + AdGuard `$$` → uBO `##^` 映射 | `ljgz/parser.py` `parse_line()`；`ljgz/dialects.py` `_split_adg_html()` / `_adg_html_to_ubo()`；`tools/ubo_parse_probe.mjs` | scriptlet 按 uBO 口径只要求整行以 `)` 收尾（static-filtering-parser.js:2393 / :2401，参数内括号不参与配对）→ **276 条回收**（`##+js` 净增 271，`unbalanced-scriptlet-args` 归零）；`$$sel[tag-content="X"]`/`$$sel:contains(X)` → `##^sel:has-text(X)`，`$@$`/wildcard/min-length/max-length 丢弃；探针补 `canFilterResponseBody: true`（:2415 记 AST_ERROR_CAPABILITY）修正 115 条 `##^` 误报，上游残留 526 → **386**（0.020%）；t6 实跑 45/0 源、三产物 lint OK、161/161 PASS、463 测试 | ✅ |
 
 ### T1.2 的分级规则（"加源不炸"的核心）
 

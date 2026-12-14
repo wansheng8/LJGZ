@@ -312,26 +312,80 @@ class OfficialSyntaxTest(unittest.TestCase):
         self.assertEqual(keep, [])
         self.assertEqual(st.reasons, {"option:_": 1})
 
-    def test_unbalanced_scriptlet_args_dropped(self):
-        """源 scriptlet 参数里括号不配对 → 转成 `##+js(...)` 后 uBO 也解析不了
-        (实测约 137 条) → 丢弃, 不把死规则写进 ubo.txt。"""
+    def test_scriptlet_inner_unbalanced_parens_kept(self):
+        """参数内部括号不配对 ≠ 非法规则。
+
+        uBO 自己的判定是贪婪正则 `/^\\+js\\(.*\\)$/`
+        (src/js/static-filtering-parser.js:2393) 与 `/^\\/\\/scriptlet\\(.*\\)$/`
+        (:2401) —— 只要整行以 `)` 收尾, 参数里的括号不参与配对。
+        node 跑 uBO 解析器对全量 276 条此类上游规则实测 0 error, 故回收。
+        """
         line = "a.com#%#//scriptlet('prevent-addEventListener', 'mousedown', ')]}){return')"
         keep, st = dialects.to_ubo([line])
-        self.assertEqual(keep, [])
-        self.assertEqual(st.reasons, {"unbalanced-scriptlet-args": 1})
+        self.assertEqual(keep, ["a.com##+js(prevent-addEventListener, mousedown, )]}){return)"])
+        self.assertEqual(st.reasons, {})
         # 括号配对的参数照常转换
         ok = "a.com#%#//scriptlet('set-constant', 'x', 'function(){return 1}')"
         keep2, _ = dialects.to_ubo([ok])
         self.assertEqual(keep2,
                          ["a.com##+js(set-constant, x, function(){return 1})"])
 
-    def test_upstream_unbalanced_js_dropped(self):
-        """上游自带的 `##+js(...)` 也存在括号不配对 (实测 36 条), 同样丢弃。"""
+    def test_upstream_unbalanced_js_kept(self):
+        """上游自带的 `##+js(...)` 参数内括号不配对同样按 uBO 口径保留。"""
         keep, st = dialects.to_ubo(["zdrive.to##+js(prevent-addEventListener, popstate, location[_0)"])
-        self.assertEqual(keep, [])
-        self.assertEqual(st.reasons, {"unbalanced-scriptlet-args": 1})
+        self.assertEqual(keep,
+                         ["zdrive.to##+js(prevent-addEventListener, popstate, location[_0)"])
+        self.assertEqual(st.reasons, {})
         good = "a.com##+js(adjust-setInterval, .html(), *, 0.001)"
         self.assertEqual(dialects.to_ubo([good])[0], [good])
+
+    def test_truncated_scriptlet_still_dropped(self):
+        """被截断 (无闭合 `)`) 的 scriptlet 仍判 invalid / 丢弃。"""
+        from ljgz.parser import parse_line
+        self.assertEqual(parse_line("a.com##+js(prevent-setTimeout, show(").kind, "invalid")
+        keep, st = dialects.to_ubo(["a.com#%#//scriptlet('prevent-setTimeout', 'show('"])
+        self.assertEqual(keep, [])
+        self.assertEqual(st.reasons, {"unbalanced-scriptlet-args": 1})
+
+    def test_adguard_html_filter_to_ubo(self):
+        """AdGuard `$$` HTML 过滤 → uBO `##^`。
+
+        依据: AdGuard KB "HTML filtering rules" (`example.org$$script[tag-content="banner"]`,
+        `$$div:contains(banner)`, 例外 `example.com$@$...`); uBO wiki
+        Static-filter-syntax:1371-1372 (`##^` 语法) 与 :1388 (`:contains` 已废弃,
+        内部转成 `:has-text`)。等价改写才保留, 无对应语法的丢弃。
+        """
+        cases = {
+            'example.org$$script[tag-content="banner"]':
+                "example.org##^script:has-text(banner)",
+            "example.com$$div:contains(banner)":
+                "example.com##^div:has-text(banner)",
+            "example.org$$.badstuff": "example.org##^.badstuff",
+            'example.org$$script[data-src="banner"]':
+                'example.org##^script[data-src="banner"]',
+        }
+        for src, want in cases.items():
+            keep, st = dialects.to_ubo([src])
+            self.assertEqual(keep, [want], src)
+            self.assertEqual(st.reasons, {}, src)
+
+    def test_adguard_html_filter_dropped_when_unsupported(self):
+        # uBO 没有 `$@$` 例外 / wildcard / min-length / max-length 语法 → 丢弃
+        dropped = {
+            "example.com$@$script[tag-content=\"banner\"]": "adguard-html-filter-exception",
+            "@@||example.org^$$script[tag-content=\"banner\"]": "adguard-html-filter-exception",
+            'example.com$$div[wildcard="*banner*"]': "adguard-html-filter-unsupported",
+            'example.com$$div[min-length="400"]': "adguard-html-filter-unsupported",
+            '$$div[tag-content="banner"]': "generic-html-filter-ignored",
+        }
+        for src, why in dropped.items():
+            keep, st = dialects.to_ubo([src])
+            self.assertEqual(keep, [], src)
+            self.assertEqual(st.reasons, {why: 1}, src)
+        # ABP 没有 HTML 过滤语法 → 一律丢弃
+        keep, st = dialects.to_abp(['example.org$$script[tag-content="banner"]'])
+        self.assertEqual(keep, [])
+        self.assertEqual(st.reasons, {"not-abp-html-filter": 1})
 
     def test_empty_string_arg_roundtrip_kept_positional(self):
         """AdGuard 的空字符串参数 (`''`) 剥引号后成为空 token —— 全量实测 624 条

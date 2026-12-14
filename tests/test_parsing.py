@@ -129,16 +129,17 @@ class TestCosmetic(unittest.TestCase):
             self.assertEqual(r.kind, mf.K_COSMETIC, line)
 
     def test_truncated_scriptlet_dropped(self):
-        """上游截断的 scriptlet (参数体半截 / 引号未闭合) 客户端会整行跳过,
-        留着只占体积 — parse_line 应直接丢弃。"""
+        """上游截断的 scriptlet / HTML 过滤, 客户端会整行跳过 — parse_line 丢弃。
+
+        注: 参数内部括号不配对但整行以 `)` 收尾的 (如
+        `##+js(acs, Math, localStorage['\\x)`) 不算截断 —— uBO 的
+        `/^\\+js\\(.*\\)$/` (static-filtering-parser.js:2393) 判 0 error,
+        node 实测确认, 故不再要求参数内部括号配对。
+        """
         lines = [
-            # 参数体被截断在字符串字面量里 ('\x 是随机哈希, 后面没有闭合引号)
-            r"example.com##+js(acs, Math, localStorage['\x)",
-            # rpnt 尾部残缺 (逗号和结束括号被截)
-            r"example.com##+js(rpnt, script, /url:.*?'\,/, url: ''\,)",
             # HTML 过滤 + 正则片段未闭合
             r"example.com##^script:has-text(/popunder|\(\)\{try\{",
-            # JS 片段参数未闭合
+            # JS 片段参数未闭合 (行尾不是 `)`)
             r"example.com##+js(trusted-rpnt, script, (function($), '(function(){x()}));",
         ]
         for line in lines:

@@ -40,7 +40,11 @@ if (files.length === 0) {
     process.exit(2);
 }
 
-const parser = new AstFilterParser();
+// canFilterResponseBody: uBO 的 HTML 过滤 (`##^`) 只在支持改写响应体的平台
+// (Firefox 57+ 等) 启用; 解析器默认 options 里没这个开关时会对每条 `##^`
+// 记 AST_ERROR_CAPABILITY (static-filtering-parser.js:2415-2418), 让探针
+// 把合法的 `##^` 规则误报成 error (曾误判 114 条)。这里按"平台支持"打开。
+const parser = new AstFilterParser({ canFilterResponseBody: true });
 const reScriptlet = /(?:##\+js\(|#@#\+js\(|#%#\/\/scriptlet\(|#@%#\/\/scriptlet\()/;
 
 let total = 0, scriptlets = 0, errors = 0, emptyArgs = 0;
