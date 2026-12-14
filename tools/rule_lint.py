@@ -65,7 +65,9 @@ class Report:
     counts: Counter = field(default_factory=Counter)
     issues: List[Issue] = field(default_factory=list)
     raws: Set[str] = field(default_factory=set)
-    exceptions: Dict[str, tuple] = field(default_factory=dict)  # raw -> (kind, domain)
+    # raw -> (kind, domain, modifiers)。modifiers 参与例外覆盖回归判定:
+    # 带收窄性修饰符的例外只放行部分流量, 不构成对整域拦截的覆盖。
+    exceptions: Dict[str, tuple] = field(default_factory=dict)
     blocked_domains: Set[str] = field(default_factory=set)
 
 
@@ -131,6 +133,59 @@ def _sem_key(rule) -> str:
     mods = ",".join(sorted(
         _norm_mod_token(t) for t in mf._split_mods_raw(rule.modifiers) if t.strip()))
     return "%s|%s|%s|%s" % (rule.kind, rule.pattern, mods, ",".join(rule.domains))
+
+
+# 例外修饰符中, 哪些是"收窄性"的 —— 即例外只放行整域拦截流量中的一部分,
+# 因此不构成对既有整域拦截的语义覆盖 (回归)。
+#
+# 语义依据:
+#   · ~third-party / ~3p / first-party / 1p: 例外只放行 first-party 请求,
+#     第三方请求仍被拦 (AdGuard KB create-own-filters.md `$third-party`,
+#     "this rule applies only to domain.com and its subdomains");
+#     uBO 将 first-party ≡ ~third-party。
+#   · strict1p / strict3p: 更严格的同源/跨源界定 (uBO Static-filter-syntax.md
+#     `strict-first-party` / `strict-third-party`)。
+#   · domain= / from= / sitekey= / ctag= / client= / denyallow=: 白名单限定到
+#     特定上下文, 属收窄。
+#   · 内容类型 (script/image/document/…)、$important、$csp 等不在此列:
+#     @@||d^$document 确实放行该域整站文档, 仍视为对整域拦截的覆盖。
+#
+# 注意: 不能复用 _mod_key —— 它会剥掉前置 '~', 而 `third-party` (只拦第三方)
+# 与 `~third-party` (放行 first-party) 语义相反, 必须区分。
+_NARROWING_EXCEPTION_MODS = {
+    "third-party", "3p", "first-party", "1p",
+    "strict1p", "strict-first-party", "strict3p", "strict-third-party",
+    "domain", "from", "sitekey", "ctag", "client", "denyallow",
+}
+# 否定型 party 修饰符: 只有带 '~' 时才是收窄 (仅放行 first-party);
+# 不带 '~' 的 third-party/3p 限定的是第三方流量, 仍是部分覆盖, 不收窄。
+_NEGATED_PARTY_MODS = {"third-party", "3p", "first-party", "1p"}
+
+
+def _mod_key_kept_negation(token: str) -> str:
+    """修饰符键名归一, 但保留前置 '~' (区别 third-party 与 ~third-party)。"""
+    key = token.strip().split("=", 1)[0].strip().lower()
+    if key.startswith("~"):
+        return "~" + key[1:]
+    return key
+
+
+def _is_narrowing_exception(mods: str) -> bool:
+    """例外带收窄性修饰符时为 True —— 只放行部分流量, 不算覆盖整域拦截。"""
+    for token in mf._split_mods_raw(mods):
+        if not token.strip():
+            continue
+        key = _mod_key_kept_negation(token)
+        negated = key.startswith("~")
+        base = key[1:] if negated else key
+        if base in _NEGATED_PARTY_MODS:
+            # 仅否定型 (~third-party / ~3p) 才收窄
+            if negated:
+                return True
+            continue
+        if base in _NARROWING_EXCEPTION_MODS:
+            return True
+    return False
 
 
 def _check_kept(rep: Report, lineno: int, raw: str, rule) -> None:
@@ -225,7 +280,7 @@ def scan(path: str) -> Report:
                     first_sem[key] = lineno
 
         if rule.kind == mf.K_EXCEPTION:
-            rep.exceptions[s] = (rule.kind, rule.domain)
+            rep.exceptions[s] = (rule.kind, rule.domain, rule.modifiers)
         elif rule.kind == mf.K_DOMAIN:
             # 只用"整域拦截"判定例外覆盖回归: 窄规则 (||d^$script、路径规则)
             # 与 $document 例外并不冲突, 计入会把正常新增例外误报成回退。
@@ -238,8 +293,12 @@ def _diff(new: Report, old: Report) -> dict:
     removed = old.raws - new.raws
     regressions = []
     for raw in sorted(added):
-        kind, domain = new.exceptions.get(raw, ("", ""))
+        kind, domain, mods = new.exceptions.get(raw, ("", "", ""))
         if kind != mf.K_EXCEPTION or not domain:
+            continue
+        # 带收窄性修饰符的例外只放行部分流量 (如 ~third-party 只放行 first-party),
+        # 第三方请求仍被既有整域拦截命中 → 不构成语义回退。
+        if _is_narrowing_exception(mods):
             continue
         # `@@||sub.ads.com^` 同样会放行被 `||ads.com^` 拦截的子域, 因此要沿
         # 祖先链判断, 不能只比对完全相同的域名 (否则漏掉最常见的一类回退)。
