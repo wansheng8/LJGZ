@@ -157,6 +157,13 @@ jobs:
       - name: 匹配回归门禁 (阻断)
         run: python tools/match_probe.py output/all.txt tests/data/regressions.tsv --json /tmp/regressions.json
 
+      # 门禁 3.5: AdBlockBench 离线探针 —— 公开基准站 adblockbench.com 的
+      # 14 项网络判定 (9 项应拦 + 5 项 decoy 不该拦)。浏览器实跑需要真实
+      # 拦截器, CI 里跑不了; 这里用纯 Python 复现核心匹配语义, 守住
+      # "过拦截" (整域拦截误伤合法路径) 与 "漏拦" 两类回归。
+      - name: AdBlockBench 离线探针 (阻断)
+        run: python tools/abb_probe.py output/all.txt --json /tmp/abb.json
+
       # 门禁 4: 源分级 + 产物体积相对下限 (口径集中在 ljgz/gate.py, 可本地复跑)。
       # 源: 只有 critical 源失败才阻断; 普通源失败 ≤3 或走缓存兜底则放行 ——
       #     这样"新增一个上游链接"最坏只是它自己被跳过, 不会拖垮整轮发布。
