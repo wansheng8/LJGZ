@@ -3,11 +3,13 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-15 15:45:21 +0800
-! Last Modified: 2026-12-15 15:45:21 +0800 (北京时间 UTC+8)
+! Version: 2026-12-15 15:54:18 +0800
+! Last Modified: 2026-12-15 15:54:18 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
 ! Rules: 408273
 
+email.mail.closefirst.ai$image
+email.mail.closeiron.com$image
 email.mail.closemorejobs.ai$image
 email.mail.closenowhomebuyers.com$image
 email.mail.closepointusa.com$image
@@ -408279,5 +408281,3 @@ plus.pl##app-root div.shellContainer.showit
 plus.rtl.de##+js(json-prune, adReinsertion)
 plus.rtl.de#%#//scriptlet('trusted-click-element', '#didomi-notice-agree-button', '', '1000')
 plus.web.de##+js(trusted-click-element, when-visible:button#save-all-pur)
-plus.web.de,plus.gmx.net#%#//scriptlet('trusted-click-element', '#save-all-pur')
-plus28.com##a[href*="/?Extend="]

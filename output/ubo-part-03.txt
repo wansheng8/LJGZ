@@ -3,11 +3,13 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-15 15:45:21 +0800
-! Last Modified: 2026-12-15 15:45:21 +0800 (北京时间 UTC+8)
+! Version: 2026-12-15 15:54:18 +0800
+! Last Modified: 2026-12-15 15:54:18 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
 ! Rules: 412393
 
+email.mail.community.blue-id.com$image
+email.mail.community.recurse.com$image
 email.mail.community1marketing.com$image
 email.mail.communitygaming.io$image
 email.mail.communitygatherings.uk$image
@@ -412399,5 +412401,3 @@ redferret.net##.redfads
 redfin.com###AppInstallBanner
 redfin.com##.AppInstallBannerWrapper
 redfin.com##+js(trusted-click-element, .RegistrationCTA .bp-DialogHeader--with-close-button button)
-redflagdeals.com###flyer_canvas:not([style*="height: 100%"]):style(top: 8.2rem !important;)
-redflagdeals.com###rfd-primis-wrapper
