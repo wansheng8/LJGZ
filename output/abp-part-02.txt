@@ -3,11 +3,18 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 2/3
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-15 17:50:29 +0800
-! Last Modified: 2026-12-15 17:50:29 +0800 (北京时间 UTC+8)
+! Version: 2026-12-15 18:18:50 +0800
+! Last Modified: 2026-12-15 18:18:50 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 670678
+! Rules: 670677
 
+||piwik.kennisnet.nl^
+||piwik.kerazo.de^
+||piwik.kinderflohmarkt.com^
+||piwik.kinderzeitmaschine.de^
+||piwik.kirche-hamburg-intern.de^
+||piwik.kirche-zh.ch^
+||piwik.kirn.de^
 ||piwik.klammeraffe.org^
 ||piwik.klimaktiv.de^
 ||piwik.koelncampus.com^
@@ -353145,6 +353152,7 @@
 ||w2a.xvqbnp.com^
 ||w2a2.hypego.club^
 ||w2a2uwcc.com^
+||w2byxi37n.com^
 ||w2c.ru^
 ||w2c4s2w3r6acq2n.sbs^
 ||w2c6n3r9.cc^
@@ -375080,6 +375088,7 @@
 ||wklavox.com^
 ||wklavum.com^
 ||wklgdxrkogvfaiigp.com^
+||wklgxoxcpuwbh.site^
 ||wklisxbnawko.com^
 ||wklmfwhueubw.xyz^
 ||wklmmmqqvlg.org^
@@ -441690,6 +441699,7 @@ $script,subdocument,3p,websocket,xmlhttprequest,domain=bhshu.net|louzhong8.com|m
 $script,subdocument,third-party,domain=dlkoo.com
 $script,subdocument,third-party,websocket,xmlhttprequest,domain=bhshu.net|louzhong8.com|miwens.com
 $script,third-party,domain=52movieba.com|audio699.com|duboku.info|kan-tv.com|m.supfree.net|mvffm.net|xiaoheimi.cc|xiaoyakankan.com|xunleisou.forum|xunleisou.info|xunleisou.life
+$script,third-party,domain=52movieba.com|audio699.com|duboku.info|kan-tv.com|m.supfree.net|mvffm.net|xiaoheimi.cc|xiaoyakankan.com|xunleisou.pics
 $script,third-party,domain=cilimao.co|cilimao.one
 $script,third-party,domain=colamanga.com
 $script,third-party,domain=torkitty.com|torkitty.net|torrentkitty.app|torrentkitty.asia|torrentkitty.cam|torrentkitty.ink|torrentkitty.io|torrentkitty.live|torrentkitty.lol|torrentkitty.net|torrentkitty.one|torrentkitty.tv|torrkitty.com
@@ -670675,14 +670685,3 @@ email.mail.carverlocal.com$image
 email.mail.casa305realty.com$image
 email.mail.casaabelardista.com$image
 email.mail.casaaffari.com$image
-email.mail.casablancare.com$image
-email.mail.casablurest.com$image
-email.mail.casacanelasantaclarita.com$image
-email.mail.casacompartida.cl$image
-email.mail.casadeleyva.com$image
-email.mail.casadesabio.com$image
-email.mail.casafelice.at$image
-email.mail.casafresco.shop$image
-email.mail.casahomeessentials.com$image
-email.mail.casalyn.nl$image
-email.mail.casapack.it$image
