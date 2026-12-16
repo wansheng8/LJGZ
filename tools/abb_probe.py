@@ -112,12 +112,85 @@ def parse_modifiers(text):
     return mods
 
 
+def parse_party(text):
+    """解析第一方/第三方限定: 返回 'first' / 'third' / None。
+
+    `~third-party` 与 `first-party` 等价 (第一方限定);
+    `third-party` = 第三方限定。
+    """
+    if not text:
+        return None
+    for tok in text.split(","):
+        tok = tok.strip().lower()
+        if tok in ("~third-party", "first-party"):
+            return "first"
+        if tok == "third-party":
+            return "third"
+    return None
+
+
+def parse_domains(text):
+    """解析 `$domain=a.com|~b.com` → (正集合, 负集合)。"""
+    pos, neg = set(), set()
+    if not text:
+        return pos, neg
+    for tok in text.split(","):
+        tok = tok.strip().lower()
+        if not tok.startswith("domain="):
+            continue
+        for entry in tok[7:].replace(",", "|").split("|"):
+            entry = entry.strip().lstrip("*")
+            if not entry:
+                continue
+            if entry.startswith("~"):
+                neg.add(entry[1:])
+            else:
+                pos.add(entry)
+    return pos, neg
+
+
+def origin_matches_domain(origin_host, entry):
+    """`domain=example.com` 覆盖 example.com 及其子域。"""
+    if origin_host == entry:
+        return True
+    return origin_host.endswith("." + entry)
+
+
+def rule_applies_to_origin(rule, origin_host):
+    """给定 origin (发起页面域名), 判断一条规则是否作用于它。
+
+    origin 未知时: 无 $domain 限定的规则按作用于全站处理 (保守口径);
+    带 $domain= 正限定的规则无法确认作用域, 按不生效处理。
+    """
+    pos, neg = rule[-2], rule[-1]
+    if origin_host is None:
+        return not pos
+    for entry in neg:
+        if origin_matches_domain(origin_host, entry):
+            return False
+    if pos:
+        return any(origin_matches_domain(origin_host, e) for e in pos)
+    return True
+
+
+def rule_applies_party(rule, origin_host, target_host):
+    """判定规则的第一方/第三方限定是否满足。origin=None 视为第三方。"""
+    party = rule[-3]
+    if party is None or origin_host is None:
+        return True
+    if party == "third":
+        return origin_host != target_host
+    return origin_host == target_host
+
+
 class RuleSet:
     """从过滤规则文件里抽出与本探针判定相关的最小集合。"""
 
     def __init__(self):
-        self.blocks = []          # [(host, path_prefix_or_None, mods)]
-        self.exceptions = []      # [(host, path_prefix_or_None, mods, bare)]
+        # 拦截: (host, path|None, mods, party, domain_pos, domain_neg)
+        self.blocks = []
+        # 例外: (host, path|None, mods, bare, domain_pos, domain_neg)
+        self.exceptions = []
         self.bare_exceptions = []  # 架空整域的例外 (危险形态)
 
     @classmethod
@@ -129,6 +202,17 @@ class RuleSet:
                 if not line or line.startswith(("!", "[", "#")):
                     continue
                 rs.add_line(line)
+        return rs
+
+    @classmethod
+    def load_lines(cls, lines):
+        """从内存规则列表构建 (测试用)。"""
+        rs = cls()
+        for line in lines:
+            line = line.strip()
+            if not line or line.startswith(("!", "[", "#")):
+                continue
+            rs.add_line(line)
         return rs
 
     def add_line(self, line):
@@ -146,6 +230,8 @@ class RuleSet:
             head = line
 
         mods = parse_modifiers(mods_text)
+        party = parse_party(mods_text)
+        d_pos, d_neg = parse_domains(mods_text)
 
         if head.startswith("@@"):
             body = head[2:]
@@ -161,8 +247,8 @@ class RuleSet:
             # 裸整域例外 = `@@||host^` 且无修饰符。有修饰符时 (如 $stealth=
             # referrer / $important) 客户端只改行为, 不会架空整域拦截。
             bare = (m.group(3) == "^") and path is None and not mods
-            self.exceptions.append((host, path, mods, bare))
-            if bare:
+            self.exceptions.append((host, path, mods, bare, d_pos, d_neg))
+            if bare and not d_pos and not d_neg:
                 self.bare_exceptions.append((host, line))
             return
 
@@ -174,11 +260,11 @@ class RuleSet:
 
         m = RE_BLOCK_PATH.match(head)
         if m:
-            self.blocks.append((m.group(1), m.group(2), mods))
+            self.blocks.append((m.group(1), m.group(2), mods, party, d_pos, d_neg))
             return
         m = RE_BLOCK_HOST.match(head)
         if m:
-            self.blocks.append((m.group(1), None, mods))
+            self.blocks.append((m.group(1), None, mods, party, d_pos, d_neg))
 
 
 def host_matches(rule_host, target_host):
@@ -195,17 +281,23 @@ def path_matches(rule_path, target_path):
     return target_path.startswith(rule_path)
 
 
-def decide(rs, target_host, target_path):
+def decide(rs, target_host, target_path, origin_host=None):
     """返回 (blocked, matched_rule, exception_rule)。
 
-    例外优先于拦截 (uBO / ABP 一致)。
+    例外优先于拦截 (uBO / ABP 一致)。origin_host 给定时, 同时应用
+    $domain= / 第一方-第三方 作用域判定 (他站的例外/拦截不算数)。
     """
     # 1) 例外层
     exc = None
-    for host, path, mods, bare in rs.exceptions:
+    for host, path, mods, bare, d_pos, d_neg in rs.exceptions:
         if not host_matches(host, target_host):
             continue
         if not path_matches(path, target_path):
+            continue
+        rule = (host, path, mods, bare, d_pos, d_neg)
+        if not rule_applies_to_origin(rule, origin_host):
+            continue
+        if not rule_applies_party(rule, origin_host, target_host):
             continue
         exc = (host, path, mods)
         break
@@ -213,10 +305,15 @@ def decide(rs, target_host, target_path):
         return False, None, exc
 
     # 2) 拦截层
-    for host, path, mods in rs.blocks:
+    for host, path, mods, party, d_pos, d_neg in rs.blocks:
         if not host_matches(host, target_host):
             continue
         if not path_matches(path, target_path):
+            continue
+        rule = (host, path, mods, party, d_pos, d_neg)
+        if not rule_applies_to_origin(rule, origin_host):
+            continue
+        if not rule_applies_party(rule, origin_host, target_host):
             continue
         return True, (host, path, mods), None
     return False, None, None
@@ -236,7 +333,7 @@ def main(argv=None):
     for pid, path, method, should_block in PROBES:
         sub = SUBDOMAIN_PROBES.get(pid, "")
         host = f"{sub}.{PROBE_DOMAIN}" if sub else PROBE_DOMAIN
-        blocked, block_rule, exc_rule = decide(rs, host, path)
+        blocked, block_rule, exc_rule = decide(rs, host, path, PROBE_DOMAIN)
         ok = (blocked == should_block)
         if ok:
             passed += 1
