@@ -3,11 +3,25 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-16 11:38:08 +0800
-! Last Modified: 2026-12-16 11:38:08 +0800 (北京时间 UTC+8)
+! Version: 2026-12-16 13:23:02 +0800
+! Last Modified: 2026-12-16 13:23:02 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 59333
+! Rules: 59352
 
+revolutionrace.de#$?#.dialog:has(> div.dialog__content div.storyblok-block--newsletter-block) { remove: true; }
+revolutionrace.de#$?#body > div[id^="vue-portal-target-"]:has(> div.modal-layer div.newsletter-block) { display: none!important; }
+revolutionrace.de##+js(remove-class, dialog-open, body)
+revolutionrace.de,revolutionrace.eu,revolutionrace.it,revolutionrace.co.uk,revolutionrace.cz,revolutionrace.dk,revolutionrace.fr,revolutionrace.nl,revolutionrace.no,revolutionrace.com##+js(trusted-set-cookie, CookieConsent_ConsentMode, {"ad_storage":"denied"\,"analytics_storage":"denied"\,"functionality_storage":"denied"\,"personalization_storage":"denied"\,"security_storage":"granted"})
+revolutionrace.pl##.storyblok-block--campaign-banner
+revolutionrace.pl#$#body.body--modal { position: static !important; }
+revolutionrace.pl##+js(trusted-set-cookie, CookieConsent, true%3B9999999999999)
+revolutionrace.pl##+js(trusted-set-cookie, CookieConsent_ConsentMode, %7B%22ad_storage%22%3A%22denied%22%2C%22analytics_storage%22%3A%22denied%22%2C%22functionality_storage%22%3A%22denied%22%2C%22personalization_storage%22%3A%22denied%22%2C%22security_storage%22%3A%22granted%22%7D)
+revolutionrace.pl##+js(trusted-set-cookie, Popup_123662253731713, %222056-07-10T15%3A33%3A29.331Z%22)
+revolve.com###ntf_ribbon_container
+revolve.com##.site-footer__promo-container
+revolve.com#$##ntf_dialog_all { display: none !important; }
+revolve.com#$#.body--modal-overflow-hidden { overflow: auto !important; }
+revolver.news##.af-slim-promo
 revolvermag.com##.ad-leaderboard-foot
 revolvermag.com##.ad-leaderboard-head
 revolvermag.com##.emma-show
@@ -6507,7 +6521,7 @@ shutterstock.com##div[class][style^="transition-duration:"] > div[class] > div[c
 shutterstock.com##div[data-automation="Eu_banner_container"]
 shutterstock.com##div[data-automation="header-banner"]
 shutterstock.com##div[data-automation="tourComponent_popper"]
-shuttletv.pk,frstream.life,strcsh.xyz,hitcast.st,trendy48.*,trendy48.online,trend48.*,trend48.st,uqload.*,eztv.yt,thedaddy.li,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,ntv.st,ntvs.cx,ntv.cx,fbstream.is,fbstream.*,embed.st,streamcash.to,sololatino.net,dramavideo.se,powwideo.*##+js(abort-on-property-read, AtcshAltNm)
+shuttletv.pk,frstream.life,strcsh.xyz,hitcast.st,trendy48.*,trendy48.online,trend48.*,trend48.st,uqload.*,eztv.yt,dlstreams.pk,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,ntv.st,ntvs.cx,ntv.cx,fbstream.is,fbstream.*,embed.st,streamcash.to,sololatino.net,dramavideo.se,powwideo.*##+js(abort-on-property-read, AtcshAltNm)
 shuud.mn##.home-banner
 shuud.mn##.main-banner-b
 shv.nl,wornandwound.com###cliSettingsPopup
@@ -9045,8 +9059,13 @@ socialpress.pl##article > .image-wraper + div[style^="width: 300px; height: auto
 socialpress.pl#$#.newsletter_inner { display: none !important; }
 socialsamosa.com,localsamosa.com##iframe[src^="https://www.mailerswift.host/form?"]
 socialstyrelsen.se##.sos-ck-cnsnt-mgnr
-socialxup.com##a:has([data-track])
-socialxup.com##div[role="complementary"] > div > div > div:not([class="flex items-center gap-2.5 rounded-lg p-2 hover:bg-gray-50 transition-colors"])
+socialxup.com##+js(refresh-defuser)
+socialxup.com##+js(rmnt, script, /location\..+xdepot/)
+socialxup.com##[data-track] a
+socialxup.com##^meta[http-equiv="refresh" i]
+socialxup.com##^script:has-text(location)
+socialxup.com##div[role="complementary"] > div > div > div:not(:has(> a))
+socialxup.com##p:has(a[href*="xdepot.link"])
 society19.com##.thb_widget_subscribe
 society19.com##div[style*="margin:"][style*="text-align:"][style*="display:"]:has(> div[id^="div-gpt-"])
 society19.com,altyazi.net##.thb-newsletter-form
@@ -19267,7 +19286,6 @@ thecyberexpress.com##.theiaStickySidebar > div#custom_html-3
 thecyberexpress.com##.theiaStickySidebar > div.widget_media_image
 thecycle.game##main > div.clipped-box.text-center
 thecydia.com##.gizmo-jtop
-thedaddy.li,dlhd.*##.site-ad
 thedailyadda.com##.t-shared-sec
 thedailybeast.com###ad--pre-comments
 thedailybeast.com###header-ad__wrapper
@@ -32273,6 +32291,7 @@ vivara.de##+js(trusted-click-element, #_ec-dialog ._ec-learn-more\, #_ec-dialog 
 vivareal.com.br###viva-nps-container[data-step="vote"]
 vivareal.com.br#$#.app-smart-banner { display:none!important; }
 vivareal.com.br#$#.site-header[data-smart-banner] { margin-top:0px!important; }
+vivarium.st,vivarium.*,vivarium.cx,fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,dlstreams.pk,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,new.thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*##+js(abort-on-property-read, aclib)
 vivarium.st,vivarium.*,vivarium.cx,fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,thedaddy.li,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*##+js(abort-on-property-read, aclib)
 vivarium.su,vivarium.*##div[class^="DiscordInvite-module"]
 vivat.de##.footer__top

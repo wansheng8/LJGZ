@@ -3,11 +3,51 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/3
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-16 11:38:08 +0800
-! Last Modified: 2026-12-16 11:38:08 +0800 (北京时间 UTC+8)
+! Version: 2026-12-16 13:23:02 +0800
+! Last Modified: 2026-12-16 13:23:02 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 424691
+! Rules: 424732
 
+email.mail.ergeon.com$image
+email.mail.erghub.cummins.com$image
+email.mail.ergotradesacademy.co.uk$image
+email.mail.eribusinesscoach.com$image
+email.mail.eric7steps.com$image
+email.mail.erica-lyn.com$image
+email.mail.ericajordanthomas.com$image
+email.mail.ericautomation.com$image
+email.mail.ericavincellimortgage.ca$image
+email.mail.ericbeer.social$image
+email.mail.ericericksonrealtor.com$image
+email.mail.ericjhenley.com$image
+email.mail.erickmartindelcampo.com$image
+email.mail.erickmeono.com$image
+email.mail.erickslawnmaintenance.com$image
+email.mail.ericleger.com$image
+email.mail.ericmoutsos.com$image
+email.mail.ericrosen.ai$image
+email.mail.ericscottstudios.com$image
+email.mail.ericstone1688.com$image
+email.mail.eridianagency.com$image
+email.mail.erika-wilkinson.com$image
+email.mail.erikaalejo.com$image
+email.mail.erikafitness.com$image
+email.mail.erikaindigital.it$image
+email.mail.erikamarie72.com$image
+email.mail.erikastrand.com$image
+email.mail.erikleephotography.com$image
+email.mail.erikskinner.focalpointcoaching.com$image
+email.mail.erin-eileen.com$image
+email.mail.erinatproscanmedia.ca$image
+email.mail.erinbeckett.com$image
+email.mail.erinesolomon.com$image
+email.mail.erinkaneonline.com$image
+email.mail.erinmariecassidy.com$image
+email.mail.erinmoorecoaching.com$image
+email.mail.erinnewmanfineloans.com$image
+email.mail.erinpayne.ca$image
+email.mail.erinrauch.net$image
+email.mail.erio-cosmeticdental.com$image
 email.mail.erioeducationcenter.com$image
 email.mail.eriohomeservices.com$image
 email.mail.eriovehicledealership.com$image
@@ -311457,6 +311497,7 @@ dlsite.com#@#body[onresize="stopDebugger()"][onbeforecopy="return!1"] > div#root
 dlsoft.dmm.co.jp##.dmm-c-banner-tags
 dlsrv.online##.mx-auto > .banner-glow
 dlsrv.online##.mx-auto > .banner-glow + .items-center:has(> a[target="_blank"])
+dlstreams.pk,dlhd.*##.site-ad
 dltv.org##.britain
 dltv.org##.bucharest
 dltv.org##.cookie__accept
@@ -382636,8 +382677,9 @@ socialmediagirls.com#$#abort-on-property-read ExoVideoSlider.init
 socialpress.pl##article > .image-wraper + div[style^="width: 300px; height: auto;"]
 socialsamosa.com,localsamosa.com##iframe[src^="https://www.mailerswift.host/form?"]
 socialstyrelsen.se##.sos-ck-cnsnt-mgnr
-socialxup.com##a:has([data-track])
-socialxup.com##div[role="complementary"] > div > div > div:not([class="flex items-center gap-2.5 rounded-lg p-2 hover:bg-gray-50 transition-colors"])
+socialxup.com##[data-track] a
+socialxup.com##div[role="complementary"] > div > div > div:not(:has(> a))
+socialxup.com##p:has(a[href*="xdepot.link"])
 society19.com##.thb_widget_subscribe
 society19.com##div[style*="margin:"][style*="text-align:"][style*="display:"]:has(> div[id^="div-gpt-"])
 society19.com,altyazi.net##.thb-newsletter-form
@@ -390518,7 +390560,6 @@ thecyberexpress.com##.theiaStickySidebar > div#custom_html-3
 thecyberexpress.com##.theiaStickySidebar > div.widget_media_image
 thecycle.game##main > div.clipped-box.text-center
 thecydia.com##.gizmo-jtop
-thedaddy.li,dlhd.*##.site-ad
 thedailyadda.com##.t-shared-sec
 thedailybeast.com###ad--pre-comments
 thedailybeast.com###header-ad__wrapper
