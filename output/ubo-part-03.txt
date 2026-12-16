@@ -3,11 +3,477 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-16 13:23:02 +0800
-! Last Modified: 2026-12-16 13:23:02 +0800 (北京时间 UTC+8)
+! Version: 2026-12-16 19:22:08 +0800
+! Last Modified: 2026-12-16 19:22:08 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 412089
+! Rules: 412555
 
+email.mail.curecenter.online$image
+email.mail.curiodrop.com$image
+email.mail.curious-u.com$image
+email.mail.curiouscampers.ph$image
+email.mail.curiouscatapp.com$image
+email.mail.curiousgrowth.com.au$image
+email.mail.curiousminute.com$image
+email.mail.curiousonlife.com$image
+email.mail.curisdigital.net$image
+email.mail.curlsgpt.com$image
+email.mail.curlyconfidencecoach.com$image
+email.mail.curnowmediagroup.com$image
+email.mail.currentworkflows.com$image
+email.mail.curriecoachingco.com.au$image
+email.mail.curryscars.com$image
+email.mail.cursillola.org$image
+email.mail.cursoschatgpt.com.br$image
+email.mail.cursosparatuexito.com$image
+email.mail.curt-simpson.com$image
+email.mail.curtisms.com$image
+email.mail.curtisrivers.com$image
+email.mail.curtneywee.com$image
+email.mail.curvapen.com$image
+email.mail.curvecommunications.com$image
+email.mail.curvefever.pro$image
+email.mail.curvemarketingstudio.com$image
+email.mail.cuselleration.com$image
+email.mail.custivra.com$image
+email.mail.custoalmaverde.com$image
+email.mail.custom-estimates.oconcomarketing.com$image
+email.mail.custombathandshower-services.com$image
+email.mail.custombikefitrockhampton.com.au$image
+email.mail.custombnb.com.au$image
+email.mail.customboxes.co.uk$image
+email.mail.customcabinetsdirect.com.au$image
+email.mail.customcardboardboxesco.com.au$image
+email.mail.customcodepro.com$image
+email.mail.customcomfortclimatecare.org$image
+email.mail.customcoolingtx.com$image
+email.mail.customdcinc.com$image
+email.mail.customer-desk.net$image
+email.mail.customerboostai.com$image
+email.mail.customercreation.agency$image
+email.mail.customersinyourdoor.com$image
+email.mail.customerswhoclick.com$image
+email.mail.customfeedback.com$image
+email.mail.customizedclarity.com$image
+email.mail.customleisurescapes.ca$image
+email.mail.customlivinghomes.com$image
+email.mail.customplasticfabrications.com$image
+email.mail.customplush.com$image
+email.mail.customsolarpower.com.au$image
+email.mail.customsportclothing.co.uk$image
+email.mail.customstickers.us$image
+email.mail.customtaxplans.com$image
+email.mail.customthemestudio.com$image
+email.mail.customtouchinteriors.net$image
+email.mail.customtouchoutdoors.net$image
+email.mail.customwebsites.club$image
+email.mail.customworx.ca$image
+email.mail.custservice.co$image
+email.mail.cutandshavebarber.com$image
+email.mail.cutflow.biz$image
+email.mail.cutmaxx.co.uk$image
+email.mail.cutoffbook.com$image
+email.mail.cutsbymaritzabarbershopdelco.com$image
+email.mail.cutwoodjoiner.co.uk$image
+email.mail.cuzinsclambar.com$image
+email.mail.cv-lens.com$image
+email.mail.cvastro.com$image
+email.mail.cvhomeschoolweekly.com$image
+email.mail.cvig.com$image
+email.mail.cvinsight.co.uk$image
+email.mail.cvjonesconsulting.com$image
+email.mail.cvso.com.au$image
+email.mail.cvta.me$image
+email.mail.cvwith.ai$image
+email.mail.cwa.rockbox-carolinas.com$image
+email.mail.cwbison.com$image
+email.mail.cwdigitalpartner.com$image
+email.mail.cweagency.com$image
+email.mail.cwf.services$image
+email.mail.cwill.com$image
+email.mail.cwomhc.org$image
+email.mail.cwprp.org$image
+email.mail.cwrealestatehomes.com$image
+email.mail.cwscoaches.com$image
+email.mail.cwsdigital.com.br$image
+email.mail.cwyp.app$image
+email.mail.cxbn.cc$image
+email.mail.cxformula.com$image
+email.mail.cxoadvisory.us$image
+email.mail.cxrimpact.com$image
+email.mail.cxscout.ai$image
+email.mail.cyber-awareness.preventativemeasures.org$image
+email.mail.cyber.365a.com.au$image
+email.mail.cyber.5gnetworks.au$image
+email.mail.cyber.datarati.com.au$image
+email.mail.cyber.mywebtop.com.au$image
+email.mail.cyber.neontech.com.au$image
+email.mail.cyberape.uk$image
+email.mail.cyberaware.asta.com.au$image
+email.mail.cyberaware.btcmarkets.net$image
+email.mail.cyberaware.centrered.com.au$image
+email.mail.cyberaware.com$image
+email.mail.cyberaware.itraustralia.com.au$image
+email.mail.cyberaware.skytale.com.au$image
+email.mail.cyberblueprints.com$image
+email.mail.cybercard.com.co$image
+email.mail.cyberdefender.com$image
+email.mail.cyberedu.trucell.com.au$image
+email.mail.cyberedx.com$image
+email.mail.cyberghostvpn.com$image
+email.mail.cybermarket.co.uk$image
+email.mail.cybermatrixdomains.com.au$image
+email.mail.cybersafeemployee.com$image
+email.mail.cybersafeops.ca$image
+email.mail.cybersecurity-leadership.org$image
+email.mail.cybersecurity4smallbiz.com$image
+email.mail.cybersphereadvantagellc.com$image
+email.mail.cybersurvey.moodys.com$image
+email.mail.cybertradingu.com$image
+email.mail.cybertrain.zirilio.com$image
+email.mail.cybertraining.cybernexussecurity.com$image
+email.mail.cybertraining.h2tech.com.au$image
+email.mail.cyberunityai.com$image
+email.mail.cyberxcel.com.au$image
+email.mail.cyberxcloudconsulting.com$image
+email.mail.cybraintech.com$image
+email.mail.cybras.com$image
+email.mail.cyc-seguridadprivada.com$image
+email.mail.cycgarageconversions.co.uk$image
+email.mail.cyclingelite.com$image
+email.mail.cyclonecleanersllc.com$image
+email.mail.cyclsales.com$image
+email.mail.cydeavor.co$image
+email.mail.cyfertp.com$image
+email.mail.cyfortecgroup.com$image
+email.mail.cyliavoitgrand.com$image
+email.mail.cylinderhealth.com$image
+email.mail.cyncityconsulting.com$image
+email.mail.cyndevelez.com$image
+email.mail.cyndigital.com.mx$image
+email.mail.cynthiacali.com$image
+email.mail.cynthialouise.com$image
+email.mail.cynthiamerrillediting.com$image
+email.mail.cynthiaparsonsrealtygroup.com$image
+email.mail.cynthiasouldit.com$image
+email.mail.cypresskangasplaycenter.com$image
+email.mail.cypresspressurecleaning.com$image
+email.mail.cysn.app$image
+email.mail.cyvercore.co$image
+email.mail.czarnonabialym.com$image
+email.mail.czservicesfinanciers.com$image
+email.mail.d-dasteimmobiliare.it$image
+email.mail.d1training.vip$image
+email.mail.d21agency.com$image
+email.mail.d2cmethod.com$image
+email.mail.d2dmillionaire.com$image
+email.mail.d360notifications.com$image
+email.mail.d360systems.com$image
+email.mail.d3day.com$image
+email.mail.d3sales.com$image
+email.mail.d5graphics.uk$image
+email.mail.da-sachsen.de$image
+email.mail.daaap.net$image
+email.mail.daackpack.com$image
+email.mail.daactarni.in$image
+email.mail.dab.ai$image
+email.mail.dabea.dk$image
+email.mail.dabisasolutions.com$image
+email.mail.dabrika.lt$image
+email.mail.dacereset.com$image
+email.mail.dachpr.de$image
+email.mail.dachs.ai$image
+email.mail.dachwachstum.de$image
+email.mail.dacostaconsulting.com$image
+email.mail.dadainvestments.online$image
+email.mail.daddystacos.com$image
+email.mail.daddytjapan.com$image
+email.mail.dade-super-cool.com$image
+email.mail.dadeinternal.com$image
+email.mail.dadsinbiz.com$image
+email.mail.dadswithpurpose.co$image
+email.mail.daedaluscontracting.com$image
+email.mail.daedify.com$image
+email.mail.daf.studio$image
+email.mail.daffalabs.com$image
+email.mail.dafglobal.co.uk$image
+email.mail.dagreencorner.com$image
+email.mail.dahancentre.com$image
+email.mail.daiagroup.com$image
+email.mail.dailer.com$image
+email.mail.dailybusinessreviewer.com$image
+email.mail.dailydollarsystem.com$image
+email.mail.dailydosern.com$image
+email.mail.dailyfeedzmedia.com$image
+email.mail.dailynebraskan.com$image
+email.mail.dailynewsnetwork.com$image
+email.mail.dailypicks.iihf.com$image
+email.mail.dailypriceaction.com$image
+email.mail.dailyritualboutique.com$image
+email.mail.dailytechdrip.com$image
+email.mail.dailyuxchallenge.com$image
+email.mail.dailywithrachael.com$image
+email.mail.daintydogspa.com$image
+email.mail.daintydownloads.com$image
+email.mail.dairylandhomeservices.com$image
+email.mail.daisymaymarketers.com$image
+email.mail.dakota-small-jobs.com$image
+email.mail.dalcorsogroup.com$image
+email.mail.dalecarnegiemexico.com.mx$image
+email.mail.dalecorley.com$image
+email.mail.dalesmeats.com$image
+email.mail.daleylivingcapital.com$image
+email.mail.daliceramico.com$image
+email.mail.dallasdbas.co$image
+email.mail.dallasfreepress.com$image
+email.mail.dallasjameswickermail.com$image
+email.mail.dallassodsoldiers.com$image
+email.mail.dallinhuso.com$image
+email.mail.dalma-august.de$image
+email.mail.dalmenyhotel.co.uk$image
+email.mail.dalrezia.com$image
+email.mail.dalvo.net$image
+email.mail.dalyastudio.academy$image
+email.mail.dalydoseofhealth.com$image
+email.mail.damagetodollars.net$image
+email.mail.damejidlo.cz$image
+email.mail.damicopowerwashing.com$image
+email.mail.damienalexander.audio$image
+email.mail.damilolakuku.com$image
+email.mail.damkianna.com$image
+email.mail.damongettier.net$image
+email.mail.damselgirl.com$image
+email.mail.dana-kurdyla.com$image
+email.mail.dana.juncture.org$image
+email.mail.danabarbour.com$image
+email.mail.danabariwrites.com$image
+email.mail.danaesdelights.com$image
+email.mail.danaflanagan.com$image
+email.mail.danagibbsmd.com$image
+email.mail.danamillercollective.com$image
+email.mail.danamyrin.se$image
+email.mail.danasolara.com$image
+email.mail.dancarrol.ca$image
+email.mail.dancebyda.com$image
+email.mail.dancedimensionsstudio.com$image
+email.mail.danceicon.co.uk$image
+email.mail.dancelevelsapp.com$image
+email.mail.dancelogo.com$image
+email.mail.danceprincipalsunited.com$image
+email.mail.danceteacherexpo.com.au$image
+email.mail.dancetobloom.com$image
+email.mail.dancetothebeet.com$image
+email.mail.dancetrainingorg.com.au$image
+email.mail.dancevitality.org$image
+email.mail.dancewhereyouare.com$image
+email.mail.dancingwithmaree.com.au$image
+email.mail.dancingwiththesea.org$image
+email.mail.dancinwithroxie.com$image
+email.mail.danclark360.com$image
+email.mail.dandbbuilding.co.uk$image
+email.mail.dandelionbjj.com$image
+email.mail.dandidevelopment.com$image
+email.mail.dandigitals.site$image
+email.mail.dando.hu$image
+email.mail.danegorman.com$image
+email.mail.danelserves.com$image
+email.mail.daneswood.co.uk$image
+email.mail.danfleetwood.focalpointcoaching.com$image
+email.mail.danfleyshman.com$image
+email.mail.danggoodsites.com$image
+email.mail.dangrisoni.com$image
+email.mail.daniaceros.com$image
+email.mail.daniashco.com$image
+email.mail.daniel-oster.com$image
+email.mail.daniel-taller.com$image
+email.mail.daniela-gomez.com$image
+email.mail.daniela-pfeifer.at$image
+email.mail.danielaaron.com$image
+email.mail.danieladuquetattoo.com$image
+email.mail.danielahausbauerfotografie.com$image
+email.mail.danielaluque.club$image
+email.mail.danielamoleiro.com.br$image
+email.mail.danielaperegrina.com$image
+email.mail.danielapuster.at$image
+email.mail.danielatarroni.net$image
+email.mail.danielaubryrealty.com$image
+email.mail.danielbak.com$image
+email.mail.danielchurley.com$image
+email.mail.danieldosreis.com$image
+email.mail.danielhanscom.com$image
+email.mail.danielhawkinsmedia.com$image
+email.mail.danielholdenried.de$image
+email.mail.danielhuchler.de$image
+email.mail.danielkeller.online$image
+email.mail.daniellaprinci.com$image
+email.mail.daniellasboards.co.uk$image
+email.mail.danielleamos.co$image
+email.mail.daniellebilumbu.com$image
+email.mail.daniellecoatesinteriors.com$image
+email.mail.daniellejmartin.com$image
+email.mail.daniellelecavalierrealtor.com$image
+email.mail.daniellemccurdy.co.uk$image
+email.mail.daniellescheven.com$image
+email.mail.daniellewillls.com$image
+email.mail.danielmarmor.com$image
+email.mail.danielnicart.com$image
+email.mail.danielotmar.com$image
+email.mail.danielpaul.ai$image
+email.mail.danielpelegreen.com$image
+email.mail.danielrogersrealestate.com$image
+email.mail.daniels-hutchison.com$image
+email.mail.danielsantillan.com.mx$image
+email.mail.danielslandscapingca.com$image
+email.mail.danielstemen.com$image
+email.mail.danieludeze.com$image
+email.mail.daninteriors.com$image
+email.mail.daniotoole.com$image
+email.mail.danisart.at$image
+email.mail.danishheritage.org$image
+email.mail.daniteq.com$image
+email.mail.danlok.com$image
+email.mail.danmccarthymortgage.com$image
+email.mail.danmurraymusic.com$image
+email.mail.dannaordaz.com$image
+email.mail.dannapools.net$image
+email.mail.dannesek.com$image
+email.mail.dannlaw.com$image
+email.mail.dannybonillarealtor.com$image
+email.mail.dannycreed.focalpointcoaching.com$image
+email.mail.dannyflooring.com$image
+email.mail.dannysrocketranch.com$image
+email.mail.danonnalucia.co.uk$image
+email.mail.danriedell.focalpointcoaching.com$image
+email.mail.dans.events$image
+email.mail.dansationsjax.com$image
+email.mail.dansimonsolutions.com$image
+email.mail.danskdokumentarisme.net$image
+email.mail.danstewartphotography.com$image
+email.mail.dante-cacal.com$image
+email.mail.dantecontreras.com$image
+email.mail.dantelisboa.com$image
+email.mail.danteroofingmarketing.com$image
+email.mail.danteytattoo.com$image
+email.mail.danville.shesaidproject.com$image
+email.mail.danwaldrop.com$image
+email.mail.danybarbersuccasunna.com$image
+email.mail.danyellebridges.com$image
+email.mail.danyshamel.com$image
+email.mail.danyyilgiba.com$image
+email.mail.daojiemarketing.com$image
+email.mail.dapperdent.com$image
+email.mail.dapperhairclubworkshop.com$image
+email.mail.dappuniversity.com$image
+email.mail.dara-leigh.com$image
+email.mail.darablue.com$image
+email.mail.darbykennedyteaches.com$image
+email.mail.darciekeithgroup.com$image
+email.mail.darcyvolden.com$image
+email.mail.dare-casinos.com$image
+email.mail.daredo.at$image
+email.mail.daredto.com$image
+email.mail.darewithdylan.com$image
+email.mail.dareymail.com$image
+email.mail.darhomerealestate.com$image
+email.mail.dariakoso.com$image
+email.mail.darienchiropractor.com$image
+email.mail.darinallredmd.com$image
+email.mail.darineamhaz.co$image
+email.mail.daringventures.com$image
+email.mail.dariusbenders.com$image
+email.mail.darka.com.au$image
+email.mail.darkhorse.io$image
+email.mail.darknessshallrise.de$image
+email.mail.darkridgecapital.com$image
+email.mail.darktoweriron.com$image
+email.mail.darkwork.com$image
+email.mail.darlinedavilus.com$image
+email.mail.darnarenovate.com$image
+email.mail.darrenrwong.com$image
+email.mail.darronrbrown.com$image
+email.mail.darrylpasa.com$image
+email.mail.darsysacademy.com$image
+email.mail.dartcounter.net$image
+email.mail.dartforddirectoryhub.com$image
+email.mail.darwishteam.com$image
+email.mail.darwishzahwan.com$image
+email.mail.darylwilliamsjr.com$image
+email.mail.dasarahalli.chessklub.net$image
+email.mail.daschofskyfinancial.com$image
+email.mail.dash-operations.com$image
+email.mail.dashanddot.com$image
+email.mail.dashcapitalco.com$image
+email.mail.dashcleaning.com$image
+email.mail.dashrendar.com$image
+email.mail.dasmatrixprinzip.com$image
+email.mail.dasser.com$image
+email.mail.dastbedast.org$image
+email.mail.daste.com.co$image
+email.mail.data.be$image
+email.mail.data2profit.net$image
+email.mail.dataairflow.com$image
+email.mail.dataairflow.net$image
+email.mail.datadrivesinsight.com$image
+email.mail.datafit.net$image
+email.mail.datafunnel.live$image
+email.mail.datalinkcrm.com$image
+email.mail.datamoose.org$image
+email.mail.dataprop.cl$image
+email.mail.datareportive.com$image
+email.mail.datascout.pro$image
+email.mail.datasift.ai$image
+email.mail.dataspec.pl$image
+email.mail.dataspheredynamics.com$image
+email.mail.datasupply.ai$image
+email.mail.datenowme.de$image
+email.mail.datepo.com$image
+email.mail.dating101tips.com$image
+email.mail.datingagency.com$image
+email.mail.datrent.com$image
+email.mail.dats24.be$image
+email.mail.dauerhaft.world$image
+email.mail.daughtersofdominicanmothers.com$image
+email.mail.dautox.com$image
+email.mail.davalsy.com$image
+email.mail.davaxperformance.com$image
+email.mail.davebolducrealtor.com$image
+email.mail.davebrethauer.com$image
+email.mail.davesyourguy.com$image
+email.mail.daveyloughmancoaching.com$image
+email.mail.david-pozo.com$image
+email.mail.david-quesada.com$image
+email.mail.david-william-anderson.com$image
+email.mail.davidalanappraisals.com$image
+email.mail.davidcalabres.com$image
+email.mail.davidchehade.com$image
+email.mail.davidebert.uk$image
+email.mail.davidhebbard.com$image
+email.mail.davidihill.com$image
+email.mail.davidingram360.com$image
+email.mail.davidknightcomposed.com$image
+email.mail.davidlabrador.com$image
+email.mail.davidmagro.com$image
+email.mail.davidmarti.com$image
+email.mail.davidmartinfitness.com$image
+email.mail.davidmobiledoggrooming.com$image
+email.mail.davidneuverth.cz$image
+email.mail.davidnexusgopro.com$image
+email.mail.davidnovo.com$image
+email.mail.davidpowertalks.com$image
+email.mail.davidrigneyrealestatesolutions.com$image
+email.mail.davidschnepfsellsaz.com$image
+email.mail.davidsinardtattoo.com$image
+email.mail.davidsonlandscapingllc.com$image
+email.mail.davidstiffphotography.com$image
+email.mail.davidsuttonbuyersagent.au$image
+email.mail.daviladefense.com$image
+email.mail.davinci-coaching.com$image
+email.mail.davinci.tv$image
+email.mail.davinciengineered.com$image
+email.mail.davis-and-mac.com$image
+email.mail.davis-associates.net$image
+email.mail.davis-garagedoors.com$image
+email.mail.davislfg.com$image
 email.mail.davismethod.com$image
 email.mail.davissystem.com$image
 email.mail.davista.se$image
@@ -207830,6 +208296,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||anyporn.com/aa/$xmlhttprequest,redirect-rule=nooptext
 ||anyporn.com/aa/s/s/su.php$redirect=noop.txt,image,media,subdocument,stylesheet,script,xhr,other
 ||anyporn.com/aa/s/s/su.php$redirect=nooptext
+||anyporn.com/aa/s/s/suo.php$redirect=noop.txt,image,media,subdocument,stylesheet,script,xhr,other
 ||anyporn.com/aa/s/s/suo.php$redirect=nooptext
 ||anyporn.com/if2/
 ||anyporn.com/player/player.php|
@@ -213586,7 +214053,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||cinemove.cc/api/ad-pop
 ||cinemove.cc/api/ads-config
 ||cinemove.cc/cm-a/q8m2vk.js
-||cinesrc.st/burger.js
 ||cinestar.de/collect/
 ||cinevid.sbs/protect.js
 ||cinevid.st/tracker.js
@@ -215293,7 +215759,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||cs.*/pixeljs|
 ||cs.37see.com^$3p
 ||cs.37see.com^$third-party
-||cs.iubenda.com^$domain=gls-italy.com|lentepubblica.it|tinybeans.com|a2a.it|team.blue|bike-room.com|woodinstock.org|games-world4you.de|eurovolley.tv|browserchoicealliance.org|eco24.pl|corriereadriatico.it|amazonuk.northladder.net|eu.shop.mindclashgames.com|northladder.com|caffeborbone.com|finalround.it|antispyshop.de|rsportz.com|kfzversicherungsvergleich1.de|hamburgfinanz.com|vacationrenter.com|gerobug.de
+||cs.iubenda.com^$domain=gls-italy.com|lentepubblica.it|tinybeans.com|a2a.it|team.blue|bike-room.com|woodinstock.org|games-world4you.de|eurovolley.tv|browserchoicealliance.org|eco24.pl|corriereadriatico.it|amazonuk.northladder.net|eu.shop.mindclashgames.com|northladder.com|caffeborbone.com|finalround.it|antispyshop.de|rsportz.com|kfzversicherungsvergleich1.de|hamburgfinanz.com|vacationrenter.com|gerobug.de|documentpeople.dk
 ||cs.rambler.ru/api/v*/events
 ||csaimall.com^$popup,3p
 ||csaimall.com^$popup,third-party
@@ -220264,6 +220730,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||gaysuperman.com/stats.gif^
 ||gaytail.com/fancy-mode-7abe/
 ||gaytiger.com/inthefront.js
+||gayxnow.com/*.html$subdocument,~3p
 ||gayxnow.com/*.html$subdocument,~third-party
 ||gayxnow.com/bn/
 ||gayxnow.com/live/api/?slot=
@@ -222261,6 +222728,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||hentaitoon.tv/api/track
 ||hentaitube.online/SSJ%20-%20300x250.gif
 ||hentaivideos.net/imp/
+||hentaiworld.tv/assets/popunder-
 ||hentaiworld.tv/banners-script.js
 ||hentaiworld.tv/footer-banners.html
 ||hentaiworld.tv/wp-content/uploads/*-300x300px-
@@ -230233,7 +230701,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||nekochat.cloud^$popup
 ||nekoweb.org/.nekoweb-api/count-view
 ||nekto.me/chat/img/gplay.
-||nelo2-col.navercorp.com^$domain=~map.naver.com
 ||nelomanga.net/videos/*.mp4
 ||nelonenmedia-pmd-ads-*.nm-stream.nelonenmedia.fi/*.mp4$media,redirect=noop-1s.mp4,domain=ruutu.fi
 ||nelonenmedia-pmd-ads-*.nm-stream.nelonenmedia.fi/*.mp4$media,redirect=noopmp4-1s,domain=ruutu.fi
@@ -234281,7 +234748,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||pureadexchange.com^$popup
 ||purechat.com^$third-party
 ||purechatcdn.com/Content/Audio/
-||puregirl.tv/api/ads
+||puregirl.tv/ads/
+||puregirl.tv/api/config
 ||pureinfotech.com/media/api/send
 ||purevideo.com^*/pvshim.gif?
 ||purevpn.*/wp-content/plugins/webtoffee-cookie-consent/
@@ -239624,6 +240092,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||submityourflicks.com/*/script.js
 ||submityourflicks.com/*/sfy.js
 ||subnewss*.net^
+||subsapi.epoch.cloud/db/senddata
 ||subscribe-forms.beehiiv.com^$domain=tamindir.com
 ||subscribe.ru/1.gif/$image
 ||subscribe.ru/stat/$third-party
@@ -243279,6 +243748,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||vesti.ru/counter/
 ||vesti.ru/js/push/
 ||vetsinthecity.me/*/Alibaba/$doc
+||vettafi.com^$third-party
 ||vev.*/sw.js$script,1p
 ||vevo.com/event/
 ||vexmovies.org/wp-content/uploads/2017/12/Stream-Movie.png
@@ -243473,7 +243943,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||vidup.*/sw.js$script,1p
 ||viduro.top/api/heartbeat
 ||vidxhot.net/out.php?$popup
-||vidy.st/scripts/xyz.js
+||vidy.st/scripts/vidy.js
 ||vidyard.com/api/metrics
 ||vidz.com/promo_banner/$third-party
 ||viedemerde.fr/cuckolding^
@@ -292924,7 +293394,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 380cc.cc#@##myadfor_mobiletop
 387878.ru,ankar70.ru,artfolio.bz,autocandy.ru,b-k.su,bibi-car.ru,centrmama.ru,dskcompany.ru,kmew-fasad.ru,kurch.ru,lpmotor.ru,medisclinic.ru,odaban.by,omnicomm-serov.ru,priles.ru,psy5.ru,retailbet.com,skin-health.ru,stroy-interer.ru,xn--80aap0ajpfdfz.xn--p1ai,xn--80apbahcjkbhv5aaif8e.xn--p1ai,xn--90ahveejsb4f.xn--p1ai##.m-wrapper-bg--glass
 38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*##+js(no-window-open-if)
-38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*##+js(prevent-window-open)
 39.benesse.ne.jp,techeyesonline.com#@##side-ad
 39.net##.ad-tl
 39.net##.banner_g
@@ -293978,6 +294447,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 5pillarsuk.com##a[href="https://t.me/news5Pillars"]
 5pillarsuk.com,babeltechreviews.com,cybersecuritynews.com,techviral.net,thestonedsociety.com,weekendspecial.co.za##.td-header-sp-recs
 5pillarsuk.com,raya.com##.wpcf7
+5play.app##.sharefunc
 5play.app##+js(adjust-setInterval, counter, *, 0.001)
 5play.org##.nx-appbn
 5play.ru##a[href="https://t.me/android_5play"]
@@ -300674,7 +301144,7 @@ anime3rb.com##div[x-data*="count"]
 anime3rb.com##+js(prevent-setTimeout, /open-modal|AdscoreInit/)
 anime3rb.com##+js(trusted-suppress-native-method, Document.prototype.querySelector, /^\[data-q\]$/, prevent)
 anime3s.com##+js(set-constant, arrPreroll, undefined)
-anime47.best,clipvn.fit,comong.info,forum.timfshare.com,txsexhihi.com,honghotduongpho.vn,mv.dailyphimz.com,mv.phimbathu.one,phimvs.sbs,qmhsex.cyou,quangcaoyenbai.com,quatvnn.blog,thefaplive.com,truyensieuhay.com,viet69z.help##+js(abort-on-property-read, document.cookie)
+anime47.best,clipvn.fit,comong.info,forum.timfshare.com,xxsexhihi.cc,honghotduongpho.vn,mv.dailyphimz.com,mv.phimbathu.one,phimvs.sbs,qmhsex.cyou,quangcaoyenbai.com,quatvnn.blog,thefaplive.com,truyensieuhay.com,viet69z.help##+js(abort-on-property-read, document.cookie)
 anime47.com##.ad-container
 anime4fun.com###hover
 anime4i.com##.announ
@@ -301068,6 +301538,8 @@ anny.gift##.Article-ShareItem
 anny.gift##a.AspectRatioBox-Type-HeaderBanner
 anny3805201314.pixnet.net###pilot
 anny3805201314.pixnet.net##.header_web_to_app__container
+anobii.com##+js(prevent-fetch, method:HEAD)
+anobii.com#@#.sponsored-ad
 anobii.com,ewahlen.eu#@#.advertisment
 anobudelip.cz,arriva.cz,kingdomcomerpg.com##.container__cookiesPolicy
 anomize.xyz##+js(adjust-setInterval, #timer, , 0.02)
@@ -301737,7 +302209,6 @@ apkmody.fun##+js(adjust-setTimeout, download_loading, *, 0.02)
 apkmody.fun##+js(prevent-window-open)
 apkmody.fun,apkmody.io###body-fixed-footer
 apkmody.io###fixed-donate
-apkmody.io##.thirdSharePhoneBox
 apkmody.io##+js(adjust-setTimeout, download_loading, *, 0.02)
 apkmody.io,moddroid.com##.thirdShareBox
 apkmody.mobi###custom-container
@@ -304574,6 +305045,7 @@ augustman.com,prestigeonline.com,ephotozine.com##.masthead-container
 augustnews.ru,civey.com##div[aria-live="polite"]
 auhrii.dev#@##cookie-table
 aukey.com,bikopek.com##.fixed-cookie
+aukin.org,motphimz.to,phimmoic.vc##+js(prevent-listener, click, ads)
 aukro.at,aukro.cz,aukro.hr,aukro.hu,aukro.pl,aukro.ro,aukro.si,aukro.sk##auk-banner
 aukro.at,aukro.cz,aukro.hr,aukro.hu,aukro.pl,aukro.ro,aukro.si,aukro.sk##auk-registration-popup
 aukro.at,aukro.cz,aukro.hr,aukro.hu,aukro.pl,aukro.ro,aukro.si,aukro.sk#$#.cdk-overlay-container:has(auk-email-collector-popup) { display: none !important; }
@@ -308105,7 +308577,7 @@ bedfix.wurstclient.net#@#ins.adsbygoogle[data-ad-client]
 bedfix.wurstclient.net#@#ins.adsbygoogle[data-ad-slot]
 bedienungsanleitu.ng##body .cookienotice
 bedienungsanleitu.ng,bruksanvisni.ng,bruksanvisningpdf.no,handleidi.ng,hasznalati-utasitasok.hu,huang-dan.vn,instrukcjaobslugipdf.pl,juhend.ee,kayttooh.je,kullanimkilavuzu.com.tr,manual.ar,manual.bo,manual.com.ve,manual.cr,manualdeinstructiuni.ro,manual.do,manual.ec,manualeduso.it,manualeitaliano.it,manuales.com.co,manuales.mx,manual.gt,manual.hn,manual.md,manual.nz,manual.pa,manualpdf.cl,manualpdf.co.il,manualpdf.com.br,manualpdf.es,manualpdf.in,manualpdf.pt,manualpdf.us,manual.pe,manua.ls,manuals.ca,manuals.co.uk,manualsearcher.com,manual.sv,manualypdf.cz,modesdemploi.fr,pdfmanualer.dk,petunjuk.co.id,prirocnikpdf.si,prirucky.sk,prirucnici.hr,rokasgramataspdf.lv,uputstvo.rs,usermanuals.au,vadovaspdf.lt,xn----2lbcmca4cdtsdb1c.gr,xn--80aaexjatkpdggghih8b1a2yhv.com.ua,xn--80adah2aybmok5f.bg,xn--80aweql3c59aea5q.xn--80ao21a,xn--cck4d8b3a5a.jp,xn--pgbibcr5haie7b.xn--ngbc5azd,xn--vg1b14l6tk.xn--3e0b707e##+js(abort-on-property-read, DocumentFragment.prototype.querySelectorAll;, replace-outbound-value, TextDecoder.prototype.decode, /^[{]"accountMeta":/, !;, prevent-element-src-loading, script, /^https:[/][/][^/]+[/][^/.?#]+[.]js$/)
-bedienungsanleitu.ng,bruksanvisni.ng,bruksanvisningpdf.no,handleidi.ng,hasznalati-utasitasok.hu,huang-dan.vn,instrukcjaobslugipdf.pl,juhend.ee,kayttooh.je,kullanimkilavuzu.com.tr,manual.ar,manual.bo,manual.com.ve,manual.cr,manualdeinstructiuni.ro,manual.do,manual.ec,manualeduso.it,manualeitaliano.it,manuales.com.co,manuales.mx,manual.gt,manual.hn,manual.md,manual.nz,manual.pa,manualpdf.cl,manualpdf.co.il,manualpdf.com.br,manualpdf.es,manualpdf.in,manualpdf.pt,manualpdf.us,manual.pe,manua.ls,manuals.ca,manuals.co.uk,manualsearcher.com,manual.sv,manualypdf.cz,modesdemploi.fr,pdfmanualer.dk,petunjuk.co.id,prirocnikpdf.si,prirucky.sk,prirucnici.hr,rokasgramataspdf.lv,uputstvo.rs,usermanuals.au,vadovaspdf.lt,xn----2lbcmca4cdtsdb1c.gr,xn--80aaexjatkpdggghih8b1a2yhv.com.ua,xn--80adah2aybmok5f.bg,xn--80aweql3c59aea5q.xn--80ao21a,xn--cck4d8b3a5a.jp,xn--pgbibcr5haie7b.xn--ngbc5azd,xn--vg1b14l6tk.xn--3e0b707e##+js(abort-on-property-read, MutationObserver;, abort-on-property-read, document.currentScript, false;, replace-fetch-response, '/^{"accountMeta":/', '{"skip":true\,"accountMeta":', url:/init;, replace-fetch-response, '/^{"accountMeta":/', '{"skip":true\,"accountMeta":', url:/status;, replace-argument, Symbol.for, 0, '/^_(?:adblock_report|page_init|frame_init)_flag$/', __aub_globals;, override-property-read, DOMStringMap.prototype.unblock, 9, false;, replace-fetch-response, '/"accountMeta":/', '!', '"rules":';, override-property-read, Navigator.prototype.userAgent, googlebot, false;, override-property-read, navigator.userAgent, googlebot, false;, abort-on-iframe-property-read, navigator.userAgent;, replace-outbound-value, Element.prototype.getAttribute, /^1$/, 9;, replace-argument, JSON.parse, 0, '/"accountMeta":/', '!';, replace-outbound-value, JSON.stringify, '/^\\{.*"(?:i":"(?:init|status)"|t":"https?:\\/\\/).*\\}$/', '!')
+bedienungsanleitu.ng,bruksanvisni.ng,bruksanvisningpdf.no,handleidi.ng,hasznalati-utasitasok.hu,huang-dan.vn,instrukcjaobslugipdf.pl,juhend.ee,kayttooh.je,kullanimkilavuzu.com.tr,manual.ar,manual.bo,manual.com.ve,manual.cr,manualdeinstructiuni.ro,manual.do,manual.ec,manualeduso.it,manualeitaliano.it,manuales.com.co,manuales.mx,manual.gt,manual.hn,manual.md,manual.nz,manual.pa,manualpdf.cl,manualpdf.co.il,manualpdf.com.br,manualpdf.es,manualpdf.in,manualpdf.pt,manualpdf.us,manual.pe,manua.ls,manuals.ca,manuals.co.uk,manualsearcher.com,manual.sv,manualypdf.cz,modesdemploi.fr,pdfmanualer.dk,petunjuk.co.id,prirocnikpdf.si,prirucky.sk,prirucnici.hr,rokasgramataspdf.lv,uputstvo.rs,usermanuals.au,vadovaspdf.lt,xn----2lbcmca4cdtsdb1c.gr,xn--80aaexjatkpdggghih8b1a2yhv.com.ua,xn--80adah2aybmok5f.bg,xn--80aweql3c59aea5q.xn--80ao21a,xn--cck4d8b3a5a.jp,xn--pgbibcr5haie7b.xn--ngbc5azd,xn--vg1b14l6tk.xn--3e0b707e##+js(abort-on-property-read, MutationObserver;, abort-on-property-read, document.currentScript, false;, replace-fetch-response, '/^{"accountMeta":/', '{"skip":true\,"accountMeta":', url:/init;, replace-fetch-response, '/^{"accountMeta":/', '{"skip":true\,"accountMeta":', url:/status;, replace-argument, Symbol.for, 0, '/^_(?:adblock_report|page_init|frame_init)_flag$/', __aub_globals;, override-property-read, DOMStringMap.prototype.unblock, 9, false;, replace-fetch-response, '/"accountMeta":/', '!', '"rules":';, override-property-read, Navigator.prototype.userAgent, googlebot, false;, override-property-read, navigator.userAgent, googlebot, false;, abort-on-iframe-property-read, navigator.userAgent;, replace-outbound-value, Element.prototype.getAttribute, /^1$/, 9;, replace-argument, JSON.parse, 0, '/"accountMeta":/', '!';, replace-outbound-value, JSON.stringify, '/^\\{.*"(?:i":"(?:init|status)"|t":"https?:\\/\\/).*\\}$/', '!';, abort-on-property-read, googletag;, replace-argument, fetch, 0, '/^https:[/][/][^/?#]+[/][?](?=(?:[a-z0-9]{1\,6}=[a-z0-9]*[-._][a-z0-9]*&){2\,})/', 'https://0.0.0.0/?')
 bedietcatering.pl,todosobrewindows.com,peppermotion.com,hrforecast.com,ct.nl,rachfeed.com,vernetzt-wachsen.de,planetanim.fr##.cli-modal-backdrop
 bedstyle.jp##.code-mc-container-panel:has(a[href$="/ranking.html"])
 beebom.com###block-44
@@ -309074,6 +309546,7 @@ bewustnieuwbouw.nl###c-bar
 beyazgazete.com,bogazgazetesi.com.tr###myModal
 beykent.edu.tr,alanadlari.com###kvkk-bar
 beymenclub.com,trendyol.com,pikabu.ru,beymen.com,services.clp.com.hk,uol.com.br,m.netpincer.hu,m.yelp.com,opodo.de###smart-banner
+beyondcanon.com##.justify-center.justify-items-center.bg-white
 beyondgames.biz,ecoustics.com###zox-lead-bot
 beyondvape.jp##.common_header_banner
 beyondvape.jp##.example3
@@ -314403,7 +314876,7 @@ bunte.de##+js(remove-class, sp-message-open, html.sp-message-open)
 bunte.de###share-menu > div:has(span:has-text(Teilen))
 bunte.de,chip.de,focus.de,tvspielfilm.de,tvtoday.de##[id^="sp_message_container"]
 bunte.de,chip.de,focus.de,tvspielfilm.de,tvtoday.de##html.sp-message-open > body:style(position: unset !important; overflow: unset !important)
-buomtv.guru,vphimsex.net,animehay17.site,cliphot69.garden,phimsexsuong3x.net,damconuong.cafe,demo.14412882.com,doctruyen3qhub.co,dualeotruyentj.com,hentaivkl.pro,hhtq5.vip,qmanga.art,javtiful.com,luottruyen22.com,lxmanga.top,misskon.com,mupsexphim.com,phim18hd.site,www.baprangtv.com,hotphimxxxhay.com,quatvn.here,sayhentai.cx,ftscontent.com,sexdiary.club,streamvl.top,truyenqqko.com,truyenvn.sbs,vevocloud.com,viet69.be,viet69vn.at,sexviet88z.org,www.sieutamphim.cloud,yurineko.*##+js(abort-current-inline-script, WebAssembly, instantiate)
+buomtv.guru,sexhayvn.pro,animehay17.site,cliphot69.garden,phimsexmoi3xs.net,damconuong.cafe,demo.14412882.com,doctruyen3qhub.co,dualeotruyentj.com,hentaivkl.pro,hhtq5.vip,qmanga.art,javtiful.com,luottruyen22.com,lxmanga.top,misskon.com,mupsexphim.com,phim18hd.site,www.baprangtv.com,hotphimxxxhay.com,quatvn.here,sayhentai.cx,ftscontent.com,sexdiary.club,streamvl.top,truyenqqko.com,truyenvn.sbs,vevocloud.com,viet69.be,viet69vn.at,sexviet88z.org,www.sieutamphim.cloud,yurineko.*##+js(abort-current-inline-script, WebAssembly, instantiate)
 buonaporno.com##+js(abort-current-inline-script, document.querySelectorAll, popMagic;, abort-on-property-read, popMagic;)
 buondua.com##+js(addEventListener-defuser, click, popurl)
 buondua.com##.b1a05af5ade94f4004a7f9ca27d9eeffb
@@ -316207,7 +316680,6 @@ cardealermagazine.co.uk##.desktop
 cardekho.com##.adHolderTop
 cardekho.com##.gsst_scroll-btn
 cardgames.io##.don-draper > label
-cardgames.io,signupgenius.com,u.gg,reuters.com,baseball-reference.com,fragrantica.com,pro-football-reference.com,wow-professions.com,icy-veins.com,basketball-reference.com,aljazeera.com##+js(replace-outbound-value, JSON.stringify, /^false$/, true)
 cardiagn.com##+js(set-cookie, __eoi, 1)
 cardiagn.com##+js(set-cookie, __gads, 1)
 cardiagn.com##+js(set-cookie, __gpi, 1)
@@ -317807,6 +318279,7 @@ chatelaine.com##.css-1ya99ji-NewsletterSignup
 chatelaine.com,fashionmagazine.com##.assmbly-ad-wrapper
 chatfuel.com##+js(set-cookie, __cf_gdpr_accepted, false)
 chatgot.io###app > div.drawer.fixed.inset-x-0.bottom-0
+chatgpt.com###cookie-consent
 chatgpt.com###google-one-tap-anchor
 chatgpt.com###page-header > div.pointer-events-none:has(button.button-glimmer-cta)
 chatgpt.com##+js(json-prune, messages.*.ads messages.*.renderedAdsHtml)
@@ -320796,6 +321269,7 @@ coasttocoastam.com##.component-header-ad
 coating-converting.de,umweltwirtschaft.com###footer-middle
 coating-converting.de,umweltwirtschaft.com###social-icon-col
 cobak.co.kr##div[class^="Popup__popup"]
+cobephim.homes##.sspp-area
 cobephim.rest##.sspp-area
 cobo.com##div[class^="CookieRemind_"]
 coburg.de,volkshochschule.de,kassel.de,offenbach.de,salzgitter.de,bonn.de,paderborn.de##.SP-ConsentBanner__spacer
@@ -334765,6 +335239,7 @@ emag.*##.card-item:has(a[href*="ref=sponsored_products"])
 emag.*##.card-item[data-aid]
 emag.*##.card-item[data-url="ref=sponsored_"]
 emag.*##.page-section:has([data-tracking-engine="rec-ads"])
+emag.*##+js(hide-if-contains, /Промотиран|Promovat|Szponzorált/, .card-item, '.card-v2-badge-cmp-holder, ^^sh^^, *')
 emag.berliner-woche.de,nordkurier.de##+js(set-local-storage-item, consentManager_shown, true)
 emag.berliner-woche.de,nordkurier.de##+js(set-local-storage-item, consent_necessary, true)
 emag.berliner-woche.de,nordkurier.de##+js(set-local-storage-item, consent_performance, false)
@@ -338878,9 +339353,12 @@ fapeza.com#$#.superberb { display: none !important; }
 fapfolder.club##.hbanner
 fapgoat.com##+js(set-constant, flashvars.protect_block, '')
 fapgoat.com##.col-asside > .asside-thumb[data-live]
+fapgoat.com##.fgb-reel
 fapgoat.com##.fgb-ticket
 fapgoat.com##.fgm--line
 fapgoat.com##.gxh-pd
+fapgoat.com##.lv-slot
+fapgoat.com##.stage__cta
 fapgoat.com##a[href="https://fapgoat.com/live/"]
 fapgoat.com##+js(set-constant, flashvars.protect_block, )
 fapgoat.com,3dporndude.com##.header-links
@@ -344846,7 +345324,6 @@ frprn.com##.video-info
 frprn.com,youtrannytube.com##.footer-spot
 frs-helgoline.de##.frs__overlay
 frstream.life##+js(aeld, contextmenu)
-frstream.life,strcsh.xyz,hitcast.st,trendy48.*,trendy48.online,trend48.*,trend48.st,uqload.*,eztv.yt,thedaddy.li,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,ntv.st,ntvs.cx,ntv.cx,fbstream.is,fbstream.*,embed.st,streamcash.to,sololatino.net,dramavideo.se,powwideo.*##+js(abort-on-property-read, AtcshAltNm)
 frt.capital##+js(trusted-click-element, .transition-all.duration-500 .hover\:border-warm-gray\/50, !cookie:frontier_consent)
 fruit01.xyz##+js(aopr, disableSelection)
 fruit01.xyz##+js(aopw, document.oncontextmenu)
@@ -344880,11 +345357,11 @@ fsbot.xyz#$##askcookie ~ .modal-backdrop { display: none !important; }
 fsbot.xyz#$#body { overflow: auto !important; padding-right: 0 !important; }
 fsclzs.com###qvod
 fsdpp.cn##.sidebox > a > img
+fselite.net##main > section[class^="brxe-"]:has(> div[id] > div[class]:first-child:empty)
 fselite.net#$#body > div[id][style^="background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px);"] { display: none !important; }
 fselite.net#$#body[style] { overflow: auto !important; }
 fselite.net#$#html[style] { overflow: auto !important; }
 fselite.net##footer > section[class^="brxe-"]:has(> div[id] > div[class]:first-child:empty)
-fselite.net##main > section[class^="brxe-"]:has(> div[id] > div[class]:first-child:empty)
 fsf.org###subscribeblock
 fsf.org##.portlet-static-supporter
 fshare.vn###month_promp_voucher_pp
@@ -345194,7 +345671,6 @@ fullvideosporn.com##.video-header:has-text(Advertisement)
 fullvideosporn.com,desi-porn.xyz,desi-porn.tube,onlyporn.tube,abbdsm.com,abjav.com,abgay.tube,abxxx.com,abtranny.com,abmilf.com,gettranny.com,xjav.tube,manysex.tube,manysex.com,mrgay.com,vr-porn.tube,lesbigo.com,porn-latina.com,pornbaron.net,tubeporn.site,myporn.tube,pornfree.gg,beeg.gg,porntek.com,hdporner.org,porno.wiki,3porn.gg,33porn.net,hqporner.gg,300.porn,sexyporn.org,pornstars.gg,sexvideos.gg,ixxx.gg,pornhd.tube,porn36.com,porn13.org,bee.xxx,filmz.xxx,xfilms.org,xporn.gg,porndo.net,tor.xxx,bestporn.gg,eporn.xxx,fullpornvideos.xxx,24porn.biz,bigporn.org,pornfulls.com,fullmovies.xxx,pornvideos.gg,pornfilms.xxx,hdporn.gg,porntube.gg,1porn.tv,freeporn.gg,freepornmovies.net,freeporntube.tv,freesexvideos.xxx,wow.xxx,fullhd.xxx,many.xxx,porner.xxx,fullvideos.xxx,omg.xxx,4kporno.xxx,fullporno.xxx,freepornvideos.xxx,txxx.*##.right
 fullxcinema1.com##button[data-tab-id="video-share"]
 fullxh.com,goxh.today,thexh.live,valuexh.life,xhaccess.com,xham.live,xhamster.best,xhamster.com,xhamster.desi,xhamster1.desi,xhamster19.com,xhamster2.com,xhamster3.com,xhamster44.desi,xhamsterlive.com,xhbig.com,xhbranch5.com,xhchannel.com,xhcopy.life,xhdate.world,xhexperience.xyz,xhfuck.com,xhofficial.com,xhopen.com,xhprograms.site,xhsocial.com,xhspot.com,xhtotal.com,xhvid1.com,xhwebsite5.com,xhwide2.com##div[class^="cookiesAnnounce-"]
-fullxxx.video##.st-consent
 fullxxxmovies.net##+js(aopr, open)
 fullxxxtube.com###ubr
 fully-fundedscholarships.com##.theiaStickySidebar > div.widget_block[id^="block"]
@@ -349588,6 +350064,8 @@ globalfirepower.com##.contentStripInner[style="padding:25px 0px 25px 0px; text-a
 globalfirepower.com##.contentStripOuter[style="background-image:linear-gradient(to bottom,#333,#000); border-bottom:1px solid #FFF;"]
 globalfirepower.com##div[style^="width:100%; display:inline-block; position:relative; text-align:center; padding:"]
 globalfreedomofexpression.columbia.edu##.socials-b
+globalfreetv.com##.player-promo
+globalfreetv.com,pacogames.com,newspapers.com,xullys.xyz,lobehub.com,wallpics.app,volumo.com,funda.nl,jpost.com,teletype.in##button[title="Share"]
 globalgovernancenews.com##.dlopiqu
 globalhappenings.com##.quads-ad-label
 globalhome.solarmanpv.com##.ant-modal-root
@@ -350400,6 +350878,7 @@ gomibo.*##div[class^="CookieBannerstyle"]
 gomibo.at,gomibo.be,gomibo.ch,gomibo.co.uk,gomibo.cy,gomibo.cz,gomibo.de,gomibo.dk,gomibo.ee,gomibo.es,gomibo.fi,gomibo.fr,gomibo.gr,gomibo.hr,gomibo.ie,gomibo.it,gomibo.lt,gomibo.lu,gomibo.mt,gomibo.no,gomibo.pl,gomibo.pt,gomibo.ro,gomibo.se,gomibo.si,gomibo.sk##div[class^="CookieBannerstyle_"]
 gomibo.de##section[class^="SubscribeNewsletterstyle"]
 gomme-auto.it##div[style="position: fixed; z-index: 999; bottom: 0px; left: 0px; right: 0px; margin: 0px auto; max-width: 960px; min-width: 360px; overflow: hidden;"]
+gommebusiness.it##.sm\:px-6.z-50.bg-white.border-t
 gommehd.net##.max-w-2xl.gap-4.rounded-lg.p-4.shadow
 gomobile.co.il##.popup-contents
 gomosafer.com##.cookies-body
@@ -351052,6 +351531,8 @@ gotvach.bg##.socialNetwork
 gotvach.bg##div[class$="-content"] > .gidm
 gotvach.bg##div[class$="-content"] > .text .giwrp
 gotxx.net###ebf2
+gotytv.live,willowmovies.com#$#html { overflow: auto !important; }
+gotytv.live,willowmovies.com#$#section[data-vaul-drawer-wrapper] > .fixed:has( div[class]:only-child p > a[href="https://willowmovies.com"][target="_blank"]) { display: none !important; }
 gouiran-beaute.com###cookie-restriction
 gouit.blogspot.com##+js(abort-current-script, document.createElement, adsbygoogle.js)
 gouit.blogspot.com#$##pbt { display: none !important; }
@@ -353181,6 +353662,7 @@ hanjuk.com##+js(abort-current-inline-script, document.createElement, new Functio
 hanjutv2020.com##a[href*=".hujiang.com"]
 hanjutv2020.com##a[style="width: 1120px;height: 70px;overflow: hidden;display: block;"]
 hankodeasobu.com##div[style="float:left;"] > span[id$="Count"]
+hankookilbo.com##button[aria-label="공유"]
 hankooktire.com##.top_ep_wrap
 hankoya.com,gamingpcs.jp##.sns-btn_wrap
 hankyu-travel.com##.footerSnsList
@@ -354970,8 +355452,10 @@ hentaiworld.tv##a[href^="https://hotplay-games.life/"]
 hentaiworld.tv##a[href^="https://landing."]
 hentaiworld.tv##div[style="max-width:728px; margin: 0 auto"]
 hentaiworld.tv##+js(prevent-window-open, hyenadata)
+hentaiworld.tv##+js(abort-on-stack-trace, addEventListener, preparePop)
 hentaiworld.tv##.entry-content > div.section-slider:has(> div > h3:has-text(Special Offers))
 hentaiworld.tv##.swiper-slide:has(> a[target="_blank"])
+hentaiworld.tv,dailywire.com,eweek.com,news.liga.net,pogdesign.co.uk,freebusinessapps.net##div[data-ad-slot]
 hentaiworld.tv,manhwaclub.net,masahub.net##+js(abort-on-property-read, __formatsGetters)
 hentaiworld.tv,sulasok.uno##.floating-banner
 hentaiz.org##img[width="31"][height="31"]
@@ -361888,7 +362372,6 @@ instacart.*##div[id][class]:has(> span[aria-hidden="true"]:first-child):has(> se
 instacart.*##section[data-item-list]:has(> div > div > div > div > span > span:first-child + span:last-child)
 instacart.*##section[data-item-list]:has(> div:first-child span > span:first-child + span:empty + span)
 instacart.*##+js(abort-current-inline-script, setTimeout, ic-detect-ad-block;, override-property-read, ADBLOCK_DETECTED, false;)
-instacart.*##+js(hide-if-contains, /s[^a-z]{0\,3}p[^a-z]{0\,3}o[^a-z]{0\,3}n[^a-z]{0\,3}s[^a-z]{0\,3}o[^a-z]{0\,3}r[^a-z]{0\,3}e[^a-z]{0\,3}d/i, li)
 instacart.*##+js(hide-if-has-and-matches-style, ':scope, >, div, img[src*="/assets/rspack/"][src$=".svg"]', 'section:has(>, ul)')
 instacart.*##+js(hide-if-has-and-matches-style, 'img[src*="/assets/rspack/"][src$=".svg"]', li, 'div[data-item-card]')
 instacart.*##+js(hide-if-matches-xpath, './/div[h2][div[text()="Sponsored"]]')
@@ -362360,6 +362843,7 @@ internxt.com##+js(remove-class, md:pt-[54px], .z-50.overflow-hidden:not(.group))
 internxt.com##+js(remove-class, pt-[64px], .z-50.overflow-hidden:not(.group))
 internxt.com##+js(set-session-storage-item, showBottomBanner, false)
 internxt.com###__next > div.group:has(> div.mx-auto > div.flex:has-text(Secure passwords,))
+interogo-gpe.com,xlcc.co.uk,stromnetz.berlin##._cookiebanner-opt-in-out
 interpals.net##div[style^="float: right;"][style*="min-height: 600px;"]
 interpol.int###privacy-cookie-banner
 interpress.az###interpresspop
@@ -362461,14 +362945,13 @@ inven.co.kr##+js(override-property-read, Element.prototype.remove, noopFunc)
 invenglobal.com###floating-banner-ow
 invenglobal.com##.article-action-share
 invenglobal.com##.article-ad-top
-invenglobal.com##.ige-cookie-consent-v2
 invenglobal.com##.sns-list
 invenglobal.com##div.m_quickmenu > ul > li.facebook
 invenglobal.com##div.m_quickmenu > ul > li.pinterest
 invenglobal.com##div.m_quickmenu > ul > li.reddit
 invenglobal.com##div.m_quickmenu > ul > li.twitter
 invenglobal.com##div.m_quickmenu > ul > li.url_copy
-invenglobal.com##+js(trusted-set-cookie-reload, ige-cookie-preferences, %7B%22version%22%3A1%2C%22categories%22%3A%7B%22necessary%22%3Atrue%2C%22performance%22%3Afalse%2C%22functional%22%3Atrue%2C%22targeting%22%3Afalse%2C%22social_media%22%3Atrue%7D%7D)
+invenglobal.com##+js(trusted-set-cookie, ige-cookie-preferences, %7B%22version%22%3A1%2C%22timestamp%22%3A$now$%2C%22categories%22%3A%7B%22necessary%22%3Atrue%2C%22performance%22%3Afalse%2C%22functional%22%3Atrue%2C%22targeting%22%3Afalse%2C%22social_media%22%3Atrue%7D%7D)
 inventorspot.com,mothering.com,wordfind.com###header
 inverness-courier.co.uk##.LLKGTX
 inverness-courier.co.uk,johnogroat-journal.co.uk##.DMPU
@@ -366473,6 +366956,8 @@ jprime.jp#$#body { padding-bottom: 0px !important; }
 jpscan-vf.com##+js(abort-on-property-read, __formatsGetters)
 jpsearch.go.jp,rtl.hr###gdpr-modal
 jpsk.jp###footer-popup
+jpsk.jp##.button.type7.small
+jpsk.jp##.preferences
 jpsub.com##.floatbar_div
 jptorrent.org##+js(adjust-setTimeout, updateinfo, 1000, 0.02)
 jptrade.ru##.cookies_policy_wrap
@@ -366831,8 +367316,6 @@ justporn.com##.main > div[style]:not([class]):has(> .adv-title)
 justporn.com##a[href^="https://theporndude.com/"]
 justporn.com,app.ninekon.com,yogaporn.net,3dporndude.com##.spot
 justporno.tv##.frame-box
-justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com##+js(no-xhr-if, ads.adthrive.com)
-justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com##+js(set-cookie, __adblocker, false)
 justspices.de###maincontent:style(user-select: text !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; -o-user-select: text !important;)
 justswallows.net##+js(set, console.clear, undefined)
 justswallows.net##a[title="For video ad companies"]
@@ -368063,6 +368546,7 @@ kent.gov.uk##+js(set-cookie, cookie-management-preferences-set, true)
 kent.gov.uk##+js(set-cookie, cookie-management-version, 1)
 kent.gov.uk##+js(trusted-set-cookie, cookie-management-status, '{"analytics":false,"functional":true,"strictlyNecessary":true}')
 kentcdodds.com##main + div[class]:has(> div.w-full a[href="https://epicreact.dev"])
+kentei.ne.jp###sp_side_pub
 kentonline.co.uk##.FollowPlaceholder
 kentonline.co.uk##.LeaderBack
 kentonline.co.uk##.PSDRGC
@@ -368238,6 +368722,7 @@ khanacademy.org##+js(set-local-storage-item, ka:4:legal-updates, true)
 khanacademy.org##[aria-label="Notification Banner"]
 khanacademy.org##div[aria-label="Notification Banner"]
 khanacademy.org##div[data-test-id="hack-ignore-focusable-not-visible-test"]
+khandelwaljewellers.co.in,twistdance.pl,badegaerten.de,m-vg.de,pressath.de,obitsu.co.jp,xporndude.com,imafuji.earth,lenovo-shop.sk,vremyan.ru,knightpin.com,seikatsutech.com,tsm.ru,you-porn.com,parfum-klik.*,parfum-klick.*,perfume-click.*,parfem-klik.cz,parfume-klik.dk,perfume-clic.es,profumo-clic.it,perfum-klik.pl,parfyme-klikk.no,perfume-clique.pt,parfyymi-klikkaus.fi,parfym-klick.se##div[id^="cookie"]
 khaosod.co.th##.ads_position_wrapper
 khaosod.co.th##.khaosod_line_add_friend
 khaosod.co.th##.pdpa-wrapper
@@ -376090,8 +376575,6 @@ lulustream.com,lulustream.live##+js(prevent-listener, click, popunder)
 luluvdo.com,luluvdoo.com##+js(no-setTimeout-if, bait)
 luluvdo.com,luluvdoo.com##+js(prevent-setTimeout, bait)
 luluvid.*##+js(abort-on-property-write, showADBOverlay)
-luluvido.com,upbolt.to,bestbondagevideos.com,up4fun.top,luluvid.com,luluvdoo.com,savefiles.com,rubyvidhub.com,streamruby.com,lulustream.com,luluvdo.com##+js(abort-on-property-read, showADBOverlay)
-luluvido.com,upbolt.to,bestbondagevideos.com,up4fun.top,luluvid.com,luluvdoo.com,savefiles.com,rubyvidhub.com,streamruby.com,lulustream.com,luluvdo.com##+js(abort-on-stack-trace, $, showADBOverlay)
 luluvido.com,upbolt.to,bestbondagevideos.com,up4fun.top,luluvid.com,luluvdoo.com,savefiles.com,rubyvidhub.com,streamruby.com,lulustream.com,luluvdo.com##body > div[class][oncontextmenu][style="display: block;"]
 lulz.net##a[href="https://www.furfling.com/"]
 lumas.de##div[class^="popup_"]
@@ -377005,7 +377488,6 @@ m.haberturk.com###s300x200Sticky
 m.haberturk.com##a[data-newscategory="Advertorial"]
 m.habr.com##.tm-projects-blocks_courses
 m.hak.hr,roehnfried.de###myCookie
-m.hankookilbo.com##.icon-btn-share
 m.hao123.com##.tuizhan
 m.happymh.com###root > .MuiContainer-root > div[class$="-root"]:has(> div[class$="-adTip"])
 m.happymh.com##+js(trusted-set-local-storage-item, fullscreen_ad_clicked, $now$)
@@ -378852,8 +379334,8 @@ maisons-phenix.com#$#body { overflow: auto !important; }
 maisons-phenix.com#@#.cc_banner
 maisons-phenix.com#@#.cc_container
 maisonsdumonde.com##[data-el="product-card-grid"] > div:has(> article [data-el="product-card__sponsored"])
-maisonsdumonde.com##[data-el="product-card-grid"] article:has([data-el="product-card__sponsored"])
 maisonsdumonde.com##[data-el="product-recommend-carousel__complementary"] li > article:has([data-el="product-card__sponsored"]) {visibility:hidden;}
+maisonsdumonde.com##[data-el="product-recommend-carousel__complementary"] li > article:has([data-el="product-card__sponsored"]):style(visibility:hidden;)
 maisonsdumonde.com#$#[data-el="product-recommend-carousel__complementary"] li > article:has([data-el="product-card__sponsored"]) { visibility:hidden; }
 maisonstandards.com##.overlay_full_screen
 maisonstandards.com##.popin_consent
@@ -380457,7 +380939,9 @@ mathwarehouse.com##+js(override-property-read, MwAserver, noopFunc)
 mathway.com###chat-inner > .ch-bubble[data-context="advert"]
 mathway.com###static-ad-right-alt
 mathway.com##.mw-static-left > div#container:style(width: 100% !important;)
+mathway.com##.mweb-ad
 mathway.com#$#.mw-static-left > div#container { width: 100% !important; }
+mathway.com#$#html.mw-mweb-live body { padding-bottom: 0 !important; }
 mati.hk##.banner_middle
 matichonacademy.com,matichonweekly.com,prachachat.net,sentangsedtee.com,silpa-mag.com,technologychaoban.com,matichon.co.th,khaosod.co.th,khaosodenglish.com###pdpa-popup
 matichonweekly.com,sentangsedtee.com,silpa-mag.com,technologychaoban.com,matichon.co.th##div[class] > div.td_block_text_with_title
@@ -384680,6 +385164,7 @@ modded-1.com,androidcentral.com,t3.com,lifehacker.com,thenextweb.com##.ad-unit
 moddroid.com##.fixed-icons
 moddroid.com##.text-center > div.swiper-pointer-events
 moddroid.com##+js(set-local-storage-item, dns_warn_skip, true)
+moddroid.com,apkmody.io##.thirdSharePhoneBox
 moddrop.com##.cm-fill-bot
 moddrop.com##.cm-z-4
 modehaus.de###solbox
@@ -393761,6 +394246,7 @@ novel.prcm.jp##app-app-promotion-banner
 novel.prcm.jp##app-web-to-app-campaign-banner
 novel.prcm.jp##.novel-summary__footer > .novel-action > .button-user-action:has(> button > .mat-button-wrapper > .mat-icon:has-text(/^share$/))
 novel543.com,thisiscm.com,twword.com##.gadBlock
+novelai.net,scribd.com,americastestkitchen.com,clickorlando.com,telesign.com,unstoppabledomains.com##.osano-cm-window__dialog
 novelaplay.com##+js(adjust-setInterval, countdown, *, 0.001)
 novelas-brasilieras.ru#$#.header { margin-bottom: 0px !important; }
 novelas360.com,hqq.tv##+js(set-constant, doSecondPop, noopFunc)
@@ -393991,6 +394477,7 @@ nowysacz.pl##+js(trusted-set-cookie, settings, {"ci":1\,"ga":0\,"gf":0})
 nowysacz.zhp.pl,agatameble.pl##.z-cookies
 noxinfluencer.com,weekli.de##.cookie-privacy-container
 noxum.com##.notification__banner
+noxx.gg##+js(abort-current-inline-script, atob, _0x)
 noxx.to##+js(aopr, AaDetector)
 noxx.to##+js(remove-node-text, script, _0xmax)
 noxx.to##+js(rmnt, script, window[_0x)
@@ -397768,7 +398255,6 @@ oregonlive.com##.revenue-display--wide
 oregonlive.com#$##adTower { margin-top: 0px; }
 oregonlive.com#@##adTower
 oregonlive.com#@##adv_header
-oregonlive.com#@#+js(aost, decodeURI, /(?=^(?!.*\.js))/)
 oregonlive.com#@#.adTower
 oreilly.com###newsletter2
 oreilly.com##+js(aeld, mouseout, cookie)
@@ -398849,7 +399335,6 @@ pacogames.com###ga_sp_banner
 pacogames.com###ga_sp_preloader
 pacogames.com##.grid > div.border:has(> div[id^="gp_st__"])
 pacogames.com##div[id^="gp_"]
-pacogames.com,newspapers.com,xullys.xyz,lobehub.com,wallpics.app,volumo.com,funda.nl,jpost.com,teletype.in##button[title="Share"]
 pacstall.dev##+js(set-cookie, privacy-policy-accepted, 1)
 pacsun.com###pptou-sticky
 pacsun.com##.privacy-policy-content
@@ -400109,6 +400594,8 @@ pch24.pl##div[data-cookie-name="cs-show-pch24"]
 pch24.pl##.row > div.align-items-center:has(> div.text-uppercase:has-text(Udostępnij))
 pchela.news##.main-block__content > div.news-detail + div[style^="margin-top: 1rem;"]
 pchela.news##body > div.info-line
+pchocasi.com.tr###pch-consent
+pchocasi.com.tr###share-article-btn
 pchocasi.com.tr,travelingturks.com##.herald-sticky-share
 pchome.com.tw###div_superbar_swf
 pchome.com.tw###test2
@@ -401698,8 +402185,11 @@ pik.bg##+js(prevent-element-src-loading, script, ima3.js)
 pik.ru##.Emails
 pikabu.ru##.ads-under-post
 pikabu.ru##.b-page-story__bf-comments > div.story:not(:has(*))
+pikabu.ru##.feed-games-carousel
 pikabu.ru##.popup_bottom-widget
 pikabu.ru##.sidebar-block_mail
+pikabu.ru##.stories-feed__container > article:is([data-author-name="PikabuGames"], [data-author-name="Пикабу.Промокоды"])
+pikabu.ru##.stories-feed__container > div[data-v-app]
 pikabu.ru##.story__share
 pikabu.ru##body > div[style]:has(> div[class^="PopoverBase_"] a[href="/go/cookie"])
 pikabu.ru##div[style^="position: fixed; left: 0px;"]
@@ -401938,12 +402428,10 @@ pinterest.*##+js(trusted-json-set, TextDecoder.prototype.decode, [?(@==$ && @.is
 pinterest.*##+js(trusted-json-set, WeakSet.prototype.add, $[?(@.type=="pin" && ((@.is_promoted==true && @.ad_data.creative_type && @.pin_promotion_id) || @.story_pin_data.has_affiliate_products==true))], $remove$, , arg:0)
 pinterest.*##.footerButtons a[href$="dwebandroid"]:upward(.footerButtons)
 pinterest.*##body > div:has(> div[style="z-index: 4;"] div[data-test-id="UnauthDefaultModal"])
-pinterest.*,~ads.pinterest.com##+js(replace-outbound-value, String.fromCharCode, '"is_promoted":true', '')
+pinterest.*,~ads.pinterest.com##+js(replace-argument, RegExp.prototype.exec, 0, '/^.*"is_?[pP]romoted":true.*$/s', '')
 pinterest.com##+js(trusted-click-element, xpath://div[@id="__PWS_ROOT__"]/following-sibling::div[@style="z-index: 1000;"]//div[@name="trap-focus"]/div[@role="dialog"]//button[.//div[text()="Reject all"]])
 pinterest.com##[data-grid-item="true"]:has([data-test-id="pinrep-footer"] a[rel="nofollow"])
-pinterest.com##[role="listitem"]:has(.box_k.marginBottom50_1u > .Flex_w + .Flex_w):not(:has([href*="/pin/"]))
 pinterest.com##[role="listitem"]:has(.box_k.marginBottom50_1u > .xsDisplayFlex_k + .xsDisplayFlex_k):not(:has([href*="/pin/"]))
-pinterest.com##[role="listitem"]:has(.box_k.marginTop0_1u + .box_k.marginTop100_1u):not(:has([href*="/pin/"]))
 pinterest.com##[role="listitem"]:has([class="box_k"] + [class="box_k marginTop100_1u"]):not(:has([href*="/pin/"]))
 pinterest.com##a[href*="&epik="]
 pinterest.com##div[class^="AppUpsellHeader"]
@@ -403223,6 +403711,7 @@ pobre.wtf##div.generalModal:first-child
 pobre.wtf##+js(abort-on-property-read, window.banners.1)
 pobreflixtv.*,vizertv.*##.ipsAlert
 pobreflixtv.*,vizertv.*##.ipsModal
+pocarisweat.jp,shop-list.com##.snsBtnArea
 pocasi.divoch.cz###leva > h2:has-text(/^Reklama$/)
 pocasi.divoch.cz###prava > h2:has-text(/^Reklama$/)
 pochta.ru###cookie-consent-pochta
@@ -407145,9 +407634,9 @@ protopage.com##+js(aopr, pageParams.dispAds)
 protopage.com##+js(aost, document.createElement, createAdblockFallbackSubscribeToProtopageAdDiv)
 protopage.com##+js(set-constant, a2d, false)
 protopage.com##+js(set-constant, displayAds, false)
+protopage.com##+js(set-constant, pageParams._801, false)
 protopage.com##body > div[style^="position: absolute"]:has(.adsbygoogle)
 protopage.com##body > div[style^="position: absolute"]:has(div.scheme-body-text[style*="width: 100px"])
-protopage.com##+js(set-constant, pageParams._801, false)
 protopage.com##body > div[style^="position: absolute"]:has(> div[style*="/web/images/12x"])
 protos.com##.b-sharers
 protoselidaefimeridon.gr##.add_top
@@ -407741,7 +408230,11 @@ purecalculators.com##div[id^="thing-pure_"]
 purecalculators.com##div[style="height:250px;min-height:250px"]
 purediablo.com###leader-desktop
 puregirl.tv##+js(prevent-fetch, mode:no-cors)
+puregirl.tv##.native-ad-card
 puregirl.tv##.notice-overlay
+puregirl.tv##nav[aria-label="Sponsored links"]
+puregirl.tv##+js(set-constant, navigator.onLine, false)
+puregirl.tv,38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*##+js(prevent-window-open)
 puregoldprotein.com##+js(set-local-storage-item, adsAccepted, false)
 puregoldprotein.com##+js(set-local-storage-item, analyticsAccepted, false)
 pureinfotech.com###KonaBody > div[style^="margin: 8px auto; text-align: center;"]
@@ -412070,30 +412563,3 @@ revistapegn.globo.com###footerOgloboPianoId
 revistapegn.globo.com,oglobo.globo.com,valor.globo.com#$##gcomPromo { display: none !important; }
 revistapegn.globo.com,oglobo.globo.com,valor.globo.com#$#body { overflow: visible !important; }
 revistasufletului.net##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important;-moz-user-select: text !important;-ms-user-select: text !important;user-select: text !important;)
-revistavanityfair.es##+js(aopr, initAdBlockerPanel)
-revitonica.ru###overv
-revitonica.ru##.wrapper_multi
-reviversoft.com##.find
-reviversoft.com##.left_side > #add_block
-reviversoft.com##.promo_dr
-reviversoft.com#$#.eip-overlay { display: none !important; }
-reviversoft.com#$#.eip-wrapper { display: none !important; }
-reviversoft.com#$#body { overflow: auto !important; }
-revmed.ch###ng-cc
-revoblend.com#@#.cc-window[aria-label="cookieconsent"]
-revolt.tv##.header-banner-wrapper
-revolt.tv##div[id="toaster"][data-cdata*="Subscribe"]
-revolut.com##+js(trusted-set-cookie, rev_cookie_consent, {%22preferences%22:false%2C%22analytics%22:false%2C%22advertising%22:false}, , , domain, revolut.com)
-revolut.com##.Box-rui__sc-1g1k12l-0.Position-rui__sc-nh2ik7-0.OverlayBase__InternalOverlayBase-rui__sc-1722mr-0.hENskt.esoueV.hszaeV
-revolut.com##body > div[style]:has(> div:is([aria-label*="cookies"],[aria-label*="Cookies"]))
-revolut.com###__next > div[class^="Box-rui__sc"]:has(> span[class^="Box-rui__sc"] > a[href^="https://get.revolut.com/"])
-revolut.com##div[role="dialog"]:has-text(/Cookies|cookies/)
-revolut.com,revolut.com##+js(trusted-set-cookie, rev_cookie_consent, {%22preferences%22:false%2C%22analytics%22:false%2C%22advertising%22:false})
-revolution-energetique.com##div[style="min-height: 300px;"]
-revolution-energetique.com##section:has(> form.NLInfeed)
-revolution-energetique.com,latest-ufo-sightings.net,silesion.pl,thetruedefender.com,sociology.utoronto.ca###text-3
-revolution.co.com##+js(trusted-set-cookie, dataprotection, {"functionality":true\,"statistics":false\,"marketing":false})
-revolution.co.com##.pop-overlay:has(iframe[src="https://revolution.co.com/dataprotection"])
-revolution935.com##.qt-sponsor
-revolutionrace.*##+js(trusted-set-cookie, CookieConsent_ConsentMode, '{"ad_storage":"denied","analytics_storage":"denied","functionality_storage":"denied","personalization_storage":"denied","security_storage":"granted"}')
-revolutionrace.de#$#body { position: static!important; padding-right: 0!important; }
