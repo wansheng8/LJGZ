@@ -3,11 +3,235 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-16 02:55:51 +0800
-! Last Modified: 2026-12-16 02:55:51 +0800 (北京时间 UTC+8)
+! Version: 2026-12-16 10:37:12 +0800
+! Last Modified: 2026-12-16 10:37:12 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 74555
+! Rules: 74786
 
+pclady.com.cn##.mdxyAppEnter
+pcland.hu###cookie_figyelmeztetes
+pcland.hu##.HMi-popup-overlay
+pcland.hu##.cookieNoticeBox
+pclooptvast.nl###WGzqwaqbvy
+pcloud.com##.data-consent-container
+pcloud.com##.data_consent_holder
+pcloud.com##body > div.notify_bar_wrap
+pcloud.com#%#//scriptlet('set-cookie', 'openedExitIntentRegistrationModal', 'true')
+pcloud.com,visitukraine.today,parametrixinsurance.com,docsumo.com,sdi-muenchen.de,hearing-screener.beyondhearing.org,moebel-as.de,dji.de,boesendorfer.com,finnair.com##.cookie-consent-wrapper
+pcloud.link,pcloud.com##.cookie_consent_holder
+pcmacstore.com##.mobileHide
+pcmag.com###adkit_billboard:style(padding-top: 0px!important;)
+pcmag.com###adkit_footer
+pcmag.com###article > div:not([class]) > div.aspect-ratio-16\/9.iframe-wrapper
+pcmag.com###author-byline + div.mt-4 div.flex.gap-2
+pcmag.com###trust-badge
+pcmag.com###uswitch_widget_container
+pcmag.com##.article_ads
+pcmag.com##.right-frame
+pcmag.com##.row.pcm-content
+pcmag.com##.slicker > .in-content-lazy
+pcmag.com##.social300
+pcmag.com##.zmgad-full-width
+pcmag.com##a[data-module="social-byline"]
+pcmag.com##a[href="https://www.pcmag.com/newsletter_manage"]
+pcmag.com##a[href^="https://www.vouchercodes.co.uk/"]
+pcmag.com##article > p > div[role="dialog"][id^="lightbox-"]
+pcmag.com##aside[class^="zmgad-"]
+pcmag.com##body > div[style^="position:fixed;top:47%;width:100%;height:auto;z-index:9999;"]
+pcmag.com##button[aria-label="Social Share"]
+pcmag.com##div#similar-products
+pcmag.com##div[aria-label="Manage Newsletters"]
+pcmag.com##div[x-data="window.newsletters()"]
+pcmag.com##div[x-init*="initNewsletter"]
+pcmag.com##img[src^="https://t.myvisualiq.net/"]
+pcmag.com##nav[aria-label="Social Network"]
+pcmag.com#$##adkit_billboard { padding-top: 0!important; }
+pcmag.com#?#.md\:decorative-horizontal-lines:has-text(subscribe)
+pcmag.com#?#.mx-auto > div[class^="my-"]:has(> div.hide-three > a[href][rel="sponsored"])
+pcmag.com#?#.mx-auto > div[class^="my-"]:has(> div.hide-three > a[href][rel="sponsored"]) + div.leading-tight
+pcmag.com#@#iframe[title="3rd party ad content"]
+pcmag.com#@#iframe[width="300"]
+pcmag.com,extremetech.com###share_container
+pcmag.com,mitsuch.com,jp.ext.hp.com,pokemon-scramblesp.jp,news.radiko.jp,tobalog.com,searchenginejournal.com,royallib.com##.sharebtn
+pcmanabu.com###block-4
+pcmod.pl###pcmod-rodo-banner
+pcmod.pl##.pcmod-nl-box
+pcmod.pl##p > a[href^="https://discord.gg/"]:has(> img)
+pcmod.pl##p > a[href^="https://forum.pcmod.pl/"]:has(> img)
+pcnews.ru###subscribe_form-yellow
+pconline.com.cn###JBestRecomm
+pconline.com.cn###JdlFixed
+pconline.com.cn###JnoLoginFixedBottom
+pconline.com.cn###JrightSideFocus
+pconline.com.cn###JtlBestA
+pconline.com.cn###app-ewm-tg
+pconline.com.cn###smallHB1
+pconline.com.cn##.artBtmForCustom
+pconline.com.cn##.bk_art_banner
+pconline.com.cn##.blk-img[href^="http://best.pconline."]
+pconline.com.cn##.block-jcz
+pconline.com.cn##.box-jcz
+pconline.com.cn##.fixLeftQRcode
+pconline.com.cn##.hongbao_1111
+pconline.com.cn##.ivy > .ivy-wrap
+pconline.com.cn##.ivy > a
+pconline.com.cn##.jcz-focus
+pconline.com.cn##.juletao
+pconline.com.cn##.m-JCZ-scrollBlock
+pconline.com.cn##.pop-huodong
+pconline.com.cn##.rela-best
+pconline.com.cn##.twentieth
+pconline.com.cn##.website_recommend_banner
+pconline.com.cn##a[href^="http://ivy.pconline."]
+pconline.com.cn##div.jcztl,div.box.best,div.ivy-330
+pcoptimizedsettings.com##+js(addEventListener-defuser, load, innerHTML)
+pcoptimizedsettings.com#$#body > .adunit { display: block !important; }
+pcoptimizedsettings.com#%#//scriptlet('prevent-addEventListener', 'load', 'innerHTML')
+pcoptimizedsettings.com,satisfactory-calculator.com##+js(abort-on-property-write, probeScript)
+pcoptimizedsettings.com,satisfactory-calculator.com#%#//scriptlet('abort-on-property-write', 'probeScript')
+pcoutlet.pl###topInfoContainer0
+pcoutlet.pl,acom.pl###callpageWrapper
+pcpj.org###infinite-footer
+pcpop.com##[id^=ad_],div.ad1,div.pcpop_ad1,div#banner9th
+pcportal.org,pcportal.org.ru###n_ov
+pcportal.org.ru###ddew_ovnova
+pcportal.org.ru###nnews_ovnews
+pcprogs.net##.fullstory__subvktg
+pcquest.com##.ads-div-style
+pcradio.ru##.privacy-block
+pcradio.ru##.soc-share-mobile
+pcrichard.com##.bottom__OvpYA
+pcsecrets.ru##.mainbottom > div.yarpp-related ~ div[class][id]
+pcsecrets.ru#$?#html:has(> body) { overflow: visible!important; }
+pcsecrets.ru#?#.popmake-overlay:has(> div)
+pcseguro.es,sauguspc.lt,sichernpc.de,ugetfix.com,wyleczpc.pl##.download_button_info_texts
+pcseguro.es,sauguspc.lt,sichernpc.de,ugetfix.com,wyleczpc.pl##.js-download_button_additional_links
+pcseguro.es,sauguspc.lt,sichernpc.de,ugetfix.com,wyleczpc.pl##.primary_download
+pcseguro.es,sauguspc.lt,sichernpc.de,ugetfix.com,wyleczpc.pl##.sidebar_download_inner
+pcseguro.es,sauguspc.lt,sichernpc.de,ugetfix.com,wyleczpc.pl##div.attention-button-box-green
+pcso-lottoresults.com##+js(aopr, document.oncontextmenu)
+pcsoft.com.cn###qrcode-mask-popup
+pcsoft.com.cn##.gsxzdl
+pcsoft.com.cn##.m-gg4
+pcsoft.com.cn##.shang11-top
+pcsoft.com.cn##.shuang11
+pcsoft.com.cn##.xzdz_huodong
+pcsoft.com.cn##a[onclick*="_ad"]
+pcsoft.com.cn##div[style^="width:100px;height:300px;position:fixed;"]
+pcsoft.com.cn##iframe[id]
+pcspecialist.*##div[class^="cc-policy"]
+pcspecialist.de##+js(set-cookie, pcseucookie, true, , reload, 1)
+pcspecialist.de##+js(trusted-set-cookie, consent, S.false-T.false)
+pcspecs.io,fonex.pl,tcinet.ru,fujimift.com,rangitschhomes.com,rowerystylowe.pl,master-plus.com.ua,xfilesaversa.it,biosuplementacja.pl,receiveasms.com,honda.com.tr,siteplus.com,topbattery.cz,keepinguptodate.com,benq.eu##div[id^="cookie-"]
+pcstats.com##table[width="866"]
+pcsteps.com##a[href^="https://www.pcsteps.com/cyberghost-pcsteps-deal"]
+pcsteps.com#?#.entry-content > p > strong:has(a[href^="https://www.pcsteps.com/cyberghost-pcsteps-deal"])
+pcstore.com.tw###id_index_ad_bimg
+pcstore.com.tw###keyad-right
+pcstore.com.tw##.bestshop_ad
+pcstore.com.tw##.priority
+pcstore.com.tw##.priority1
+pcstore.com.tw##.priority_ad
+pcstore.com.tw##div[class^="ad388zone"]
+pcsx2.net##td[style^="vertical-align"] > p[style^="text-align: center;margin"]
+pctechmag.com##div.ai_widget-2 > h2
+pctechmag.com##div.cs-banner
+pctfenix.*,pctnew.*##+js(acs, I833)
+pctfenix.*,pctnew.*##+js(aopr, AaDetector)
+pctfenix.*,pctnew.*##+js(aopr, TID)
+pctip.ru#?#.content > noindex > h4:contains(Сохранить и поделиться)
+pctip.ru#?#.menu:has(> noindex:contains(Сохранить))
+pctipp.ch###buttons-social
+pctipp.ch##.footer_newsletter
+pctipps.de#@##cookie-law-info-bar
+pcwarehouse.be##div[style*="width: 100%; background-color: #474747; padding-top: 0px; margin-top: 0px;"]
+pcwarezbox.com##.entry-content > div[style]:has(> center a[href][rel="nofollow"])
+pcwarezbox.com,hackstore.net,softwarespro.net,designervn.net,boxcracked.com,activatorproductkey.org,androidride.com,cracksmod.com,creativefabrica.com,downloadmockup.com,f4freesoftware.com,freeappstorepc.com,latestcracked.com,megawarez.org,profullcrack.com,psdfreebies.com,shehrozpc.com,warezcrack.net#$#.onp-sl-content { display: block !important; }
+pcwarezbox.com,hackstore.net,softwarespro.net,designervn.net,boxcracked.com,activatorproductkey.org,androidride.com,cracksmod.com,creativefabrica.com,downloadmockup.com,f4freesoftware.com,freeappstorepc.com,latestcracked.com,megawarez.org,profullcrack.com,psdfreebies.com,shehrozpc.com,warezcrack.net#$#.onp-sl-social-locker { display: none !important; }
+pcwelt.de###rsKiosk
+pcwelt.de###rsKiosk ~ .rsButton
+pcwelt.de##+js(aopr, proxyLocation)
+pcwelt.de##+js(trusted-set-cookie, consentUUID, 4faab741-5ce6-430f-b701-df2242b1ff3d_34_38)
+pcwelt.de##.rsCloseButton
+pcwelt.de##.social_media_buttons
+pcwelt.de##a[href^="http://newsletter.pcwelt.de"]
+pcwelt.de#@#a[href^="https://pvn.mediamarkt.de/"]
+pcwelt.de#@#a[href^="https://pvn.saturn.de/"]
+pcworks.cn##.md-show
+pcworks.cn##.xintheme-ad
+pcworld.com###amazon-bottom-widget
+pcworld.com###content-recommender
+pcworld.com##+js(set-cookie, hide-generic-overlay-techhive, true)
+pcworld.com##.TrendingBar__item--subscribe
+pcworld.com##.coupons
+pcworld.com##.dealpost-container
+pcworld.com##.gig-composebox-share
+pcworld.com##.howto-video
+pcworld.com##.is-half-width.product-widget
+pcworld.com##.topDeals
+pcworld.com##button[data-platform="bluesky"]
+pcworld.com##button[data-platform="linkedin"]
+pcworld.com##button[data-platform="reddit"]
+pcworld.com##button[data-platform="x"]
+pcworld.com#$#.topDeals.topper { margin-top: 0px !important; }
+pcworld.com#%#//scriptlet('href-sanitizer', 'a[href*="skimresources.com"]', '?url')
+pcworld.com#%#setInterval(function() { var el = document.querySelector('.howto-video video'); if (el) { el.pause(); el.src = ''; }}, 100);
+pcworld.com,computerworld.com###amazon-bottom-widget
+pcworld.com,techhive.com###tso
+pcworld.es##.videoContainer.standalone--infeed > .outer-wrapper
+pcworld.hu##.ad-sticky_bottom
+pcworld.hu##.box.ad
+pcworld.hu##a[href^="https://ad.adverticum.net/"]
+pcworld.hu##div[class^="ad ad-article-"]
+pcworld.hu#$#.ad-skin-space { height: 0!important; }
+pcworld.pl##.ad-mpu2-intertext
+pcworld.pl##.adsense-lazyload-mpu-intertext
+pcworld.pl#%#window.uabpInject = function() {};
+pcworld.pl#%#window.uabpdl = window.uabInject = true;
+pcz.pl,pwr.edu.pl###info_c_box
+pd3.gg##.app-ad-placeholder
+pdalife.com,pdalife.to##.js-sharing
+pdalife.com,pdalife.to,utro.ru,dni.ru,pdalife.ru##.js-banner
+pdalife.ru##.catalog-actions__button_type_share
+pdc.tv##.l-featured-bottom
+pddmaster.ru##.postwrap div#sb20
+pddmaster.ru##div[id^="obzor"]
+pdf-xchange.com##.cookie-fixed-hint
+pdf-xchange.eu###someone-purchased
+pdf-xchange.eu,pdf-xchange.de,farminguk.com###cookie-assistant
+pdf.wondershare.com##.pe8-entrance
+pdf.wondershare.jp###icon-anchor-right
+pdf.wondershare.jp##.b-downloadbox
+pdf24.org#$##consentManagerOverlay { display: none !important; }
+pdf24.org#$#html.hasConsentManagerOverlay > body { overflow: auto !important; }
+pdf24.org#$#html.hasConsentManagerOverlay { overflow: auto !important; }
+pdf24.org#%#//scriptlet('trusted-click-element', 'div[id*="EntryPage"] > .buttons > .declineAll')
+pdf2go.com##.advertising-wrapper
+pdf2go.com##.extension-container
+pdf2go.com##.fb-like-container
+pdfaid.com##+js(no-setTimeout-if, .offsetHeight)
+pdfaid.com#%#//scriptlet("prevent-setTimeout", ".offsetHeight")
+pdfaid.com#@#.googleads
+pdfbooksworld.com##div[style^="height:280px"]
+pdfcandy.com###ratingBox
+pdfcandy.com##.popup__extension
+pdfcoffee.com###PDFCOFFEECOM_cookie_box
+pdfconvertonline.com##.section-banner
+pdfdrive.com###alert-form
+pdfdrive.com###subscribe-heading
+pdfdrive.com###subscribebox-cats
+pdfdrive.com##img[title="PDF Drive App"]
+pdfdrive.com#$##pdfdriveAlerts { display: none !important; }
+pdfdrive.com#$#.modal-backdrop { display: none !important; }
+pdfdrive.com#$#body { overflow: visible !important; padding-right: 0 !important; }
+pdfdrive.com,armorgames.com##.premium-promo
+pdfdrive.com,onebitco.com##ins[style="display:inline-block;width:728px;height:90px;"]
+pdfdrive.to##.content > div.overlay:has(> div.banner)
+pdfdrive.to,linkedin.com##.accept-cookie-container
+pdfescape.com###pdfe_cmp
+pdfforge.org##.adsenseadsense
+pdfforge.org#?##__next > div.GridContainer:has(> div.GridItem > p:contains(Cookie))
+pdfforge.org#?#.GridContainer > div.GridItem:has(> div.border > div.GridContainer > div.GridItem > p:contains(/^Try the PDFCreator desktop|^Take your PDF/))
 pdfforge.org#?#.column-element > .neos-contentcollection > .column > .neos-contentcollection:has(> div[class^="adsense"])
 pdfprof.com###dddhh
 pdfprof.com##div[style="padding:4px;height:500px !important;"]
@@ -5762,6 +5986,7 @@ precincttv.com##.remove-native-227
 precious.jp##.pickup-column-wrap
 precitaj.si##ins.adsbygoogle
 predb.net##.lambo-wrapper
+predb.net##.notification-wrapper
 predge.jp##.modal-gdpr
 predictasearch.com##div[class^="_wrapper"]:has(> form)
 predictasearch.com##div[class^="_wrapper"]:has(> p:first-child > a[href*="data-protection"])
@@ -11389,7 +11614,6 @@ remote.tools#?#main > div.banner:has(> div > div.row > div > form[action="/subsc
 remotehub.com##smp-cookies-banner
 remotelyawesomejobs.com###ad-plea
 remotly.com##.consent_container
-remover.bg,streethosting.com.br,patchmyrom.com,cuffway.us,bluemail.me,chargeandsleep.com,thingtesting.com##div[aria-label="Cookie notice"]
 rems-murr-kreis.de,landkreis-emmendingen.de##.hwcookiebanner
 rems.de#%#//scriptlet('set-cookie', 'cookieinfosettings', '1')
 rems.de#@##cookieModal
@@ -30894,6 +31118,10 @@ tevapharm.com##.vi-alert-CookieBlock
 teve2.com.tr##.social-media-blocks
 tevreden.nl##.scroll-to-top-wrapper
 texacopolska.pl#%#//scriptlet('set-cookie', 'movie-displayed', 'true')
+texags.com##.forums-ad-container
+texags.com##.sponsorColumn
+texags.com##div[id^="div-gad"]
+texags.com#?#.columnHeading:contains(Sponsor)
 texasmonthly.com##.eoa__newsletter-signup
 texasmonthly.com##.promo-in-body
 texasmonthly.com##.promo-topper
@@ -60273,6 +60501,7 @@ zzzyk.com###Tinfo
 @@||b.delivery.consentmanager.net/delivery/cmp.php$domain=abendblatt.de
 @@||b.delivery.consentmanager.net/delivery/cmp.php$domain=bildderfrau.de
 @@||b.delivery.consentmanager.net/delivery/cmp.php$domain=morgenpost.de|wp.de
+@@||b.delivery.consentmanager.net/delivery/cmp.php$domain=nordbayern.de
 @@||b.delivery.consentmanager.net/delivery/cmp.php$domain=siemens-home.bsh-group.com
 @@||b.delivery.consentmanager.net/delivery/cmp.php$domain=vaillant.de
 @@||b.hatena.ne.jp/-/webextension/
@@ -62582,6 +62811,7 @@ zzzyk.com###Tinfo
 @@||consent.cookiebot.com/uc.js$domain=stadtmobil.de
 @@||consent.cookiebot.com/uc.js$domain=steiledema.boxnow.gr
 @@||consent.cookiebot.com/uc.js$domain=steuertipps.de
+@@||consent.cookiebot.com/uc.js$domain=stib-mivb.be
 @@||consent.cookiebot.com/uc.js$domain=stock3.com
 @@||consent.cookiebot.com/uc.js$domain=swspremberg.de
 @@||consent.cookiebot.com/uc.js$domain=tfbank.de
@@ -62938,6 +63168,7 @@ zzzyk.com###Tinfo
 @@||css.yhdmtu.xyz^$domain=iyinghua.io|yinghua8.tv
 @@||cstnet.cn/r/cms/cstnet/zh_CN/ad/index/
 @@||csub.edu/static/js/google-analytics.js
+@@||ct.captcha-delivery.com^$domain=researchgate.net
 @@||ct.ddc.venmo.com.fpc.datadome.co^$domain=id.venmo.com
 @@||ctcdwm.com/live-stream/$subdocument,domain=camsfinder.com
 @@||ctrip.com/Customer-Market-Proxy/AdCallProxyV2.$~3p
