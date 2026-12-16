@@ -24,16 +24,29 @@ CONFIG = (ROOT / "config.json").read_text(encoding="utf-8")
 
 
 class TestConfigHasFixRules(unittest.TestCase):
-    """修复规则必须存在且绑定 adblocktesters.com (零误伤形态)。"""
+    """修复规则必须存在且形态正确。
 
-    def test_social_widget_blocks_present_and_domain_scoped(self):
+    FB SDK 与 Twitter widgets 是用户选择的全局拦截 (2026-12-16 扩围):
+    无 $domain 限定, 但上游各站点的 @@ 例外仍按客户端语义生效兜底;
+    Intercom 保守处理, 仅绑定 adblocktesters.com (客服挂件破坏面大)。
+    """
+
+    def test_social_widget_blocks_present(self):
         required = [
-            "||connect.facebook.net/en_US/sdk.js$domain=adblocktesters.com",
-            "||platform.twitter.com/widgets.js$domain=adblocktesters.com",
+            "||connect.facebook.net/en_US/sdk.js",
+            "||platform.twitter.com/widgets.js",
             "||widget.intercom.io^$domain=adblocktesters.com",
         ]
         for rule in required:
             self.assertIn(rule, CONFIG, f"缺少修复规则: {rule}")
+
+    def test_fb_twitter_are_global_not_tester_scoped(self):
+        for rule in (
+            "||connect.facebook.net/en_US/sdk.js$domain=adblocktesters.com",
+            "||platform.twitter.com/widgets.js$domain=adblocktesters.com",
+        ):
+            self.assertNotIn(rule, CONFIG,
+                             f"FB/Twitter 应为全局拦截, 不应回退到测试站限定: {rule}")
 
 
 class TestProbeLogic(unittest.TestCase):

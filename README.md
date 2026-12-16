@@ -70,6 +70,9 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 覆盖广告、隐私追踪、恶意软件、钓鱼、挖矿、烦恼元素、移动广告与中文专项。
 
+> [!NOTE]
+> **主动增强（默认开启）**：FB 登录 SDK（`connect.facebook.net/en_US/sdk.js`）与 Twitter/X 嵌入挂件（`platform.twitter.com/widgets.js`）被**全局拦截**——这两个端点是纯追踪/嵌入组件，多数站点不依赖它们。副作用：「用 Facebook 登录」按钮与推文卡片将不渲染；若某站点因此异常，可在客户端为该站加自定义例外。上游各站点已有的 `@@` 例外不受影响。此增强按 2026-12-16 决策落地，并受 CI 门禁 3.6 守护（`tests/test_adblocktesters.py` 锁定形态）。
+
 ## `> 03 //` 核心管线架构
 
 ```mermaid
@@ -94,7 +97,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 488 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 489 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -242,7 +245,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：488 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 48 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：489 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 48 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -272,7 +275,7 @@ tools/match_probe.py           # 域名锚定匹配回归探针
 tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 488 项测试, 全部无网络
+tests/                         # 489 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
@@ -319,7 +322,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 488 项测试
+python -m unittest discover -s tests         # 489 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```
