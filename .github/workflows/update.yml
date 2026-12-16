@@ -164,6 +164,13 @@ jobs:
       - name: AdBlockBench 离线探针 (阻断)
         run: python tools/abb_probe.py output/all.txt --json /tmp/abb.json
 
+      # 门禁 3.6: AdblockTester 离线探针 —— 公开测试站 adblocktesters.com 的
+      # 27 项网络探测 (FB SDK / Twitter widgets / Intercom 等"社交挂件"端点
+      # 主流上游为兼容性故意不拦, 本仓库用 $domain= 限定规则补齐)。按站点
+      # 公式复算加权分, 低于阈值即阻断。
+      - name: AdblockTester 离线探针 (阻断)
+        run: python tools/adt_probe.py output/all.txt --json /tmp/adt.json
+
       # 门禁 4: 源分级 + 产物体积相对下限 (口径集中在 ljgz/gate.py, 可本地复跑)。
       # 源: 只有 critical 源失败才阻断; 普通源失败 ≤3 或走缓存兜底则放行 ——
       #     这样"新增一个上游链接"最坏只是它自己被跳过, 不会拖垮整轮发布。
