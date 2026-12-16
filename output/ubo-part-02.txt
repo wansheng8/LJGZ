@@ -3,11 +3,24 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 2/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-16 10:37:12 +0800
-! Last Modified: 2026-12-16 10:37:12 +0800 (北京时间 UTC+8)
+! Version: 2026-12-16 11:24:08 +0800
+! Last Modified: 2026-12-16 11:24:08 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 669116
+! Rules: 669123
 
+||pitchofcase.com^
+||pitchoffice.info^
+||pitchperfect2-themovie.com^
+||pitchpixels.com^
+||pitchpublishprosper.com^
+||pitchseed.com^
+||pitchslappedacappella.com^
+||pitchstak.ga^
+||pitchstamp.com^
+||pitchtechoilngas.com^
+||pitchtext.com^
+||pitchtradefx.com^
+||pitchz.locker^
 ||pitchzine.com^
 ||pitclubsale.shop^
 ||pitcom-webanalyse.de^
@@ -47974,6 +47987,7 @@
 ||qsicooqbsneldwpke.org^
 ||qsicrqoimhnzn.online^
 ||qsifmdjtagkcn.site^
+||qsiikbrqpfcld.site^
 ||qsiokdvvjvcnrnsxt.org^
 ||qsirepqyrypublbdi.org^
 ||qsisw.biz^
@@ -107399,6 +107413,7 @@
 ||scloudsenterprise.com^
 ||scloudsenterprisever.com^
 ||sclpfybn.com^
+||sclsmqnkfytlz.site^
 ||sclsorvasffdoixik.org^
 ||sclsqs.com^
 ||scltovwhyvwn.xyz^
@@ -438465,6 +438480,7 @@
 ||zotatees.com^
 ||zotawin.com^
 ||zotcjeig.xyz^
+||zotdqyanon.icu^
 ||zotero.fr^
 ||zoterwynai.com^
 ||zoteyrtone.site^
@@ -669115,12 +669131,3 @@ email.mail.aurealeaders.com$image
 email.mail.aureliawater.com$image
 email.mail.aurelion.au$image
 email.mail.aurelis.info$image
-email.mail.aurextsoftware.com$image
-email.mail.auritrack.com$image
-email.mail.auroradeangelis.com$image
-email.mail.auroradigital.it$image
-email.mail.aurorahouse-atx.com$image
-email.mail.auroraignis.com$image
-email.mail.auroralegalmarketing.com$image
-email.mail.auroramedicalmarketing.com$image
-email.mail.auroranautical.com$image
