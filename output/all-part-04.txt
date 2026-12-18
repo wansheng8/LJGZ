@@ -3,1667 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-18 01:26:32 +0800
-! Last Modified: 2026-12-18 01:26:32 +0800 (北京时间 UTC+8)
+! Version: 2026-12-18 12:32:06 +0800
+! Last Modified: 2026-12-18 12:32:06 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 71576
+! Rules: 69929
 
-poczta.o2.pl#$#hide-if-matches-xpath '//div[@class]/div[@style="height: 60px;"]/a[contains(@href,"poczta.o2.pl/")]/div/following::div[2]/following-sibling::img[contains(@src,"v.wpimg.pl/")]/following-sibling::div[@class]/parent::div'
-poczta.o2.pl#$#hide-if-matches-xpath '//div[@class]/following-sibling::a[@target="_blank"]/following::div[@class][@id][@style]/preceding::div[@class][1]'
-poczta.o2.pl#@#body > div[class="pub_300x250 text_ads ad_container"][style] + div[class]:not([id])
-poczta.o2.pl,poczta.wp.pl###topbar + div[class] > div[class^="css-"] > div[class]:empty:first-child + div[class^="css-"]:last-child > div[class^="css-"]:only-child:empty
-poczta.o2.pl,poczta.wp.pl##.flex-d_column > div > div[class^="mobile:pos_relative"]:has(div[class*="image_adContent_close"])
-poczta.o2.pl,poczta.wp.pl##.flex-d_column[role="listbox"] div[data-index]:has(> div[class^="css-"] > div[class^="trs_all_"][class*=" "])
-poczta.o2.pl,poczta.wp.pl##.flex-d_column[role="listbox"] div[data-index]:has(div[class*="image_adContent_close"])
-poczta.o2.pl,poczta.wp.pl##div[class*="image_adInfo_adContent_close"]
-poczta.o2.pl,poczta.wp.pl##main > div[class] > div[class] > div[class*=" "]:has(> div[class]:empty:first-child + div[class]:last-child > div[class^="css-"] > div[class^="css-"]:empty)
-poczta.o2.pl,poczta.wp.pl#?#main > .rounded_base > div:not([class], [id]):has(> div:only-child:not([class], [id]) > div:not([class], [id]) > .overflow_hidden > div[class^="css-"] > div[class*=" "] > div[class*=" "]:contains(/^REKLAMA$/))
-poczta.o2.pl,poczta.wp.pl#?#main > div[class] > div:not([class]) > div:not([class]) > div[class*=" "]:has(> div[class]:only-child > div[class]:first-child > div[class]:only-child:contains(/^REKLAMA$/))
-poczta.o2.pl,poczta.wp.pl,www.wp.pl,money.pl##+js(abort-on-property-write, Object.prototype.gafDirect)
-poczta.o2.pl,poczta.wp.pl,www.wp.pl,money.pl##+js(set-constant, rekid, undefined)
-poczta.o2.pl,poczta.wp.pl,www.wp.pl,money.pl#%#//scriptlet("abort-on-property-write", "Object.prototype.gafDirect")
-poczta.o2.pl,poczta.wp.pl,www.wp.pl,money.pl#%#//scriptlet('set-constant', 'rekid', 'undefined')
-poczta.onet.pl###js_MailsContainer > div[class^="go"]:has(> div:first-child + div[id^="onet-ad-"] + div[class^="go"]:last-child)
-poczta.onet.pl##.js_main-section-content > div[class^="go"]:has(> div:first-child + div[id^="slot-flat-"] + div[class^="go"]:last-child)
-poczta.onet.pl##.main-container > div[class^="go"]:only-child > nav + [class^="go"] > div[class^="go"] > nav + div[class^="go"]:last-child > div[class^="go"]:last-child:has(> div[class^="go"]:only-child > div[class^="go"]:only-child > div[class^="go"]:first-child + .onet-ad:last-child)
-poczta.onet.pl##.main-container > div[class^="go"]:only-child > nav + [class^="go"] > div[class^="go"]:first-child:has(> div[class^="go"]:first-child + div[class^="go"]:last-child > .onet-ad:only-child)
-poczta.onet.pl##.main-container > div[class^="go"]:only-child > nav + [class^="go"] > div[class^="go"]:first-child:has(> div[class^="go"]:only-child > div[class^="go"]:first-child + div[class^="go"]:last-child > .onet-ad:only-child)
-poczta.onet.pl##.main-container > div[class^="go"]:only-child > nav + [class^="go"] > div[class^="go"]:last-child:has(> div[class^="go"]:only-child > div[class^="go"]:first-child + div[class^="go"]:last-child > .onet-ad:only-child)
-poczta.onet.pl##div[data-screening-append] > div[class^="go"] > main + div[class^="go"]:has(> div[class^="go"]:only-child > div[class^="go"]:only-child > div[class^="go"]:only-child > div[class^="go"]:first-child + .onet-ad:last-child)
-poczta.wp.pl##+js(set-constant, Object.prototype.emitSlotsLoad, noopFunc)
-poczta.wp.pl##body > div > div[style^="height:"]:has(> a[href]:first-child ~ img[src^="https://v.wpimg.pl/"])
-poczta.wp.pl##dd-holder[slot="DOUBLE_BILLBOARD"]
-poczta.wp.pl##dd-holder[slot="PANEL_PREMIUM"]
-poczta.wp.pl##div[ng-if="CommonController.showBannerTop"]
-poczta.wp.pl##native-feed[slot="ListDirectiveController.nativeFeedSlot"]
-poczta.wp.pl#%#//scriptlet("set-constant", "Object.prototype.emitSlotsLoad", "noopFunc")
-poczta.wp.pl#@#:not(.overflow-x_hidden, .overflow_hidden, .truncate_true, svg:not(:root), img):style(overflow: visible !important)
-poczta.wp.pl#@#[class^="css-"]
-poczta.wp.pl,poczta.o2.pl##div[data-placeholder-div="div"]
-pocztaplanszowkowa.pl##.py-10 > div[class]:has(> p[class] > a[href="https://pocztaplanszowkowa.pl/polityka-prywatnosci"])
-pod.link#?#ul[aria-labelledby="sidebar-menu-button"] > li[role="menuitem"]:contains(Share)
-podarkus.ru##div[class^="style_cookies"]
-podarujdobro.pl,tunemymusic.com##div[class^="CookieConsent-"]
-podbean.com##.cc-phone-app-download
-podbean.com##.download-dialog
-podbean.com##.downloads > .down:first-child
-podbean.com##body > div[style="z-index: 999999; position: fixed; box-sizing: border-box; background: rgb(101, 101, 101); bottom: 0px; height: auto; color: rgb(255, 255, 255); padding: 8px 60px 8px 10px; width: 100%; font-size: 14px;"]
-podbean.com#?#body > div:not([id]):not([class]):has(> button#ok_use_cookie_warning)
-podbean.com#@#.share-podcast
-podborkino.com,lemonadd.ru##.welcome-pt-modal
-podcast.ru##.action-bar
-podcast.ru##.episode-action-bar-buttons
-podcastaddict.com##.aspect-ratio-box-foo
-podcastnotes.org##.home-intro-secondary
-podcastnotes.org##.mailing-list-cta-overlay
-podcastnotes.org##.sign-up-subscribe
-podcasts.apple.com#?#.we-share ul.we-share__list > li.we-share__list-item:has(> button:not([class*="icon-embed-copylink"]))
-podchaser.com##._17x8w7g
-podchaser.com##._1jjw47h3
-podchaser.com##div[data-aa-adunit]
-podchaser.com#%#//scriptlet('set-cookie', 'CookieAlertBoxClosed', '1')
-podcloud.fr###rgpd-modal
-podcrto.si###cc-note
-podecomparar.com.br,gazelektrik.com,akillitarife.com###ac-cookie-compliance
-poder360.com.br##.box-banner-footer
-poder360.com.br##.fixed-list
-poder360.com.br##.form-subscribe
-poder360.com.br##.mod-tooltip
-poder360.com.br##.navigation-menu__form-create
-poder360.com.br##.navigation-menu__social-media
-poder360.com.br##.social.mobile
-poder360.com.br##.thumb-share
-poder360.com.br##nav[class="social visible-xs"]
-poder360.com.br#%#//scriptlet("abort-on-property-read", "addSourceLink")
-poder360.com.br#?##page > div.container:has(> h2:contains(/^Newsletter/))
-poder360.com.br,lanacion.com.ar##.mod-newsletter
-podfm.ru###vk_recommended
-podfm.ru##.social_block_content
-podhale24.pl##.allmedica.footer > span
-podhale24.pl##.castorama
-podhale24.pl##.post > .a.bg
-podhaleregion.pl#$#header > .logo-container { margin-top: 0 !important; }
-podillyanews.com#?#.sidebar-box > div.sidebar-title:contains(Погода)
-podimo.com##+js(set, window.scrollTo, noopFunc)
-podimo.com##.cookie
-podimo.com##.kSfSWa_cookie
-podimo.com##div[class^="SmallCookie"]
-podimo.com##div[data-sentry-component="CookieConsent"]
-podleze-piekielko.pl##+js(trusted-set-cookie, CookieConsent, mandatory)
-podleze-piekielko.pl#$#abort-on-property-read cookieman
-podnikatel.cz,mesec.cz##.design-advert-placeholder
-podnikatel.cz,mesec.cz##.js-push-notifications-modal-dialog--active
-podorozhnik.spb.ru##.ppa-cookie-confirm-message
-podorozhnyk.ua##.chat-bot
-podorozhnyk.ua,klook.com,baikalsr.ru,takagi-member.jp,takagi.co.jp,riatomsk.ru,re-store.ru,get-cp.jp,israelpost.co.il,1rus.ru,uralweb.ru,sanyglobal.com,naray.one,mcdonalds.co.id,euronabycerny.com,wiadomoscihandlowe.pl,bcs-express.ru,psc-inc.co.jp,apteka24.ua,u-mama.ru,gumtree.co.za,btclod.com,a12.com,ontiva.com,dr-telemed.ru,myfasol.ru,ponyexpress.ru,litres.ru,amediateka.ru,hansa.rs,schnaeppchenfuchs.com,xsport.ua##.cookie-agreement
-podpisnie.ru##.banner-discount
-podpisnie.ru##.foreign_agents
-podpisnie.ru##.main-sbs-box
-podrobnosti.mk.ua##.social-bottom
-podrobnosti.mk.ua##a[href="tg://resolve?domain=pdnew"]
-podrobnosti.ua###social_popup
-podrobnosti.ua##.social.hide-for-mobile
-podrobnosti.ua#?#.sidebar > div.tabset:has(> header > ul > li.active > a:contains(Facebook))
-podrozerowerowe.info##.appriseOuter
-podrozerowerowe.info##.appriseOverlay
-podtail.com##.action-container > li > a.pt-action[role="button"][data-action="share"]
-podu.me##+js(set-constant, adsAreBlocked, false)
-podu.me##.adv-contanier
-podu.me#%#//scriptlet("set-constant", "adsAreBlocked", "false")
-podurama.com##.ant-notification
-podurama.com##.apps-card
-poe.ninja##.leaderboard-bottom
-poe.ninja##.leaderboard-top
-poe.trade###contentstart > .large-12 > #topone
-poe.trade###main > div > .row#contentstart
-poe.trade##.search-results-block > .centered
-poe2db.tw##.mb-1 > [href^="/s/tl3"]
-poe2db.tw##.page-content > div.text-center:has(> a[href="/s/tl3us"])
-poe2db.tw,poedb.tw##[href^="/s/tl3"] > img
-poeaffix.net###ADBAR
-poeapp.com##.sponsor, div.wrapper
-poebuilds.net###SITE_HEADERinlineContent-gridContainer > .ca1 > .ca1link > wix-image
-poebuilds.net###comp-j4xa15dr
-poebuilds.net##.HzPhN
-poebuilds.net##.W_tBwY
-poebuilds.net##.m6lHKI
-poebuilds.net##.wp2[title="Sponsor Ad.png"]
-poebuilds.net##a[href="https://www.instant-gaming.com/igr/poebuilds/"]:not([role="button"])
-poebuilds.net##a[href^="https://www.mulefactory.com/"][target="_blank"]:not([role="button"])
-poebuilds.net##div[id$="unavailableMessageOverlay"]
-poebuilds.net##wix-iframe[data-src*="/wix-santa/static/external/youtubeSubscribeButton.html?"]
-poebuilds.net#?##Cntnr0inlineContent-gridContainer > .txtNew > h2.font_2:has(span:contains(SUBSCRIBE ON YOUTUBE))
-poebuilds.net#@#a[href^="https://www.mulefactory.com/"][target="_blank"]:not([role="button"])
-poebuilds.net,stadiumgaming.gg,official-plus.com##.tpaw0
-poecking.de,koenigsbrunn.de,hemhofen.de,mitteldithmarschen.de###privacy-container
-poedb.tw###bottombanner970
-poedb.tw###head_toolbar + .text-center
-poedb.tw###head_toolbar + .text-center > a > img[style]
-poedb.tw###topbanner970
-poedb.tw##+js(abort-current-script, document.getElementById, /#myModal'\)\.modal/)
-poedb.tw##+js(aopr, adBlockDetected)
-poedb.tw##.page-content > div[id][style^="display: block; margin-bottom:"]
-poedb.tw##.text-center:has([src*="webp"]):has([style])
-poedb.tw##[target="_blank"]:has([src*="webp"])
-poedb.tw#$##wrapfabtest { height: 1px!important; }
-poedb.tw#%#//scriptlet("abort-current-inline-script", "document.getElementById", "/#myModal'\)\.modal/")
-poedb.tw#%#//scriptlet("abort-on-property-read", "adBlockDetected")
-poedb.tw#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-poedb.tw#?#div[id]:-abp-contains(ad blocker)
-poehalisnami.ua##.jsAgreeWithCookie
-poehalisnami.ua##.jsShareDetail
-poelab.com#@##SponsoredLinks
-poelab.com#@##influads_block
-poellitzgut.at###cp_cki_info
-poetschke.de###cc-confirm-box
-poetschke.de##.detailsNewsletter
-poetschke.de#?#.three-widgets > section:has(> div.widget-inner > div.newsletter)
-poferries.com#%#//scriptlet('set-cookie', 'SeenOptInPopup', '1')
-pogdesign.co.uk###data > .replace
-pogdesign.co.uk##+js(nostif, clientHeight)
-pogdesign.co.uk##a[href^="https://www.pogdesign.co.uk/cat/go/"]
-pogdesign.co.uk##footer > .box728
-poginfo.ddo.jp##.footer-menu-bar
-poginfo.ddo.jp##.mx-auto[style$="text-align: center;"]
-poginfo.ddo.jp#?#.mx-0.mx-auto:has(> div[style="height: 250px"])
-pogo.com###leaderboard-ad
-pogo.com##+js(adjust-setTimeout, this.onComplete(), 20000, 0.02)
-pogo.com##+js(set, pogo.intermission.staticAdIntermissionPeriod, 0)
-pogo.com##.hideableAd
-pogo.com##[class*="gameSkyscraperAd"]
-pogo.com##[class*="gameTopAd"]
-pogo.com#$##pageContent > div[class^="body__"] > div[class^="cover__"] > div[class^="wrapper__"] { height: 100% !important; }
-pogo.com#$##vm-game-wrapper > iframe[name="gameBrick"] { height: 100% !important; }
-pogo.com#$#div[class*="Ad2__"] { display: none !important; }
-pogo.com#$#div[class*="Ad__"] { display: none !important; }
-pogo.com#$#div[class^="internalAdContainer"] { display: none !important; }
-pogo.com#%#//scriptlet("adjust-setTimeout", "this.onComplete()", "20000", "0.02")
-pogo.com#@##leaderboard-ad
-pogo.org##.alert-bar
-pogocheats.net#@#.adsbygoogle
-pogoda.by##.mobile-app-link
-pogoda.by#%#//scriptlet('trusted-set-cookie', 'pogoda_banner_first_open', '1')
-pogoda.com##.grafica-newsletter
-pogoda.com#$##gpdr { display: none !important; }
-pogoda.com#$#body { position: unset !important; }
-pogoda.interia.pl##body .box.ad.belka
-pogoda.interia.pl#%#(function(){var b=window.alert;window.alert=function(a){if(!/do geolokalizacji/.test(a.toString()))return b(a)};})();
-pogoda.interia.pl#%#//scriptlet('prevent-setTimeout', 'do geolokalizacji')
-pogoda.meta.ua##.main__banner-bottom
-pogoda.wp.pl##.grid-container > .grid-left > .list > ul > li > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:first-child)
-pogoda.wp.pl##.grid-container > .grid-right div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:first-child)
-pogoda.wp.pl##div[class^="placeholder_"]
-pogoda.wp.pl#$#abort-on-property-read prebidConfig.config.floorprices
-pogoda.wp.pl#?##__layout > div[class] > div[class*= " "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:only-child:empty)
-pogoda.wp.pl#?#.grid-container > .grid-left > .list > ul > li > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:first-child)
-pogoda.wp.pl#?#.grid-container > .grid-right div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:first-child)
-pogoda.wp.pl#?#.grid-container > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:only-child:empty)
-pogoda.wp.pl#?#.grid-container > div[class^="grid-"] > .list > ul > li > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:only-child:empty)
-pogoda.wp.pl#?#.grid-container > div[class^="grid-"] > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:only-child:empty)
-pogoda.wp.pl#?#.grid-container > div[class^="grid-"] > div[class] > div[class*=" "]:matches-css(background-image: /^url\(data:image/png;base64,iVBOR/):has(> div:only-child:empty)
-pogoda.wp.pl#@#.desktop > div[class*=" "]:has(div)
-pogoda.wp.pl#@?#.desktop > div[class*=" "]:has(div)
-pogoda.wp.pl,o2.pl,sportowefakty.wp.pl,autokult.pl,pudelek.pl##body > div[class^="_"]> a[href][target="_blank"]:only-child > div[style^="position:"][style*="background-image: url"]
-pogodadlaslaska.pl###elementor-popup-modal-1823
-pogomap.info#$##logobarclose { display: none !important; }
-pogomap.info#$##logobarloop { display: none !important; }
-pogomap.info#$##map { bottom: 0 !important; }
-pogomap.info#?##logobar:has(div#smallmapad)
-pogonsportnet.pl##.fluid-banner
-pogonsportnet.pl##aside > .widget > a > img[src*="://i.postimg.cc/"]
-pogonsportnet.pl#$#.kode-header-absolute { top: 0 !important; }
-pogovorim.by##.fsm_news_body > div[style]:has(> div[id*="ScriptRoot"])
-pogovorim.by##.post-read-social-media
-pograne.eu###custom_html-8
-pohjanmaanhyvinvointi.fi##+js(set-cookie, show-cookie-banner, 1)
-pohjanmaanhyvinvointi.fi##+js(trusted-set-cookie, pwd-cookie-consent, '0,1')
-poiein.gr##.widget_custom_html:has(.facebook-like-box)
-poiein.gr##.widget_custom_html:has(.widget-social-follow)
-poinews.jp##.adFeed
-poinformowani.pl###EBCookies
-point.md###featured-banner-placeholder
-point.md##.business-widget
-point.md##.informer-widget
-point.md##.odnokl-widget
-point.md##.post-footer-social
-point.md##[class^="ConsentBanner-module__"]
-point.md##aside[class] > div[class^="sc-"]:has(> div[class] > div[data-banner-position^="Sidebar"])
-point.md##div[class]:has(> div[data-banner-position^="Sidebar"])
-point.md##div[class^="ShareDropdown_"]
-point.md##div[class^="sc-"]:has(> div[data-banner-name]):not(:has(> div[class^="hide-"]))
-point.md#%#//scriptlet('set-cookie', 'visited', 'true')
-point.md#?#.bottom-bar > div:has(> a.bottombar-download)
-point.md#?#.kaloiv > div[class^="sc-"]:has(> a[href^="https://apps.apple.com/md/app/"])
-point.md#?#.ujabma-3 > div[class]:has(> div.admixer-banner)
-point.rakuten.co.jp,beauty.rakuten.co.jp###mkdiv_banner_pitari
-point2homes.com###smartAsset
-point2homes.com##.saved-search-banner-list
-point2homes.com,propertyshark.com###fixedban
-point2homes.com,propertyshark.com##div[style^="margin-bottom: 10px;"]
-point2homes.com,propertyshark.com##div[style^="min-height: 360px;"]
-pointcard.rakuten.co.jp###optionalAppDownload
-pointcard.rakuten.co.jp##.sns-widget
-pointcool-service.fi##+js(trusted-set-cookie, cookie-consent-v2, '{"necessary":true,"analytical":false,"marketing":false,"functional":true}', 1year)
-pointmall.rakuten.co.jp##.side-box:has(> ul > li > a[href^="https://emagazine.rakuten.co.jp/ne?"])
-pointmedia.io#?#footer > div:contains(Поделиться)
-pointomega.de##+js(trusted-set-local-storage-item, cookieMonster, 'war schon da')
-pointtown.com##.c-introduction-regist-app
-pointtown.com##.c-under-ad
-pointupmall.com###f-banner
-poipiku.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important;-moz-user-select: text !important;-ms-user-select: text !important;user-select: text !important;)
-poipiku.com##+js(aeld, /contextmenu|copy|drag|dragstart/)
-poipiku.com##.IllustItem[style^="width: 360px; height: 280px;"]
-poisk.im,whox.is,mecum.com,x5club.ru,bloomberglaw.com##div[class^="CookieNotice_"]
-poisknews.ru##.gridlove-share
-poison-bikes.de,concept-computer.de,hygiene-onlineshop.de##div[id^="ecomas-scch-ex"]
-poisondrop.ru,tp-link.com##.bottom-popup
-poisonous-raspberry-fields.blogspot.com#%#//scriptlet("remove-attr", "onmousedown|onselectstart|ondragstart", ".post-body[ondragstart][onmousedown][onselectstart]")
-poisonous-raspberry-fields.blogspot.com#%#//scriptlet("remove-attr", "onmousedown|onselectstart|ondragstart", "body")
-poizon.ru##.app-cookie-notification
-pojezierze24.pl###privModal
-pokalkoenig.de###cookie-permission-modal
-pokar.pl,barwa.com.pl,masteredukacja.pl,narzedziadlafachowca.pl,instalpv.pl,maxmoto.pl,swiat-bonsai.pl,narzedzia.net.pl,gsm-hurt.pl,sklepchojnacki.pl,skgpoland.pl,sklep.ntt.pl,drukarki.pl,sklep.octacom.pl,electofun.pl,tvokazje.pl,sklep.rajan.com.pl,domki-sodas.pl,velopoint.pl,guiltfree.pl,yasumi.pl,boards-sports.de,flowshop.pl,strefa998.pl##[class^="x13eucookies"]
-pokaz.me###oframemyTabContent > pjsdiv[style^="position: absolute; left: 325px;"][style*="pointer-events: none; display: block; visibility: visible;"]
-pokcas.com##.contact-wrapper
-pokde.net##.ai-dynamic > a[href^="https://my.asus.click/"]
-poke-maze.jp##.wrapper_sns
-pokebattler.com##.container > div.row:has(> div[class^="col-"] > a[href^="https://play.google.com/store/apps/details?id=com.pokebattler.raidParty"])
-pokebattler.com##.curse-ad
-pokebattler.com##a[href="https://www.patreon.com/join/pokebattler?"]
-pokebattler.com#?#.pokebattler > div.container-fluid:has(> div.row div[style] > div.SocialMediaShareButton)
-pokeca-zanmai.jp##.mobile-anchor-ad
-pokeflix.tv###pokepoppinSquare
-pokeflix.tv##.container > .row> .col-md-4:has(> center > center > .adsbygoogle)
-pokegonews.net,techbixby.com,holyscans.com.tr,ketubanjiwa.com,liddread.com,gkbooks.in,sayphotobooth.com,headlinerpost.com,dinheirocursosdownload.com,santhoshrcf.com,tnstudycorner.in,trucosonline.com,seriu.jp,notesformsc.org,viewmyknowledge.com,starxinvestor.com,postazap.com,lovendal.ro,rabo.no,edivaldobrito.com.br,nsfwr34.com,kits4beats.com##body > .site-footer + div[id][class*=" "]
-pokeminers.com###ad-card
-pokeminers.com##.inner-card > div.justify-content-center > div.m-1
-pokeminers.com#?#.col-lg-4 > div.inner-card:has(> div.twitter-timeline)
-pokemon-card.com##.SnsArea
-pokemon-card.com##div[class^="Footer_share_section"]
-pokemon-card.com##div[class^="Sidebar_share"]
-pokemon-goh.doorblog.jp###more > div.t_h > b
-pokemon-goh.doorblog.jp##.article-body-inner > div.t_b + div[style="padding: 10px; margin-bottom: 10px; border: 1px dotted #333333;"]
-pokemon-goh.doorblog.jp##.rss_mid_parts
-pokemon-matome.net###header_rssbox
-pokemon-matome.net##div[class^="basehtml"]
-pokemon-matome.net##div[class^="rss_inner"]
-pokemon-matome.net##div[class^="rssinline"]
-pokemon-matome.net#$##content11 { padding-top:0 !important; }
-pokemon-matome.net#$##wrap-main { padding-top:0 !important; }
-pokemon-movie.jp###share_area
-pokemon-project.com##+js(remove-node-text, script, closePlayer)
-pokemon-project.com#%#//scriptlet('remove-node-text', 'script', 'closePlayer')
-pokemon.co.jp###modSns
-pokemon.co.jp##.container_share
-pokemon.co.jp##.mod-sns > div.sub-text
-pokemon.co.jp##.p-global-sns
-pokemon.co.jp##.p-site-footer-share
-pokemon.co.jp##.vckg-sns
-pokemon.co.jp##div[class^="share_share_"]
-pokemon.jp##.listSns
-pokemonbbs.com###rss_pc
-pokemonbbs.com##.Ads_sp_foot
-pokemonbbs.com##.rss_sp
-pokemonforever.com##+js(set, google_jobrunner, true)
-pokemongo-get.com###text-26.widget-over-sns-buttons
-pokemongo-get.com##.mt-40.mb-10
-pokemongo-get.com##div[style="border:solid 1px #cecece;padding:2%;margin-bottom:1em"]
-pokemongo-get.com#?#.post_bottom > div + div:has(> div.pg_board_post_button > i.fa.mr-5)
-pokemongo-kouryakumatome.net,brow2ing.com##.free-area
-pokemongo.gishan.net##div[id$="-share-buttons"]
-pokemongolive.com##.blogPost__post__socialLinks
-pokemongolive.com##.nl-cpb
-pokemongolive.com,nianticlabs.com##ark-cookiebar
-pokemonizle.net#@##adsense
-pokemonkorea.co.kr##.lst-connect
-pokemonmasters-game.com##.c-agree-cookie
-pokemonmasters-game.com##.c-modal[data-agree-pp-update]
-pokemontcgpocket.com##div[class*="lang__card_frame"]:has(> div[class*="lang__card_inner"] > div[class^="downloads_wrapper"])
-pokeos.com##+js(no-fetch-if, doubleclick)
-pokeos.com##+js(nostif, pro-modal)
-pokeos.com##.aspect-video:has(> #nn_player)
-pokeos.com##div[style*="/src/join-pro/"]
-pokerguild.jp#?#.col-md-8 > div.panel:has(> div.panel-body > div.pg-social-container)
-pokeristby.ru##.social__networks
-pokernews.com##.article__suggest
-pokernews.com##.gameCards
-pokernews.com##.virgutis
-pokernews.com,expresso.pt##.subscribeWidget
-pokernow.club##.tos-agreement
-pokeroff.ru##.top-banner
-pokestealordeal.com##.flex > div.w-full:has(> a[href^="https://www.focuspledge.com"])
-pokewiki.de###gl-topbar-bg
-poki.*##div[class*="_AdvertisementContainer"]
-poki.*#?#div[class*=" "] > div[class*=" "]:has(> div[width][height] div[id][style^="height:"])
-poki.com###game-player ~ div:not(:has(*))
-poki.com##+js(trusted-set-local-storage-item, state/privacy/familyModeCookieConsentShown, '{"time":$now$,"value":"true"}')
-poki.com##+js(trusted-set-local-storage-item, state/privacy/pokiAnalytics, '{"time":$now$,"value":"false"}')
-poki.com##.Ez
-poki.com##.FA
-poki.com##div:has(> div > div[style] > div[data-poki-ad-id])
-poki.com##div[class*=" "] > div[class] > div[style^="height:"] + div[class]:contains(/^(Advertisement|Реклама|Re(c|k)lam(a|e)|Iklan|Werbung|An(u|ú)ncios?|Pubb?licit(é|à)|Hirdetés|Advertentie|Mainos|Annons|Διαφήμιση|广告|広告|광고|โฆษณา|إعلان|פרסומת)$/):upward(2)
-poki.com#$#.Ex.FC { visibility: hidden!important; }
-poki.com#$#.Ex.FD { visibility: hidden!important; }
-poki.com#?#div[class*=" "] > div[class] > div[style^="height:"] + div[class]:contains(/^(Advertisement|Реклама|Re(c|k)lam(a|e)|Iklan|Werbung|An(u|ú)ncios?|Pubb?licit(é|à)|Hirdetés|Advertentie|Mainos|Annons|Διαφήμιση|广告|広告|광고|โฆษณา|إعلان|פרסומת)$/):upward(2)
-poki.pl#?#div[class*=" "] > div[class] > div[style^="height:"] + div[class]:contains(/^Reklama/):upward(2)
-pokipsie.ch##.cactus-share-and-like
-pokopangtown.game.line.me##.fix-menu
-polagriparts.pl##+js(aeld, /^(?:contextmenu|copy)$/)
-polagriparts.pl##+js(aopr, document.onkeydown)
-polagriparts.pl##.wt-notice-cookie
-polak-inwestor.pl,myospots-int.com,iksync.com,daabonorganic.com,frozenway.games,gbi.llc,dilbert.com,balifactoryoutlet.com.au,rinna.co.jp,mydoggieboosters.com,nikhilbharatshikshaparisad.in,7818448870.com,ai-aitech.co.uk,419.consulting,europeanresolverpolicy.com##.widget-cookie-banner
-polandball.jp###rssRole
-polandballwiki.com###siteNotice
-polar.ru##.messageBlock
-polaroid.com##body .privy
-polarsignals.com##+js(set-cookie, PSCCookieConsent, false)
-polarstern-energie.de#$#.cookie-consent-backdrop { display: none !important; }
-polarstern-energie.de#$#body { overflow: visible !important; }
-polbus.pl,dolnyslask.pl,invado.pl,georgeforemangrills.com##.cookie__notice
-polcol.ru,vamk33.ru#@##to_top:not(body)
-polczat.pl##.cookie-notification
-polder.se##.sd-object-if.sd-object
-polenovo.ru##.lepopup-popup-container
-polenovo.ru##.lepopup-popup-overlay
-police.gov.sg##.slick-slider:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -khtml-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; -webkit-tap-highlight-color: revert !important; cursor: revert !important;)
-police.uk###js-consent-banner
-police24.pl##.baner
-police24.pl##.billboard
-police24.pl##.new-toplayer
-policia.es#%#//scriptlet('trusted-set-cookie-reload', 'cookiesPoliciaNacional', 'aceptada')
-policiesforyou.com#%#//scriptlet("adjust-setTimeout", "fade", "5000", "0.02")
-policija.si##.gdprcookie
-policja.gov.pl,policja.pl,bip.kprm.gov.pl##body > .JSWrapper
-policja.pl,przystanekhistoria.pl##.JSWrapper
-policymakermag.it,startmag.it##.essb-subscribe-form
-policyoptions.irpp.org##.single__ad
-poliklinikaprosek.cz##.cookie_opruz
-polirtech.hu#@#.cookie-alert
-polis.ua##section[class^="AppsModule_apps"]
-polis.ua##section[class^="AppsModule_contentWrapper"]
-polis.ua##section[class^="Modal_modalSection"]:has(> dialog img[src*="/popups/promocode/"])
-polisen.se##.c-cookie-banner
-polisionline.com###adslayoutleft
-polisionline.com###adslayoutleftright
-politeianet.gr##.smcx-passive-feedback
-politeka.net###soc-no-header
-politeka.net##.b__share-buttons
-politeka.net##.b__subscription-email
-politeka.net##.meta-title--share
-politeka.net##.popup-box.js-popup-box
-politeka.net##.soc-share
-politeka.net,znaj.ua##.amp-ad--wrapper
-politeka.net,znaj.ua##.b_share-buttons-sticky
-politic.gr#?#.sticky-sidebar > section[id^="block-"]:has(> div.wp-block-image > figure > a[href][target="_blank"])
-politica.estadao.com.br##ul[class="share "]
-politicaexterior.com##.floor-ad
-political.gr#?#h5:has(> span > span:contains(NEWSLETTER ΜΑΣ))
-politicaluk.com#$#.post-nav .nav-links { visibility: visible!important; }
-politicalwire.com#?##custom_html-12:has-text(newsletters)
-politico.com###below-story-text > .story-enhancement
-politico.com###pol-01-wrap
-politico.com##+js(set, generateGalleryAd, noopFunc)
-politico.com##+js(set-constant, generateGalleryAd, noopFunc)
-politico.com##.adlib-sticky-footer
-politico.com##.border-gray-vulcan-92:has(> #banner-wrap)
-politico.com##.content-heading:has(> div > h2 > a[href="https://www.politico.com/newsletters"])
-politico.com##.gallery-carousel-ad
-politico.com##.pt-\[1\.25rem\]
-politico.com##.sign-up-21
-politico.com##.social-tools__list
-politico.com##.story-enhancement > #weekend-promo
-politico.com##.styles_container__zuzL0
-politico.com##div[class][rowindex]:has(> .ad)
-politico.com##div[class^="sign-up-"]
-politico.com#$#.social-tools { visibility: hidden!important; }
-politico.com#%#//scriptlet("set-constant", "generateGalleryAd", "noopFunc")
-politico.com#@#.social-tools
-politico.com#@#.story-enhancement
-politico.com#@#a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"][target="_blank"]
-politico.com,politico.eu##.ad__card
-politico.com,politico.eu##.content-header-new:has(> h2.content-header-new__title > a.content-header-new__title-link[href="https://www.politico.eu/newsletter/"])
-politico.com,politico.eu##.wp-block-columns-is-layout-flex:has(> .wp-block-column > .ev-newsletter-subscription-component)
-politico.eu##.ad__mobile
-politico.eu##.entry__content > div.wp-block-cover
-politico.eu##.navigation-simple__list
-politico.mx##.icons_social_media
-politico.mx##.share-bar-father
-politics.co.uk##.subscribe-popup-container
-politicshome.com##.av-main .responsive-banner
-politicshome.com##.av-share
-politicshome.com##.ftr-subsWrap
-politicshome.com##.hdr-top
-politicshome.com##.row--ad
-politicshome.com##.subs-popup--membership
-politicspa.com##.dialog-type-lightbox
-politicsweb.co.za###steadyAdblockContainer
-politifact.com##.m-billboard
-politifact.com##.m-supporter
-politifact.com##.o-disruptor
-politik.co.nz##.wkwp-login-block
-politika.rs##.article-sidebar-banner
-politika.rs##.banner-item
-politika.rs##.cookies-popup
-politika.rs##.social-share-title
-politika.rs##.story-details-banners-row
-politiken.dk##+js(trusted-click-element, button#CybotCookiebotDialogBodyButtonDecline)
-politiken.dk##.ad--horseshoe
-politiken.dk##div[class^="ad ad--ctx-"]
-politiken.dk,steiledema.boxnow.gr,wero-wallet.eu,globalis.se,dimensione.com#%#//scriptlet('trusted-click-element', 'button#CybotCookiebotDialogBodyButtonDecline')
-politikenhistorie.dk##.pagetools
-politize.com.br##.rdstation-popup-position-center
-politnavigator.net##amp-embed[type="smi2"]
-politnavigator.net##amp-iframe[id^="adskeeper_iframe"]
-politnavigator.net#?#.amp-wp-article-content > .hide_mobile:has(> strong:contains(Подпишитесь))
-politonline.ru,rutvet.ru##div[data-type="anti-abp"]
-politring.com###body_left > ul.social-links
-politring.com##.podsocialpost
-politring.com##a[href="https://metrika.yandex.ru/"]
-politring.com##a[href="https://t.me/agafonov_by"]
-politring.com#?#.wrapper > div#body_content + div[class] > div.widget:has(> noindex a[href] > i.fa-vk)
-politrussia.com##.soc_btn
-polity.org.za###fde_bar
-polityczek.pl###likeFB
-polityczek.pl,retailturkiye.com,noinetcafe.hu##.fastsocialshare_container
-polityka.pl##.cg_ad_outer
-polityka.pl##.cg_article_toolbox_share
-polityka.pl##.cg_newsletter_signup
-polityka.pl##.cg_promo_popup
-polityka.pl##.md-cookie-warning
-polityka.pl##.md-sharethis-toolbox_floatingbuttons > .md-sharethis-toolbox-floatingbutton_fb
-polityka.pl##.md-sharethis-toolbox_floatingbuttons > .md-sharethis-toolbox-floatingbutton_wykop
-politykabezpieczenstwa.pl,rzetelnyregulamin.pl###__pb
-polizei-beratung.de##+js(set-cookie, propk-googlemaps-permanent, true)
-polizei.bayern.de###__BVID__6___BV_modal_outer_
-polizei.bayern.de##+js(set-cookie, baypol_banner, true)
-polizei.bayern.de##+js(set-cookie, baypol_functional, true)
-polizei.bayern.de##div[id*="_modal_outer_"]
-polizei.bayern.de#%#//scriptlet('set-cookie', 'baypol_banner', 'true')
-polizei.bayern.de#%#//scriptlet('set-cookie', 'baypol_functional', 'true')
-polizei.bayern.de#%#//scriptlet('set-cookie', 'baypol_tracking', 'false')
-polizei.bayern.de#%#//scriptlet('set-cookie', 'baypol_twitter', 'false')
-polizei.bayern.de#%#//scriptlet('set-cookie', 'baypol_youtube', 'false')
-polizei.bayern.de#@#.cookie-footer
-polizei.bayern.de#@#.cookie-header
-polizei.brandenburg.de###pbb-cookielaw
-polizei.brandenburg.de##div[style*="width: 750px;"][style^="height: auto;"]
-polizei.de#$#div[class^="mfp-"] { display: none !important; }
-polki.pl###tcf277-modal
-polkurier.pl###cookieIW
-pollenundallergie.ch##.info-panel
-pollev.com##.cookie-consent-manager
-polleverywhere.com##.component-notification
-pollunit.com##.btn[href$="?feature=ads"]
-pollunit.com##.owl-carousel:has(.carousel-ad)
-pollylingu.al###opt-form
-polo-motorrad.pl#@##accept_cookies
-polomarket.pl##div[style^="font-size:12px;bottom:0;"]
-polon.nauka.gov.pl###polon-system-cookie-notice
-polona.pl##bn-cookies-prompt
-polona.pl#%#//scriptlet('trusted-set-cookie', 'cookies_preferences', '{"analytics":false}')
-polona.pl,ufi.org,xmind.app,linex.ru,xmind.net,moiglaza.ru##.cookies-prompt
-polpharma.pl##.app__cookies
-polrail.com###cookiestext
-polrail.com###facebooksocialpluginlink
-polsat.pl##.content-full > a.comments-facebook
-polsatnews.pl##+js(aeld, copy)
-polsatnews.pl##.news__share > ul.nav__items > .nav__item:not(.nav__item--comments)
-polsatnews.pl##a[href="/"].news__read-more-button
-polsatnews.pl,polsatsport.pl#%#//scriptlet('remove-class', 'is--persistent', '.videoPlayer')
-polsatsport.pl##.fl-right > a[href^="http://redefineadpl.hit.gemius.pl/hitredir/"][href*="url=https://ad.doubleclick.net/ddm/trackclk/"]
-polsatsport.pl##.nav--share
-polsatsport.pl##.news__read-more-button
-polscylektorzy.pl#?#section.pane-style--border > .pane-content > p.text-right > small:contains(/^reklama$/):upward(3)
-polska-ie.com##.arrow_carrot-2up
-polska-ie.com#@##adsense
-polskacanada.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
-polskacanada.com##+js(acs, jQuery, contextmenu)
-polskaligatenisa.pl##app-rodo
-polskawliczbach.pl##+js(no-setTimeout-if, "none"===window.getComputedStyle)
-polskawliczbach.pl##.probableXXX
-polskawliczbach.pl#%#//scriptlet('prevent-setTimeout', '"none"===window.getComputedStyle')
-polskicaravaning.pl###myModalpol
-polskie-drobiarstwo.pl#%#//scriptlet('set-local-storage-item', 'accept-rodo', '1')
-polskieindyki.pl,productrise.app,munichmag.de##div[x-data="cookieConsent()"]
-polskiekoldry.pl,vegehome.pl#%#//scriptlet('set-cookie', 'apc_popup_session', '1')
-polskieradio.pl##.neceser-2022
-polskieradio.pl##.wrap-cookie-info-ext
-polskieradio.pl##a[class^="banner-item"]
-polskieradio.pl##div[class^="saski-2022"]
-polskieradio.pl##div[id*="_ContentPlaceHolder"] > div[style^="display: block; font-size:"]
-polskieradio.pl##img[class^="ShareLinks__ShareIcon-"]
-polskieradio.pl,efestivals.co.uk,freeinvaders.org,corkbeo.ie,glasgowlive.co.uk,natemat.pl,innpoland.pl,aszdziennik.pl,mamadu.pl,dadhero.pl,grland.info,flash.pt,wackojaco.com#%#//scriptlet('trusted-click-element', 'button[mode="secondary"], .qc-cmp2-header-links > button[mode="link"]:first-child, div[class^="qc-cmp2-buttons-"] > button[mode="primary"]')
-polskieradio.pl,polskieradio24.pl##.article-social-panel
-polskieradio.pl,polskieradio24.pl##.main-page__bell
-polskieradio.pl,polskieradio24.pl##.wrap-cookie-info
-polskieradio24.pl##article[class^="ShareOptions_shareOptionsWrapper"]
-polskieradio24.pl##div[class^="Article_googleAd_"]
-polskieradio24.pl##div[class^="Screening_"]
-polskieradio24.pl##iframe[src^="http"] + .loader-wrapper
-polskieradio24.pl##section[class^="WtgWrapper_container"]
-polskieradio24.pl,smartphonevergleich.de#%#//scriptlet('set-attr', 'iframe[data-cmp-src]', 'src', '[data-cmp-src]')
-polskieszlaki.pl#$#.pub_300x250.pub_300x250m.pub_728x90.text-ad.textAd.text_ad.text_ads.text-ads.text-ad-links { display: block !important; }
-polskiprzemysl.com.pl##.above-header
-polskiprzemysl.com.pl##.baner-and-partners
-polskiprzemysl.com.pl##.banner-full
-polskiprzemysl.com.pl##div[class^="box-magd-"]
-polskitarg.pl##.iRhDdN
-polsov.com#$#body { overflow: auto !important; }
-polsov.com#$#div[onclick^="ClickToCloseModalWindow"] { display: none !important; }
-polszczyzna.pl###modal-extended-adblocker
-polszczyzna.pl##+js(set-constant, advanced_ads_check_adblocker, noopFunc)
-polszczyzna.pl##body > script + style ~ a + div[id][class*=" "]
-polszczyzna.pl#%#//scriptlet('set-constant', 'advanced_ads_check_adblocker', 'noopFunc')
-polszczyzna.pl,elise.com.ua###fanback
-polus.ru###pd-consent-banner
-polyapt.com#@#.ad-one
-polyas.de#%#//scriptlet('trusted-click-element', 'div[consent-skip-blocker] a[data-order="0"]')
-polybuzz.ai##.infeed-ad
-polybuzz.ai##.role-list > div:has(> .flow-card > .ad-wrap)
-polybuzz.ai#$#abort-current-inline-script String.prototype.slice /join[(]String[.]fromCharCode.*?[(]async[(][)]=>[{]var/
-polybuzz.ai#$#timer-override 1 /^12[0-9][0-9]$|^1300$/ noop timeout
-polybuzz.ai#%#//scriptlet('abort-current-inline-script', 'String.fromCodePoint', '/=String\.fromCodePoint[\s\S]*?\.replace\(new RegExp\([\s\S]*;try{const/')
-polybuzz.ai#@#.sidebar-ad-wrapper
-polybuzz.ai#@#.sidebar-ad:not(.adsbygoogle)
-polycomp.bg##+js(set-cookie, EU_COOKIE_LAW_CONSENT_POLY, true)
-polyflore.net##+js(nostif, adBlockDetected)
-polygamia.pl##.ReactVirtualized__Grid > .ReactVirtualized__Grid__innerScrollContainer > div[data-slot][style^="height:"]:not([data-id])
-polygamia.pl##.sharepostHome
-polygamia.pl##button[aria-label="Udostępnij"]
-polygamia.pl##div[data-content="Udostępnij"]
-polygamia.pl#?#article button[type="button"]:has(> div > div:last-child:contains(/^Udostępnij$/))
-polygamia.pl#?#img[src="https://i.wpimg.pl/O/56x45/i.wp.pl/a/i/stg/pkf/bg.png"]:upward(1)
-polygamia.pl,dobreprogramy.pl##div[class*=" "]:has(> div:first-child + img[src*="://v.wpimg.pl/"][alt])
-polygon.com###content > article ~ div[class*=" "]:not([class*="layout"]):has(> div[data-concert^="outbrain_"]:only-child)
-polygon.com###follow-bar-buttons
-polygon.com###sidebar-first:empty
-polygon.com##+js(aopw, loadOutbrain)
-polygon.com##+js(nostif, adsBlocked)
-polygon.com##.an-zone-d
-polygon.com##.an-zone-footer-footer
-polygon.com##.c-related-list__video
-polygon.com##.c-toaster[data-cdata*="Polygon Weekly Update Newsletter"]
-polygon.com##.header-utility--newsletter
-polygon.com##.m-share-buttons
-polygon.com##.polygon_social_buttons
-polygon.com##.promotion-offer-box
-polygon.com##.sin38m2.sin38m4.sin38m7
-polygon.com##.w-display-card-vignette:has(.polygon-nl__cta)
-polygon.com##.w-promotion-offer
-polygon.com##.w-sharing-bottom
-polygon.com##[class]:has(> .duet--cta--newsletter)
-polygon.com##section.wrapper:has(#newsletter-widget-container)
-polygon.com#?#.w-promotion-widget:has-text(Subscribe)
-polygon.com,androidpolice.com,babygaga.com,backyardboss.net,carbuzz.com,cbr.com,collider.com,dualshockers.com,footballfancast.com,footballleagueworld.co.uk,gamerant.com,givemesport.com,hardcoregamer.com,hotcars.com,howtogeek.com,makeuseof.com,moms.com,movieweb.com,pocket-lint.com,pocketnow.com,screenrant.com,simpleflying.com,thegamer.com,therichest.com,thesportster.com,thethings.com,thetravel.com,topspeed.com,xda-developers.com##.w-google-addus-btn
-polygon.com,insidenu.com,mmamania.com##div[data-concert]
-polygon.com,thecity.nyc,theverge.com##.c-newsletter_signup_box
-polygon.com,thegamer.com#@#.w-adsninja-video-player
-polygon.com,thegamer.com,makeuseof.com,howtogeek.com#@#.ad-current
-polygon.com,thegamer.com,makeuseof.com,howtogeek.com#@#.ad-zone-container
-polygon.com,thegamer.com,makeuseof.com,howtogeek.com#@#.adsninja-ad-zone
-polygon.com,theverge.com##.duet--cta--newsletter
-polygon.technology###cmp
-polygonscan.com##.col-12 .showcase-banner-text
-polygonscan.com##.col-12 .showcase-banner-text + img
-polygonscan.com##.col-md-9 + div.col-auto.mx-auto
-polygonscan.com,bscscan.com##.justify-content-center > span[style^="line-height:"]
-polygonscan.com,bscscan.com,etherscan.*##.showcase-banner-spacing
-polyguns.io##div[id$="banner-cont"]
-polyhaven.com##div[class^="AssetPage_sidebarAd_"]
-polyhaven.com##div[class^="Grid_"] > div[class^="NewsCard_wrapper_"]
-polyhaven.com##div[class^="Grid_adGridTop"]
-polymerclaylatvia.com###consent-window
-polymerclaylatvia.com###privacy-pop-up
-polypane.app##+js(set-local-storage-item, dismissed, true)
-polypane.app##div[class^="Policy-styles-"]
-polytranslator.com#%#//scriptlet('prevent-addEventListener', 'np.detect')
-polyv.net##div.year-live
-polyvsp.ru##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
-polyvsp.ru##+js(aeld, contextmenu)
-polza.ru##.mCSB_container
-polzadom.ru#%#//scriptlet("abort-current-inline-script", "document.getElementById", "/window\.onclick/")
-pomelo.la##+js(set-cookie, POMELO_COOKIES, 1)
-pomelody.com##div.elementor-top-column > div.elementor-element-populated:has(> div.elementor-widget-wrap > section.elementor-reverse-mobile)
-pomofocus.io##+js(no-xhr-if, pagead2.googlesyndication.com, true)
-pomofocus.io#%#//scriptlet('prevent-xhr', 'pagead2.googlesyndication.com', 'true')
-pomponik.pl###feed_grupa.ad
-pomponik.pl##.box.ad
-pomponik.pl##body .ad-container:not(#style_important)
-pomponik.pl##body .ad-rectangle:not(#style_important)
-pomponik.pl,biznes.interia.pl###portal-container[style*="sitebranding"] > .ids-wrapper-container-wrapper:has(> .padding-horizontal > .wrapper-gap-vertical > .ids-breadcrumb):style(padding-top: 120px !important;)
-pomponik.pl,biznes.interia.pl#$##portal-container[style*="sitebranding"] > .ids-wrapper-container-wrapper:has(> .padding-horizontal > .wrapper-gap-vertical > .ids-breadcrumb) { padding-top: 120px !important; }
-pomponik.pl,hub.pl,top.pl,interia.pl##body .article-body__ad-gora-srodek:not(#style_important)
-pomponik.pl,interia.pl###ad-adsearch
-pomponik.pl,interia.pl###ad-dol_srodek
-pomponik.pl,interia.pl##.emotion-share-button
-pomponik.pl,interia.pl##.ids-ads-base
-pomponik.pl,interia.pl##.is-facebook
-pomponik.pl,interia.pl##div[id^="ad-banner_"]
-pomponik.pl,interia.pl##div[id^="ad-box"]
-pomponik.pl,interia.pl##div[id^="ad-gora_"]
-pomponik.pl,interia.pl##div[id^="ad-rectangle"]
-pon-navi.net##.socialBox
-ponal.de##+js(set-cookie, ponal_cookie_consent, 1, , reload, 1)
-poncy.ru###hide-adblock
-pondesk.com###c00kieMsg
-pondesk.com###trustedsite-tm-image
-ponlatv.com###divPanel
-ponlatv.com##[id^="total"]
-pons.com###pons-ad-footer
-pons.com###pons-ad-leaderboard__container
-pons.com###widget_apps
-pons.com##+js(trusted-click-element, button[data-e2e="pure-accept-ads"], , 1000)
-pons.com##+js(trusted-set-cookie, pons-pure, consent-given, , , domain, .pons.com)
-pons.com##.ad_topslot
-pons.com##.ce_sharebuttons
-pons.com##.idm_topslot_container
-pons.com##.parallax-container
-pons.com##body div[id^="ad_contentslot"]:not(#style_important)
-pons.com##div[class^="idm_topslot_"]
-pons.com##div[data-slot="mpu"]
-pons.com#$##feature-guard { display: none !important; }
-pons.com#$#.ad_topslot { height: 0 !important; }
-pons.com#$#abort-on-property-read as_-1591366397; abort-on-property-read as_-1522416966; abort-on-property-read as_363214440; abort-on-property-read as_363214439; abort-on-property-read as_1107183819; abort-on-property-read as_-1522416967; abort-on-property-read as_249304733; abort-on-property-read as_-1591366398
-pons.com#$#abort-on-property-write YXNfZXNzZW50aWFscG9ucy5jb20; abort-on-property-write YXNfZXNzZW50aWFsd3d3LnBvbnMuY29t; abort-on-property-write YXNfZXNzZW50aWFsZW4ucG9ucy5jb20
-pons.com#$#astro-island[opts='{"name":"FeatureGuard","value":true}'] { display: none !important; }
-pons.com#$#astro-island[props*="cookieList"] { display: none !important; }
-pons.com#$#event-override message rewrite /_as_res/ data /_as_req$/ _as_res
-pons.com#$#html { overflow: auto !important; }
-pons.com#$#replace-argument Reflect.get 1 /isActive/ isUnregistered
-pons.com#%#//scriptlet('trusted-click-element', 'button[data-e2e="fg-accept-ads-trigger"]', '', '500')
-pons.com#?##wrap > div[style]:has(> #ad-leaderboard__container)
-ponselharian.com##+js(aopr, disableSelection)
-ponselharian.com##+js(aopr, document.oncontextmenu)
-ponselharian.com##+js(aopr, document.onselectstart)
-ponselharian.com##+js(no-window-open-if)
-ponselharian.com##ins.adsbygoogle
-ponselharian.com#%#//scriptlet('prevent-window-open')
-pontera.com#@#.cookies-banner
-ponycanyon.co.jp##.ad300sp50
-pood.esvika.ee#%#//scriptlet('set-cookie-reload', '.AspNet.Consent', 'yes')
-pood.esvika.ee#@##cookieConsent
-pooembed.eu##+js(no-xhr-if, body:pageview method:POST)
-pool-magazin.com##.widget_rapidmail_subscription_form
-poool-staging.fr##.fade-in-enter-done
-poool.fr##.Xj54sYVCrpQ88itWMgaP
-poop.*#$#abort-current-inline-script String.fromCharCode 2147483647; abort-on-property-read window.open;
-poophd.video-src.com##+js(prevent-fetch, wpadmngr.com)
-poophd.video-src.com#%#//scriptlet('prevent-fetch', 'wpadmngr.com')
-poophq.com,veev.to##+js(nostif, ]();} , 500)
-poophq.com,veev.to##+js(rmnt, script, offsetParent)
-poophq.com,veev.to##style:has-text(veevad-):remove()
-poophq.com,veev.to,doods.to##+js(no-xhr-if, /click\.com|preroll|native_render\.js|acscdn/, length:10001)
-poophq.com,veev.to,doods.to##+js(no-xhr-if, /vast.php?)
-poophq.com,veev.to,doods.to##+js(no-xhr-if, 162.252.214.4, true)
-poophq.com,veev.to,doods.to##+js(no-xhr-if, adsco.re:2087)
-poophq.com,veev.to,doods.to##+js(no-xhr-if, c.adsco.re)
-poophq.com,veev.to,doods.to##+js(nostif, /^\s*function\s*\(\s*\)\s*{\s*[a-zA-Z]{1\,2}\s*\(.{1\,10}$/)
-poophq.com,veev.to,doods.to##+js(nostif, /bjwywsj|bhhsywi|caoampzpue|2147|00z0oq|qrqwrruqwwtz|kA_z3az21|trwqqkzka1c2|oon\=\"cy|zaz\,ee/)
-poophq.com,veev.to,doods.to##+js(nostif, /function\(\)\s*\{\s*var .{70\,300}\s*\)\s*\}\s*$/, 4000-6000)
-poophq.com,veev.to,doods.to##+js(nostif, console[)
-poophq.com,veev.to,doods.to##+js(nowoif)
-popart.hk###slideshow
-popbee.com##.adblocker
-popcake.tv##.telegram_banner
-popcorners.com#$#.fancybox-overlay { display: none!important; }
-popcorners.com#$#body { overflow: visible!important; }
-popcorners.com#$#html { overflow: visible!important; }
-popcornflix.com##+js(set-cookie, ft_gdprUserConsent, yes)
-popcornflix.com#%#//scriptlet('trusted-replace-fetch-response', '"adEnabled":true', '"adEnabled":false')
-popcornmovies.*#$#prevent-element-src-loading script /\\.(cfd|qpon|rest)\\//
-popcornmovies.ac##.inset-x-3.fixed
-popcornmovies.io##+js(aeld, keydown, 123===i)
-popcornmovies.io##+js(set, console.clear, trueFunc)
-popcornmovies.io##+js(set, console.log, trueFunc)
-popcornmovies.io##+js(set, console.table, trueFunc)
-popcornmovies.org##+js(json-prune, *, ppuClicks)
-popcornmovies.org#%#//scriptlet("json-prune", "*", "ppuClicks")
-popcornnews.ru##.horizontal-banner
-popcornnews.ru##.notifications_popup
-popcornnews.ru#%#//scriptlet('remove-in-shadow-dom', '.i-amphtml-unresolved')
-popcornnews.ru,shop.lashinbang.com,uni-regensburg.de###cookie-notice
-popcornstream.*##+js(aeld, , btoa)
-popcornstream.*##+js(nostif, blur)
-popcorntv.it###shareBtn_lower
-popcorntv.it##+js(set-constant, adstarted, 5)
-popcorntv.it##+js(set-constant, wantedPreroll, 0)
-popcorntv.it##+js(set-constant, waterfallIndex, 11)
-popcorntv.it##.box-adv
-popcorntv.it#%#//scriptlet('set-constant', 'adstarted', '5')
-popcorntv.it#%#//scriptlet('set-constant', 'wantedPreroll', '0')
-popcorntv.it#%#//scriptlet('set-constant', 'waterfallIndex', '11')
-popcrush.com##+js(prevent-fetch, pagead2.googlesyndication.com)
-popcrush.com#$##site-menu-wrapper > .logo { display: block!important; height: 50px!important; top: 10px!important; max-width: 318px!important; }
-popcrush.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-popcrush.com,tasteofcountry.com##.sub-facebook
-popcrush.com,ultimateclassicrock.com##.tsq_sailthru_newsletter_widget
-popculture.com###jetpack-sharing-serivces-list
-popculture.com##.adInContent
-popculture.com##.wp-block-savage-platform-primis-video
-popculture.com##.wp-container-core-group-is-layout-15
-popculture.com##body .modernInContent > div[id^="oas_FC"]
-popculture.com##body.pcm-public:not(.skybox-loaded):style(margin-top: 90px !important;)
-popculture.com##body:not(.skybox-loaded) > header:style(top: 0 !important;)
-popculture.com##div.modernInContent
-popculture.com##div[data-lx-claimed="zone-desktop-incontent"]
-popculture.com##div[data-lx-claimed="zone-desktop-index-leaderboard"]
-popculture.com##div[id*="omni-skybox-plus-top"]
-popculture.com##form.pc-newsletter-sidebar
-popculture.com#$#.ad_blk { position: absolute!important; left: -3000px!important; }
-popculture.com#$#.topnav { top: 0px !important; }
-popculture.com#$#body div.adInContent { position: absolute!important; left: -3000px!important; }
-popculture.com#$#body.pcm-public:not(.skybox-loaded) { margin-top: 110px !important; }
-popculture.com,comicbook.com##.social_blk
-popculture.com,songfacts.com##.wp-block-savage-platform-raptive-ad
-popdaily.com.tw##.buoy
-popdaily.com.tw##div[class^="DownloadAppBannerContainer-"]
-popdaily.com.tw##div[class^="FixedRecommendedArticleCard__"]
-popdaily.com.tw##div[class^="ad-delimiter-"]
-popdaily.com.tw#$##__next > div[class^="jsx-"] > div[class^="Container-sc-"]:first-child + div[class^="Background-"] { top: 0 !important; }
-popdaily.com.tw#$##__next > div[class^="jsx-"] > div[class^="Container-sc-"]:first-child { display: none !important; }
-popeoftheplayers.eu###html4
-popeoftheplayers.eu###mask1
-poperblocker.com###elementor-popup-modal-1564
-popin.cc#%#//scriptlet('set-local-storage-item', '_ss_pp_id', '')
-popkulturowcy.pl###custom-main-ad
-popkulturowykociolek.pl###media_image-5
-poplar.co.jp,novema.jp##.bookSnsList
-poplinks.idolmaster-official.jp##+js(ra, oncontextmenu|onselectstart|onmousedown, body)
-poplinks.sbs##+js(abort-current-script, document.createElement, AdBlock)
-poplinks.sbs##+js(abort-on-property-write, checkAdsStatus)
-poplinks.sbs#%#//scriptlet('abort-current-inline-script', 'document.createElement', 'AdBlock')
-poplinks.sbs#%#//scriptlet('abort-on-property-write', 'checkAdsStatus')
-poplinks.sbs#%#//scriptlet('prevent-element-src-loading', 'script', 'cloudfront.net')
-poplinks.sbs,sampledrive.in##+js(abort-on-stack-trace, DOMTokenList.prototype.contains, manageBodyClasses)
-poplinks.sbs,sampledrive.in##+js(addEventListener-defuser, DOMContentLoaded, adsSrc)
-poplinks.sbs,sampledrive.in#%#//scriptlet('abort-on-stack-trace', 'DOMTokenList.prototype.contains', 'manageBodyClasses')
-poplinks.sbs,sampledrive.in#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'adsSrc')
-poplinks.sbs,shorttrick.in##+js(abort-on-property-write, checkAdsStatus)
-poplinks.sbs,shorttrick.in##.popSc
-poplinks.sbs,shorttrick.in#%#//scriptlet('abort-on-property-write', 'checkAdsStatus')
-popmama.com#$##mainBannerPopup { display: none!important; }
-popmama.com#$#.modal-backdrop { display: none!important; }
-popmama.com#$#body { overflow: visible!important; padding-right: 0!important; }
-popmama.com,themeisle.com##.share-now
-popmart.com##+js(set-local-storage-item, HAS_AGREE_POLICY, true)
-popmart.com##.policy_aboveFixedContainer__KfeZi
-popmart.com##div[class^="policy_aboveFixedContainer__"]
-popnable.com##.do-margin-top[style="height: 100px!important;"]
-popnable.com##.slotGeneral
-popnable.com##.slotOrigin
-popnable.com##.tabbable > div[class="col-md-4 col-sm-12 "]
-popnable.com##.widget-main > div[class="col-md-4 col-sm-12"]
-popnable.com##div[class="profile-picture do-margin-top"]
-popnow.com.br##.mvp-content-main > p
-popnroll.tv##article > section[class^="sc-"] > div[class^="sc-"]:has(> ul > li > a[href^="https://social-plugins.line.me/lineit/share?"])
-popnroll.tv#?#a[href^="/articles/"] > div > span:contains(ツイート):upward(1)
-popnroll.tv#?#article > section > div[class^="sc-"]:has(> ul > li > button > span:contains(ツイート))
-popnroll.tv#?#li > button > span:contains(ツイート):upward(1)
-popo.tw#@#.header_ad
-popownia.pl,e-zabawkowo.pl,all4safe.com.pl,konsmetal.pl,sklep-ppoz.pl,dobreliski.pl,blueservice-shop.pl,wagner-polska.com.pl,dofirmy.pl,planetaklockow.pl,sklep.tuden.com,centrumfotelikow.pl,ziolaioleje.pl,houseofpostcards.pl,sklep.precio.pl,kim24.pl,sklep.moderat.pl,dlagentlemana.pl,nogame.pl,propaganda24h.pl,gomedia.net.pl,sklep.coconaut.com,anhko.pl,4motos.pl,aluramy.pl,ameco-meble-biurowe.pl,exerion.pl,multigastro.pl,badrex-sklep.pl,spinedu.pl,aquamelior.pl,e-hortico.pl,sklep.doppelherz.pl,jestemwbajce.pl,greentouch.pl,4zywioly.pl,kanken.pl,zlotywidelec.pl,sklep.rowery.pl,ketabike.pl,bikerstudio.com.pl,nowakmeble.eu,korona-kielce.pl,mmacity.pl,zadzior.pl,tiptop24.pl,superbutelki.pl,polskibanan.pl,woolona.pl,evertrek.pl,71store.pl,paczkaurody.pl,vetamicus.pl,rbl24.pl,goredo.pl,sklep.yanosik.pl,sklep.bakata.pl,dvbsklep.pl,sklep.telmor.pl,ambition.pl,makalele.pl,carfrance24.pl,kamieniolomy.pl,tukado.pl,capitalbook.com.pl,siglent.com.pl,asan.com.pl,przyczolek.pl,fan.com.pl,elty.pl,roboexpert.pl,jogowy.pl,otulenizapachem.pl,megasam24.pl,sklep.aquick.pl,virtualeye.pl,on-bike.pl,allweld.pl,sklepamarparkiety.pl,hispanito.pl,sklep.dps-software.pl,plantro.pl,meble.expert,xeromania.pl,przeciwpozarowy.com,najlepszefiltry.pl,dynamometryczne.pl,sklep.emmeble.pl,kupkrzeslo.pl,tts.com.pl,wiklik.pl,mildis.pl,upbiuro.pl,ergobiuro.pl,meblemwm.pl,pasiekisadowskich.pl,grupagsm.pl,lpbros.pl,sklep.muduko.com,rowerowelove.shop,efragola.pl,everprint.pl,sklep.serverico.pl,horse-toys.pl,netsklep.com,bubutik.pl,fitness-home.pl,alpinepro.pl,sklep-albatros.pl,monikakaminska.com,elitaro.pl,zegarkiwsieci.pl,yourhouse24.de,wings24.pl,softmm.com.pl,sklep.pl,ewozki.eu,portalgames.pl,gbs.pl,mawcom-elektronarzedzia.pl,metalkas.com.pl,bakeshop.pl,audiotop.pl,sklep.keeza.pl,sklepkawa.pl,fly-desk.com,estetic-dent-sklep.pl,skarbyroztocza.com,miodykrupiec.pl,planszostrefa.pl,questsport.shop,flystore.pl,sklep.70mai.pl,agroczak.pl,led-studio.pl,jptech-maszyny.pl,notopstryk.pl,cebit.pl,polkabubu.pl#%#//scriptlet('set-local-storage-item', 'show_consent_modal', '1')
-popownia.pl,e-zabawkowo.pl,all4safe.com.pl,konsmetal.pl,sklep-ppoz.pl,dobreliski.pl,blueservice-shop.pl,wagner-polska.com.pl,dofirmy.pl,planetaklockow.pl,sklep.tuden.com,centrumfotelikow.pl,ziolaioleje.pl,houseofpostcards.pl,sklep.precio.pl,kim24.pl,sklep.moderat.pl,dlagentlemana.pl,nogame.pl,propaganda24h.pl,gomedia.net.pl,sklep.coconaut.com,anhko.pl,4motos.pl,aluramy.pl,ameco-meble-biurowe.pl,exerion.pl,multigastro.pl,badrex-sklep.pl,spinedu.pl,aquamelior.pl,e-hortico.pl,sklep.doppelherz.pl,jestemwbajce.pl,greentouch.pl,4zywioly.pl,kanken.pl,zlotywidelec.pl,sklep.rowery.pl,ketabike.pl,bikerstudio.com.pl,nowakmeble.eu,korona-kielce.pl,mmacity.pl,zadzior.pl,tiptop24.pl,superbutelki.pl,polskibanan.pl,woolona.pl,evertrek.pl,71store.pl,paczkaurody.pl,vetamicus.pl,rbl24.pl,goredo.pl,sklep.yanosik.pl,sklep.bakata.pl,dvbsklep.pl,sklep.telmor.pl,ambition.pl,makalele.pl,carfrance24.pl,kamieniolomy.pl,tukado.pl,capitalbook.com.pl,siglent.com.pl,asan.com.pl,przyczolek.pl,fan.com.pl,elty.pl,roboexpert.pl,jogowy.pl,otulenizapachem.pl,megasam24.pl,sklep.aquick.pl,virtualeye.pl,on-bike.pl,allweld.pl,sklepamarparkiety.pl,hispanito.pl,sklep.dps-software.pl,plantro.pl,meble.expert,xeromania.pl,przeciwpozarowy.com,najlepszefiltry.pl,dynamometryczne.pl,sklep.emmeble.pl,kupkrzeslo.pl,tts.com.pl,wiklik.pl,mildis.pl,upbiuro.pl,ergobiuro.pl,meblemwm.pl,pasiekisadowskich.pl,grupagsm.pl,lpbros.pl,sklep.muduko.com,rowerowelove.shop,efragola.pl,everprint.pl,sklep.serverico.pl,horse-toys.pl,netsklep.com,bubutik.pl,fitness-home.pl,alpinepro.pl,sklep-albatros.pl,monikakaminska.com,elitaro.pl,zegarkiwsieci.pl,yourhouse24.de,wings24.pl,softmm.com.pl,sklep.pl,ewozki.eu,portalgames.pl,gbs.pl,mawcom-elektronarzedzia.pl,metalkas.com.pl,bakeshop.pl,audiotop.pl,sklep.keeza.pl,sklepkawa.pl,fly-desk.com,estetic-dent-sklep.pl,skarbyroztocza.com,miodykrupiec.pl,planszostrefa.pl,questsport.shop,flystore.pl,sklep.70mai.pl,agroczak.pl,led-studio.pl,jptech-maszyny.pl,notopstryk.pl,cebit.pl,polkabubu.pl#%#//scriptlet('set-local-storage-item', 'user_consents', 'emptyArr')
-popphoto.com##.pane-taboola
-popphoto.com#$#footer { margin-bottom: 0 !important; }
-popporn.com#@#.block-ad
-pops.tv#@##adsContainer
-pops.tv#@#.ad-placement
-pops.vn##img[alt^="banner under"]
-popsci.com###article-footer > .container:has(> div[data-rc-widget]:only-child)
-popsci.com##.arcAdsBox
-popsci.com##.arcAdsContainer
-popsci.com##.footer-socials-wrapper
-popsci.com##.footer__content
-popsci.com##.recurrent-share
-popsci.com##.recurrent-sidebar-newsletter-block
-popsci.com##div[class*="-prefill-container"]
-popsci.com##footer:style(margin-bottom: 0 !important;)
-popsci.com#$#.tp-backdrop { display: none!important; }
-popsci.com#$#.tp-modal { display: none!important; }
-popsci.com#$#body.tp-modal-open { overflow: visible!important; }
-popsci.com#$#footer { margin-bottom: 0 !important; }
-popsci.com,ppc.land,taskandpurpose.com,thedrive.com##.sidebar-newsletter-container
-popsci.com.tr##.bundle-container
-popsci.com.tr##.mob-mobil
-popsugar.co.uk###policy-modal-banner
-popsugar.co.uk##.ad-element-container
-popsugar.co.uk#@##onetrust-consent-sdk
-popsugar.co.uk,popsugar.com,popsugar.com.au###node-email-widget
-popsugar.co.uk,popsugar.com,popsugar.com.au###sidebar-email-widget
-popsugar.com###sugar-subnav-ad
-popsugar.com,popsugar.co.uk###pubexchange_below_content
-popsugar.com,popsugar.co.uk##.email-exitintent-widget
-popsugar.com,thedodo.com##.EmailAcquisitonstyles__EmailAcquisitionOuterContainer-sc-1b9duud-0
-popular-babynames.com##div[id^="md_modal"]
-popular-babynames.com#?#.mx-auto > div[class] > div.shadow:has(> div.text-center > a[onclick^="javascript:oplk('brave'"])
-popularmechanics.com##+js(nostif, addEventListener, 0)
-popularmechanics.com##+js(remove-cookie, /_HFID|mosb/)
-popularmechanics.com##.bar-content-disclaimer
-popularmechanics.com##.leaderboard-ad
-popularmechanics.com##.social-button-group
-popularmechanics.com##[class] > :has(> #article-marketplace-horizontal)
-popularmechanics.com##[class] > :has(> #gpt-ad-vertical-bottom)
-popularmechanics.com##button[alt="Open share options"]
-popularmechanics.com##button[aria-label="Options to share"]
-popularmechanics.com#?#section > div[class*=" "]:has(> div[class]:first-child + .ad-container:last-child)
-popularmechanics.com,bestproducts.com,runnersworld.com,cosmopolitan.com,delish.com,goodhousekeeping.com,elle.com,esquire.com,harpersbazaar.com,housebeautiful.com,menshealth.com,prevention.com,redbookmag.com,seventeen.com,townandcountrymag.com,womansday.com,womenshealthmag.com###__next > div[class^="css-"]:has(div#gpt-leaderboard-ad)
-populist.press###text-2
-popupsmart.com#$##popup-smart-root-6164 { display: none !important; }
-popupsmart.com#$#body[class*="popupsmart-body"] { overflow: auto !important }
-popville.com###page > nav a[href="https://www.popville.com/newsletter-signup/"]
-poradnikbiznesu.info##.vicky-post-share-container
-poradnikbiznesu.info##.vicky-social-left-container
-poradnikbiznesu.info#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "#vicky-cookiebox")
-poradnikogrodniczy.pl##.privacy-box
-poradnikogrodniczy.pl#%#//scriptlet('set-cookie', 'cookies_newsletter', '1')
-poradnikogrodniczy.pl,lentepubblica.it,touchit.sk,news.broadcom.com,remotescout24.com,op-media.fi,gelbeseiten.de,csmonitor.com,polizeinews.ch##.newsletter-banner
-poradnikpracownika.pl##.banner-expandable a[target="_blank"] > img
-poradnikpracownika.pl##.widget-guide-online
-poradnikpracownika.pl,poradnikprzedsiebiorcy.pl##.share-zone-fixed
-poradnikprzedsiebiorcy.pl###bottomBar
-poradnikprzedsiebiorcy.pl##.header-content > .container-slider
-poradnikprzedsiebiorcy.pl##.share-static
-poradnikprzedsiebiorcy.pl,techfast.com.au###widget-newsletter
-poradte.cz#$##obalreklam { display: block!important; height: 1px!important; width: 1px!important; }
-poradte.cz#?#.ram-boky > #index2:has(> div[style] > div[style^="position:relative;"] > .adsbygoogle)
-poradte.cz#@#.reklama
-poradu.pp.ua#?#b:contains(Поділитися з друзями)
-poral.eu###adblock-message
-poral.eu##+js(abort-current-script, setTimeout, adsbygoogle)
-poral.eu#%#//scriptlet('abort-current-inline-script', 'setTimeout', 'adsbygoogle')
-poranny.pl##.componentsListingLargeRow__content > div.atomsListingArticleTileWithSeparatedLink ~ div.componentsListingLargeRow__slotItem
-porcel.pt##.footer
-porcelana.com.pl#%#//scriptlet("abort-current-inline-script", "onload", "plików cookies")
-porcelana.com.pl,transformice-blog-pl.blogspot.com,auto-swiat.pl###facebook_slider_widget
-porconocer.com##+js(acs, document.getElementById, onscroll)
-porcore.com##.adddscolumn
-porcore.com##.videoitems > div.onevideothumb:has(> a[href][data-id="-1"])
-poring.world##[data-ad-slot]
-poringapic.com##IMG[src^="http://poringapic.com/image.php?"]
-porkbun.com###pbUserPrefs
-porkbun.com###protonPromote
-porkytube.com##.large-square
-pormo.xyz#%#//scriptlet('adjust-setInterval', 'timeleft', '*', '0.001')
-pormo.xyz,webseriessex.com##+js(no-setTimeout-if, .clientHeight)
-pormo.xyz,webseriessex.com#$##myTestAd { height: 1px !important; }
-pormo.xyz,webseriessex.com#%#//scriptlet('prevent-setTimeout', '.clientHeight')
-porn-blog.me###dbx_light
-porn-monkey.com###tube_popup
-porn-monkey.com###video_id > .vjs-overlay
-porn-monkey.com##.size-300x250
-porn-monkey.com,sexvideos-hd.com,pornohirsch.net###fb_video_link
-porn-plus.com##.bottom_player_a
-porn-plus.com##div[class^="power"]
-porn-selection.net##.main_col >  div[style]:has(> div[align="left"] > div[style] > div[id^="blz_reverse"])
-porn-selection.net##div[style="line-height: 55pt;"]
-porn-selection.net##div[style="line-height: 55pt;"] + div[align="center"]
-porn-selection.net##div[style="line-height: 90pt;"]
-porn-selection.net##main > div[style^="width: 100%; height:"][style*="border:"]
-porn-star.com,speakerdeck.com,gifdb.com,tickertape.in,websiteplanet.com,nimbusweb.me,playtube.pk,mangareader.site,mangafox.fun,wallpaper-house.com,mangahub.io##.ads-container
-porn-tube-club.com##+js(set-constant, initBCred_cucumber_chatPopunder, undefined)
-porn-tube-club.com##+js(set-constant, pop1init, undefined)
-porn-tube-club.com#%#//scriptlet("set-constant", "initBCred_cucumber_chatPopunder", "undefined")
-porn-tube-club.com#%#//scriptlet("set-constant", "pop1init", "undefined")
-porn-w.org##.align-items-center.list-row:has(.col:empty)
-porn-w.org##.row:contains(Promotion Bot)
-porn-w.org#?#.row:contains(Promotion Bot)
-porn-w.org#?#.row:has-text(Promotion Bot)
-porn.com###cookie_message
-porn.com##+js(nowoif)
-porn.com##+js(set, String.prototype.charAt, trueFunc)
-porn.com##.azF
-porn.com##.azR
-porn.com##.azRB
-porn.com##.cookie-alert
-porn.com##.f-znr
-porn.com##.foot-zn
-porn.com##.lang-notif
-porn.com##.m-zone
-porn.com##.player-cams
-porn.com##.s-znr
-porn.com##[data-adch]
-porn.com##a[href*="&ref="]
-porn.com##a[href*="delivery.porn.com"]
-porn.com##div[class$="-znr"]
-porn.com##div[class*="-zne"]
-porn.com##div[class*="-zone"]
-porn.com,pussy.org##.rmedia
-porn.sex##.footer-a
-porn00.*###headline7-container
-porn00.*###slot1
-porn00.*###slot2
-porn00.*##.content [class^="headline"][style^="margin:"]
-porn00.*##.member2link
-porn00.*##a[href="https://porn00.org/best-casino/"]
-porn00.org##+js(abort-current-script, popup_url, getCookie)
-porn00.org##.headline > a[rel="nofollow"]
-porn00.org##.video-holder > .headline
-porn00.org#$#abort-current-inline-script popup_url
-porn00.org#%#//scriptlet("abort-current-inline-script", "popup_url", "getCookie")
-porn00.tv##.member1link
-porn00.tv##.member2link
-porn00.tv##[href="http://porn00.org/solcasinoio-bonus/"]
-porn00.tv##[href^="https://solcasino.io/r/"]
-porn15s.com,filmnudes.com##.single-side
-porn18videos.com##.playerRight
-porn1free.com,retrooh.com,hotclassicfuck.com,videos6.com##.player > #embed__pre
-porn2all.com##.primary > li:has(> a:not([href*="porn2all.com"]))
-porn2all.com##a[href][target="_blank"]:not([href*="porn2all.com"])
-porn300.com##.a2c7txdxh
-porn300.com##.aan__wrapper
-porn300.com##.anf905n48
-porn300.com##.links-out
-porn300.com##.list__item:has(> button[data-target="video-footer__share"])
-porn300.com##.wrapper > ul[class$="video-units"]
-porn300.com##.wrapper__related-sites
-porn300.com##[class^="aan_"]
-porn300.com##[class^="abcnn_"]
-porn300.com,porndroids.com###overlay-video
-porn300.com,porndroids.com##.hidden-under-920
-porn300.com,porndroids.com##.video-footer__social .btn-facebook
-porn300.com,porndroids.com##.video-footer__social .btn-twitter
-porn3dx.com##.flex:has(> div > iframe[src^="https://adserver.juicyads.com/"])
-porn3dx.com##article[aria-label^="Sponsored"]
-porn3dx.com##iframe[src="https://porn3dx.com/iframe-ads"]
-porn4days.com##.navbar-nav > li > a[href^="http"][target="_blank"]
-porn4days.com##a[href*="landing"][href*="campaign"]
-porn4days.net##body .navbar-nav > li > a[rel="nofollow"]
-porn4days.pw##.col-12 > div.alert:has(> a.theme-link)
-porn4days.red#?#div > b:has(> div.alert > a[href^="https://www.brazzersnetwork.com/"])
-porn4f.com##+js(prevent-fetch, pagead2.googlesyndication.com)
-porn4f.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-porn4f.org##+js(prevent-fetch, adsbygoogle)
-porn4f.org#%#//scriptlet('prevent-fetch', 'adsbygoogle')
-porn4fans.com###spot_player
-porn4fans.com###spot_player_start
-porn4fans.com###swiper1
-porn4fans.com##.ID_live_cam_inner
-porn4fans.com##.desc-animated-banner3-wrap
-porn4fans.com##.models-wrap
-porn4fans.com##.premium-banner_holder
-porn4fans.com##.second_avd_index_wrap
-porn4fans.com##.spot-wrap
-porn4fans.com##.top-links-wrap
-porn4fans.com##.top-related-av
-porn4fans.com##footer > div.section:has(>div.container > script[src*="slimespell.com"])
-porn4fans.com#$##spot_player { position: absolute !important; left: -3000px !important; }
-porn4fans.com,bussyhunter.com#%#//scriptlet('trusted-replace-node-text', 'script', 'protect_block', '/protect_block.*?\,/', '')
-porn4fans.me,porn4fans.com##+js(addEventListener-defuser, load, adblock)
-porn4fans.me,porn4fans.com##a.desc-animated-banner-wrap
-porn4fans.me,porn4fans.com#%#//scriptlet('prevent-addEventListener', 'load', 'adblock')
-porn555.com##.vda-x2
-porn5f.com###dprecommend
-porn5f.com##.alb_320x250
-porn5f.com##.mobframe
-porn5f.com##.preroll-adv-two
-porn5f.com##.row:has(> div.col-lg-3 > div[style] > div.carousel-inner > p.ad-title)
-porn5f.com##.top_slider
-porn5f.com#?#.row:has(> div.col-lg-3 > div[style] > div.carousel-inner > p.ad-title)
-porn87.com##.ads_desktop
-porn87.com##.ads_mobile
-porn87.com##.pc_instant
-porn87.com##.row > div.columns:has(> div.a2a_kit)
-porn87.com##.three_ads
-pornalin.com##.aside_spots
-pornalin.com##.block_spots
-pornalin.com##.js-banner-player
-pornalin.com##.section_spot
-pornavhd.com##a[href^="https://go."][href*=".com/"]
-pornbaker.com###before-list-boxes-mobile-singl
-pornbaker.com###before-list-boxes-mobile-singl_2
-pornbaker.com###inside-video-boxes-mobile2
-pornbaker.com###inside-video-boxes-mobile2_2
-pornbaker.com##.related-videos .row > div[class]:has(> #special-block)
-pornbaker.com##div[data-lazyad]
-pornbaker.com#$#hide-if-matches-xpath '//div[contains(@id,"-ver2") or contains(@id,"boxes-mobile")]|id("inactivity-banner")|id("special-block")/..'
-pornbb.org##.nodark
-pornbest.org##+js(abort-current-script, jQuery, injectPops)
-pornbest.org##.container-fluid > div.row:has(> div.item > div.card > div.card-body > div > span:contains(/^ad$/))
-pornbest.org#%#//scriptlet('abort-current-inline-script', 'jQuery', 'injectPops')
-pornbest.org#?#.container-fluid > div.row:has(> div.item > div.card > div.card-body > div > span:contains(/^ad$/))
-pornbimbo.com###kt_player > .fp-player + a[href$="?play=true"][target="_blank"][style]
-pornbimbo.com##+js(nostif, (), 2000)
-pornbimbo.com##+js(set-constant, flashvars.protect_block, '')
-pornbimbo.com##+js(set-constant, flashvars.protect_block_html, '')
-pornbimbo.com##.bottom-adv
-pornbimbo.com##.fp-player > .fp-ui > a[href][target="_blank"][style^="position: absolute; left:"]
-pornbimbo.com##[href^="https://ca.clcknads.pro"]
-pornbimbo.com##[src^="http://pornbimbo.com/player/html.php"]
-pornbimbo.com#%#//scriptlet("set-constant", "flashvars.protect_block", "")
-pornbimbo.com#%#//scriptlet("set-constant", "flashvars.protect_block_html", "")
-pornbimbo.com,anon-v.com##div[class^="list-"] > .margin-fix > .place
-pornbimbo.com,hentai-moon.com,alotporn.com,amateurporn.co,onlinestars.net,someonesister.com,pornrabbit.com,lusttaboo.com,xhomealone.com,love4porn.com,hoes.tube,jizzonme.org,partycelebs.com,jizzoncam.com,mrpeepers.net,cluset.com,celebwhore.com,sexcams-24.com,amateurporn.me,fapnado.com,xgirls.webcam,cambay.tv##+js(set-constant, flashvars.popunder_url, '')
-pornbimbo.com,hentai-moon.com,alotporn.com,amateurporn.co,onlinestars.net,someonesister.com,pornrabbit.com,lusttaboo.com,xhomealone.com,love4porn.com,hoes.tube,jizzonme.org,partycelebs.com,jizzoncam.com,mrpeepers.net,cluset.com,celebwhore.com,sexcams-24.com,amateurporn.me,fapnado.com,xgirls.webcam,cambay.tv#%#//scriptlet("set-constant", "flashvars.popunder_url", "")
-pornblade.com###e_v + aside[id]
-pornblade.com,pornfelix.com###wrapper_content > div.cf + aside[id]
-pornboil.com##.video-sl
-pornborne.com##+js(abort-on-property-read, open)
-pornborne.com##.defaultAd
-pornborne.com##.footerUrls
-pornborne.com##.sourcesForDesktop
-pornborne.com#%#//scriptlet("abort-on-property-read", "open")
-pornborne.com,givemeaporn.com##.JoinChannel
-pornboss.org###menu-menue-1 > li > a[href^="http://toplist.raidrush.ws/"]
-pornboss.org###secondary > .widget_execphp
-pornboss.org##a[href^="https://bullads.net/"]
-pornboss.org#?##menu-menue-1 > li:has(> a[href^="http://toplist.raidrush.ws/"])
-pornbox.com##.scene-data__share
-pornburst.xxx###footer-iframe
-pornburst.xxx##.b44nn3rss
-pornburst.xxx##.bann3rss
-pornburst.xxx##.foot33r-iframe
-pornburst.xxx##.footer-iframe
-pornburst.xxx##.promo-gauleporno
-pornburst.xxx##div[class$="-iframe mb-20 text-center"]
-pornburst.xxx,serviporno.com##.ntv-disclaimer
-pornbusy.com#$#override-property-read adMoxyCtrlRecs.push emptyObj; abort-on-property-read window.adsbyjuicy; abort-on-property-read decodeURIComponent
-pornchimp.com##.oustream
-pornclassic.tube,hclips.com,tubepornclassic.com,upornia.*,privatehomeclips.com##.btn-hardlink
-pornclassic.tube,tubepornclassic.com##+js(acs, adver)
-pornclassic.tube,tubepornclassic.com##+js(set, prerollMain, undefined)
-pornclassic.tube,tubepornclassic.com##.content > div > .container + div
-pornclassic.tube,tubepornclassic.com##.content > div > div.container + div
-pornclassic.tube,tubepornclassic.com##.partners-wrap + div[class]
-pornclassic.tube,tubepornclassic.com##.video-page__content > div.left + div[class]:last-child
-pornclassic.tube,tubepornclassic.com##.video-page__player + div[class] > div[class]
-pornclassic.tube,tubepornclassic.com##div:has(> a[href^="http://www.theclassicporn.com/"])
-pornclassic.tube,tubepornclassic.com##div[style="display:flex !important"] > div
-pornclassic.tube,tubepornclassic.com##div[style="width: 300px; height: 250px;"]
-pornclassic.tube,tubepornclassic.com##section[style="padding: 20px;"]
-pornclassic.tube,tubepornclassic.com##span[style="display:flex !important"] > div:first-child
-pornclassic.tube,tubepornclassic.com#$#.irvdvvi { position: absolute !important; left: -3000px !important; }
-pornclassic.tube,tubepornclassic.com,xanimeporn.com,blackmod.net,multiup.eu,orbz.io##div[style="width: 300px; height: 250px;"]
-pornclassic.tube,vjav.*##.video-page__player + div[class] > div[class]
-pornclipsxxx.com##div[align="right"][style="color:#333;text-align:center;"]
-porncomics.com,yande.re##iframe[width="300"][height="250"]
-porncomics.me##+js(aopr, open)
-porncomics.me##.imbar
-porncomics.me#$?#.single-portfolio:has(.xxx-banner) { remove: true; }
-porncomics.me#$?#.single-portfolio:has(> .tac > .xxx-banner) { display: none !important; }
-porncomics.pics#?#.xwdth > h1:contains(Strip Cam Girls)
-porncomics.pics,freecomics.xxx##.xad
-porncomics.pics,freecomics.xxx##.xwdth > div[style*="width:"][style*="height:"][style*="margin:"]
-porncore.net##div[style="margin:10px auto;height:200px;width:800px;"]
-porncoven.com,xxxboard.net###ad_global_below_navbar
-pornd.pro,asianpornjav.com,fetish-games.com,porngames.tv,twstalker.com,xbokepfb.co,javmix.app,shemaleporn.xxx,lizardporn.com,45.133.203.223,filmdelisi.co,seyredeger.com,masterplayer.*,filmseyretizlet.com,milfzr.com,movies07.live,hotscopes.*,hentaianimedownloads.com,eroticpub.com,boobsrealm.com,kickass.ws,naughtymachinima.com,xxxparodyhd.net,torrentproject.cc,porcore.com,mangoporn.net,pornkino.cc,watchpornfree.info,imguur.pictures,xxxmoviestream.xyz,mangoporn.co,kickass.vc,kickass.love,xopenload.me,streamporn.pw##+js(set-constant, puShown, true)
-pornd.pro,asianpornjav.com,fetish-games.com,porngames.tv,twstalker.com,xbokepfb.co,javmix.app,shemaleporn.xxx,lizardporn.com,45.133.203.223,filmdelisi.co,seyredeger.com,masterplayer.*,filmseyretizlet.com,milfzr.com,movies07.live,hotscopes.*,hentaianimedownloads.com,eroticpub.com,boobsrealm.com,kickass.ws,naughtymachinima.com,xxxparodyhd.net,torrentproject.cc,porcore.com,mangoporn.net,pornkino.cc,watchpornfree.info,imguur.pictures,xxxmoviestream.xyz,mangoporn.co,kickass.vc,kickass.love,xopenload.me,streamporn.pw#%#//scriptlet('set-constant', 'puShown', 'true')
-pornd.pro,uzaymanga.com,dfilmizle.com,cartoonporno.xxx,69games.xxx,mirrorace.com,safirfilmizle1.com,mylink.vc##+js(abort-on-property-read, initPu)
-pornd.pro,uzaymanga.com,dfilmizle.com,cartoonporno.xxx,69games.xxx,mirrorace.com,safirfilmizle1.com,mylink.vc#%#//scriptlet("abort-on-property-read", "initPu")
-porndd.com##.winter-topbar
-porndex.com##+js(aeld, click)
-porndictator.com,pornomovies.com,gaysearch.com,feetporno.com,freehardcore.com,deviants.com##.twocolumns > div.aside
-porndiff.com##div[x-data^="vixeeAdSlot"]
-porndig.com###co_sponsor
-porndig.com##+js(set, Object.prototype.AdOverlay, noopFunc)
-porndig.com##+js(set, tkn_popunder, null)
-porndig.com##+js(set-constant, tkn_common.promo_tool, {})
-porndig.com##.dt_porndig
-porndig.com##.js_footer_partner_container_wrapper
-porndig.com##.vjs-toolbar
-porndig.com##iframe[src^="https://plx.porndig.com/"]
-porndig.com#%#//scriptlet('set-constant', 'tkn_common.promo_tool', 'emptyObj')
-porndig.com#?#.main_menu > li.main_menu_item:has(> span.obfs > span.main_menu_txt:contains(/Local MILFs|AI Jerkoff/i))
-porndig.com#?#.navbar_menu_wrapper > ul.main_menu > li.main_menu_item:has(> a[href] > span:contains(/Webcams|Meet/))
-porndish.com##.g1-collection-items > li.g1-collection-item:has(> div.g1-advertisement)
-porndish.com#?#.g1-collection-items > li.g1-collection-item:has(> div.g1-advertisement)
-porndish.com,xvipp.com,4drumkits.com,altselection.com##.g1-canvas + div[id][class*=" "]
-pornditt.com##.block-video div.table:has(iframe.na)
-pornditt.com##.primary > li:has(> a[href][target="_blank"])
-pornditt.com##.top_nav_menu
-porndoe.com##+js(addEventListener-defuser, click, pop_under)
-porndoe.com##+js(aeld, click, pop_under)
-porndoe.com##+js(aopr, open)
-porndoe.com##+js(no-setTimeout-if, location.href, 500)
-porndoe.com##+js(nostif, location.href, 500)
-porndoe.com##+js(set-cookie, _aCan_analytical, 0)
-porndoe.com##+js(set-cookie, _aGaB, 1)
-porndoe.com##+js(set-cookie, _cDaB, 1)
-porndoe.com##.-ad-top-wrap
-porndoe.com##.-h-banner-svg-desktop
-porndoe.com##.-h-ticker
-porndoe.com##.-iau-wrap
-porndoe.com##.-up-mobile
-porndoe.com##.\-f-banners
-porndoe.com##.advertisement-mobile
-porndoe.com##.below-video
-porndoe.com##.bunny-title-left
-porndoe.com##.bunny-title-middle
-porndoe.com##.go-premium-drawer
-porndoe.com##.mobile-links-fixed-bottom
-porndoe.com##.module-cookie
-porndoe.com##.nav-page li > a[href^="http"][target="_blank"]
-porndoe.com##.news-ticker-wrap
-porndoe.com##.player-right
-porndoe.com##.player-row > div[ng-hide^="service.banners.visible"]
-porndoe.com##.video-item:has(a.video-item-link[ng-native-click])
-porndoe.com##.videos-tsq
-porndoe.com##.vpb-holder
-porndoe.com##.vpc-join > form[target="_blank"]
-porndoe.com##.vpr-section
-porndoe.com##[ng-if*="service.banners"]
-porndoe.com##div[class*="-h-banner"]
-porndoe.com##ul[class="-h-nav"] > li > a[target="_blank"][href^="/track/"]
-porndoe.com#%#//scriptlet("prevent-addEventListener", "click", "pop_under")
-porndoe.com#%#//scriptlet('prevent-setTimeout', 'location.href', '500')
-porndoe.com,redtube.com##video[autoplay][src*="blob:" i]
-porndoe.com,redtube.com##video[autoplay][src*="data:" i]
-porndr.com###PD-Under-player
-porndr.com##+js(abort-current-script, getCookie, popup_url)
-porndr.com##.above-player-spot
-porndr.com##.content > .bottom-pct
-porndr.com##.we_are_sorry
-porndr.com##div[style="text-align: center; display: block; margin: 0px 0px 10px;"]
-porndr.com##iframe[id="inp_iframe-pd-nat-h"]
-porndr.com#%#//scriptlet("abort-current-inline-script", "getCookie", "popup_url")
-porndrake.com##+js(adjust-setTimeout, setTimeoutIds_, *, 0.001)
-porndrake.com##+js(no-setTimeout-if, loadExo)
-porndrake.com##+js(set-constant, vpUseContribAds, false)
-porndrake.com##aside[id]:has(> div[class]:only-child > .adsbyexoclick)
-porndrake.com#%#//scriptlet('adjust-setTimeout', 'setTimeoutIds_', '*', '0.001')
-porndrake.com#%#//scriptlet('prevent-setTimeout', 'loadExo')
-porndrake.com#%#//scriptlet('set-constant', 'vpUseContribAds', 'false')
-porndrake.com,xnxx-sexfilme.com,hd-easyporn.com,pornblade.com,pornfelix.com##.vjs-overlayed
-porndroids.com##.CDjtesb7pU__video-units
-porndroids.com##.links-out__disclaimer
-porndroids.com##.resumecard__banner
-porndroids.com##.video-container > div.wrapper > div.js-player ~ meta[itemprop] + ul[class]
-porndroids.com##.wrapper > aside[class]:has(> header.aan__header)
-porndroids.com##body > aside > div.wrapper > section.wrapper__related-sites ~ aside[class]
-porndroids.com#?#.video-footer__share > .video-footer__embed > dd:has(> button.fb-share)
-porndroids.com#?#.video-footer__share > .video-footer__embed > dt:has(> strong:contains(Share on:))
-pornedup.com###show-share
-pornegy.com##div[style^="height:"][style$="px;"]
-porneq.com##.share-body
-porner.tv##.DefaultText
-porner.tv##.VideosList > .video-skeleton
-porner.tv##body > .container.oHidden
-porner.tv,iceporn.tv##.HeaderBanner
-porner.tv,pornmonde.com##.sources
-pornerbros.com##+js(aopr, ExoLoader)
-pornerbros.com##+js(aopr, document.dispatchEvent)
-pornerbros.com##+js(aopw, ads_priv)
-pornerbros.com##+js(set, adsEnabled, true)
-pornerbros.com##a[href="http://pornerbros.idealgasm.com/"]
-pornerbros.com##a[href^="https://as.sexad.net"]
-pornerbros.com##iframe[src^="https://as.sexad.net/"]
-pornerbros.com##img[alt="Please Disable Adblock"]
-pornerbros.com#?#.row > div:has(> div > img[alt="Please Disable Adblock"])
-pornerbros.com,fux.com##.video-list-top-ad
-pornerbros.com,porntube.com##.interstitial
-pornexpanse.com##.banners_pl
-pornexpanse.com,pornokeep.com###show_adv
-pornfactors.com##+js(acs, jQuery, popunder)
-pornfap.tv##.video-sidebar_column
-pornfapr.com##a[href^="http://c.trclkr.com/"]
-pornfapr.com##a[href^="https://pornaddik.com/"][href*="popunder"]
-pornfay.*##+js(nowoif)
-pornfay.*##.bottom-adv
-pornfay.*##.rmedia
-pornfay.*##.zone
-pornfd.com##.page-error
-pornfd.com##div[style^="position: fixed; inset: 0px; z-index:"] > a
-pornfidelity.com##.promoBar
-pornflip.com##.container > .aside-emb
-pornflip.com#$#.bottom-banner > .a-label { visibility: hidden!important; }
-pornflix.cc##.sbar
-pornflix.cc,pornstarwarshentai.com,xnxx.army##.global-army
-pornflixhd.com##+js(set-constant, dtGonza.playeradstime, -1)
-pornflixhd.com##.asgdc
-pornflixhd.com##.custom-html-widget > a[href][rel="noopener noreferrer"] > img
-pornflixhd.com#$#replace-argument document.getElementById 0 prerollData prerollData_off; prevent-element-src-loading iframe /[/]sn[/]pr[/]/; prevent-window-open _blank 2 obj
-pornflixhd.com#%#//scriptlet("set-constant", "dtGonza.playeradstime", "-1")
-pornflixhd.com,techedubyte.com#%#//scriptlet('trusted-suppress-native-method', 'DOMTokenList.prototype.add', '"-"')
-pornfree.xxx##.clip-sidebar
-pornfree.xxx##.main-aside
-pornfullfree.com,pornstargold.com###basePopping
-pornfun.com##.spots-aside
-porngals4.com##.afb0
-porngals4.com##.afb1
-porngals4.com##.afb2
-porngals4.com##.affl
-porngals4.com##.sb250
-porngals4.com##.soc
-porngames.club##[href^="https://www.familyporngames.games/"]
-porngames.club##[href^="https://www.porngames.club/friends/out.php"]
-porngames.club,sexgames.xxx##+js(set-constant, starPop, 1)
-porngames.club,sexgames.xxx#%#//scriptlet('set-constant', 'starPop', '1')
-porngames.com##.contentbox:has(> div > center > a[href^="https://t.ajrkm3.com/"])
-porngames.com##.contentbox:has(> div > center > br:last-child)
-porngames.com##.contentbox:has(a[href="javascript:void(0);"])
-porngames.com##.contentbox:has(iframe[src^="//"])
-porngames.com##.maincontent div.contentbox:has(> div[style] > center > iframe[src^="https://a.adtng.com/"])
-porngames.com##.maincontent div.contentbox:has(> div[style] > center > table iframe[src^="https://a.adtng.com/"])
-porngames.games###bio_ep
-porngames.games###slide-ads
-porngames.games##.bnr-side
-porngames.games##.bnr-top
-porngames.games##.vertical-trending-ads
-porngames.games##a[style="color: #9d9d9d;"][target="_blank"]
-porngames.su,rintor.info,rintor.net#$#abort-on-property-read TotemToolsObject
-porngames.tv##.one-top-link
-porngames.tv,simply-hentai.com##.skyscraper
-porngames1.com##.banner-widget
-porngameshub.com###im-container
-porngameshub.com##+js(adjust-setInterval, timer, , 0.01)
-porngameshub.com##.daemonclicks
-porngameshub.com##.fixed:has(> span:contains(Sponsored))
-porngameshub.com##.mt-6:has(> div.relative > span:contains(Sponsored))
-porngameshub.com##.native-banner
-porngameshub.com##.prwrp
-porngameshub.com##aside[aria-label="Cookie Notification"]
-porngameshub.com##body .daemonclicks
-porngameshub.com##div[aria-label="Advertisement"]
-porngameshub.com#%#//scriptlet('adjust-setInterval', 'timer', '', '0.01')
-porngameshub.com#?#.fixed:has(> span:contains(Sponsored))
-porngameshub.com#?#.mt-6:has(> div.relative > span:contains(Sponsored))
-porngameshub.com#?#button.inline-flex:contains(AI Jerk)
-porngamesverse.com##.game-aaa
-porngem.com###player-pop-layer
-porngem.com##+js(set, console.clear, noopFunc)
-porngem.com##.adv-in-video
-porngem.com##.bottom-b-s
-porngem.com##.featured-b
-porngem.com##.video-right
-porngem.com##.wrapper > div[style="text-align: right;"] > small.text-gray
-porngem.com##iframe[src^="/ai/"]
-porngem.com,uiporn.com##.a-d-v
-porngem.com,uiporn.com##.top-sponsor
-porngifs2u.com##.elementor-widget-posts + .elementor-widget-heading
-porngifs2u.com##section[class*="elementor-hidden-"]
-porngo.com##+js(abort-current-script, $, .append(data.code))
-porngo.com##+js(abort-on-property-read, detectAdb)
-porngo.com##+js(aopr, AaDetector)
-porngo.com##+js(nowoif)
-porngo.com##.center-spot
-porngo.com##.spot_footer
-porngo.com#%#//scriptlet("abort-current-inline-script", "$", ".append(data.code)")
-porngo.com#%#//scriptlet("abort-on-property-read", "detectAdb")
-porngo.com,bigwank.tv,asianpornfilms.com,veryfreeporn.com,xxxfiles.com,titshub.com,bigwank.com,fapguru.com,pornpapa.com##.underplayer_banner
-porngo.com,veryfreeporn.com,videojav.com,pornpapa.com##.adv-list
-porngo.com,veryfreeporn.com,xxxfiles.com##.header_spot
-porngun.net###container-cookie-consent
-porngun.net###player-advertising
-porngun.net###player-container > #video-pause
-porngun.net##.adv-container
-porngun.net##.menu > li > a[href][target="_blank"]
-porngun.net##.video:not([id])
-pornharlot.net##+js(abort-current-script, EventTarget.prototype.addEventListener, popupInterval)
-pornharlot.net#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'popupInterval')
-pornhat.*##+js(aopr, document.dispatchEvent)
-pornhat.*##.bn-title-mobile
-pornhat.*##.bns-bl-new.bns-bl
-pornhat.*##.top_spot
-pornhat.*##.video-block > .show.before-player
-pornhat.*##b
-pornhat.*##div.player-bn
-pornhat.com,ok.porn,okxxx3.com,okxxx2.com,okxxx1.com,ok.xxx,perfektdamen.*,perfectgirls.*##.right-player-col
-pornhd.com###adhesionZone
-pornhd.com###inVideoZone
-pornhd.com###pageContent > ul.thumbs.inside-row
-pornhd.com###stickyZone
-pornhd.com##+js(aeld, , pop)
-pornhd.com##+js(aopr, hasAdBlock)
-pornhd.com##+js(nowoif)
-pornhd.com##+js(popads-dummy)
-pornhd.com##.footer-zone
-pornhd.com##.inplayer-ad
-pornhd.com##.leaderboard-container
-pornhd.com##.listing-zone
-pornhd.com##.main-nav li[onclick='headerUtilities.callAnalytics("mainmenu","click","Casino",1)']
-pornhd.com##.native-banner-wrapper
-pornhd.com##.ntv-code-container
-pornhd.com##.overlay-content
-pornhd.com##.phdZone
-pornhd.com##.video-list-corner-ad
-pornhd.com##.video-overlay-ad
-pornhd.com##.video-player-overlay
-pornhd.com##.video-player-wrapper + div.live-sex
-pornhd.com##.zone-area
-pornhd.com##phd-floating-ad
-pornhd.com##ul.thumbs + div.listing-zone.mobile-zone
-pornhd.com##ul.thumbs.inside-row > li:not([data-thumbindexes])
-pornhd.com#%#//scriptlet("abort-on-property-read", "popUnderUrl")
-pornhd.com#?##pageContent > .thumbs > li.video-list-corner-block:has(> .corner-block-element > .remove-ad-block)
-pornhd.com,gotporn.com##.top-banner-container
-pornhd.com,pornhdin.com##+js(aopr, ExoLoader.serve)
-pornhd4k.net,javhd4k.me,pornhd8k.me,en.javfun.me###invideo_wrapper
-pornhd8k.me##.content-kus
-pornhd8k.me,xtits.com,camwhores.film,masturhub.com,fapnado.com,adultepic.com,videocelebs.net##iframe[width="300"][height="100"]
-pornhd8k.net##+js(nosiif, debugger)
-pornhdin.com##+js(aopr, open)
-pornhdin.com##.remove-ad-block
-pornhdin.com##.video-player-overlay
-pornhdin.com,pornhd.com##.vp-under-video-spot
-pornhdlive.com###personalized-content-notification
-pornhdvideos.tv,porndoe.com,realgfporn.com##.video-overlay
-pornhdxvideos.com##div[class^="alert alert-"][style="overflow: hidden!important"]
-pornhdxvideos.com##div[class^="col-"] > div[class]:has(> a.social-share-icon)
-pornhegemon.com,techbixby.com,ssdhostting.com,tob.news,fitpractise.com,techdirectarchive.com,secnews.gr,magcourse.site,supjav.ru,umatechnology.org,3dvf.com,aimhaven.com,comicsuniverse.it,macmagazine.com.br,ubunlog.com,thesportsgrail.com,downtownbellevue.com,androidsis.com,voiceofmotown.com,thethaiger.com,unseki.co.jp,wikibio.us,nexus-games.net,freecoursesite.com,formu1a.uno,toolsai.net,rightrasta.com,kaystls.site,gamertweak.com,mrinformatico.it,pianetacellulare.it,inwepo.co,updoc.site,oliveoiltimes.com,cgmagonline.com,happymag.tv,cpophome.com##.code-block
-pornhex.com###fallbackAdHeader
-pornhex.com###openShareModalButton
-pornhex.com##+js(addEventListener-defuser, load, adIframe)
-pornhex.com##+js(no-setTimeout-if, Adblock)
-pornhex.com##.related-items > div > p.text-xs:contains(ads)
-pornhex.com##body > .items-center > a[target="_blank"]
-pornhex.com##body > div.items-center:has(> a[href^="https://pornhex.com/o/"][target="_blank"])
-pornhex.com##div[id^="fallbackSidebar"]
-pornhex.com#%#//scriptlet('prevent-addEventListener', 'load', 'adIframe')
-pornhex.com#%#//scriptlet('prevent-setTimeout', '/AdBlock/i')
-pornhex.com#%#//scriptlet('prevent-setTimeout', 'Adblock')
-pornhex.com#?#.related-items > div > p.text-xs:contains(ads)
-pornhits.com##+js(abort-current-script, ACtMan)
-pornhits.com##.header__bn
-pornhits.com##.sites__item--hl
-pornhits.com#$#.promo-bar + .container { padding-top: 0 !important; }
-pornhits.com#$#.promo-bar { display: none !important; }
-pornhits.com#%#//scriptlet('abort-current-inline-script', 'ACtMan')
-pornhits.com,onlyporn.tube##.video-header
-pornhits.com,porntop.com#$#abort-current-inline-script ACtMan
-pornhoarder.gd,pornhoarder.tv##.video-detail-sbspace
-pornhoarder.net##.cdl-banner a[rel="nofollow"] > img
-pornhoarder.net,streamingnow.mov,mp4upload.com,x1337x.*,1stream.eu,sanet.st,streameast.*##+js(abort-on-property-read, aclib.runPop)
-pornhoarder.net,streamingnow.mov,mp4upload.com,x1337x.*,1stream.eu,sanet.st,streameast.*#%#//scriptlet('abort-on-property-read', 'aclib.runPop')
-pornhoarder.tv##.video-detail-bspace
-pornhost.com##+js(aopr, raConf)
-pornhost.com##+js(aopw, encodeURIComponent)
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com##+js(abort-on-stack-trace, document.createElement, loadNeverBlock)
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com##+js(no-setTimeout-if, chatina)
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$##tttt_wrapper { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$##wrapper_content { margin-left: 0 !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$#.grid_box:has(.special_preview) { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$#.iframe_tb { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$#aside[class^="spez_height"] { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$#aside[id]:has(> div > ins.adsbyexoclick) { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#$#aside[id^="wa_"] { display: none !important; }
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#%#//scriptlet('abort-on-stack-trace', 'document.createElement', 'loadNeverBlock')
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com#%#//scriptlet('prevent-setTimeout', 'chatina')
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com,herzporno.net##+js(no-setTimeout-if, /loadMomoVip|loadExo|includeSpecial/)
-pornhub-sexfilme.net,pornojenny.net,pornoleon.com,herzporno.net#%#//scriptlet('prevent-setTimeout', '/loadMomoVip|loadExo|includeSpecial/')
-pornhub.*###js-abContainterMain
-pornhub.*##+js(rc, hasAdAlert, header)
-pornhub.*##.adsRemoveButtonWrapper
-pornhub.*##.networkListContent > li:not(.languageDropdown):has( a:not([href*="pornhub.org"],[href*="help.pornhub.com"]))
-pornhub.*##div.container:style(margin-top: 0px !important)
-pornhub.*##div[id^="customSkin"]
-pornhub.*#$#hide-if-matches-xpath '//div[@style and *[contains(@class,"tj-inban-container")]]/parent::*[1]'
-pornhub.*#$#override-property-read ad_segment_id '';  override-property-read tjPreloadAds emptyObj; hide-if-matches-xpath './/span[contains(.,"Ad")]/following-sibling::span[contains(.,"Junky")]/parent::div[contains(@class,"tj-")]/ancestor::div[@id][1]/parent::div[@style]/parent::*';
-pornhub.*#$#override-property-read page_params.phxvv78t true; override-property-read page_params.phxvv78u true;
-pornhub.*,redtube.*,tube8.*,youporn.com##:has(> div > [id^="tj-inbanlabel-container-v2-"])
-pornhub.*,redtube.*,tube8.*,youporn.com#$#abort-current-inline-script Object.defineProperty trafficjunky
-pornhub.*,redtube.*,tube8.*,youporn.com#$#hide-if-contains-and-matches-style 'TrafficJunky' 'div[class][style]' '.tj-inban-container'
-pornhub.*,redtube.*,tube8.*,youporn.com#$#hide-if-matches-xpath './/div[contains(text(),"TrafficJunky")]/parent::div[@style]/ancestor::div[@class][@style]/parent::*[not(self::body) and not(self::div[@class])][1]'
-pornhub.*,redtube.*,tube8.*,youporn.com#$#hide-if-matches-xpath '//img[contains(@style, "position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;")]//preceding-sibling::video/parent::div/ancestor-or-self::div[contains(@style,"position:")]'; hide-if-matches-xpath '//img[contains(@src, "data:image/png;base64") or contains(@src,"data:image/gif;base64")]/parent::*/ancestor::div[contains(@style,"position:")]/parent::*[1]'
-pornhub.*,tube8.*#$#abort-on-property-read HTMLElement.prototype.attachShadow; override-property-read page_params.holiday_promo_prem true;
-pornhub.*,tube8.*,youporn.com#$#abort-current-inline-script setTimeout /phxvv|popunderTriggered/
-pornhub.com###ageVerificationOverlay
-pornhub.com###customSkin
-pornhub.com###customSkinCTA
-pornhub.com###jsShare
-pornhub.com###shareModal
-pornhub.com###singleFeedSection > .emptyBlockSpace
-pornhub.com###welcome
-pornhub.com##.adContainer
-pornhub.com##.becomePartnerWrapper
-pornhub.com##.container:style(margin-top: 0 !important;)
-pornhub.com##.hd:has(> div > ins.adsbytrafficjunky)
-pornhub.com##.noBottom:contains(Remove Ads)
-pornhub.com##.sectionWrapper:has(> #bottomVideos > .wrapVideoBlock)
-pornhub.com##.sideAds
-pornhub.com##.topAdContainter
-pornhub.com##.videoPremiumBlock
-pornhub.com##:-abp-properties(height: 300px; width: 315px;)
-pornhub.com##[srcset*="bloB:"]
-pornhub.com##a[data-event="header_paid_tabs"]
-pornhub.com##a[href*=".com/smartpop/"]
-pornhub.com##a[href^="https://www.uviu.com"]
-pornhub.com##div[class="video-wrapper"] > .clear.hd:has(.adsbytrafficjunky)
-pornhub.com##div[id^="age-verification"]
-pornhub.com##div[onclick*="bp1.com"]
-pornhub.com##img[srcset]
-pornhub.com#$##mobileContainer.notPremium > div[class$="ad"]:has(> div.watchpageAd) { height: 0px !important; }
-pornhub.com#$##mobileContainer.notPremium { padding-top: 0px !important; }
-pornhub.com#$#.container { margin-top: 0 !important; }
-pornhub.com#%#//scriptlet('abort-current-inline-script', 'JSON.parse', '/interstitial?viewkey=')
-pornhub.com#%#//scriptlet('adjust-setTimeout', 'continueToVideoUrl', '*', '0.001')
-pornhub.com#%#//scriptlet('remove-cookie', 'views')
-pornhub.com#%#//scriptlet('set-constant', 'userClogTracking', 'noopFunc')
-pornhub.com#?#.noBottom:contains(Remove Ads)
-pornhub.com#?#.noBottom:has-text(Remove Ads)
-pornhub.com#@#.share-link-container
-pornhub.com#@#a[href^="https://www.moscarossa.biz/"]
-pornhub.com#@#div > [style*="width: 100%;"]:first-child
-pornhub.com#@#iframe[width][height*="px"]
-pornhub.com,pornhub.org###globalCookieBanner
-pornhub.com,pornhub.org##.ad-tabSplit
-pornhub.com,pornhub.org##.bottomNav > a[href][target="_blank"]
-pornhub.com,pornhub.org##.eudsaLink
-pornhub.com,pornhub.org##.js_promoItem
-pornhub.com,pornhub.org##.mgp_overlayContainer
-pornhub.com,pornhub.org##.realsex
-pornhub.com,pornhub.org##.sniperModeEngaged
-pornhub.com,pornhub.org##.watchpageAd
-pornhub.com,pornhub.org##div[class]:has(> ins.adsbytrafficjunky)
-pornhub.com,pornhub.org,pornhub.net###abAlert
-pornhub.com,pornhub.org,pornhub.net##+js(no-setTimeout-if, \x41\x64\x62\x6c\x6f\x63\x6b\x20\x66\x6f\x72\x20\x70\x6f\x72\x6e\x68\x75\x62)
-pornhub.com,pornhub.org,pornhub.net##+js(set-constant, page_params.holiday_promo_prem, true)
-pornhub.com,pornhub.org,pornhub.net##.playerFlvContainer > div#pb_template[style]
-pornhub.com,pornhub.org,pornhub.net##.playerFlvContainer > div#pb_template[style]:style(position: absolute!important; left: -3000px!important;)
-pornhub.com,pornhub.org,pornhub.net##.premiumPromoBannerWrapper
-pornhub.com,pornhub.org,pornhub.net##.realsex
-pornhub.com,pornhub.org,pornhub.net##.sectionWrapper > .videos[id] > li[class^="sniper"]:not(.videoblock):not(.videobox):not([id^="playlist_"])
-pornhub.com,pornhub.org,pornhub.net##.video-wrapper > div#player~div[class$=" hd clear"]:style(position: absolute!important; left: -3000px!important;)
-pornhub.com,pornhub.org,pornhub.net##div.uploadBtnContentSpicevids
-pornhub.com,pornhub.org,pornhub.net#$#.playerFlvContainer > div#pb_template[style] { position: absolute!important; left: -3000px!important; }
-pornhub.com,pornhub.org,pornhub.net#$#.video-wrapper > div#player~div[class$=" hd clear"] { position: absolute!important; left: -3000px!important; }
-pornhub.com,pornhub.org,pornhub.net#$#iframe[title*="Campaign"] { position: absolute!important; left: -3000px!important; }
-pornhub.com,pornhub.org,pornhub.net#%#//scriptlet('prevent-setTimeout', '\x41\x64\x62\x6c\x6f\x63\x6b\x20\x66\x6f\x72\x20\x70\x6f\x72\x6e\x68\x75\x62')
-pornhub.com,pornhub.org,pornhub.net#%#//scriptlet('set-constant', 'abp1', '0')
-pornhub.com,pornhub.org,pornhub.net#%#//scriptlet('set-constant', 'page_params.holiday_promo_prem', 'true')
-pornhub.com,pornhub.org,pornhub.net#@#[style] > div > iframe[width]:first-child
-pornhub.com,pornhub.org,pornhub.net#@#div > [style] iframe[width][height]
-pornhub.com,pornhubpremium.com,spankbang.com,sxyprn.com,tube8.com,tube8vip.com,xozilla.com,xxxymovies.com##a[href*="?ats="]
-pornhub.com,redtube.com,tube8.com,tube8.es,tube8.fr#@#[src^="bLob:"]
-pornhub.com,redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##[href*="base64"]
-pornhub.com,redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##[href*="data:"]
-pornhub.com,redtube.com,tube8.com,tube8.es,tube8.fr,youjizz.com,youporn.com##[style*="base64"]
-pornhub.com,redtube.com,tube8.com,tube8.es,tube8.fr,youjizz.com,youporn.com##[style*="blob:"]:not(video)
-pornhub.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com##img[src*="blob:" i]:not(video)
-pornhub.com,tube8.fr,tube8.es,tube8.com###abAlert
-pornhub.com,tube8.fr,tube8.es,tube8.com###adBlockAlertWrap
-pornhub.com,youporn.com###pb_template
-pornhub.com,youporn.com##:-abp-properties(float: right; margin-top: 30px; width: 50%;)
-pornhub.org##.emptyBlockSpace
-pornhub.org##.innerContainer
-pornhub.org,pornhub.com###globalCookieBanner
-pornhub.org,pornhub.com##.share-sites-thumbs
-pornicom.com###data > #related_videos_col + #related_videos_col
-pornicom.com###tube_ad_wrap
-pornicom.com##.addthis-holder
-pornicom.com##.advertisings
-pornicom.com##.pre-ad
-pornicom.com##.spot-after
-pornicom.com##.spots:has(> div > div[data-banner])
-pornicom.com##.sug-block
-pornicom.com##.thumb_aside
-pornicom.com,sleazyneasy.com##.im_block
-pornid.*###fltd
-pornid.*###native_code
-pornid.*##+js(aopr, decodeURI)
-pornid.*##+js(set-constant, document.head.insertAdjacentHTML, undefined)
-pornid.*##.block-cs-wrap
-pornid.*##.cs
-pornid.*##.cs-under-player-link
-pornid.*##.rsidebar-spots
-pornid.*##.rsidebar-spots-holder
-pornid.*##.slots-bottom
-pornid.*##.spots-title
-pornid.*##a[href][onclick*="banner"]
-pornid.*#%#//scriptlet('set-constant', 'document.head.insertAdjacentHTML', 'undefined')
-pornid.*,zbporn.com,zbporn.tv##.spots-title
-pornid.name,pornid.xxx##.aside-box
-pornid.name,pornid.xxx##.cs-under-player-link
-pornid.name,pornid.xxx##.spots-bottom
-pornid.xxx##.below-player-wrapper
-pornid.xxx##.rsidebar-spots
-pornid.xxx##.sidebar-holder
-pornid.xxx##.spots-bottom
-pornid.xxx##.wrap-cs
-pornid.xxx##a[href="#vid-share"]
-pornid.xxx##iframe[src^="/vager/"]
-porninblack.com###sidebar > .wp-block-image a[target="_blank"] > img
-pornissimo.org##.fp-ui-inline + div[style]
-pornj.com,realgfporn.com,upornia.com#$#abort-on-property-read encodeURI
-pornj.com,see.xxx,pornl.com##.vda-item
-pornjam.com##.right-player-43
-pornjapan.pro##+js(abort-on-property-read, Aloader)
-pornjapan.pro##+js(abort-on-property-read, openP)
-pornjapan.pro#%#//scriptlet("abort-on-property-read", "Aloader")
-pornjapan.pro#%#//scriptlet("abort-on-property-read", "openP")
-pornjapanese.me##.bottom-spot-area
-pornjapanese.me##[class$="spots-area"]
-pornjav.tv,cheatingporn.net,hornybutt.com,player2.cdnlivestream.xyz,pornez.cam,hentaiworld.stream,pornmium.com,familystrokesvid.com,erotic-hentai.com,erogarga.com,javhdporn.net,eyerollorgasm.com###tracking-url
-pornkino.cc,xopenload.me,watchpornfree.info##+js(abort-on-property-read, popunder)
-pornkino.cc,xopenload.me,watchpornfree.info#%#//scriptlet("abort-on-property-read", "popunder")
-pornktube.porn#?##main_content > div.pornkvideos:has(> div.wrap > h2 > a:not([href^="https://www.pornktube.porn/"]))
-pornl.com##+js(abort-current-script, String.fromCharCode, popup)
-pornl.com#%#//scriptlet("abort-current-inline-script", "String.fromCharCode", "popup")
-pornl.com#?#.wrapper > div[class]:has(> div > div > span:matches-css(after, content: Advertisement))
-pornl.com#?#.wrapper > section:has(> div > span:matches-css(after, content: AD))
-pornleaks.in##+js(href-sanitizer, a[href^="https://comohoy.com/view/out.html?url2_1="], ?url2_1, base64decode)
-pornleaks.in##+js(set-constant, ftuappss, true)
-pornleaks.in#%#//scriptlet("set-constant", "ftuappss", "true")
-pornleaks.in#%#//scriptlet('href-sanitizer', 'a[href^="https://comohoy.com/view/out.html?url2_1="]', '?url2_1', 'base64decode')
-pornleaks.in,bin.sx,leak.sx##.tw_float_ads_main_Wrap_Both
-pornleaks.in,comohoy.com##+js(addEventListener-defuser, DOMContentLoaded, getComputedStyle)
-pornleaks.in,comohoy.com##div[id^="anti-adblock-"]
-pornleaks.in,comohoy.com#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'getComputedStyle')
-pornleaks.in,flightradar24.com##.noads
-pornlib.com###lcams2
-pornlib.com##.aside_content > div.row_content:has(> div.wrap_container > div.spots)
-pornlib.com##.footer_web_adv
-pornlib.com##.navigation_vpn
-pornlib.com##.row_content:has(> div:only-child > .spots:only-child)
-pornlib.com##.spots
-pornlib.com##.twocolumns > div.wrapper_content:has(> div.row_container div.live_cams_iframe)
-pornlib.com##a[href*="/linkout/"]
-pornlib.com##div[id^="lcams"]
-pornlib.com,pornlib.icu###lcams2
-pornlib.com,pornlib.icu##.sspots
-pornlib.com,pornlib.icu,winporn.*##+js(set-constant, showspop, undefined)
-pornlib.com,pornlib.icu,winporn.*#%#//scriptlet("set-constant", "showspop", "undefined")
-pornlib.icu###spot_video_livecams
-pornlib.icu##.ID_live_cam_wrapper
-pornlib.icu##.footer_web_adv
-pornlib.icu##.row_content:has(> .wrap_container:only-child > .spots:only-child)
-pornlib.icu##.wrapper_content:has(> .row_container:only-child > .wrap_container:only-child > div > .live_cams_iframe)
-pornlib.icu,pornlib.com,viptube.icu,viptube.com,viptube.*##.stop-better-popunder
-pornlist.tv##iframe[src*="/rek/"]
-pornlist.tv##iframe[src="/myvids/showx.php"]
-pornlizer.com##a[href^="https://tezfiles.com/store/"]
-pornlore.com##+js(set-constant, post_roll_url, '')
-pornlore.com##+js(set-constant, pre_roll_url, '')
-pornlore.com##.koukoku_1
-pornlore.com#%#//scriptlet('set-constant', 'post_roll_url', '')
-pornlore.com#%#//scriptlet('set-constant', 'pre_roll_url', '')
-pornloupe.com##.banner-column
-pornlulu.com###fullPageModal
-pornlulu.com##.links:not([role="menu"]:last-child)
-pornlulu.com##.no-gutters
-pornlulu.com##.row.links
-pornmate.com,gifporntube.com##.video-aside
-pornmd.com##.suggestions-box
-pornmedium.com##.d-flex > div.ml-auto:has(> a > i.fa-thumbs-up)
-pornmedium.com##.na
-pornmega.com##.list-videos > center > a[href*="&utm_campaign="]
-pornmeka.com##.spot_wrapper
-pornmike.com##aside.module:has(> .container > .position-relative > .video-grid a[href^="https://go.mavrtracktor.com/"])
-pornmium.com,mlsbd.shop,esports.net,10hd.xyz,vivahentai4u.net,dmerharyana.org,learncomputerscienceonline.com,animationxpress.com,coursesxpert.com,javhoho.com,thefappeningblog.com,aagmaal.com,playsexgames.xxx###text-3
-pornmuschimovie.com##.ctaBottom
-pornmz.com##+js(abort-current-script, fetch, window.open)
-pornmz.com##.nina-final-layer
-pornmz.com#%#//scriptlet('abort-current-inline-script', 'fetch', 'window.open')
-pornnungxxx2.me,nungxthai.me,xxxdee.me,xxxnung.tv,i69xx.me,nungxxx.net,nungxxx2.com#$#hide-if-matches-xpath '//div[contains(concat(" ",normalize-space(@class)," ")," custom-wp-ad-grid-box ") or contains(concat(" ",normalize-space(@class)," ")," float-ad ") or starts-with(@id,"ads-") or @id="player-ad-ui"]'
-pornnungxxx2.me,nungxthai.me,xxxdee.me,xxxnung.tv,i69xx.me,nungxxx.net,nungxxx2.com#$#prevent-window-open utm_medium=banner
-pornnungxxx2.me,nungxthai.me,xxxdee.me,xxxnung.tv,i69xx.me,nungxxx.net,nungxxx2.com#$#timer-override 0 playlistNext '' timeout
-porno-tour.*##+js(aopr, document.dispatchEvent)
-porno-tour.*##+js(nostif, innerText, 2000)
-porno-usa.com##img[alt="chaturbate"]
-porno247.net###spot-player
-porno247.net##.top-spot
-porno247.net##.vertbars
-pornoaffe.com,hd-pornos.net##+js(set-constant, vpUsePreRoll, false)
-pornoaffe.com,hd-pornos.net##div[id^="wa_"].widget
-pornoaffe.com,hd-pornos.net#%#//scriptlet("set-constant", "vpUsePreRoll", "false")
-pornoaffe.com,hd-pornos.net,hd-easyporn.com,porn-monkey.com##aside[id^="special"]
-pornoaffe.net,xnxx-porno.com###chati_frame
-pornoaffe.net,xnxx-porno.com##.cf aside[id]
-pornobae.com##.barra-txt
-pornobae.com##.promo-cabecera
-pornobueno.com##.adz
-pornocarioca.com##.button-premium
-pornocarioca.com##.pc-info-box__clickad
-pornocarioca.com##.top-banner--mobile
-pornodoido.com##+js(aopr, ExoLoader)
-pornoeggs.com##.card-deck-promotion
-pornoeggs.com##.mediaPlayerBanner
-pornoeggs.com##div[class^="ib-"]
-pornoeggs.com#?#.col > .card-deck:has(> .card > .card-img > div[class^="ib-"])
-pornoeggs.com,pornflip.com##+js(set-constant, pop_clicked, 1)
-pornoeggs.com,pornflip.com#%#//scriptlet('set-constant', 'pop_clicked', '1')
-pornoeggs.com,pornflip.com,peekvids.com###ag-cookiebar
-pornoeggs.com,pornflip.com,peekvids.com##.add_href_jsclick
-pornoenspanish.es###boton-descarga
-pornoenspanish.es##.grid-container > article.grid-item:has(> a.grid-item-link.marco-premium-activo)
-pornoenspanish.es,noticias.yahoo.com,mtgsalvation.com,aydinlik.com.tr,insider.com,rookie.shonenjump.com,gmx.*,zeit.de,jp.ign.com,opencritic.com,www-news18-com.cdn.ampproject.org,eurogamer.net,mumsnet.com,news18.com,amp.indiatimes.com,dronedj.com,bodybuilding.com,transfermarkt.de##.ad-container
-pornofan.pl###inplayerADS
-pornofan.pl##.PublicitaDestra
-pornoflix.com###onPauseAdContainer
-pornoflix.com##.dfx > li:has(> button > i.fa-share-alt)
-pornoflix.com,kaplog.com###v-overlay
-pornogramxxx.com##.container > center > iframe[sandbox*="allow-popups"]
-pornogramxxx.com##div[style^="margin: 30px 0;"][style*="height: 250px;"]
-pornogratisdiario.com##.wrap-tabs > div.item:has(> a[href="#share"])
-pornogratisdiario.com,xcafe.com##.bnr
-pornohammer.com##.video_header > div[id^="wa_"]
-pornohans.net##aside:has(.adsbyexoclick)
-pornohirsch.com###customer-chat-iframe
-pornohirsch.com###wa_11
-pornokeep.com##+js(set-constant, bdet, noopFunc)
-pornokeep.com#%#//scriptlet("set-constant", "bdet", "noopFunc")
-pornokeep.com,xxxtubedot.com,enjoyfuck.com,fuckgonzo.com###invideo_2
-pornolatinox.com,criollasx.com##+js(addEventListener-defuser, click, handlePopup)
-pornolatinox.com,criollasx.com#%#//scriptlet('prevent-addEventListener', 'click', 'handlePopup')
-pornoman.pl###porno_accept
-pornoman.pl##+js(aopr, _0x311a)
-pornoman.pl##+js(aopr, decodeURI)
-pornoman.pl##[src*="bannery"]
-pornomico.com##+js(aeld, getexoloader)
-pornomico.com##+js(aopr, addElementToBody)
-pornomico.com##+js(aopr, decodeURI)
-pornomico.com##+js(popads-dummy)
-pornomico.com##.vjs-overlay
-pornomira.net##center[style="margin-bottom: 20px; min-height:250px"]
-pornomovies.com###fist-visit
-pornone.com##.cbann
-pornone.com##.overheaderbanner
-pornone.com##.popbop > div.float-right
-pornone.com##.video-add
-pornone.com##.vrazka
-pornone.com##.warp
-pornone.com##[class^="vjs-info"]
-pornone.com##a[class^="listing"]
-pornone.com##body .vjs-paused > .warp
-pornone.com##div[class^="flex-initial"]
-pornone.com##div[data-original-title="Share this Video"]
-pornone.com##h2.tracking-tight
-pornone.com#%#//scriptlet('set-cookie-reload', 'adblock', '1')
-pornoreino.com##+js(aopr, ExoLoader)
-pornoreino.com##+js(aopr, open)
-pornoreino.com##.banner
-pornoreino.com##.bottom-bang
-pornoreino.com##.right-side
-pornoreino.com,camvideos.tv,vjav.com,freepornvideo.sex,xxxhare.com,sleazyneasy.com##.bottom-adv
-pornosexrolik.info##.fc-right
-pornosubtitula2.com,pawchive.pw,pawchive.*,nhentai.to,jmcomic-zzz.one,jmcomic-zzz.*,balbums.st,mangaraw.lc,mangaraw.*,shikotch.in,18jav.tv,batcave.biz,camslib.com,traingon.top,momon-ga.la,nyahentai.*,hentai-moon.com,animefire.io,animefire.*,pxp.farm,pxp.guru,pxp.*,upload18.org,luciferdonghua.in,25img.com,netfapx.com,pornleaks.in,twitchnosub.com,fc2ppv.me,fc2ppv.stream,fc2ppv.*,livecamrips.to,camsrip.com,brazz.org,playmogo.com,thotchicks.com,gelbooru.com,lewdzone.com,r-34.xyz,simply-hentai.com,turbo.cr,upload18.com,luluvids.top,paipancon.com,verhentai.top,muchohentai.com,mangago.me,turbovid.*,javx357.com,animebr.org,celebritydeeplink.com,japaneseholes.com,javlab.net,javmeta.com,vipserije.com,javideo.net,advertape.net,cyberdrop.*,popjav.in,vevocloud.com,x-fetish.tube,myvidplay.com,arigl.com,saint2.*,imgbox.com,mens1069.com,simpcity.*,javfan.one,jmanga.press,javfc2.xyz,nukibooks.com,jpg6.su,luluvid.com,jav.si,javtiful.com,pornslash.com,hentai2w.com,javpas.com,nsfwr34.com,luluvdoo.com,tojav.net,ekasiwap.com,xxgasm.com,javmenu.com,porntin.com,asianporn.li,javfor.tv,shinshi-manga.net,asmr18.fans,b-hentai.com,jav-fun.cc,rawkuma.net,spoilerplus.tv,daftporn.com,thefappeningblog.com,javboys.com,empressleak.biz,ddd-smart.net,rule34.*,archivebate.*,apkhosto.com,jpg5.su,nsfwyoutube.com,thefappening.pro,javhd.*,javhdz.today,fapeza.com,xmalay1.net,animeworld.*,natomanga.com,play.playkrx18.site,missavtv.com,poapan.xyz,nudogram.com,watchadsontape.com,streamtape.com,18comic.vip,18comic-gquu.vip,mitaku.net,hitomi.la,klmanga.app,mangarawjp.tv,javmix.tv,hentai2read.com,sxyprn.com,xmoviesforyou.com,fapfappy.com,jav.direct,syosetu.*,kissjav.li,lovingsiren.com,mesex.pro,xanimeporn.com##+js(abort-current-script, WebAssembly, atob)
 pornosubtitula2.com,pawchive.pw,pawchive.*,nhentai.to,jmcomic-zzz.one,jmcomic-zzz.*,balbums.st,mangaraw.lc,mangaraw.*,shikotch.in,18jav.tv,batcave.biz,camslib.com,traingon.top,momon-ga.la,nyahentai.*,hentai-moon.com,animefire.io,animefire.*,pxp.farm,pxp.guru,pxp.*,upload18.org,luciferdonghua.in,25img.com,netfapx.com,pornleaks.in,twitchnosub.com,fc2ppv.me,fc2ppv.stream,fc2ppv.*,livecamrips.to,camsrip.com,brazz.org,playmogo.com,thotchicks.com,gelbooru.com,lewdzone.com,r-34.xyz,simply-hentai.com,turbo.cr,upload18.com,luluvids.top,paipancon.com,verhentai.top,muchohentai.com,mangago.me,turbovid.*,javx357.com,animebr.org,celebritydeeplink.com,japaneseholes.com,javlab.net,javmeta.com,vipserije.com,javideo.net,advertape.net,cyberdrop.*,popjav.in,vevocloud.com,x-fetish.tube,myvidplay.com,arigl.com,saint2.*,imgbox.com,mens1069.com,simpcity.*,javfan.one,jmanga.press,javfc2.xyz,nukibooks.com,jpg6.su,luluvid.com,jav.si,javtiful.com,pornslash.com,hentai2w.com,javpas.com,nsfwr34.com,luluvdoo.com,tojav.net,ekasiwap.com,xxgasm.com,javmenu.com,porntin.com,asianporn.li,javfor.tv,shinshi-manga.net,asmr18.fans,b-hentai.com,jav-fun.cc,rawkuma.net,spoilerplus.tv,daftporn.com,thefappeningblog.com,javboys.com,empressleak.biz,ddd-smart.net,rule34.*,archivebate.*,apkhosto.com,jpg5.su,nsfwyoutube.com,thefappening.pro,javhd.*,javhdz.today,fapeza.com,xmalay1.net,animeworld.*,natomanga.com,play.playkrx18.site,missavtv.com,poapan.xyz,nudogram.com,watchadsontape.com,streamtape.com,18comic.vip,18comic-gquu.vip,mitaku.net,hitomi.la,klmanga.app,mangarawjp.tv,javmix.tv,hentai2read.com,sxyprn.com,xmoviesforyou.com,fapfappy.com,jav.direct,syosetu.*,kissjav.li,lovingsiren.com,mesex.pro,xanimeporn.com#%#//scriptlet('abort-current-inline-script', 'WebAssembly', 'atob')
 pornotorrent.eu##+js(no-window-open-if)
 pornotorrent.eu#%#//scriptlet('prevent-window-open')
@@ -3033,6 +1377,7 @@ primeshows.org##a[href^="https://discord.gg"]
 primeshows.org##a[href^="https://discord.gg"] + button
 primesrc.me##+js(remove-attr, href, div.embed-player > a[class^="spla"])
 primesrc.me#%#//scriptlet('remove-attr', 'href', 'div.embed-player > a[class^="spla"]')
+primesunny.click,puregirl.tv,38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*##+js(no-window-open-if)
 primesunny.click,puregirl.tv,38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*#%#//scriptlet('prevent-window-open')
 primetech.bg##div[style^="color: rgb(51, 51, 51); text-align: center;"]
 primetechieforum.com#%#//scriptlet('prevent-element-src-loading', 'img', 'doubleclick.net')
@@ -4549,7 +2894,6 @@ puregirl.tv##.notice-overlay
 puregirl.tv##nav[aria-label="Sponsored links"]
 puregirl.tv#%#//scriptlet('prevent-fetch', 'mode:no-cors')
 puregirl.tv#%#//scriptlet('set-constant', 'navigator.onLine', 'false')
-puregirl.tv,38x.io,themepluginblog.com,getav.net,freexxx.to,adultclips.xyz,nhentai.to,taboofox.com,dramaflix.cc,content.st,muchohentai.com,9animetvs.pro,jouasbgo.com,gosbagotui.com,xdabo.com,crypt.cybar.to,animelok.live,mountainpages.cc,dromendra.com,123av.com,javplayer.cc,nhdapi.com,rtally.link,deemix.org,linegee.net,financeehelp.com,cloudhostt.com,selfhostt.com,rule34video.co,vidzen.fun,masrawytrend.com,nuvid.tv,fitpractise.com,crystal-launcher.net,net11.cc,kagane.to,unicorn.asso.eu.org,embedseek.com,gvhot.net,gvhot.com,totalsporteki.st,totalsportekhd.st,player.videasy.*,mmsi02.com,tophostdeal.com,pornhottube.com,mmsi01.com,fileserve.com,pornlib.*,hotchamas.com,fikfap.com,yflix.to,templetoons.com,mntest.seeks.cloud,7mmtv.upns.live,streamdesi.com,tubewav.com,mangaberri.com,mangacherri.com,viduyy.com,primesrc.me,primevid.click,cloudfam.io,rlx7.com,comix.to,rootz.so,rpmlive.online,bigbuttshubvideos.com,upns.live,streamporn.nl,upns.online,player4me.*,seekplayer.vip,speedporn.net,pornwatch.ws,rpmplay.online,pandamovies.*,aagmaal.com,wikwiki.cv,mycima.kim,xsz-av.com,app.link2unlock.com,watchluna.com,nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net,pornslash.com,hyhd.org,y2mate.*,abstream.to,nxprime.in,hentakugames.com,adultgamescollector.com,cpmlink.net,yt1s.com.co,nyaa.land,katestube.com,sakuhentai.net,getmodsapk.cc,camsmut.com,kissasian.*,igram.world,surrit.store,javplayer.me,hydrahd.com,svstream.cc,diostream.cc,nomorflix.cc,5masterzzz.*,everydayporn.co,bussyhunter.com,cmsdetect.com,player2.cdnlivestream.xyz,pornez.cam,onionplay.ae,onionplay.*,techbixby.com,ssdhostting.com,zflix.me,xporn.mom,moviesapi.to,watchluna.to,flixcdn.cyou,iqsmartgames.com,pornbusy.com,av.seeks.cloud,pns.pro,4meplayer.pro,seekplays.com,dlsrv.online,vidnest.fun,yeptube.*,vids.st,area.waffi.cloud,nutripulse.one,vercel.app,zdrive.to,1moviesz.to,apksum.com,xvideos-full.com,freemanga.me,funlove.info,javsubidn.tv,streamvid.dev,vidnest.live,vidnest.io,familyporn.tv,5play.app,bingespree.net,spencerdevs.xyz,easyvidplayer.com,cloudhostingz.com,sharedwebs.com,fitnessplanss.com,porn4days.blue,embedplayer.site,animahd.com,exposestrat.com,embedsports.top,vidplayer.live,vik1ngfile.site,fbol.top,sterham.net,embed4me.com,megatukmax.xyz,primewire.pw,primewire.*,primewire.tf,ytapi.cc,mygomp3.com,imagebam.com,ezplayer.me,datavaults.co,clickapi.net,y2down.cc,themezon.net,serverguidez.com,streamup.ws,vidlink.pro,cdn.hentaianimezone.com,galaxyporn.net,teknoasian.com,downloadyoutubesubtitles.com,alex71.com,kecapku.com,vidfast.vc,pornharlot.net,meong.club,hianimez.*,travelironguide.com,kreditexperte.online,shortnest.com,vikingf1le.us.to,mixzdrive.com,get.linkbulks.com,play.upns.live,dropzy.io,dayuploads.com,filespayouts.com,ranoz.gg,zovo.ink,manhwahentai.me,1movielinkbd.com,ytmp3.la,swiftuploads.com,techbloogs.com,oii.la,englismovies.pro,tpi.li,go.cloutgist.com,brbeast.com,vidsrc2.*,tutwuri.id,lokerwfh.net,insmyst.com,iir.la,tvi.la,cosplay18.pics,hianime.*,mobiletvshows.site,movies4u.*,x-x-x.tube,pornx.to,4khd.com,dlhd.*,kissanime.*,vidsrc.*,pahe.*##+js(no-window-open-if)
 puregoldprotein.com##+js(set-local-storage-item, adsAccepted, false)
 puregoldprotein.com##+js(set-local-storage-item, analyticsAccepted, false)
 pureinfotech.com###KonaBody > div[style^="margin: 8px auto; text-align: center;"]
@@ -9214,7 +7558,7 @@ richessemag.jp,elle.com,elledecor.com,runnersworld.com##div[class*="css-"]:has(>
 richka.co##.ts_sns_box
 richmondfed.org##.comp-share-bar
 richmondfed.org##.comp-subscribe
-richpopup.com,comicsz.com,favcomics.com,daemon-hentai.com,yespornhd.com,rule34porno.cc,101kks.com,adslink.pw,lectorhentai.com,savefiles.com,mangaball.net,familypornhd.com,porn4days.pw,erothots1.com,erothots.co,erothots.is,erothots.*,sexlatino.com,bellezashot.com,hentaihd.xyz,bighentai.org,hentaitv.fun,tabooporn.tv,justthegays.tv,mens1069.com,animeyy.com,likemanga.*,brokensilenze.net,kaliscan.me,fastream.to,hdhentai.tv#$#abort-current-inline-script Node.prototype.insertBefore pop1stp
+richpopup.com,comicsz.com,favcomics.com,daemon-hentai.com,yespornhd.com,rule34porno.cc,101kks.com,adslink.pw,lectorhentai.com,savefiles.com,mangaball.net,familypornhd.com,porn4days.pw,erothots1.com,erothots.co,erothots.is,erothots.*,sexlatino.com,bellezashot.com,hentaihd.xyz,bighentai.org,hentaitv.fun,tabooporn.tv,justthegays.tv,mens1069.com,animeyy.com,likemanga.*,koreanbj.club,playmogo.com,arigl.com,hispajav.com,brokensilenze.net,kaliscan.me,fastream.to,hdhentai.tv#$#abort-current-inline-script Node.prototype.insertBefore pop1stp
 richup.io###richup-io_300x250
 rickandmorty.cn-fan.tv###noVip
 rickandmorty.cn-fan.tv###vipRight
@@ -13144,6 +11488,8 @@ searchcommander.com##.footer-widget
 searchcommander.com##[href^="https://www.searchcommander.com/rec/"]
 searchencrypt.com##.serp__top-ads
 searchencrypt.com##.web-result.unloaded.sr
+searchenginejournal.com###SEJ_300x250_Sidebar0-parent
+searchenginejournal.com###SEJ_300x250_Sidebar4-parent
 searchenginejournal.com###cooknote-div
 searchenginejournal.com###nav_bar_g
 searchenginejournal.com###scheader.media
@@ -13155,6 +11501,7 @@ searchenginejournal.com###summita-wrap
 searchenginejournal.com##+js(nostif, popup)
 searchenginejournal.com##.avert-text
 searchenginejournal.com##.content-unit
+searchenginejournal.com##.middle_p_txt
 searchenginejournal.com##.sej-banner-section
 searchenginejournal.com##.sej-bbb-section
 searchenginejournal.com##.sej-hello-bar
@@ -17563,6 +15910,7 @@ smartprix.com##.tanner-smpx
 smartprix.com##sm-dap
 smartpropertyinvestment.com.au###mailchimpSubscribeForm
 smartpropertyinvestment.com.au##.b-leaderboard
+smartrepairpeople.co.uk,innofy.ai,packet.ai,flamegrid.sh,help.instagram.com,ghostsims.com,smartdomaincheck.com,jefit.com,workbrew.com,authaction.com,sundaybiblereadings.com,unlistedhub.com,solidbackup.net,whois.whoisxmlapi.com,easyway.ua,rescana.com,gamebook.pl,hessian.sh,walconmarine.com,carbongap.org,vaultimate.net,onebrand.company,artemislifemedicine.com,crusade.com.sg,nexusacademyuk.com,ampravda.ru,myownconference.com,amibeingpwned.com,paysend.com,formbyeats.co.uk,code.market,propelmusic.co.nz,lagless.gg,sotellus.com,abetterrouteplanner.com,eyou.social,getedumail.com,digiparser.com,gemini.com##div[aria-label="Cookie consent"]
 smartsavebank.co.uk##+js(set-cookie, consent_to_cookies, true)
 smartshanghai.com##.bigboxes:has(> a[href^="https://www.smartshanghai.com/ads/"])
 smartshanghai.com##.wallpaper-ad-link
@@ -20043,6 +18391,7 @@ spieletipps.de,kino.de##.alice-root-topmobile2-container
 spielfilm.de##section > #alert
 spieljochbahn.at##+js(trusted-set-cookie, omCookieConsent, 'group-1.1,group-3.1,dismiss')
 spielspiele.de##.is-blocked
+spierandmackay.com##.sm-consent-banner-wrap
 spigen.com.tr##body div.product-social
 spigen.com.tr#$#.fancybox-container { display: none !important; }
 spigen.com.tr#$#body { overflow: visible !important; margin-right: 0 !important; }
@@ -21145,10 +19494,6 @@ srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Node.prototype.appendChild, /HTMLIFrameElement/, abort, /^(?![\s\S]*challenges\.cloudflare\.com)[\s\S]*\/script\.min\.js/)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Node.prototype.insertBefore, /HTMLIFrameElement/, abort, /^(?![\s\S]*challenges\.cloudflare\.com)[\s\S]*\/script\.min\.js/)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Node.prototype.replaceChild, /HTMLIFrameElement/, abort, /^(?![\s\S]*challenges\.cloudflare\.com)[\s\S]*\/script\.min\.js/)
-srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##body *:not(iframe):matches-css(position: /fixed|absolute/):matches-css(z-index: /^[1-9]\d{8,}$/)
-srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##body > :not(iframe)[style*="!important"]
-srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##iframe:is([aria-label="Notice"], [style*="2147483647"])
-srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##iframe:matches-css(position: fixed):matches-css(z-index: /^[1-9]\d{8,9}$/):remove()
 srnky.com,clksz.com,oii.la,tpi.li,tvi.la,oei.la,tii.la,iir.ai###link-view a[target="_blank"] > img
 srnky.com,clksz.com,payskip.org,oii.la,tpi.li,tvi.la,oei.la,tii.la,cutw.in##.box-main > a[target="_blank"] > img
 srnnews.com##.followBox
@@ -24531,9 +22876,11 @@ symbaloo.com#%#//scriptlet('json-prune', '*.data.wallpaperAndAd.branding')
 symbl.cc##.ad-incontent-rectangle
 symbolab.com###androidLink
 symbolab.com###itunesLink
+symbolab.com##.free-trial-pane
 symbolab.com##.googleLeftSkyScrapper
 symbolab.com##.nl-cookiepolicy
 symbolab.com##.sign-in-button
+symbolab.com##.store-logo
 symbolab.com#$#.adsbygoogle { position: absolute!important; left: -3000px!important; }
 symbolab.com#@#.googleAdsense
 sympla.com.br##div[class^="BannerPrivacystyle"]
@@ -27790,7 +26137,7 @@ test.de##.newsletter-registration-form
 test.de,smarketer.shopping#%#//scriptlet('trusted-click-element', '#cmpwrapper >>> #cmpbox .cmptxt_btn_no')
 testadmit.com##+js(prevent-fetch, pagead2.googlesyndication.com)
 testadmit.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-testbericht.de#%#//scriptlet('trusted-click-element', 'button[data-role="necessary"]', '', '500')
+testbericht.de#%#//scriptlet('trusted-click-element', 'button[data-tbc="notwendig"]', '', '500')
 testbericht.de#%#//scriptlet('trusted-set-cookie', 'tb_consent', '1.s0.m0.1793065068')
 testbook.com###appContinue
 testbook.com###signup-sticky-bottom
@@ -29125,7 +27472,7 @@ thegatewaypundit.com#$#abort-on-property-read navigator.userAgent false; abort-c
 thegatewaypundit.com#%#//scriptlet('abort-current-inline-script', 'document.createElement', 'adsbygoogle')
 thegatewaypundit.com,wersm.com##.essb_links
 thegatewaypundit.com,westernjournal.com,wnd.com##.persistent-footer
-thegatewaypundit.com,wltreport.com,wnd.com,100percentfedup.com,thelibertydaily.com,toptenz.net,thehayride.com,telexplorer.com.ar,americanlookout.com,protrumpnews.com,fastweather.com,naturalblaze.com,conservativegateway.com,welovetrump.com,feedsnorth.com,mamieastuce.com,beforeitsnews.com,procoinnews.com#$#replace-argument JSON.parse 0 /"unit_list_/ '"x_unit_list_'
+thegatewaypundit.com,wltreport.com,wnd.com,100percentfedup.com,thelibertydaily.com,toptenz.net,thehayride.com,telexplorer.com.ar,americanlookout.com,protrumpnews.com,fastweather.com,naturalblaze.com,conservativegateway.com,welovetrump.com,feedsnorth.com,mamieastuce.com,beforeitsnews.com,procoinnews.com#$#replace-argument JSON.parse 0 /"unit_list_/ '"x_unit_list_'; replace-argument String.prototype.replace 0 '/^"(?:unit_list|observe)"$/' '"x"'
 thegay.com##.bottom-adv
 thegay.com##.listing-item.nopop
 thegay.com##.navigation  > ul.primary > li > a[href][target="_blank"]
@@ -31607,6 +29954,7 @@ tiger-algebra.com##+js(addEventListener-defuser, DOMContentLoaded, adsbox)
 tiger-algebra.com##.ad-blocker-detector
 tiger-algebra.com##.adt-layout-fade
 tiger-algebra.com##.ga-top-banner
+tiger-algebra.com##body:style(padding-bottom: 0px !important;)
 tiger-algebra.com#$#body { padding-bottom: 0px !important; }
 tiger-algebra.com#$#body { padding-bottom: 100px; }
 tiger-algebra.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsbox")
@@ -42150,6 +40498,7 @@ vivareal.com.br#$#.app-smart-banner { display:none!important; }
 vivareal.com.br#$#.site-header[data-smart-banner] { margin-top:0px!important; }
 vivarium.st,vivarium.*,vivarium.cx,fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,dlstreams.pk,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,new.thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*##+js(abort-on-property-read, aclib)
 vivarium.st,vivarium.*,vivarium.cx,fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,dlstreams.pk,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,new.thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,anime4i.com,cuttyy.com,puffytr.com,anizm.*,anizle.*#%#//scriptlet('abort-on-property-read', 'aclib')
+vivarium.st,vivarium.*,vivarium.cx,fs3.site,ondemand.*,ondemand.st,ondemand.to,retrovault.ch,tossequip.net,dlstreams.pk,dembed.st,up-4ever.net,frstream.life,strcsh.xyz,audioz.download,savefiles.com,missflight.net,grandemx.org,bembed.sbs,uqload.*,desicinema.se,dramavideo.se,torupload.com,stellar.rip,streame.center,totalsporteki.st,totalsportekhd.st,cricwatch.io,cricwatch.*,tennisonline.im,tennisonline.*,posamari.me,sportfusion.me,nbabox.*,nbabox.im,dartsstreams.me,soccerbox.st,soccerbox.*,new.thetvapp.plus,fbstream.is,fbstream.*,dollardescent.net,mappl.tv,lightflix.app,mapple.fun,mapple.*,embed.st,executeandship.com,embedindia.st,strikeout.im,strikeout.*,boxingbox.im,boxingbox.*,rugbybox.me,rugbybox.*,nflbox.sx,nflbox.*,f1live.me,f1live.*,www.viprow.lc,viprow.*,ninguno.cc,mmabox.me,mmabox.*,olympiclive.me,olympicweb.*,sportsonlinee.*,sportsonline.*,4k.beer,streamcash.to,anime.uniquestream.net,cine.su,nepu.*,vidzy.cc,fs16.lol,porneec.com,asiaflix.in,asiaflix.*,streamtape.com,yts.bz,yts.gg,yts.*,filecrypt.co,strumyk.*,powwideo.*,hornysimp.com,futemax.at,embdmstrplayer.com,pahe.ink,foulembeds.live,smksports.*,fileditchfiles.me,strumyk.cfd,dorawatch.one,streamingworld.xyz,streami.su,streamed.pk,streamed.*,visualnewshub.com,cloudnestra.com,cloudfam.io,thepibay.*,bypass.city,eztvx.to,ext.to,vidsrc.cc,sanet.st,yifysubtitles.ch,vinovo.to,livesporthub.shop,dstelemundo.site,7fractals.icu,epicplayplay.cfd,goalstreamer.shop,streameast7.com,buffztreamz.shop,rippleplay.shop,shd247.click,antenasport.top,gamestrend.net,exposestrat.com,embedsports.top,seir-sanduk.com,embedtv-5.icu,daddylive3.com,sterham.net,animeunity.*,vixcloud.*,buffsports.io,soccerstreams7.com,loadvid.com,telewizjada.top,ogladaj.in,istreameast.app,streamingnow.mov,watchug.to,primewire.tf,worldsports.si,filecrypt.cc,veplay.top,colegialasdeverdad.*,cuttyy.com,puffytr.com,anizm.*,anizle.*#$#abort-on-property-read aclib
 vivarium.su,vivarium.*##div[class^="DiscordInvite-module"]
 vivat.de##.footer__top
 vivat.de##.menu-social-media
@@ -43041,6 +41390,7 @@ vr-bayernmitte.de#$#.lightbox--cookie-consent { display: none !important; }
 vr-bayernmitte.de#$#.no-scroll { overflow: auto !important; position: static !important; }
 vr-compare.com##div[style="min-height: 250px; background-color: rgba(0, 0, 0, 0.133); display: flex; justify-content: center; align-items: center;"]
 vr-expert.*,vr-experts.fr,web-promo.ua,iate.europa.eu,doradcasmaku.pl,esendex.com.au###cookies_popup
+vr-ff.de#%#//scriptlet('trusted-click-element', 'button.consent-actions__btn--decline')
 vr-pro.jp,rfc-partners.co.jp,jp-news.mercari.com,magazine.steadyjapan.com##.bfb_imgBanner
 vr.com.br##.lumis-service-privacyterm
 vr.fi#%#//scriptlet('trusted-click-element', 'dialog[data-testid="cookie-consent-modal"] button[data-testid="necessary"]')
@@ -47735,6 +46085,7 @@ world-of-satellite.com##.guestwarn
 world-smartphones.com.ua##.socvid
 world-tt.com##.column_pin.mobile_width100
 world-tt.com##.plusCounteiner
+world-tt.com##article > div[class*="_root"]:has(> div[class*="_buttons"] > a[href^="https://twitter.com/intent/tweet"])
 world-tt.com,joongang.co.kr##.banner_plus
 world-weather.info###m-bt
 world-weather.info##.b-m
@@ -48599,6 +46950,7 @@ www.facebook.com,web.facebook.com#$#hide-if-contains '/^[^A-Za-z0-9]*(?:Sponsore
 www.facebook.com,web.facebook.com#$#hide-if-contains '/^[^A-Za-z0-9]*(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)[^A-Za-z0-9]*$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^'
 www.facebook.com,web.facebook.com#$#hide-if-contains '/^[^A-Za-z0-9]*(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)[^A-Za-z0-9]*$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^'
 www.facebook.com,web.facebook.com#$#hide-if-contains '/^[^A-Za-z0-9]*(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)[^A-Za-z0-9]*$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^'
+www.facebook.com,web.facebook.com#$#hide-if-contains '/^[^A-Za-z0-9]*(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)[^A-Za-z0-9]*$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^'
 www.facebook.com,web.facebook.com#$#hide-if-contains-visible-text /^(?:[Aa][Dd]|Sponsored|esondSpored|.*Spored.*|(?=.*[sS])(?=.*[pP])(?=.*[oO])(?=.*[rR])(?=.*[dD])[a-zA-Z]+)$/ 'div[aria-posinset]' 'div[aria-posinset] a[href^="?"] span:not([style*="top"])'
 www.facebook.com,web.facebook.com#$#hide-if-contains-visible-text /^[^A-Za-z0-9]*(?:(?:[AaDd][^A-Za-z0-9]*){2,3}|(?:[SsPpOoNnRrIiEeDdÉé][^A-Za-z0-9]*){9,11}|(?:[CcOoMmAaNnDdIiTtÉéEe][^A-Za-z0-9]*){9,11}|(?:[PpAaTtRrOoCcIiNnDdEe][^A-Za-z0-9]*){10,12}|(?:[BbEeRrSsPpOoNn][^A-Za-z0-9]*){9,11}|(?:[SsPpOoNnRrIiZzAaTtEe][^A-Za-z0-9]*){12,14}|(?:[SsPpOoNnRrOoWwAaEe][^A-Za-z0-9]*){11,13}|(?:[ĐđƯưỢợCcTtÀàIiRr][^A-Za-z0-9]*){9,11})$/i 'div[aria-posinset]' 'div[aria-posinset] a[href^="?"], div[aria-posinset] a[href="#"]'
 www.facebook.com,web.facebook.com#$#hide-if-matches-xpath './/div[@aria-labelledby and @aria-describedby]//span//div[@class][@role][contains(., "Anzeige") or contains(., "Sponsored") or contains(., "Sponsorlu") or contains(., "Gesponsert") or contains(., "Patrocinado") or contains(., "Sponsorisé") or contains(., "Commandité") or contains(., "Gesponsord") or contains(., "Sponsorowane") or contains(., "Publicidad") or contains(., "Sponsrad") or contains(., "Sponsoreret") or contains(., "Sponsoroitu") or contains(., "Sponsa") or contains(., "Sponset") or contains(., "Sponsorizat") or contains(., "Bersponsor") or contains(., "Ditaja") or contains(., "Sponsorizzato") or contains(., "May Sponsor") or contains(., "Реклама") or contains(., "贊助") or contains(., "赞助内容") or contains(., "ได้รับการสนับสนุน") or contains(., "Được tài trợ") or contains(., "प्रायोजित") or contains(., "دارای پشتیبانی مالی") or contains(., "تمويل شوي") or contains(., "সৌজন্যে") or contains(., "مُموَّل") or contains(., "سپانسرڈ") or contains(., "ממומן") or contains(., "Hirdetés") or contains(., "ಪ್ರಾಯೋಜಿತ")]/ancestor::div[@aria-labelledby and @aria-describedby]'
@@ -48608,18 +46960,18 @@ www.facebook.com,web.facebook.com#$#hide-if-matches-xpath './/object[@type="nest
 www.facebook.com,web.facebook.com#$#hide-if-matches-xpath '//div[text()[contains(., "Ad") or contains(., "Patrocinado") or contains(., "Patrocinat") or contains(., "Bersponsor") or contains(., "Commandité") or contains(., "Ditaja") or contains(., "Gesponsert") or contains(., "Gesponsord") or contains(., "Sponsras") or contains(., "Publicidad") or contains(., "Sponsoreret") or contains(., "Sponsoreeritud") or contains(., "Sponset") or contains(., "Sponsored") or contains(., "Sponsorisé") or contains(., "Sponsorizat") or contains(., "Sponsorizzato") or contains(., "Anzeige") or contains(., "Sponsorlu") or contains(., "Sponsorowane") or contains(., "Реклама") or contains(., "ממומן") or contains(., "مُموَّلة") or contains(., "دارای پشتیبانی مالی") or contains(., "سپانسرڈ") or contains(., "مُموَّل") or contains(., "प्रায়োজিত") or contains(., "সৌজন্যে") or contains(., "ได้รับการสนับสนุน") or contains(., "内容") or contains(., "贊助") or contains(., "Sponsoroitu") or contains(., "May Sponsor") or contains(., "Được tài trợ") or contains(., "ಪ್ರಾಯೋಜಿತ") or contains(., "स्पॉन्सर्ड") or contains(., "広告") or contains(., "赞助内容") or contains(., "Рэклама") or contains(., "Sponzorirano") or contains(., "La maalgeliyey") or contains(., "Geborg") or contains(., "Reklam") or contains(., "Plaćeni oglas") or contains(., "광고") or contains(., "Χορηγούμενη") or contains(., "স্পনসর্ড") or contains(., "প্রায়োজিত") or contains(., "സ്പോൺസർ ചെയ്തത്") or contains(., "സ്പോൺസർചെയ്തത്") or contains(., "ਸਰਪ੍ਰਸਤੀ ਪ੍ਰาਪਤ") or contains(., "ਸਰਪ੍ਰਸਤੀਪ੍ਰਾਪਤ") or contains(., "මුදල් ගෙවා ප්රචාරය කරන ลදි") or contains(., "විළ]") or contains(., "Спонсорирано") or contains(., "Спонзорисано") or contains(., "ܒܘܕܩܐ ܡܡܘܘܢܐ") or contains(., "Reklamo") or contains(., "Hirdetés") or contains(., "Sponsitud") or contains(., "Sponzorováno") or contains(., "Apmaksāta reklāma") or contains(., "Urraithe") or contains(., "Kostað")]][not(ancestor::div[@role="listitem"])][ancestor::div[@role="main"]]/ancestor::a[@href][@role="link"][@tabindex][1]/ancestor::div[2]/../parent::div/span'
 www.facebook.com,web.facebook.com#$#hide-if-shadow-contains '/^(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)$/' 'div[aria-posinset]'
 www.facebook.com,web.facebook.com#$#hide-if-shadow-contains '/^[^A-Za-z0-9]*(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)[^A-Za-z0-9]*$/' 'div[aria-posinset]'
-www.facebook.com,web.facebook.com#$#json-override 'jsonpath($.*.data.node)' null '' '/^(?!.*\\s{64}).*(?:CometStorySponsoredLabelStrategy|"th_dat_spo":\{)/'
-www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..[?(@.node.__typename=="MarketplaceFeedAdStory")].node)' null '' '/^(?!.*\\s{64}).*MarketplaceFeedAdStory/'
-www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..__bbox.result.data.node)' null '' '/^(?!.*\\s{64}).*(?:CometStorySponsoredLabelStrategy|"th_dat_spo":\{)/'
+www.facebook.com,web.facebook.com#$#json-override 'jsonpath($.*.data.node)' null '' '/^(?![^]*\\s{64}[\\]}]*$)[^]*(?:CometStorySponsoredLabelStrategy|"th_dat_spo":\\{)/'
+www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..[?(@.node.__typename=="MarketplaceFeedAdStory")].node)' null '' '/^(?![^]*\\s{64}[\\]}]*$)[^]*MarketplaceFeedAdStory/'
+www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..__bbox.result.data.node)' null '' '/^(?![^]*\\s{64}[\\]}]*$)[^]*(?:CometStorySponsoredLabelStrategy|"th_dat_spo":\\{)/'
 www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..instream_video_ad_breaks_comet)' null '' /"instream_video_ad_breaks_comet":\{/
 www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..news_feed.edges[?(@.node.comet_sections.context_layout.story.comet_sections.metadata.0.__typename=="CometStorySponsoredLabelStrategy")].node)' null '' /CometStorySponsoredLabelStrategy/
-www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..serpResponse.results.edges[?(@.rendering_strategy.__typename=="SearchResultsAdRenderingStrategy")].rendering_strategy)' null '' '/^(?!.*\\s{64}).*SearchResultsAdRenderingStrategy/'
+www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..serpResponse.results.edges[?(@.rendering_strategy.__typename=="SearchResultsAdRenderingStrategy")].rendering_strategy)' null '' '/^(?![^]*\\s{64}[\\]}]*$)[^]*SearchResultsAdRenderingStrategy/'
 www.facebook.com,web.facebook.com#$#json-override 'jsonpath($..viewer.*.nodes)' emptyArray '' /AdsSideFeedUnit|rhc_ad/
 www.facebook.com,web.facebook.com#$#json-prune 'require.0.3.0.__bbox.require.[].3.1.__bbox.result.data.node require.0.3.0.__bbox.require.[-].3.1.__bbox.result.data.node.story.sponsored_data.ad_id'
 www.facebook.com,web.facebook.com#$#override-property-read Env.xvsijlg4 false; override-property-read Env.qmzkvr8p false; override-property-read Env.x3m9kf2n false; override-property-read GHLDetectionUtilsPreludeSafe.isJSONParseShimmedImpl falseFunc;
 www.facebook.com,web.facebook.com#$#race start; hide-if-contains '/^(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^'; hide-if-contains '/^(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg'; hide-if-contains '/^(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg'; hide-if-contains '/^(?:Sponsored|Ad|Sponsorisé|Commandité|Patrocinado|Bersponsor|Sponsorizzato|Sponsorowane|Hirdetés|Được tài trợ)$/' 'div[aria-posinset]' 'div[aria-posinset] use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg^^use^^svg'; race stop;
 www.facebook.com,web.facebook.com#$#race start; hide-if-contains-visible-text /[Sponsred]{9}|[Gesponrtd]{10}|[Sponrisé]{10}|[Comandité]{9}|[Publicda]{10}|[Sponsrwae]{12}|[Patrocind]{11}|[Sponsrizat]{13}|[Anzeig]{6}/ 'div[role=feed] div[role=article]' a[href^="?__cft__"]; race stop;
-www.facebook.com,web.facebook.com#$#replace-argument JSON.parse 0 '/min_gap_from_top_rules(.)":\{([^}]+)\}/' 'min_gap_from_top_rules$1":{$2,$1"5$1":99999}'
+www.facebook.com,web.facebook.com#$#replace-argument JSON.parse 0 '/min_gap_from_top_rules(\\\\?)"\\s*:\\s*\\{([^}]+)\\}/' 'min_gap_from_top_rules$1":{$2,$1"5$1":99999}'
 www.ghxi.com##.wpcom_ad_wrap
 www.ghxi.com##DIV[style^='padding:10px;position: fixed;bottom: 0;left: 0;right:0;z-index: ']
 www.google.*###consent-bump
@@ -49129,6 +47481,7 @@ x.com###react-root > div > div > .rn-gvpnoh
 x.com##+js(json-prune, $.data..["entries"\,"items"][?(@.*["content"\,"itemContent"].*["ad_metadata_container"\,"adMetadataContainer"\,"advertiser_results"])])
 x.com##+js(json-prune, data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults)
 x.com##+js(no-fetch-if, method:/POST/i timeline.json)
+x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /api/1.1/flow/viewer.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
 x.com##+js(no-xhr-if, method:/POST/i timeline.json)
@@ -49159,7 +47512,7 @@ x.com##div[data-testid="BottomBar"] > div:has(> div + div > button + button:not(
 x.com##div[data-testid="super-upsell-UpsellCardRenderProperties"]
 x.com##div[role="region"][aria-label*="cookie"]
 x.com##header[role="banner"] > ._3oxnid3o._3f2NsD-H
-x.com#$#json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotion data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotedMetadata'
+x.com#$#json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotion data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotedMetadata'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.itemContent.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.itemContent.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.itemContent.promotedMetadata'
 x.com#%#//scriptlet('json-prune', '$.data..["entries","items"][?(@.*["content","itemContent"].*["ad_metadata_container","adMetadataContainer","advertiser_results"])]')
 x.com#%#//scriptlet('json-prune', 'data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults')
 x.com#%#//scriptlet('prevent-fetch', '/i/api/1.1/flow/viewer.json')
@@ -53682,7 +52035,6 @@ znds.com###diy_mobanbus_view_right2
 znetlive.com##.ab-block-cta
 znews.vn#$#abort-on-property-read adtimaConfig
 znews.vn,zingnews.vn##.btnZalo
-znk.or.jp,kobe-journal.com,promo-campaign.yahoo.co.jp,footballchannel.jp,a-502.com,aichi-sports.jp,smfg.co.jp,new-kokumin.jp,bosaiguide.jp,type.jp,volunteer.yahoo.co.jp,mgram.me,okanyu.jp,yomotto.jp,gundam.matome-gamers.com,yugi-nippon.com,au.com,kankyo-mirai.jp,dashimasu.com,otona-seicil.com,xn--tfrx3syx3c.com,kajitown.jp,reachblog.site,tabiiro.jp,gpoint.co.jp,gia-chan.com,xn--8mr619f.gamerstand.net,zenless.gamerstand.net,yuumi-sokuhou.com,tour.ne.jp,seikyuresyasokuho.com,music.oricon.co.jp,abemahouse.com,itselect.itmedia.co.jp,fromcocoro.com,magazine.photojoy.jp,real-sports.jp,fitnesslove.net,bbm-japan.com,ebetsunopporo.com,umaumanews.com,pizzalover.jp,berd.benesse.jp,tokyo.grand.hyatt.co.jp,tohotheater.jp,brainbox.co.kr,verdy.co.jp,mito-hollyhock.net,baito.nights.fun,blog.tinect.jp,finders.me,osaka-ue.ac.jp,diamond.jp,sfc.jp,cocacola.co.jp,kokugakuin.ac.jp,powerwatch.jp,entamenext.com,kajidaikou-hikaku.jp,kids-zoo.com,tabanavi.com,ai-no-idenshi.com,cybersocean.net,maxmovie.com,videor.co.jp,lifehacktivist.com,bamka.info,y-aoyama.jp,goobike.com,hypnosismic-stage.com,pacoma.jp,kojintekibikematomeblog.com,wipe-udc.com,ryohi.guide,colopl.co.jp,utaten.com,pcmanabu.com,mogalabo.com,k2-hobbyworld.com,level69.net,izakayanonbiri.owst.jp,shogakukan.co.jp,zbuffer3dp.com,decopachi.com,mapple.net,service.smt.docomo.ne.jp,news.kakaku.com,app-story.net,vtuber-matomeblog.com,9db.jp,febri.jp,cnbnews.com,m.weekly.khan.co.kr,umamusume.gamerstand.net,tdk.com,myjcom.jp,iphoroid.jp,ri-life.com,chemical-engineering-review.com,toyokeizai.net,teyvatsokuho.com,change-your-tomorrow.com,nhk-character.com,sin-surobi.com,onsen.nifty.com,ero-shame.club,mhns.co.kr,ganref.jp,pref.aomori.lg.jp,yanmaga.jp,news.hoken-mammoth.jp,safarilounge.jp,money-viva.jp,wowneta.jp,wowgame.jp,masamune-tv.com,lagunatenbosch.co.jp,gamewiki.jp,square-enix.com,getnavi.jp,s.kakaku.com,st.benesse.ne.jp,excite.co.jp,tbs.co.jp,sumaoji.com,ec.line.me,zaikai.jp,evangelion.co.jp,mayukitchen.com,pan-pan.co,tv-asahi.co.jp,venom-movie.jp,zatsugaku-company.com,xneo.jp,ghostbusters.jp,cs.furyu.jp,njpwss.com,simtaro.com,yakuzatokazoku.com,pokopangtown.game.line.me,anime.priconne-redive.jp,sd-gundam-world.net,yakugakulab.info,websites-manual.com,pokemon.co.jp,en-culture.net,it-trend.jp,tver.jp,hibiki-radio.jp,mtg60.com,rich-miler.com,number333.org,monogatari-series.com,bookyakuno.com,print-gakufu.com,daifuku-diary.com,bandainamco-am.co.jp,sao-alicization.net,promo.kadokawa.co.jp,mabidiary.blogspot.com,7seeds.jp,hobby-museum.com,g-pc.info,fukafuka295.jp,hyperts.net,linart.net,cinemarche.net,cospa.co.jp,yugioh-resaler.com,wagtechblog.com,warorince.com,ta-japan.com,2week.net,nuies.com,emptiness.space,birori-blog.com,tkgranblue.com,vnhiromi.com,uka-ukablog.com,legalsearch.jp,wakibungu.com,takamaru1219.net,intensive911.com,hidesunblog.com,afila0.com,tarosoku.com,wikinis.net,webst8.com,as-web.jp,mm21railway.co.jp,mba.globis.ac.jp,win10labo.info,dongascience.com,angfa-store.jp,news.paravi.jp,focus.kr,otona-life.com,f1-gate.com,llike.net##.sns
 zobacz.ws##+js(abort-on-property-read, mdpDeBlocker)
 zobacz.ws#%#//scriptlet("abort-on-property-read", "mdpDeBlocker")
 zocalo.com.mx##.red-social
@@ -63935,6 +62287,7 @@ zzzyk.com###Tinfo
 @@||intelcorporationproductione*.org.coveo.com/rest/search/$stealth=3p-auth
 @@||intelyvale.com.mx/ads/images/$domain=valesdegasolina.mx
 @@||intercelestial.com/wp-content/themes/sore/main.css?ver=8.4.2|$css,1p
+@@||intercelestial.com/wp-content/uploads/2023/04/ic.png|$image,1p
 @@||interia.hit.gemius.pl/hitredir/$domain=interia.pl
 @@||interia.hit.gemius.pl/redot.gif?$domain=m.interia.pl
 @@||internazionale.it/assets/js/cookies_gdpr.js?
