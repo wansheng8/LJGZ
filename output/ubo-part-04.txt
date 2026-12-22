@@ -3,11 +3,492 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-22 04:33:42 +0800
-! Last Modified: 2026-12-22 04:33:42 +0800 (北京时间 UTC+8)
+! Version: 2026-12-22 13:58:09 +0800
+! Last Modified: 2026-12-22 13:58:09 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 81647
+! Rules: 82141
 
+navitime.co.jp##.inview-m8iDqk1XV9
+navitime.co.jp##.japan-travel-banner
+navitime.co.jp##.js-inview-myplace
+navitime.co.jp##.js-inview-realestate
+navitime.co.jp##.kyujin-control-banner-container
+navitime.co.jp##.ntj-web-nps
+navitime.co.jp##.reservation_area.travel-link-area
+navitime.co.jp##.sales-area > img[src*="sp/bicycle/bicycle-"]
+navitime.co.jp##.sales-btn-area > a[href*="app"]
+navitime.co.jp##.st-koten-naviad-list
+navitime.co.jp##a[href^="https://lp.koteihyo-cloud.navitime.co.jp"]
+navitime.co.jp##a[onclick*="app.adjust.com"]
+navitime.co.jp##div[style="display:flex;justify-content:center;align-items:center;height:120px;width:100%;"]
+navitime.co.jp##div[style="height: 280px"]
+navitime.co.jp,kurashiru.com##.header-app-banner
+navitime.com###appli-japan-travel
+navitime.com###cookie-notice-section
+navitime.com###white-space
+navitime.com##.app-banner-header
+navitime.com##.appli-japan-travel-banner
+navitime.com##.cookie-notice-section
+navitime.com##.p-guide-detail-footer__sns
+navoica.pl##.navoica-cookie-banner-wrapper
+navratdoreality.cz###snippet--banners-bot
+navratdoreality.cz###snippet--banners-top
+navratdoreality.cz###snippet-list-posts > .item:not([id]):has(> .box-responsive:only-child > div[id]:only-child)
+navyamedia.com##.widget_text:has(> .textwidget .adsbygoogle)
+navyamedia.com##.wpb_single_image
+navyamedia.com##.wpb_text_column:has(> .wpb_wrapper > p >ins.adsbygoogle)
+navyhistory.org.au,knowledgecity.com,whatsnewinpublishing.com,subscriptioninsider.com,prontomarketing.com##.gform_widget
+navylookout.com##.wp-block-template-part:has-text(Support us)
+nawaat.org##.container-newsletter-home
+nawaat.org##.social-list-single
+nawalakarsa.id##.jeg_header > .jeg_bottombar > .container > .jeg_nav_row > .jeg_nav_col > .item_wrap > .jeg_ad:upward(.jeg_bottombar)
+nawozy.eu###fm-pu-container
+nawozy.eu##[class^="CookieBox"]
+nawozy.eu##div[class^="CookieBox_"]
+nayisahara.com##center > #btnx
+nayisahara.com##div[id$="-Ads"]
+nayisahara.com##+js(adjust-setInterval, counter, *, 0.001)
+naylorsfinance.com###gdproverlay
+nays.tr,olhardigital.com.br,moya-planeta.ru,thinkster.io##.share-header
+nazdarbazar.cz##.cookie__container_2
+nazlim.net###text-53
+nazology.kusuguru.co.jp##.sp_social
+nazology.kusuguru.co.jp,nijimen.kusuguru.co.jp##+js(prevent-setTimeout, adBoxEl)
+nazoq.com##.spUser
+nazya.com###fav-container > span.rght
+nazya.com##.jGrowl
+nb.zol.com.cn##+js(set-cookie, getIsToJd, 1)
+nb.zol.com.cn##.article-cont > div.zol-eshop
+nb2.bicerovo.ru,ingrad.ru###scb_bg
+nba.2k.com##+js(trusted-click-element, div.av-embed-consent-overlay__content > div.av-embed-consent-overlay__stack > button.av-embed-consent-overlay__button, , 3500)
+nba.com###nbaArticleBottomShareWrapper
+nba.com###nbaArticleCopySocial
+nba.com###nba_tos
+nba.com###policy_wrapper
+nba.com###scores-page-ad
+nba.com##+js(set, __NEXT_DATA__.props.clientConfigSettings.videoAds, undefined)
+nba.com##+js(set-constant, adBlockerDetected, false)
+nba.com##+js(set-constant, nbaTop.setupAds, noopFunc)
+nba.com##.block-globalheaderadblock
+nba.com##.stats-share-button
+nba.com##div[id^="nbaArticleSocialWrapper"]
+nba.com##+js(override-property-read, __NEXT_DATA__.props.clientConfigSettings.videoAds, emptyObj)
+nba.com##+js(trusted-replace-xhr-response, /#EXT-X-DATERANGE:ID="AD-BREAK:[\s\S]*?(\.googlevideo\/|fwmrm\.net)[\s\S]*?#EXT-X-DISCONTINUITY/, , /\.akamaized\.net\/(vod|live)-.*\/.*\/hls-.*\/.*\.m3u8/)
+nba.hupu.com##div[class^="nba-ad"]
+nba24hnews.com##div[style="font-size: 12px; text-align: center"]
+nbaanalysis.net##+js(trusted-set-local-storage-item, grv_identity_popup_ts, 99999999999999)
+nbastore.jp,kitbag.com##.cookie-consent-container-v2
+nbastream.io##.w-100
+nbastream.net##a[href^="http://v2.nflpass.net/register/"]
+nbastream.net##a[href^="http://www.sportyplay.com/"]
+nbaup.live,goalup.live##+js(abort-on-property-read, popup)
+nbazar.sk##.eu
+nbblog.jp###App
+nbc.com##.responsive-app__cookies
+nbc.com##.video-player__overlay.video-player__overlay--mute
+nbc.com##.video-player__overlay.video-player__overlay--pause
+nbc4i.com##+js(prevent-setTimeout, firstLoad, 300)
+nbcb.sk#@##cookie-notice
+nbcbayarea.com##.home-module_ad
+nbcbayarea.com##+js(set-constant, ns_, emptyObj)
+nbcbayarea.com##+js(set-constant, ns_.StreamingAnalytics, noopFunc)
+nbcboston.com##.taboola__post
+nbcboston.com#$?#.home-module_ad { remove: true; }
+nbcboston.com,nbcmiami.com##.widget_nbc_newsletter
+nbcdfw.com,nbcmiami.com##.video-flyout--fixed > figure
+nbclosangeles.com##+js(prevent-element-src-loading, script, /sb\.scorecardresearch\.com|cdn-gl\.imrworldwide\.com\/conf\//)
+nbclosangeles.com##+js(set-constant, ns_.StreamingAnalytics.JWPlayer, noopFunc)
+nbclosangeles.com##+js(trusted-set-constant, ns_, {"StreamingAnalytics":{}})
+nbclosangeles.com#@##onetrust-consent-sdk
+nbcnews.com###overaly_dy_message
+nbcnews.com###subscriptionCTA
+nbcnews.com##.article-social-share-top
+nbcnews.com##.recommended-intersection-ref
+nbcnews.com##.shareMenuTrigger
+nbcnews.com##.share__container--article
+nbcnews.com##.social-share-menu__container
+nbcnews.com##.stack-list-share > li:first-child
+nbcnews.com##.stack-list-share > li:nth-child(2)
+nbcnews.com##.styles_subscriptionCTA__LOUeY
+nbcnews.com##.video-container > div.jw-flag-floating > *
+nbcnews.com##amp-iframe[title^="Newsletter"]
+nbcnews.com##amp-list#branch-amp-journey
+nbcnews.com##div[class="db-m dn"][style="height: 130px;"]
+nbcnews.com##div[data-testid="marqueeBreaking"]
+nbcnews.com#$#.videoPlayer { position: static !important; }
+nbcnews.com#@#.article_share
+nbcnews.com,lance.com.br##div[class*="styles_share"]
+nbcnews.com,steemit.com##.shareMenu
+nbcnews.com,today.com##.nl-signup-inline
+nbcnewyork.com##.site-header__mobile-share-toggle
+nbcnewyork.com##section[id^="nbc_newsletter"]
+nbcnewyork.com##+js(remove-class, video-flyout--fixed, .video-flyout)
+nbcolympics.com##+js(set-constant, ns_.StreamingAnalytics.JWPlayer, noopFunc)
+nbcolympics.com##+js(prevent-element-src-loading, script, /sb\.scorecardresearch\.com|cdn-gl\.imrworldwide\.com\/conf\//)
+nbcolympics.com##+js(trusted-set-constant, ns_, {"StreamingAnalytics":{}})
+nbcsandiego.com###branch-amp-journey
+nbcsports.com##+js(aopw, admrlWpJsonP)
+nbcsports.com##+js(set, mParticle.Identity.getCurrentUser, noopFunc)
+nbcsports.com##+js(set-constant, adBlockEnabled, false)
+nbcsports.com##.IconFacebook
+nbcsports.com##.IconTwitter
+nbcsports.com##bsp-reverse-scroll-ad
+nbcsports.com#$#.entry-footer { min-height: 0!important; }
+nbcsports.com##+js(prevent-element-src-loading, script, sb.scorecardresearch.com)
+nbcsports.com##+js(set-constant, mParticle.Identity.getCurrentUser, noopFunc)
+nbcsports.com##p.cms-textAlign-center:has-text(follow NBC Sports)
+nbcsports.com,governing.com,aboutamazon.jp,kbzk.com,primevideotech.com,chronicle.com##.ActionBar
+nbcsportsedge.com##+js(aopw, admrlWpJsonP)
+nbg.gr###chat-widget-root
+nbg.gr##app-email-field-box
+nbg.gr##app-slider-fancy-tabs
+nbg.gr##app-video-promo-card
+nbi.com.pl##div[data-ads]
+nbk.io##.overlay_section.left:has(> div#leftContent > ins.adsbygoogle)
+nbk.io,senpa.io###ad-slot-center-panel
+nbk.io,senpa.io##div[class^="advertisement-informer"]
+nbki.ru###newcookies
+nbki.ru##.newcookies
+nbr.co.nz##.free-news-alerts
+nbr.de##.mceRow--relative
+nbs-tv.co.jp##.content div.wrap_sns
+nbsklep.pl##+js(set-cookie, newbalance_policy, true)
+nc.com,plaync.com##div[id^="gCookie"]
+nc.ox-tv.co.jp##.container_banner.shadow
+nc.ox-tv.co.jp##.container_sns
+nca.org.gh###growls-br
+ncaa.com###block-termsofservice
+ncaa.com###ncaa-share-hanger
+ncaa.com##+js(prevent-fetch, adsbygoogle)
+ncaa.com##+js(trusted-set-local-storage-item, wbdLTP, 6934f2b8)
+ncaa.com##.footer-ad
+ncaa.com##.mobile-persistent-bottom
+ncaa.com##.ncaa-share-hanger
+ncaa.com##.ncaa-top-ad-wrapper
+ncaa.com##.tile-follow
+ncaa.com##.tile-newsletter
+ncaa.com##.tos-container
+ncalculators.com#$#.ncad-lr { height: 0 !important; }
+ncars.com.ua##.lkdm_vw__container
+ncbank.co.jp##.p-single-index-sidebar-sns-list
+ncbank.co.jp##.p-single-index-sidebar-ttl:has(+ .p-single-index-sidebar-sns-list)
+ncbank.co.jp##.p-single-share-wrap
+ncbi.nlm.nih.gov##+js(set, ncbi.sg, {})
+ncbi.nlm.nih.gov##+js(set, ncbi.sg.ping, noopFunc)
+ncbi.nlm.nih.gov##.nCoV_shutdown
+ncbi.nlm.nih.gov##+js(set-constant, ncbi.sg, emptyObj)
+ncbi.nlm.nih.gov##+js(set-constant, ncbi.sg.ping, noopFunc)
+ncbi.nlm.nih.gov##+js(ubo-set, ncbi.sg, {})
+ncbi.nlm.nih.gov##+js(ubo-set, ncbi.sg.ping, noopFunc)
+ncc-ccn.gc.ca##.CookiePlacement
+nccgroup.com##.c-banner__social
+nccgroup.com##section[class*="media-image-"].u-white-content
+ncctv.co.jp##div[class^="css-"] > div[class^="css-"]:has(> div.chakra-stack > button.chakra-button)
+ncez.pzh.gov.pl###newsletter + .et_block_section:has(.ec-v-form-input > input.ec-v-forms-form-control[type="email"])
+nch.com.au,nchsoftware.com###ckndiv
+ncino.com,servicenow.com,lichess.org,fluidtopics.com,windguru.cz,nordicsemi.com,learngerman.dw.com,jamf.com#@#div.rendered[id][class*=" "]:not([id*="captcha"]):not(.cell-container)
+ncl.com###header > .m5.-bg-dark.wrapper
+ncl.com##.m5
+ncm.de,outdoorfieber-shop.de###cb
+ncnews.com.cn##div[id^="ban"]
+ncno1.playno1.com##.eis_box_s > div:first-child
+ncode.syosetu.com##div[class*="rankingtag"]:has(> a[href^="https://www.amazon.co.jp/s"])
+ncomputers.org,servertest.online##.ab
+ncore.cc##.banner
+ncore.cc#@#.text-ad-links
+ncp.az##.gift-modal
+ncp.az##.modal-bg.open
+ncplusgo.pl##.js-messages
+ncronline.org##.block-ncr-api-emailmarketing
+ncronline.org##.border-bottom:has(> div.layout__region > div.block > p.advertisement_label)
+ncronline.org##.ncr-api-emailmarketing
+ncronline.org##.region-main-top
+ncrtsolutions.in##+js(aopr, document.body.onselectstart)
+ncrtsolutions.in##body:remove-attr(oncontextmenu)
+ncrtsolutions.in##body:style(cursor: revert !important;)
+ncrypted.net##.btm-left-popupbox
+ncsc.gov.uk##.pcf-backtotop
+ncsc.gov.uk##.pcf-cookie
+ncsoft.jp###ncCookieAlert
+ncts.ie##.nctoverlay
+nczas.com#$#.adsbygoogle { position: absolute!important; left: -3000px!important; }
+nczsks.com###downyxjs
+nczsks.com###rightyxjs
+nczsks.com###wzyxjs
+nd-aktuell.de##.Artikel-Spende
+nd-aktuell.de##.Tools
+nd-aktuell.de##freiwillig-zahlen
+nd-aktuell.de,trump.news,veteranstoday.news##.Social
+nd.edu###network_notice
+nd.nl##.article-single__meta__socials
+ndl.go.jp##.privacy-confirmation
+ndl.go.jp##.profileAreainside > h2:has-text(SNSでシェア)
+ndmais.com.br###aviso-info
+ndmais.com.br###aviso-privacidade
+ndmais.com.br###ndmais-newsletter-widget
+ndmais.com.br###single-whatsapp-action
+ndmais.com.br##.cta-discover
+ndmais.com.br##.cta-whatsapp
+ndmais.com.br##.whats-box
+ndr.de##.meta
+ndsas.sk##.navbar-fixed-top > .container
+ndtv.com###\5f _cricketsubscribe
+ndtv.com###___ndtvpushdiv
+ndtv.com###__cube
+ndtv.com###ad100
+ndtv.com###container .cat-hdr-share
+ndtv.com###googelPref
+ndtv.com###header-ad-slot
+ndtv.com###header_ad
+ndtv.com###jiosaavn-widget
+ndtv.com###ndtv-myModal
+ndtv.com###newsDescriptionContainer > div[style="box-sizing: border-box;float: left;margin: 20px 0;width: 100%;"]
+ndtv.com###right-ad-slot
+ndtv.com###story_share_bar > ul > li:not(:last-child)
+ndtv.com###tbl-next-up
+ndtv.com##.CustomAdWidget-module-scss-module__xgZgtW__ads-wrp
+ndtv.com##.FtrScl
+ndtv.com##.SSR_btn-lnk
+ndtv.com##.SSR_drp
+ndtv.com##.SoFl_cr-lf-r2
+ndtv.com##.TpGnAd_ad-cn
+ndtv.com##.TpGnAd_ad-tx
+ndtv.com##.__footer_ads > div[style*="height:auto"][style*="text-align:center"]
+ndtv.com##.__pcwgtlhs
+ndtv.com##.ad-art_dsk
+ndtv.com##.ad-wgt
+ndtv.com##.adcont
+ndtv.com##.add-wrp
+ndtv.com##.addHome
+ndtv.com##.add__placeholder
+ndtv.com##.addvertise
+ndtv.com##.article-share__item
+ndtv.com##.cnAdDiv
+ndtv.com##.cnAdzerkDiv
+ndtv.com##.cnadvertisement-leaderboard
+ndtv.com##.cnoverlay-regularAd
+ndtv.com##.composite-branding.branding:has-text(/sponsored/i):xpath(..)
+ndtv.com##.exam
+ndtv.com##.hdr-ss
+ndtv.com##.inline.ads
+ndtv.com##.ins_adwrap
+ndtv.com##.ins_storybody > #checked
+ndtv.com##.live__updts
+ndtv.com##.mastheadwrap
+ndtv.com##.mobile-dock.dock-fix
+ndtv.com##.mod-ad
+ndtv.com##.mx-spon
+ndtv.com##.nd-ad
+ndtv.com##.new_nextarrow
+ndtv.com##.new_prevarrow
+ndtv.com##.newins_widget > div[id][data-wdgt][class^="__pcwgt"]
+ndtv.com##.overlay__side-nav
+ndtv.com##.pst_icn-btn > a.ss-lk
+ndtv.com##.pst_scl
+ndtv.com##.section:has(> div[data-ndsp-widget="sponsors"])
+ndtv.com##.ss > a.ss-lk
+ndtv.com##.story__content-main > .__pcwgtmrhs[data-wdgt*="&wgtprice="]
+ndtv.com##.sub_newsletter
+ndtv.com##.taboola-slot
+ndtv.com##.tbl-feed-card:has(.trc-content-sponsored)
+ndtv.com##.tbl-wrp:has(.i-amphtml-fill-content)
+ndtv.com##.trc-content-sponsored
+ndtv.com##.vid_socwid_wrap
+ndtv.com##.vj_copy-i
+ndtv.com##:xpath(//div[contains(text(),"Advert")])
+ndtv.com##[id^="adslot"]
+ndtv.com##amp-iframe[src^="https://drop.ndtv.com/"]
+ndtv.com##body .add_top-wrp-fl
+ndtv.com##body:style(overflow: auto !important)
+ndtv.com##div:has(> [id^="adslot"])
+ndtv.com##div[class^="ad-art_"]
+ndtv.com##div[class^="add_"]
+ndtv.com##div[class^="photogallery_share"]
+ndtv.com##div[class^="st_sharebar"]
+ndtv.com#$##__cricketsubscribe { display: none !important; }
+ndtv.com#$##overlaybtn { display: none !important; }
+ndtv.com#$#body { overflow: visible !important; }
+ndtv.com#$#div[class^="ad300"] { position: absolute!important; left: -3000px!important; }
+ndtv.com##+js(trusted-click-element, .story__content > div > a.expand-btn__link)
+ndtv.com,ndtvgames.com##.ads-wrp
+ndtv.com,www-ndtv-com.cdn.ampproject.org##.story_ft-nav
+ndtv.in###RHS_WYSIWYG
+ndtv.in###__cricketsubscribe
+ndtv.in##.SSR_btn-lnk
+ndtv.in##.corSticky
+ndtv.in##.ins_adcont
+ndtv.in##div[data-id="sponsor"]
+ndtvgames.com###div-ad
+ndtvgames.com##.ad-art_dsk
+ndtvprofit.com##+js(aopr, document.oncopy)
+ndtvprofit.com##.ad-with-placeholder-m__place-holder-wrapper__--JIw
+ndtvprofit.com##.mailmodo-news-letter-m__card-wrapper__o-Dst
+ndtvprofit.com##div[class*="BelowHeroImage-ad"]
+ndtvprofit.com##div[class^="mailmodo-news-letter"]
+ndtvprofit.com##div[class^="story-base-template-m__g-news"]
+ndtvprofit.com##div[class^="story-base-template-m__share-btn"]
+ndtvprofit.com##div[class^="subscription-combo-box-module"]
+ndtvprofit.com,bqprime.com##div[class^="mobile-bottom-sticky"]
+ne.jp##.socialWrap
+ne10.uol.com.br##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
+neander-zahn.de##+js(set-cookie, cookie_optin_q, false)
+near.ai,near.org##+js(set-local-storage-item, cookies-preference, 1)
+nearme.jp##+js(set-cookie-reload, DISPLAY_DOWNLOAD_APP_BANNER, false)
+nearme.jp##+js(set-local-storage-item, @hidePrivacyPopup, true)
+neat.no,teamtailor.com##.z-cookie-alert
+neatorama.com##.col-4
+neatstudio.com##a[href*="&cps_key="]
+nebelspalter.ch##.ccm-element-social-share
+nebelspalter.ch,news.ch,wetter.ch##.skin_51_fb
+nebelspalter.ch,news.ch,wetter.ch##.skin_51_speech
+nebenan.de###main > .c-layout > .c-layout-wrap + article[class^="index-module_root__"]
+nebenan.de##.c-layout-wrap + article[class^="goodhood-components__"]
+nebenan.de##.goodhood-components__nANBU
+nebim.com.tr,sariyersoz.com.tr,kanalben.com,tarsushaber.com,mhrs.gov.tr,malatyasoz.com,nehir.net,yeniufuk.com.tr,enpolitik.com,ispartamhaber.com,bomba15.com,tarsusgazetesi.com,denizli20haber.com,yenigolcuk.com,hedefgazetesi.com.tr,eldedemokrasi.com,haberimizvar.net,egegundem.com.tr,kocaelisabah.com,balikesirartihaber.com,aydinyeniufuk.com.tr,afyonhaberturk.com,blokhaber.com,burdurgazetesi.com,euromsg.com,vansesigazetesi.com,sabancivakfi.org,dirilispostasi.com,m.milliyet.com.tr,mutlusan.com.tr,rizeninsesi.net##.cerez
+nebius.com##+js(trusted-set-cookie, analyticsConsents, '{"necessary":true,"analytics":false,"marketing":false}')
+nebius.com##+js(trusted-set-cookie, analyticsConsents, %7B%22necessary%22%3Atrue%2C%22analytics%22%3Afalse%2C%22marketing%22%3Afalse%7D)
+nebo.app##+js(trusted-set-cookie, nebo, '{"acceptance":true,"analytics":false}')
+nebo.app##.app-notifications
+nebo.app##+js(trusted-set-cookie, nebo, {%22acceptance%22:true%2C%22analytics%22:false})
+nebo.travel##.fixed.z-\[1001\].sm\:px-0
+nebraskapublicmedia.org##.newsletter-callout__container
+nebula.tv##+js(set-local-storage-item, /^freeVideoFriendly/, $remove$)
+nebula.tv##+js(trusted-click-element, main div[data-theater-mode] button[type="submit"], , 1000)
+nebula.tv##+js(trusted-replace-argument, Storage.prototype.setItem, 0, json:"freeVideoFriendly", condition, freeVideoFriendlySlug)
+nebula.tv##.css-1csnssi
+nebula.tv##+js(trusted-click-element, .css-7elqso > button.css-ynwttj[type="submit"], , 2000)
+nebula.tv##+js(trusted-click-element, main div[data-theater-mode] button[type="submit"], , 2000)
+nebule.pl##.l-sec--commercial-banner
+nebulus.biz#$#.modal-backdrop { display: none !important; }
+nebulus.biz#$#.modal-open { overflow: auto !important; }
+nebulus.biz#$#.privacy-category-dialog { display: none !important; }
+nec-solutioninnovators.co.jp,nec.com##.func-cookie
+necacom.net##.main-top-wrapper
+necacom.net##.top-a-wrapper
+necacom.net##.tm-sidebar-b > div.uk-panel:has(script:has-text(google_ad_client))
+neckermann-reisen.de##+js(set-cookie, useOfCookiesAccepted_live, true)
+neckermann.at###cookieSelectOverlay
+neckermann.de##div[class^="cookieBanner__banner"]
+nectar.com##+js(trusted-click-element, button[id="onetrust-reject-all-handler"], , 1500)
+nectr.com.au#@#.ad-content
+nectr.com.au#@#.ad-heading
+nectr.com.au#@#.ad-main
+nectr.com.au#@#.ad-tag
+nedeljnik.rs###kuki_upozorenje
+nederlandseloterij.nl##+js(trusted-set-cookie, cookieConsent, basis)
+nederlandseloterij.nl##[data-test="common-consent"]
+nederlandseloterij.nl##dialog[data-test="common-consent"]
+nedir.org###cookie_z
+nedir.org##+js(abort-current-inline-script, $, menu-cookie-modal)
+nedirnasilneden.com###sosyalbutons
+nedis.com###laravel-cookies-consent
+nedrug.mfds.go.kr##.user_control > a:not(.btn_print_new)
+neec.ac.jp##.tmp_social_btns
+needforseat.de,robbenshop.de###mediameetsFacebookPixel--notification
+needgayporn.com###side_col > div:not([class]):not([id])
+needlenthread.com#@#.pinterest1
+needpix.com###TopBanner
+needpix.com###needpix_com_top_banner
+needrom.com###cookie_assistant_wrapper
+needrom.com##+js(addEventListener-defuser, , /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)|if\(!document\.hidden\).\(\)/)
+needrom.com##+js(no-requestAnimationFrame-if, document[_0x)
+needrom.com##+js(no-setInterval-if, /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)/)
+needrom.com##+js(no-setTimeout-if, /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)/)
+needrom.com##+js(set-constant, adsbygoogle.loaded, true)
+needrom.com##body ins.adsbygoogle[data-ad-slot]:style(display: block !important; position: absolute !important; left: -3000px !important;)
+needrom.com#$#body ins.adsbygoogle[data-ad-slot] { display: block !important; position: absolute !important; left: -3000px !important; }
+needrom.com#$?##ab-warn { display: none !important; }
+needrom.com#$?##cp_firmware { display: block !important; }
+needrom.com##+js(prevent-addEventListener, , /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)|if\(!document\.hidden\).\(\)/)
+needrom.com##+js(prevent-requestAnimationFrame, document[_0x)
+needrom.com##+js(prevent-setInterval, /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)/)
+needrom.com##+js(prevent-setTimeout, /adsbygoogle|\.offsetHeight&&0!=|\.innerHTML=[\s\S]*?(Adblock|advertisement)/)
+needrom.com##+js(trusted-create-element, ins.adsbygoogle, div, style="height:1px")
+needrom.com#@##ba_banner61
+needsomefun.net###text-36
+needsomefun.net###text-41
+needsomefun.net###text-42
+needtoknow.co.uk##.elementor > div.elementor-element:has(> div.e-con-inner > div[class*="newsletter"])
+needtoknow.co.uk##.elementor-section-height-default section  div.elementor-column:has(> .elementor-element-populated input[type="email"] + input[value="Sign Up"])
+needtoknow.co.uk,faindx.com,whatifgaming.com,geekman.in##.sticky-share-list
+neets.cc##div[class]:has(> div > .home_p)
+neeva.com##.cta-search-result-result__extensionCTAContainer-4d4uV
+neff-home.com,bosch-home.*#$#.cookielaw-blur-background { overflow: visible !important; }
+neff-home.com,bosch-home.*#$#.cookielaw-modal-layer { display:none !important; }
+neff-home.com,bosch-home.*#$#body.cookielaw-blur-background>*:not([data-t-decorator="CookieLaw"]) { -webkit-filter: none !important; filter: none !important; }
+nefisyemektarifleri.com###app-presentation-modal
+nefisyemektarifleri.com###veriUyari
+nefisyemektarifleri.com###webpush-info-div
+nefisyemektarifleri.com##.app-presentation
+nefisyemektarifleri.com##.app-top-bar
+nefisyemektarifleri.com##.mobile-share-area
+nefisyemektarifleri.com##.nyt-chatbot-toggle
+nefisyemektarifleri.com##.nyt-chatbot-tooltip
+nefisyemektarifleri.com##.nyt-preferred-sources
+nefisyemektarifleri.com##.open-in-app-bar
+nefisyemektarifleri.com##.pinit-button
+nefisyemektarifleri.com##.stickyunit.hide-on-nyt-app
+neftegaz.ru##.rule-cookie
+neftm.ru,dmarge.com,doctorslon.ru##.popup-subscribe
+neftm.ru,sm-stomatology.ru##.cookies-agree
+neftvodka.com##div.--framer-cookie-banner-container
+neg.by##.article-menu__share
+neg.by##.banner-search-system
+neg.by##.banners > div.side-neg-rek-wrap
+neg.by##.category-banner-wide
+neg.by##.content > div.text-centered-snippet:has(> div.text-centered-snippet__content b > a[href="https://t.me/EGazeta"])
+neg.by##.footer-banner
+neg.by##.header-neg-rek
+neg.by##.parallax-neg-rek-wrap
+neg.by##.section-top-banner
+neg.by##.right > div.right_element_container_arch:has(> a[href="/podpiska"])
+negisoku.com###main > div.column-inner > div.column-inner-2 > div[style^="overflow: auto;"]
+negisoku.com###rss-box ~ br
+negisoku.com##.article-body-more > p[style="color:gray;text-align:right;"]
+negisoku.com##.t_a > span
+negisoku.com##.t_h div[class^="res_"] .t_a div[style*="padding: 10px; margin: 5px 20px 10px;"]
+negisoku.com,sonicch.com,drdinl.com###rss-box
+negociardivida.spcbrasil.org.br##+js(trusted-click-element, button.sc-9a9fe76b-0.jgpQHZ, , 1000)
+negocios.com##.share-item[data-network]
+negocios.com##.sharrre-tools > .discover
+negozioxporn.com##.ntv1
+negumo.com##+js(set, fabActive, false)
+neguzelsozler.com###sosyal
+neh.gov##.newsletter-subscribe-block-container
+nehir.net,mersinistikbal.net,kocaelitv.com.tr,turizmhabermerkezi.net##.okudunuzmu
+nehnutelnosti.sk#$#html[style^="top"] { top: 0 !important; }
+nehnutelnosti.sk,szbz.de,clickhole.com##+js(remove-class, sp-message-open, html.sp-message-open)
+nehody-uzavirky.cz#$#div[id^="cookies-"] { display: none !important; }
+nehody-uzavirky.cz#@#.cookies-popup:not(#style_important)
+neighbourly.com##+js(set-cookie, .NEBCPALLOW, emptyArr)
+neighbourly.com##+js(set-cookie, .NEBCPOL, false)
+neihanshe.cn###mobile_client
+neihanshequ.com###appDownload
+neihanshequ.com###pageletBottomBanner
+neihanshequ.com###pageletTopBanner
+neilpatel.com###bottom-bar
+neilpatel.com###bottom-box
+neilpatel.com###bottom-box-cta
+neilpatel.com###topbar
+neilpatel.com##+js(no-xhr-if, /hotjar|googletagmanager/)
+neilpatel.com##.cta-consulting
+neilpatel.com##.widget-analyzer
+neilpatel.com##.widget-glbg
+neilpatel.com#$#div[class^="mfp-"] { display: none !important; }
+neilpatel.com##+js(remove-attr, style, html)
+neilpatel.com##+js(remove-class, mfp-popup-exit-quiz-v2, body)
+nejlevnejsi-barvy-laky.cz###Box1002
+nejm.org##.g-cta-subscribe
+nejm.org##.m-mini-promo-blank
+nejm.org##.nejm_jobs
+nejm.org##.pb-house-message
+nejm.org#$#.featherlight { display: none !important; }
+nejm.org#$#html { overflow: visible !important; }
+nejm.org#@#.adplaceholder
+nejm.org,vpnranks.com##.gdpr-msg
+neko-miku.com##.ads-290-100
+neko-miku.com##.ads-825-100
+nekochan.jp###main > aside:has(> div.OUTBRAIN)
 nekochan.jp,wanchan.jp##.wanchan_app_banner
 nekomeowmeow.com##div[class*="widget_text"]:has(> div.textwidget:only-child > p > ins.adsbygoogle)
 nekopoi.*###header-wrapper > .batasan > #header2
@@ -134,7 +615,6 @@ neovolt.ru##.pop-up-cookie-alert-block
 neowin.net###ajax-spinner
 neowin.net###desktop_after_3rd_article
 neowin.net###ipsLayout_contentWrapper > .ipsResponsive_hidePhone > div[style="width:100%; height:100px;"]
-neowin.net###news-content > .news-item:has(> .news-item-promo > figure > a[href^="/deals/"])
 neowin.net###sidebar .code-widget > .advent:has(> div > a[href^="https://amzn.to/"])
 neowin.net###sidebar > div.category-bar[style^="padding-top:0px;color:#eeeeee"]
 neowin.net###sidebar > div.widget-content
@@ -16395,7 +16875,6 @@ primetimer.com###primis-ad-container
 primetimer.com##.optidigital-wrapper-div
 primetimer.com#$#body { overflow: auto !important; }
 primetimer.com#$#div[id^="adwall-"] { display: none !important; }
-primevid.click##+js(disable-newtab-links)
 primevid.click##body > a#aaaa[target="_blank"]
 primevid.click##div[style="position: fixed; top: 0px; left: 0px; width: 100vw; height: 100vh; z-index: 3; background-color: transparent;"]
 primevid.click,pistona.xyz,gaystream.click,go-streamer.net,vgfplay.xyz,tioplayer.com,listeamed.net,bembed.net,embedv.net,vembed.net,vid-guard.com,v6embed.xyz,vgembed.com,fusevideo.net,erome.com,coolors.co,kropic.com##body > a[target="_blank"]
@@ -19966,6 +20445,7 @@ rarus.ru##.message__selector
 rarus.ru##.section__policy
 ras.bz.it##body.dp--cookie-consent .body-inner::before
 rasaco.co.jp,enjie-recruit.jp,journeyman.tv,ev.org.br,whatfontis.com###cookies_alert
+raschet.by###modal:has(> .modal-content > a#changeSettingsLink)
 raschet.by,gol.ru,spbdnevnik.ru,gov.spb.ru,p100spb.ru,47channel.ru,expert.ru,interactivebrokers.com,sygic.com###cookie-modal
 rasmussen.edu###cookies-tracking
 rasmussenreports.com##.rr-ad-image
@@ -21533,6 +22013,7 @@ remaxhd.*##+js(nowoif)
 remedium.md##._cookie_cookies-panel__LMI9a
 remember.de#$##trocookie-cookiebox { display: none !important; }
 remember.de#$#body { overflow: visible !important; padding-right: 0 !important; }
+remembering.ca##div[class^="leaderboard-"]:style(display: none !important;)
 remembering.ca#$#.homepage-notices-wrapper.sticky-padding { padding-top: 98px !important; }
 remembering.ca#$#div[class^="leaderboard-"] { display: none !important; }
 reminder.media###app > a[href="https://t.me/justakindreminder"]
@@ -25105,6 +25586,7 @@ santillanaespanol.com.br##.info-politica-all
 sanv.org##.main-nav
 sanv.org##.p_left
 sanyo-i.jp##.o-v-sns
+sanyofoods.co.jp,nadeshikoleague.jp,aisei.co.jp,kurasushi.co.jp,znk.or.jp,kobe-journal.com,promo-campaign.yahoo.co.jp,footballchannel.jp,a-502.com,aichi-sports.jp,smfg.co.jp,new-kokumin.jp,bosaiguide.jp,type.jp,volunteer.yahoo.co.jp,mgram.me,okanyu.jp,yomotto.jp,gundam.matome-gamers.com,yugi-nippon.com,au.com,kankyo-mirai.jp,dashimasu.com,otona-seicil.com,xn--tfrx3syx3c.com,kajitown.jp,reachblog.site,tabiiro.jp,gpoint.co.jp,gia-chan.com,xn--8mr619f.gamerstand.net,zenless.gamerstand.net,yuumi-sokuhou.com,tour.ne.jp,seikyuresyasokuho.com,music.oricon.co.jp,abemahouse.com,itselect.itmedia.co.jp,fromcocoro.com,magazine.photojoy.jp,real-sports.jp,fitnesslove.net,bbm-japan.com,ebetsunopporo.com,umaumanews.com,pizzalover.jp,berd.benesse.jp,tokyo.grand.hyatt.co.jp,tohotheater.jp,brainbox.co.kr,verdy.co.jp,mito-hollyhock.net,baito.nights.fun,blog.tinect.jp,finders.me,osaka-ue.ac.jp,diamond.jp,sfc.jp,cocacola.co.jp,kokugakuin.ac.jp,powerwatch.jp,entamenext.com,kajidaikou-hikaku.jp,kids-zoo.com,tabanavi.com,ai-no-idenshi.com,cybersocean.net,maxmovie.com,videor.co.jp,lifehacktivist.com,bamka.info,y-aoyama.jp,goobike.com,hypnosismic-stage.com,pacoma.jp,kojintekibikematomeblog.com,wipe-udc.com,ryohi.guide,colopl.co.jp,utaten.com,pcmanabu.com,mogalabo.com,k2-hobbyworld.com,level69.net,izakayanonbiri.owst.jp,shogakukan.co.jp,zbuffer3dp.com,decopachi.com,mapple.net,service.smt.docomo.ne.jp,news.kakaku.com,app-story.net,vtuber-matomeblog.com,9db.jp,febri.jp,cnbnews.com,m.weekly.khan.co.kr,umamusume.gamerstand.net,tdk.com,myjcom.jp,iphoroid.jp,ri-life.com,chemical-engineering-review.com,toyokeizai.net,teyvatsokuho.com,change-your-tomorrow.com,nhk-character.com,sin-surobi.com,onsen.nifty.com,ero-shame.club,mhns.co.kr,ganref.jp,pref.aomori.lg.jp,yanmaga.jp,news.hoken-mammoth.jp,safarilounge.jp,money-viva.jp,wowneta.jp,wowgame.jp,masamune-tv.com,lagunatenbosch.co.jp,gamewiki.jp,square-enix.com,getnavi.jp,s.kakaku.com,st.benesse.ne.jp,excite.co.jp,tbs.co.jp,sumaoji.com,ec.line.me,zaikai.jp,evangelion.co.jp,mayukitchen.com,pan-pan.co,tv-asahi.co.jp,venom-movie.jp,zatsugaku-company.com,xneo.jp,ghostbusters.jp,cs.furyu.jp,njpwss.com,simtaro.com,yakuzatokazoku.com,pokopangtown.game.line.me,anime.priconne-redive.jp,sd-gundam-world.net,yakugakulab.info,websites-manual.com,pokemon.co.jp,en-culture.net,it-trend.jp,tver.jp,hibiki-radio.jp,mtg60.com,rich-miler.com,number333.org,monogatari-series.com,bookyakuno.com,print-gakufu.com,daifuku-diary.com,bandainamco-am.co.jp,sao-alicization.net,promo.kadokawa.co.jp,mabidiary.blogspot.com,7seeds.jp,hobby-museum.com,g-pc.info,fukafuka295.jp,hyperts.net,linart.net,cinemarche.net,cospa.co.jp,yugioh-resaler.com,wagtechblog.com,warorince.com,ta-japan.com,2week.net,nuies.com,emptiness.space,birori-blog.com,tkgranblue.com,vnhiromi.com,uka-ukablog.com,legalsearch.jp,wakibungu.com,takamaru1219.net,intensive911.com,hidesunblog.com,afila0.com,tarosoku.com,wikinis.net,webst8.com,as-web.jp,mm21railway.co.jp,mba.globis.ac.jp,win10labo.info,dongascience.com,angfa-store.jp,news.paravi.jp,focus.kr,otona-life.com,f1-gate.com,llike.net##.sns
 sao-game.jp,godeater.jp###snsCol
 sao-rpg.com##.ipsMenu_item:has(> a[title="Share this post"])
 saocarlosagora.com.br###ilabspush-optin-container
@@ -38688,7 +39170,7 @@ teamrankings.com##main > div[style]:has(> div[data-stn-player])
 teams.live.com###GATHER_COOKIE_BANNER
 teams.live.com##.gather-cookie-banner
 teams.qiita.com##.cvFLg_wrap
-teams.qiita.com,rakkokeyword.com,omomuki-tech.com,toku-blog.com,bengoshihoken-mikata.jp,docoic.com,umin.ac.jp,digigadget.jp,log.dot-co.co.jp,foodsokuhou.com,urawa-misono.net,marugoto.love,saitoshika-west.com,babylog.co.jp,toratora-media.jp,pazzdora-tier.site,mikotoniomakase.com,netchild.net,lab.testee.co,ryouikukyuujin.com,weeeeby.com,i-fields.jp,dq10.news,makuring.jp,zukkamoku.com,zisalog.com,howto-gadget.com,livefortoday.jp,marushin-magazine.com,xn--49s31ek4itwct44b.jp,nyam2korea.com,hangul-map.com,litera.app,iot-consulting.co.jp,news.mynavi.jp,itachirin.com,ozakisagashite.jp,rakko.tools,toririnon.com,news.sod.co.jp,ebisu-fridaynight.com,stelladia.club,reikawatanabe.com,afi-b.com,eight-media.co.jp,gameguide.tech,tosho-trading.co.jp,pc-bto.net,blog.kikagaku.co.jp,good-summary.com,hiroshi-gamepc.com,fatmag.jp,sikopedia.com,ikunaga.net,mitsuch.com,manetatsu.com,garugram.com,hitorinokurasi.com,seaseagaming.tokyo,sophiadigital.com,collieme.com,webhack.jp,mats2.net,lady1919.com,chibimaru.tv,dq10beginner-media.com,kisetsumimiyori.com,kitaharima-hi.com,tanweb.net,upiupiupi.com,natuyuki.com,napgames.jp,nagoyatv.com,univ-study.net,math-fun.net,polaris-official.com,apexheadline.com,aucfan.com,sist8.com,spaceshipearth.jp,souken.shikigaku.jp.tanweb.net,webukatu.com,huyosoku.com,matome.eternalcollegest.com,ask-corp.jp,nissen.co.jp,yukawanet.com,complesso.jp,entamerush.jp,gourmetpress.net,aiacademy.jp,tosho-c3.jp,pierrotshop.jp,karaokemanekineko.jp,myopenarchive.org,yuu01.jp,ticketjam.jp,mojinavi.com,gaddet.com,betagamer.net,pcfreebook.com,xn--fsqv94c.jp,reliphone.jp,videobeginners.com,gussan-no-ie.com,ushigyu.net,gadgerba.com,smartparty.jp,rtain.jp,sdesignlabo.com,gamers-info.net,jiyunagomataro.com,artjuku.com,knowl.jp,b-gamers.net,record-now.com,daeudaeu.com,sendaiminami-tusin.com,cinema-sketch.com,mhr-movie.com,proof0309.com,flatdmkobo.com,anime-torrent.com,trovivo.com,makuring.com,appl-y.com,taisy0.com,chiepedia.club,geek.sc,rosen-zu.net,otegal.jp,monomochi.jp##.sns-btn
+teams.qiita.com,rakkokeyword.com,omomuki-tech.com,toku-blog.com,bengoshihoken-mikata.jp,docoic.com,umin.ac.jp,digigadget.jp,log.dot-co.co.jp,foodsokuhou.com,urawa-misono.net,marugoto.love,saitoshika-west.com,babylog.co.jp,toratora-media.jp,pazzdora-tier.site,mikotoniomakase.com,netchild.net,lab.testee.co,ryouikukyuujin.com,weeeeby.com,i-fields.jp,dq10.news,makuring.jp,zukkamoku.com,zisalog.com,howto-gadget.com,livefortoday.jp,marushin-magazine.com,xn--49s31ek4itwct44b.jp,nyam2korea.com,hangul-map.com,litera.app,iot-consulting.co.jp,news.mynavi.jp,itachirin.com,ozakisagashite.jp,rakko.tools,toririnon.com,news.sod.co.jp,ebisu-fridaynight.com,stelladia.club,reikawatanabe.com,afi-b.com,eight-media.co.jp,gameguide.tech,tosho-trading.co.jp,pc-bto.net,blog.kikagaku.co.jp,good-summary.com,hiroshi-gamepc.com,fatmag.jp,sikopedia.com,ikunaga.net,mitsuch.com,manetatsu.com,garugram.com,hitorinokurasi.com,seaseagaming.tokyo,sophiadigital.com,collieme.com,webhack.jp,mats2.net,lady1919.com,chibimaru.tv,dq10beginner-media.com,kisetsumimiyori.com,kitaharima-hi.com,tanweb.net,upiupiupi.com,natuyuki.com,napgames.jp,nagoyatv.com,univ-study.net,math-fun.net,polaris-official.com,apexheadline.com,aucfan.com,sist8.com,spaceshipearth.jp,souken.shikigaku.jp,webukatu.com,huyosoku.com,matome.eternalcollegest.com,ask-corp.jp,nissen.co.jp,yukawanet.com,complesso.jp,entamerush.jp,gourmetpress.net,aiacademy.jp,tosho-c3.jp,pierrotshop.jp,karaokemanekineko.jp,myopenarchive.org,yuu01.jp,ticketjam.jp,mojinavi.com,gaddet.com,betagamer.net,pcfreebook.com,xn--fsqv94c.jp,reliphone.jp,videobeginners.com,gussan-no-ie.com,ushigyu.net,gadgerba.com,smartparty.jp,rtain.jp,sdesignlabo.com,gamers-info.net,jiyunagomataro.com,artjuku.com,knowl.jp,b-gamers.net,record-now.com,daeudaeu.com,sendaiminami-tusin.com,cinema-sketch.com,mhr-movie.com,proof0309.com,flatdmkobo.com,anime-torrent.com,trovivo.com,makuring.com,appl-y.com,taisy0.com,chiepedia.club,geek.sc,rosen-zu.net,otegal.jp,monomochi.jp##.sns-btn
 teamtailor.com##+js(set-local-storage-item, CookieConsent--hideCookieConsent, true)
 teamtailor.com#$#body { overflow: auto !important; }
 teamtalk.com##.ciam-article-tt > p[style]:has(> em > a[href^="https://www.google.com/preferences/source?q="])
@@ -45129,7 +45611,7 @@ tiz-cycling-live.io##+js(acs, $, blocker)
 tiz-cycling.*##+js(acs, jQuery, blocker)
 tiz-cycling.live###msg-sticky-wrapper
 tizen.org###tizen-cookie-notice
-tj.news,thetarotguide.com,taycanforum.com,robbreport.com,nationalpost.com,lfpress.com,gumtree.com,euronews.com,collinsdictionary.com,carsized.com,makeitmeme.com,nemzetisport.hu,pcgamesn.com,uppercutmma.com,4runner6g.com,bronco6g.com,broncosportforum.com,canadaradiostations.com,civicx.com,civicxi.com,f150gen14.com,f150lightningforum.com,fmradiofree.com,integraforums.com,internetradio-horen.de,internetradio-schweiz.ch,jeepgladiatorforum.com,jlwranglerforums.com,macheforum.com,mustang6g.com,mytuner-radio.com,onlineradiobox.com,radio-ao-vivo.com,radio-australia.org,radio-belgie.be,radio-canada-online.com,radio-danmark.dk,radio-dominicana.com,radio-ecuador.org,radio-en-ligne.fr,radio-en-vivo.mx,radio-espana.es,radio-hk.com,radio-hrvatska.com,radio-italiane.it,radio-korea.com,radio-maroc.org,radio-nederland.nl,radio-new-zealand.co.nz,radio-norge.org,radio-osterreich.at,radio-philippines.com,radio-polska.pl,radio-singapore.com,radio-south-africa.co.za,radio-stations.co.nz,radio-suomi.com,radio-sveriges.se,radio-thai.com,radio-ua.com,radio-uk.co.uk,radioindia.in,radioindonesia.org,radiojapan.org,radiomalaysia.org,radios-argentinas.org,radios-bolivia.com,radios-chilenas.com,radios-guatemala.com,radios-online.pt,radios-uruguay.com,radios-venezuela.com,radiosdelperu.com.pe,radiosdelperu.pe,radiotaiwan.tw,ranger5g.com,ranger6g.com,rivianforums.com,slateforums.com,taycanforum.com##+js(replace-outbound-value, Array.prototype.join, '/([{][[][a-zA-Z_$]{1\,3}[+][a-zA-Z_$]{1\,3}][:][a-zA-Z_$]{1\,3}[}]=[a-zA-Z_$]{1\,3};if[(][^;]{0\,30}?)===(JSON[[][a-zA-Z_$]{1\,3}[(][0-9]+[)]][(][a-zA-Z_$]{1\,3}[)])/', '$1!==$2')
+tj.news,thetarotguide.com,taycanforum.com,robbreport.com,nationalpost.com,lfpress.com,gumtree.com,euronews.com,collinsdictionary.com,carsized.com,makeitmeme.com,nemzetisport.hu,pcgamesn.com,uppercutmma.com,4runner6g.com,bronco6g.com,broncosportforum.com,canadaradiostations.com,civicx.com,civicxi.com,f150gen14.com,f150lightningforum.com,fmradiofree.com,integraforums.com,internetradio-horen.de,internetradio-schweiz.ch,jeepgladiatorforum.com,jlwranglerforums.com,macheforum.com,mustang6g.com,mytuner-radio.com,onlineradiobox.com,radio-ao-vivo.com,radio-australia.org,radio-belgie.be,radio-canada-online.com,radio-danmark.dk,radio-dominicana.com,radio-ecuador.org,radio-en-ligne.fr,radio-en-vivo.mx,radio-espana.es,radio-hk.com,radio-hrvatska.com,radio-italiane.it,radio-korea.com,radio-maroc.org,radio-nederland.nl,radio-new-zealand.co.nz,radio-norge.org,radio-osterreich.at,radio-philippines.com,radio-polska.pl,radio-singapore.com,radio-south-africa.co.za,radio-stations.co.nz,radio-suomi.com,radio-sveriges.se,radio-thai.com,radio-ua.com,radio-uk.co.uk,radioindia.in,radioindonesia.org,radiojapan.org,radiomalaysia.org,radios-argentinas.org,radios-bolivia.com,radios-chilenas.com,radios-guatemala.com,radios-online.pt,radios-uruguay.com,radios-venezuela.com,radiosdelperu.com.pe,radiosdelperu.pe,radiotaiwan.tw,ranger5g.com,ranger6g.com,rivianforums.com,slateforums.com,calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal.com,edmontonsun.com,financialpost.com,ontariofarmer.com,ottawacitizen.com,ottawasun.com,theprovince.com,torontosun.com,vancouversun.com,caminteresse.fr,cybertruckownersclub.com,femmeactuelle.fr,laleggepertutti.it,oilprice.com,seriouseats.com,voici.fr##+js(replace-outbound-value, Array.prototype.join, '/(JSON[[][a-zA-Z0-9_$]+[(][0-9]+[)]][(][a-zA-Z_$]{1\,3}[)])===(JSON[[][a-zA-Z0-9_$]+[(][0-9]+[)]][(]Array[[][a-zA-Z0-9_$]+[(][0-9]+[)]][(][a-zA-Z_$]{1\,3}[)][)])/', '$1!==$2')
 tjapan.jp##.fixed_banner
 tjapan.jp##.u-side-col--mailmagazine-share
 tjapan.jp##.u-side-col--share--body
@@ -48264,6 +48746,7 @@ tubeload.co##body > div[id][style^="height:"][style*="opacity:"][style*="z-index
 tubeload.co##+js(prevent-window-open)
 tubemania.org##+js(nowoif)
 tubeninja.net###result ~ div.text-center > div > a[target="_blank"] > img
+tubeoffline.com##.header-strip:style(top: 0 !important;)
 tubeoffline.com##body > div.divContent + br + div[class]
 tubeoffline.com##div[style^="min-height: 2"][align="center"]
 tubeoffline.com##table[width="100%"] > tbody > tr[style="text-align:center"] > td > a[target="_blank"] > img
@@ -50244,6 +50727,7 @@ uemeds.cn##*:style(-webkit-touch-callout: default !important; -webkit-user-selec
 uemeds.cn##+js(ra, oncontextmenu|ondragstart|onselect)
 uesco.com###sticky-bar-wrapper
 uesp.net##+js(event-override, message, rewrite, /_as_res/, data, /_as_req$/, _as_res)
+uexpress.com##div[data-ad-container]:style(display: none !important;)
 uexpress.com#$#.ue-app-container { margin-top: 0 !important; }
 uexpress.com#$#div[class^="Header_adContainer"] { display: none !important; }
 uexpress.com#$#div[data-ad-container] { display: none !important; }
@@ -60092,6 +60576,7 @@ worldblog.mysteryvibe.com,cyberint.com#$#body { overflow: auto !important; }
 worldbookday.com##.section--alert-panel
 worldbox.pl##cookie-consent-manager
 worldcam.*##.header-box-container
+worldcam.eu##.adv-webcam-wrapper
 worldcard.com.tr##.cookie-btn
 worldcat.org##.MuiBox-root > div[role="tooltip"]:has(> div.MuiPaper-root > div.MuiBox-root > button[data-testid="location-share-button"])
 worldclassmag.com##.b-subscribe-form
@@ -62466,7 +62951,7 @@ xprime4u.*,movies4u.*##.onclick-input
 xprime4u.lat##.join-div
 xprime4u.lat##.widget-area > section.widget_custom_html:has(.telegram-btn)
 xprime4u.lat##body > div.main-content-parent + div[class*=" "][id]
-xprimehub.bond,rogmovies.cv,vegamoviez.cv,xprimehub.*,rogmovies.*,vegamovies.*##a[class="btn-pill"]
+xprimehub.bond,rogmovies.cv,vegamoviez.im,xprimehub.*,rogmovies.*,vegamovies.*##a[class="btn-pill"]
 xranks.com##+js(prevent-element-src-loading, script, m2d.m2.ai)
 xrares.com###linkedblok
 xrares.com###nuevoa
@@ -66580,6 +67065,7 @@ zzzyk.com###Tinfo
 мвд.рф##.table-links-layout
 @@$csp=worker-src 'none',domain=uptostream.com
 @@$generichide,domain=androidpolice.com|babygaga.com|backyardboss.net|carbuzz.com|cbr.com|collider.com|dualshockers.com|footballfancast.com|footballleagueworld.co.uk|gamerant.com|givemesport.com|hardcoregamer.com|hotcars.com|howtogeek.com|makeuseof.com|moms.com|movieweb.com|pocket-lint.com|pocketnow.com|screenrant.com|simpleflying.com|thegamer.com|therichest.com|thesportster.com|thethings.com|thetravel.com|topspeed.com|xda-developers.com
+@@$generichide,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@$popup,domain=datanodes.to,third-party
 @@$removeparam=utm_campaign,domain=hobbygames.ru
 @@$removeparam=utm_medium,domain=hobbygames.ru
@@ -68581,7 +69067,6 @@ zzzyk.com###Tinfo
 @@||app.usercentrics.eu^$domain=pflanzen-koelle.de
 @@||app.usercentrics.eu^$domain=rsi.ch
 @@||app.usercentrics.eu^$domain=sso.bonify.de
-@@||app.veggly.net/plugins/cordova-plugin-admobpro/www/AdMob.js$script,~3p
 @@||app.veggly.net/plugins/cordova-plugin-admobpro/www/AdMob.js$script,~third-party
 @@||app.veggly.net/plugins/cordova-plugin-x-socialsharing/$script,~third-party
 @@||app.weathercloud.net/assets/*/CookieMonster.min.js
@@ -71541,6 +72026,7 @@ zzzyk.com###Tinfo
 @@||delivery.consentmanager.net^$domain=dw.com
 @@||delivery.consentmanager.net^$domain=kinoheld.de
 @@||delivery.consentmanager.net^$domain=smarketer.shopping
+@@||delivery.rocketcdn.me/wp-content/cache/min/1/wp-content/themes/gurus/elements/widgets/js/counter.js$script,domain=go-next.de
 @@||delivery.satr.jp^$script,domain=mieru-ca.com
 @@||delivery.vidible.tv/jsonp/$script,domain=delivery.vidible.tv
 @@||delmarlearning.com^$1p,script
@@ -72583,7 +73069,6 @@ zzzyk.com###Tinfo
 @@||g.doubleclick.net/gpt/pubads_impl_$script,domain=ukr.net
 @@||g.doubleclick.net/pagead/ads$subdocument,domain=sudokugame.org
 @@||g.doubleclick.net/pagead/ads?$frame,domain=ff14angler.com
-@@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xhr,domain=imasdk.googleapis.com
 @@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xmlhttprequest,domain=imasdk.googleapis.com
 @@||g.doubleclick.net/pagead/ads?gdpr=$subdocument,domain=decrypt.day
 @@||g.doubleclick.net/pagead/images/gmob/close-circle-30x30.png$image,domain=safeframe.googlesyndication.com
@@ -73322,6 +73807,8 @@ zzzyk.com###Tinfo
 @@||googleadservices.com/pagead/conversion_async.js$domain=knowledgecity.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=jp.square-enix.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=zubizu.com
+@@||googleadservices.com/pagead/conversion_async.js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||googleadservices.com/pagead/conversion_async.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googleadservices.com/pagead/conversion_async.js^$script,domain=cwtv.com
 @@||googleadservices.com^$domain=cenapaliw.pl
 @@||googleadservices.com^$domain=google.ae|google.at|google.be|google.by|google.ca|google.ch|google.cl|google.cn|google.co.id|google.co.in|google.co.jp|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.bd|google.com.br|google.com.co|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.ng|google.com.pe|google.com.ph|google.com.pk|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.vn|google.de|google.dk|google.ee|google.es|google.fr|google.gr|google.hu|google.ie|google.it|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk|google.tn
@@ -73420,7 +73907,9 @@ zzzyk.com###Tinfo
 @@||googletagmanager.com/gtag/js$script,redirect-rule=googletagmanager_gtm.js:5,domain=myshows.me
 @@||googletagmanager.com/gtag/js$script,redirect-rule=googletagmanager_gtm.js:5,domain=trovvve.com
 @@||googletagmanager.com/gtag/js$script,redirect-rule=googletagmanager_gtm.js:5,domain=xeroshoes.com
+@@||googletagmanager.com/gtag/js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googletagmanager.com/gtag/js$xmlhttprequest,domain=financemonk.net|rtxkeeda.com|houseofblogger.com|dropgalaxy.com|djxmaza.in
+@@||googletagmanager.com/gtag/js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googletagmanager.com/gtag/js?id=$domain=atozmath.com
 @@||googletagmanager.com/gtag/js?id=$domain=chainreactioncycles.com
 @@||googletagmanager.com/gtag/js?id=$domain=cnbctv18.com
@@ -73925,6 +74414,8 @@ zzzyk.com###Tinfo
 @@||googletagservices.com/tag/js/gpt.js$script,domain=pitchfork.com
 @@||googletagservices.com/tag/js/gpt.js$script,domain=viz.com
 @@||googletagservices.com/tag/js/gpt.js$script,redirect-rule,domain=thedailybeast.com
+@@||googletagservices.com/tag/js/gpt.js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,script,redirect=googletagservices-gpt,domain=acs.org
 @@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,script,redirect=googletagservices-gpt,domain=asda.com
 @@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,script,redirect=googletagservices-gpt,domain=cava.tw
@@ -74371,7 +74862,6 @@ zzzyk.com###Tinfo
 @@||ikea.cn^*/img/ads/
 @@||ikea.com^*/analyticsEvent.$script,~third-party
 @@||ikea.com^*/cookieconsent-onetrust-js.js
-@@||iko-yo.net/system/ad_images/$~3p
 @@||iko-yo.net/system/ad_images/$~third-party
 @@||ilpuntotecnico.com/forum/RealPopup/blockadblock.js
 @@||ilpuntotecnico.com^$generichide
@@ -75213,7 +75703,6 @@ zzzyk.com###Tinfo
 @@||kickbd.org/ads/ad.js$domain=kickbd.org
 @@||kilimall.co.tz/sensorsdata.min.js$~third-party
 @@||kilimall.com*/js/sensorsdata.min.js$script,domain=kilimall.co.ke
-@@||kincho.co.jp/cm/img/bnr_ad_$image,~3p
 @@||kincho.co.jp/cm/img/bnr_ad_$image,~third-party
 @@||kinepolis.*/js/smart-app-banner.js$~third-party
 @@||kinetico.co.uk/app/plugins/upperdog-analytics/assets/js/cookie-popup.js$~third-party
@@ -76081,7 +76570,6 @@ zzzyk.com###Tinfo
 @@||motherless.xxx/scripts/mobile^
 @@||motika.com.mk/wp-content/plugins/ajax-hits-counter/$xhr,1p
 @@||motika.com.mk/wp-content/plugins/ajax-hits-counter/display-hits.rapid.php$~third-party
-@@||motortrader.com.my/advert/$image,~3p
 @@||motortrader.com.my/advert/$image,~third-party
 @@||motortrader.com.my/assets/ads.js
 @@||motortrendondemand.com/advertisements-ad-unit/
@@ -77171,6 +77659,8 @@ zzzyk.com###Tinfo
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=windows7themes.net
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=woprime.com
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=youtubeproxy.info
+@@||pagead2.googlesyndication.com/pagead/show_ads.js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||pagead2.googlesyndication.com/pagead/show_ads.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||pagead2.googlesyndication.com/pcs/activeview$domain=allmovie.com|allmusic.com
 @@||pagead2.googlesyndication.com/pub-config/$script,domain=sc2casts.com
 @@||pagead2.googlesyndication.com/pub-config/ca-pub-$script,domain=onlinemschool.com
@@ -78280,6 +78770,8 @@ zzzyk.com###Tinfo
 @@||s.206ads.com/helper.js$domain=androidauthority.com
 @@||s.206ads.com/js/data/androidauthority.com.js$domain=androidauthority.com
 @@||s.206ads.com/prebid.js$domain=androidauthority.com
+@@||s.amazon-adsystem.com/aax2/apstag.js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||s.amazon-adsystem.com/aax2/apstag.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||s.aolcdn.com/ads/adsWrapperMSNI.js$domain=outlook.live.com
 @@||s.click.aliexpress.com/deep_link.htm?aff_short_key=$removeparam=aff_short_key
 @@||s.click.taobao.com^$popup
@@ -78911,7 +79403,9 @@ zzzyk.com###Tinfo
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices-gpt,domain=meteoblue.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices-gpt,domain=parade.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices-gpt,domain=tf1info.fr
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xhr,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=devuploads.com
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||securepubads.g.doubleclick.net^$domain=hoyts.com.au
 @@||securepubads.g.doubleclick.net^$script,domain=bearteach.com
 @@||securepubads.g.doubleclick.net^$xhr,domain=krunker.io

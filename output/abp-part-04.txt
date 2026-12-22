@@ -3,11 +3,395 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-22 04:33:42 +0800
-! Last Modified: 2026-12-22 04:33:42 +0800 (北京时间 UTC+8)
+! Version: 2026-12-22 13:58:09 +0800
+! Last Modified: 2026-12-22 13:58:09 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 18713
+! Rules: 19101
 
+www.uol##.overlay-lightbox
+www.vtbnpf.ru###notify-container
+www.wangjing.cn##.content > div[style*="980px;"]
+www.wdbay.com##[class][classname]
+www.wenshushu.cn##A[href^='https://wenshushu.cn/ad/']
+www.wenxuecity.com###leftside
+www.wenxuecity.com###rightside
+www.wenxuecity.com##.col > ul:not([id]) > li > a[href^="http"]:not([href*=".wenxuecity."])
+www.wikipedia.org##div[id^="portalBanner_"].banner-bottom
+www.wp.pl###app-content > .relative > .flow-root > div[class*=" "]:has(> img[src^="https://v.wpimg.pl/"]:first-child + div[class] + script:last-child)
+www.wp.pl###wp-leaflets-section
+www.wp.pl##.grid > div:not([class]):has(> div[class*=" "]:only-child > div[class*=" "]:first-child + div[class*=" "]:last-child > div:empty:first-child + img[src*="://v.wpimg.pl/"][alt][role="presentation"]:last-child)
+www.wp.pl##.olw__onetap
+www.wp.pl##.relative > :is(div[class^="sc"], .wp-bg-transparent) > div[class^="sc"]:has(> img[src^="https://v.wpimg.pl/"][alt]:first-child + img[src^="https://v.wpimg.pl/"][alt] + div[class^="sc-"]:last-child)
+www.wp.pl##.relative >.relative > .items-center[style]:has(> img[src^="https://v.wpimg.pl/"][alt]:first-child + img[src^="https://v.wpimg.pl/"][alt] + div[class]:last-child)
+www.wp.pl##.wp-inner-content > div[class*=" "]:has(> img[src^="https://v.wpimg.pl/"]:first-child + div + script:last-child)
+www.wp.pl##.wp-placeholder
+www.wp.pl##.wp-section-placeholder-container
+www.wp.pl##a[href^="https://direct.money.pl/landing-page/callcenter/"]
+www.wp.pl##aside > div[data-st-area="Pogoda"] + div[class^="sc-"]:has(a[href^="https://koszykrd.wp.pl?product_url="])
+www.wp.pl##div[class*=" "]:not(.wp-image-placeholder):has(> img[src^="https://v.wpimg.pl/"]:first-child + div:last-child:empty:not(.wp-badge-wrapper))
+www.wp.pl#$#abort-on-property-read SlotRegistrar; abort-current-inline-script PRELOAD randvar
+www.wp.pl#$#abort-on-property-write Object.prototype.advViewability
+www.wp.pl#$#abort-on-property-write Object.prototype.bodyCode
+www.wp.pl#$#abort-on-property-write Object.prototype.directOnly
+www.wp.pl#$#abort-on-property-write Object.prototype.gafDirect
+www.wp.pl#$#abort-on-property-write Object.prototype.reloadedSlots
+www.wp.pl#$#hide-if-matches-xpath '//div[contains(@class, " ")][.//span[text()="REKLAMA"]][script[contains(., "LayoutChangeAdManager")]]'
+www.wp.pl#$#hide-if-matches-xpath '//div[contains(@class, " ")][div[last()][text()="REKLAMA"]][div[1]//a/div[not(node())]]'
+www.wp.pl#$#hide-if-matches-xpath '//div[contains(@class, " ")][img[1][starts-with(@src, "https://v.wpimg.pl/")]][*[2][self::div][contains(@class, " ")]][*[3][self::script][position() = last()]]';
+www.wp.pl#$#hide-if-matches-xpath '//div[contains(@class, " ")][img[1][starts-with(@src, "https://v.wpimg.pl/")]][div[2][position() = last()][not(node())]]'
+www.wp.pl#@#body > div[class*=" "]:not([id])
+www.xda-developers.com##.adzone-above-latest
+www.xhfz2.com##A[href^='https://www.xhfz2.com/ad.php']
+www.xhfz2.com##DIV#topcont
+www.xhfz2.com##DIV.HomeTuList
+www.xhfz2.com##DIV.pctext
+www.xhfz2.com##span.lileft > A[style^='float:left;color:']
+www.xvideos.com###ad-footer
+www.xvideos.com##.thumb-ad
+www.yahoo.co.jp###CenterBanner
+www.yahoo.co.jp###PayPayFes
+www.yahoo.co.jp###TopLink
+www.yahoo.com###act-ad-parallax
+www.yahoo.com##.ad-container
+www.yahoo.com##.h-\[90px\].z-2
+www.yahoo.com##.uppercase.text-xs:contains(Advertisement)
+www.yahoo.com##[id^="mid-center-ad"]
+www.yahoo.com##[style="top: calc(-90px + 100vh);"]
+www.yahoo.com##body#news-content-app li:has(.inset-0)
+www.yahoo.com##body.font-yahoobeta > div.items-center:has(style)
+www.yahoo.com##div[id^="recirc-"] > .grid > .relative.w-full:has(> .inset-0[id^="_r_"])
+www.yahoo.com#?#.uppercase.text-xs:contains(Advertisement)
+www.ydyse.com##.left,.bottom,.right,.ad,.adimage
+www.youtube.com###dismissible:has(> div > div > h2[aria-label="Recommendations not quite right?"])
+www.youtube.com###toast:has(> #text-container > yt-formatted-string#text.yt-notification-action-renderer)
+www.youtube.com##.ytlr-watch-default__ad-badge-for-tvae
+www.youtube.com##tp-yt-paper-dialog.ytd-popup-container:has(> .ytd-popup-container > #options[class$="survey-renderer"])
+www.youtube.com##yt-lockup-view-model.ytLockupViewModelWrapper:has(> div.ytLockupViewModelHost > a.ytLockupViewModelContentImage[href^="/premium?"])
+www.youtube.com##ytlr-ad-skip-or-preview
+www.youtube.com#$#hide-if-matches-xpath './/img[@alt][@style]/parent::div[@class="ytImageStickerHost"]/ancestor::yt-overlay-sticker/parent::div'; hide-if-matches-xpath './/img[@alt][@style]/parent::div[@class="ytImageStickerHost"]/ancestor::yt-overlay-sticker'
+www.youtube.com#$#hide-if-matches-xpath '//ytd-rich-item-renderer[./div[@id="content"]/ytd-ad-slot-renderer/div[@id="fulfilled-layout"]/ytd-in-feed-ad-layout-renderer/div[@id="rendering-content"]/video-display-full-layout-view-model//feed-ad-metadata-view-model[.//ad-badge-view-model[following-sibling::ad-details-line-view-model]]]'
+www.youtube.com#$#map-override set /AD_PLACEMENT_KIND_/ '' value.kind
+www.youtube.com#$#override-property-read ytplayer.config.args.raw_player_response.adPlacements emptyArray; override-property-read ytplayer.config.args.raw_player_response.adSlots emptyArray; override-property-read ytplayer.config.args.raw_player_response.playerAds emptyArray;
+www.youtube.com,m.youtube.com#$#json-prune 'entries.[-].command.reelWatchEndpoint.adClientParams.isAd'
+www.youtube.com,m.youtube.com,music.youtube.com,youtubekids.com,youtube-nocookie.com#$#override-property-read playerResponse.adPlacements undefined;
+www.youtube.com,m.youtube.com,music.youtube.com,youtubekids.com,youtube-nocookie.com#$#override-property-read ytInitialPlayerResponse.adPlacements undefined;
+www.youtube.com,youtube-nocookie.com#$#event-override click trusted; simulate-mouse-event 'button.ytp-skip-ad-button.ytp-ad-component--clickable$delay=0'; simulate-mouse-event 'button.ytp-skip-ad-button$delay=0';
+www.youtube.com,youtube-nocookie.com#$#override-property-read ytInitialPlayerResponse.adSlots emptyArray; override-property-read ytInitialPlayerResponse.adPlacements emptyArray; override-property-read ytInitialPlayerResponse.playerAds emptyArray;
+www.youtube.com,youtube-nocookie.com#$#skip-video '.video-stream' './/ytd-player/div[@id]//div[contains(@class,"ad-interrupting")]';
+www.youtube.com,youtube-nocookie.com#$#skip-video 'video.html5-main-video' './/div[@id="player"]//div[contains(@class,"ad-interrupting")]';
+www.youtube.com,youtube-nocookie.com#$#skip-video 'video.html5-main-video' './/div[@id="player"]/div[@id]//div[contains(@class,"ad-interrupting")]';
+www.zhihu.com##.KfeCollection-VipRecommendCard
+www.zhihu.com##.OpenInAppButton
+www.zhihu.com##A.MBannerAd
+www.zhihu.com##A.MHotFeedAd,.MRelateFeedAd,.WeiboAd-wrap,.AdvertImg.AdvertImg--isLoaded.MBannerAd-image,.Banner-adTag,[href='https://maimai.cn/']
+www.zhihu.com##div[role=list] > .Pc-word:not([tabindex])
+www.zol.com.cn##.side-news-nointel.side-news,#bgad
+www.zol.com.cn#@##search_ad
+www1.ru##.flex > div.ml-auto:has(> a[href="https://t.me/WWW1ru"])
+www1.ru,ixbt.com,ixbt.pro###cookie-consent-banner-root
+www21.vercomics.xxx##.content > a[href^="https://cib.li/"]
+www21.vercomics.xxx##.theiaStickySidebar > div.mia-slider-widget
+www3.nhk.or.jp##.nw-modal
+www3.nhk.or.jp##amp-list[src^="/news/parts16/js/amp_banner.json"]
+wwws.warnerbros.co.jp##.mainFooter_share
+wwwstream.pro###localpp
+wwww.idnes.cz#$#hide-if-matches-xpath './/img[@title="reklama"]/parent::div/ancestor::div[contains(@id,"hypertext")][@class]'
+wwww.idnes.cz#?#div.r-main:-abp-has(div.r-body)
+wx.sina.com.cn###artibody > .article-video
+wxcharts.com##.consentDialog
+wxsck.com###content > div[style^="clear:"]
+wxsck.com##.fixed-btn ~ div[style^="position:fixed; bottom:"]
+wxxv25.com,41nbc.com,bcsnnation.com##body #smartbanner.shown
+wxyz.com##.article-action
+wybg666.com##.container div[id$="ad"] > a[target="_blank"]:only-child > img
+wyborcza.biz##.mcBan[data-campaign-id] > section.mod_swimmer[data-cta-category="plywak"]
+wyborcza.pl##.mcBan > .mod_swimmer[data-cta-category="plywak"]
+wyborcza.pl##.mod.mod_ddbox.is-visible
+wyborcza.pl#?#.social--list > li.social--item:has(> a[class^="social--link"][href^="https://"])
+wyborcza.pl,wyborcza.biz##.mod_ddbox[data-cta-category]
+wyborcza.pl,wyborcza.biz#@#.socialBar
+wydaily.com##.td-header-sp-logoleft
+wydaily.com##.td-header-sp-logoright
+wydaily.com,ebookbb.com##.special-message-wrapper
+wydarzenia.interia.pl,sport.interia.pl##.vjs-fixedmonitor-wrapper-fixed:not(.vjs-fixedmonitor-fixed-slide-down):has(+ .vjs-fixedmonitor-placeholder.visible)
+wydarzenia.interia.pl,sport.interia.pl##div[class^="sc-"]:has(> div[data-iwa-viewability-name]:only-child > .ad:only-child)
+wydarzenia.interia.pl,sport.interia.pl##div[class^="sc-"]:has(> div[id^="ad-view-rectangle"]:first-child + div[data-iwa-viewability-name]:last-child > .ad:only-child)
+wydawnictwoliterackie.pl##.popup-overlay
+wykop.pl###wpladtop
+wykop.pl##.closableContainerpopup_register
+wykop.pl##.cookie.rodo-alert
+wykop.pl##.dropdown .actions > .icon-facebook
+wykop.pl##.dropdown .actions > .icon-twitter
+wykop.pl##.lidl-polska
+wykop.pl##.lisek-app
+wykop.pl##.stream > .content > .register
+wykop.pl##a[href^="https://www.wykop.pl/adverts"]
+wykop.pl##body .pub-slot-wrapper
+wykop.pl##div[class$="cookie"]
+wykop.pl##div[id^="bmone2n-"]
+wykop.pl##section.actions > ul > li.no-separator > .share-socials
+wykop.pl##section[class]:has(> .wrapper > a:is([href*="clk.tradedoubler.com"], [href*="&landingPageId="][href*="&partner_id="]))
+wykop.pl##section[class]:has(> .wrapper > img:first-child + a[target="_blank"]:last-child)
+wykop.pl#$#hide-if-matches-xpath './/section[starts-with(@data-label, "ad: ")]/section[@*[starts-with(name(),"data-v")]]/parent::*[1]'; hide-if-matches-xpath './/aside[./section[starts-with(@data-label, "ad: ")]]/section[@*[starts-with(name(),"data-v")]]/parent::*[1]'
+wykop.pl#?##itemsStream > .link:has(a[href^="http://www.wykop.pl/reklama"])
+wykop.pl#?#.main-content .content > [class] ~ *:not([class]):matches-property("__vue__./^\$vnode$/.key"=/^dynamic-slot-stream-/)
+wykop.pl#?#section.actions > ul > li.no-separator:has(> .share-socials)
+wymarzonyogrod.pl###js_popup_newsletter
+wymarzonyogrod.pl###panel > #contact
+wymarzonyogrod.pl###panel > #facebook
+wyniki.diag.pl###root > .MuiBox-root:has(> .MuiStack-root > .MuiStack-root > p.MuiTypography-root > a[href="/regulations"])
+wyniki.onet.pl,przegladsportowy.onet.pl##.dlapi-placeholder
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="FlatBoxLeft_flat-boxleft"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="FlatBoxRight_"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="FlatPanel2_placeholderFlatPanel2__"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="Left_placeholderLeft_"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="Panel_placeholderPanel_"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="Top_placeholderTop"]
+wyniki.onet.pl,przegladsportowy.onet.pl##aside[class^="Widget_placeholderWidget__"]
+wyniki.pl###box-over-content-revive
+wyniki.sport.pl##.bookmakerContainer
+wyofile.com##.newspack-popup-container:has( > .wp-block-group > .wp-block-buttons > .wp-block-button > a[href="https://wyofile.fundjournalism.org/donate/?campaign=701Pl00001XSfmIIAT&_gl=1*ouvzxy*_ga_306KYTFJD8*czE3Nzk5Mzc4NjckbzEkZzEkdDE3Nzk5Mzg0NDkkajYwJGwwJGgw"])
+wyofile.com##.newspack-popup-container:has(#newspack-subscribe-1)
+wyseguide.com##.share-your-results
+wysokienapiecie.pl#?#.modal:has(>.newsletter-box)
+wysokieobcasy.pl,wyborcza.pl,wyborcza.biz##.socialBar > ul > .fbShare
+wysokieobcasy.pl,wyborcza.pl,wyborcza.biz##.socialBar > ul > .twitter
+wysokomazowiecki24.pl##.sppb-addon-single-image-container
+wysokomazowiecki24.pl##aside > .sp-column > .sp-module:has(> .sp-module-content > .custom > p > a[target="_blank"])
+wysokomazowiecki24.pl##img[src*="/images/"][src*="baner"]
+wyspaszkrabow.pl#@#.cookie-message:not(html):not(body)
+wyze.com###wyze-cookie-banner
+wz.de##.adLine_separator
+wz.de##aside[data-portal-id="banner"]
+wz.de,rp-online.de##.park-social-buttons
+wzstats.gg##.landscape-ad-container
+wzstats.gg##app-desktop-takeover-ad
+wzstats.gg##app-download-app-banner
+wzzm13.com##.grid__cell:has(> .grid__module > div[data-module-sizer="newsletter-signup"])
+wzzy.cc###notice-overlay
+wzzy.cc###qrCodeWidget
+wzzy.cc##.xgplayer-error
+x-car.ru,inmarko.ru,biletdukkani.com,usebottles.com,jobitt.com,windsurfjournal.com,tarrago-rus.ru,blesk.cz,egb.com##.cookies-panel
+x-fetish.tube,1kr.ua##.telegram-chat
+x-fetish.tube,m.sunporno.com,ashemale.one,tubous.com,m.ah-me.com##.spot
+x-hd.video##.video-brs
+x-mol.com###floatWindow
+x-mol.com###rightAllJournal
+x-mol.com##.news-white-content-right
+x-x-x.tube###inpage-ad-container
+x.ai,udacity.com##section[class^="cookie-banner_"]
+x.com###layers div[class="css-1dbjc4n r-l5o3uw r-97e31f"]
+x.com###react-root > div > div > .rn-gvpnoh
+x.com##.css-1dbjc4n.r-12vffkv > .r-12vffkv > .css-1dbjc4n[data-testid="BottomBar"] > .css-1dbjc4n.r-1awozwy.r-1sw30gj.r-15ce4ve
+x.com##.r-13qz1uu.r-1f1sjgu.r-ymttw5.r-1d7fvdj.r-18u37iz.r-15ce4ve.r-1sw30gj.r-1awozwy.css-1dbjc4n
+x.com##.r-13qz1uu.r-1f1sjgu.r-ymttw5.r-1d7fvdj.r-18u37iz.r-9hvr93.r-1m3jxhj.r-1awozwy.css-1dbjc4n
+x.com##.r-13qz1uu.r-tvv088.r-d9fdf6.r-1d7fvdj.r-18u37iz.r-1upvrn0.r-1m3jxhj.r-1awozwy.css-1dbjc4n
+x.com##.r-13qz1uu.r-tvv088.r-d9fdf6.r-1d7fvdj.r-18u37iz.r-qo02w8.r-1m3jxhj.r-1awozwy.css-1dbjc4n
+x.com##.r-5kkj8d.r-153w4nv.r-1e4ma89.r-qq4cyc.css-175oi2r
+x.com##.r-97e31f.r-l5o3uw.css-1dbjc4n
+x.com##.rn-gvpnoh.rn-eps6nq.rn-13qz1uu
+x.com##.toast.client_prompt
+x.com##.u12-data-protection-notice
+x.com##[data-reactroot] > [class] + [class]:last-child
+x.com##[id^="urt"] > ul > li:has([class*="data-ad-disclosure"])
+x.com##[id^="urt"] > ul > li:has([target="_blank"][href*="?twclid="])
+x.com##[id^="urt"] > ul > li[data-index]:has(.x-link+button [href="#icon-more-dots-hor"])
+x.com##article[data-testid="tweet"] div[data-testid="card.wrapper"]:has(> div[data-testid="card.layoutLarge.media"] > a[href="https://itunes.apple.com/app/id6670324846"])
+x.com##body > .flex > div[role="region"][aria-label]:has(> .flex-col.gap-2 > button.text-body.bg-white.border-transparent + button.text-body.bg-white.border-transparent)
+x.com##body > button.fixed:has(> img[src^="https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-"])
+x.com##body > div[aria-label^="Cookie-"]
+x.com##button.bg-modal:has(> span.text-secondary + img[width="160"][height="160"])
+x.com##div[class*="@container/post-actions"] > div.relative:has(> div.flex > a[href="/i/account_analytics"])
+x.com##div[data-testid="BottomBar"] > div:has(> div + div > button + button:not([aria-label]):not([tabindex]))
+x.com##div[data-testid="super-upsell-UpsellCardRenderProperties"]
+x.com##div[role="region"][aria-label*="cookie"]
+x.com##header[role="banner"] > ._3oxnid3o._3f2NsD-H
+x.com#$#json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotion data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotedMetadata'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.itemContent.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.itemContent.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.itemContent.promotedMetadata'
+x.com,communitynotes.twitter.com###main > div[class^="sc-"] > div[class^="src__InlineCalloutElement"]
+x.com,communitynotes.twitter.com###main > div[class^="wrapper__"]:has(> div[aria-labelledby^="notice"])
+x.com,mopub.com,twitter.com##.u12-data-protection-notice
+x.com,pinterest.com##[id^="credential_picker_"]
+x.com,twitter.com###layers > div[class] > div[class]:has(> div[class] > div[data-testid="BottomBar"] a[href$="/privacy"])
+x.com,twitter.com##.gdpr-privacy-banner
+x.com,twitter.com##article[data-testid="tweet"] > div[class^="css-"] > div[class^="css-"] > div[class^="css-"] > div[class^="css-"]:has(> div[style^="background-color:"] > button ~ div[class^="css-"] > a[href="/i/account_analytics"])
+x.com,twitter.com##aside[role="complementary"]:has(> a[href="/i/premium_sign_up"])
+x.com,twitter.com##div[aria-label="Trending"] > div div:has(>aside[aria-label="Subscribe to Premium"])
+x.com,twitter.com##div[data-testid="primaryColumn"] > div[tabindex="0"] > div[class^="css-"] > div[class^="css-"][class*=" r-"] > div[class^="css-"][class*=" r-"] > div[class^="css-"] > div[class^="css-"][class*=" r-"] > div[class^="css-"] > div[class^="css-"][class*=" r-"][style^="background-color: rgb("]
+x.com,twitter.com##div[data-testid="profileAnalyticsUpsell"]
+x.com,twitter.com##div[data-testid="trend"]:has(> div[class]:only-child svg + span)
+x.com,twitter.com##div[data-testid="verified_profile_upsell"]
+x.com,twitter.com#?##layers > div[class] > div[class]:has(> div[class] > div[data-testid="BottomBar"] > div[class] > div[class] > div[dir="ltr"] > span:contains(ookie))
+x.com,twitter.com#?#div[data-testid="inlinePrompt"]:has(> div > a[href="/i/premium_sign_up"])
+x.com,twitter.com#?#div[style^="transform"]:has(div[data-testid="inlinePrompt"] > div > a[href="/i/premium_sign_up?referring_page=timeline_prompt"])
+x.com,twitter.com#?#section[aria-labelledby][role="region"] > div[aria-label] > div[style] > div[style^="transform: translate"] article[data-testid="tweet"]:has(> div[class] > div[class] > div[class] a[href^="/i/topics"][dir="auto"])
+x.com,twitter.com#?#section[aria-labelledby^="accessible-list"] div[style^="transform"]:has(div[data-testid="card.wrapper"] + a:contains(/bokepchudai[0-9A-z]+\.blogspot|jp\.cookie-food\.com|jp\.cookicway\.com|zennnews\.com/))
+x.com,twitter.com#?#section[aria-labelledby^="accessible-list"] div[style^="transform"]:has(div[data-testid="tweetText"] > a:contains(/b-short\.link\/|jp\.cooki(?:e-food|cway)\.com/))
+x.facebook.com##article[data-store*="originated_from_recommendation"]
+x.facebook.com,beta.facebook.com,alpha.facebook.com,d.facebook.com##article[data-ft*="quick_promotion_id"]
+x.rakusta.net#@#a[href^="https://x.com/intent/post?"]
+x1337x.*##[href*=".php"]
+x1337x.cc,1337x.st,1337x.to,1337xx.to,x1337x.eu,x1337x.ws,1337x.unblock2.xyz##.page-content > .box-info:has(> .box-info-heading > div[onclick^="location.href="][style])
+x1337x.cc,1337x.st,1337x.to,1337xx.to,x1337x.eu,x1337x.ws,1337x.unblock2.xyz##a[href="/register/"]
+x1337x.cc,1337x.st,1337x.to,1337xx.to,x1337x.eu,x1337x.ws,1337x.unblock2.xyz##div[onclick^="location.href="][style]
+x2twitter.com,savetik.co##.section-app-download
+x2twitter.com,x2download.com,y2mate.com,biqle.org,hipdf.com##.extension
+x3cn.com###portal_block_12045
+x3cn.com##body > div#qmenu_menu ~ div[style]:has(> a[target="_blank"])
+x3cn.com##div[style="margin:3px auto"] + table
+x3cn.com#?#body > div#qmenu_menu ~ div[style]:has(> a[target="_blank"])
+x5id.ru##div[class^="_cookieNoticeContainer_"]
+x6d.com##.dad.addd
+x6d.com##.index-top-ad
+x6d.com##.index-wz-ad
+x6d.com##li:has(> .myad)
+x6d.com##li:has(> a[rel~="sponsored"])
+x6d.com#?#li:-abp-has(> .myad)
+x6d.com#?#li:has(> .myad)
+x6d.com,xiaodao0.com##a[href^="/ad."]
+x6g.com##.addd
+x6g.com##.news-article_container > ul > li[class]:has(> a[href^="/ad.php?aHR0c"])
+x8sb.com###wasdpbtn
+xakep.ru###custom_html-9
+xakep.ru##.bdaia-block-wrap.bd-course
+xakep.ru##.before-comments-telegram-container
+xakep.ru##.s_so
+xakep.ru##.snp-fb
+xakep.ru##.snp-pop-127840-overlay
+xakep.ru##.snp-pop-127840-wrap
+xakep.ru##.x-shelf
+xakep.ru##.xakep-news-subscription
+xakep.ru#?#.header-wrapper > div[id]:has(> a[href="https://xakep.ru/about-magazine/"])
+xalingo.com.br###wrng-agrmnt
+xamvn.beauty,xamvn.*##.float-ck-center-lt
+xamvn.beauty,xamvn.*##.float-contact
+xamvn.beauty,xamvn.*##.float-contact2
+xamvn.beauty,xamvn.*##.js-notices
+xanim.az###myrekopen
+xanim.az###rightmenu > a[href="http://mp3sayt.az"]
+xanim.az##body > a[href="http://unvan.az"][target="_blank"]
+xanimeporn.com##.twitter-timeline
+xanimeporn.com#?##sidebar > .sidebar-widget:has(> .widget-title > span:contains(/^Sponsor$/))
+xanimu.com##div[id^="after-boxes"]
+xanimu.com##div[id^="beside-video"]
+xanimu.com##div[id^="related-boxes-footer"]
+xanimu.com##div[id^="special-block"]
+xanimu.com#$#hide-if-matches-xpath './/a[contains(@href,"zlinkb.com")]/parent::*/ancestor::div[contains(@class,"col")][1]'
+xanimu.top##div[class*="col-6 col-md-3 col-lg-3 col-xl"]:has(> .video-block > ins[data-zoneid])
+xanimu.top##div[id^="beside-video"]
+xanimu.top##div[id^="native-boxes"]
+xanimu.top##div[id^="related-boxes-footer"]
+xanimu.top,pisshamster.com,xanimu.com,darknessporn.com,familyporner.com##div[class*="-boxes-mobile"]
+xanimu.top,xanimu.com,familyporner.com,darknessporn.com,freepublicporn.com,pisshamster.com,punishworld.com##div[id^="before-list-boxes-mobile-singl"]
+xanimu.top,xanimu.com,familyporner.com,darknessporn.com,freepublicporn.com,pisshamster.com,punishworld.com##div[id^="inside-video-boxes-mobile"]
+xapktools.com###privacy-consent-panel
+xasianbeauties.com###topbar1
+xasianbeauties.com##.content > div.line-bs
+xasiat.com##.top:has(> [data-zoneid])
+xasiat.com,orangebank.fr###cookie-band
+xataka.com###cookies-overlay
+xataka.com#?#.aside-box:has(> form.newsletter-form)
+xataka.com,vesti-ua.net,genbeta.com,xatakandroid.com,trendenciashombre.com,bebesymas.com,protocol.ua###fb-share-button
+xatakaciencia.com,xatakamovil.com,xatakawindows.com,genbeta.com##.js-img-adb
+xatakahome.com##body article.article div.ad
+xatakamovil.com###dailymotion-pip-large-viewport
+xatakamovil.com##.menu-follow
+xatakamovil.com#?#.sticky-sidebar-container > div.related-alts-container:has(> div.aside-box > form.js-subscription)
+xatakandroid.com##.aside-newsletter-box > .newsletter-form
+xatakawindows.com##.aside-newsletter-box
+xbabe.com###ipa-s
+xbabe.com##.bnnr
+xbabe.com##.bnnrs-aside
+xbabe.com##.bnnrs-bottom
+xbabe.com##.nat-bottom
+xbabe.com##a[href^="https://xbabe.com/go/"]
+xbabe.com##div[class^="bnnr"]
+xbato.co.uk###xp-feature-popup
+xbdeals.net#@#a[href^="https://click.linksynergy.com/"]
+xbeibeix.com#@#.google-ad
+xbgame.net#@##google-ads
+xbgame.net#@#.google-ads
+xbiquwx.la##.box_con > div[style="margin:10px auto;width: 930px;height: 250px;"]
+xbitlabs.com##.flex.items-center.justify-center:has(> span:first-child + div[data-fuse]:last-child)
+xbiz.com##.signup-form
+xbiz.com##.tool-list
+xbjav.com,javdragon.com##.poplayer
+xblian.com##img[alt*="广告"]
+xbooru.com##a[href^="https://xbooru.com/c.html"]
+xbooru.com,xxxymovies.com###smb
+xbox-hq.com##a[href^="banners.php?"]
+xbox-now.com##div[style*="text-align: center"] > a[href*="/goto?url="][target="_blank"] > img
+xbox.com##.copilot-container
+xbox.com,microsoft.ai,skype.com,microsoft.com,setup.office.com,rewards.bing.com,github.blog,github.com###wcpConsentBannerCtrl
+xboxachievements.com###mo-to
+xboxdesignlab.xbox.com,imarket.by,ostrov-shop.by,ostrov-chistoty.by,unilink.pl,bodensee-airport.eu,oase.com,schnelltest-apotheke.de,hexagongeospatial.com,hexagonmi.com,easycredit.de,unieuro.it,leica-geosystems.com###modal-cookie
+xboxdynasty.de#@#.header-socials
+xboxera.com###check-also-box
+xboxera.com###header-notification-bar
+xboxera.com###text-html-widget-7
+xboxforum.pl##.adsbygoogle
+xboxforum.pl##.noticeContainer:not(.hidden)
+xboxplay.games#?#div[style^="width: 100%; height:"]:has(> div[data-aa-adunit]:only-child)
+xboxplay.games#?#div[style^="width: 100%; height:"]:has(> div[style^="font-size:"]:contains(/^advertisement$/) ~ div[style] > div[data-aa-adunit])
+xboxplay.games#?#div[style^="width: 100%; height:"]:has(> div[style^="font-size:"]:first-child + div[data-aa-adunit]:last-child)
+xbrats.com###cwarningpopup
+xc6b.com##.cHeadImg
+xcacgs.com##div[id^="Bar"][id$="_big"]
+xcafe.com###fluid_video_wrapper_main_video > #main_video_fluid_html_on_pause
+xcafe.com##.content_source
+xcafe.com##.divExoCustomLayer
+xcafe.com##.footbnr
+xcafe.com##.footer-block
+xcafe.com##.leftbar > .content_source.no_pop
+xcafe.com##iframe[src]
+xcafe.com,anysex.com,onmpeg.com,some.porn##.fluid_html_on_pause_container
+xcalibrscans.com###close-teaser
+xcams.com##.nav-bar__header--subheader-themed
+xcandid.vip,xcandid.top###njt-notibar-slot
+xcandid.vip,xcandid.top##.g1-row:has(#g1-secondary-nav)
+xcar.com.cn###eMeng
+xcar.com.cn###show_car
+xcar.com.cn##div[class^="adset"]
+xceptance.com###privacy-message
+xchina.co##.block-overlay
+xchina.co##.photo-items > .auto-height
+xchina.co##.photo-items > div[class^="item auto-height"]
+xchina.co##div[style="container-type:inline-size"]
+xchina.co,xchina01.com##div.ph:has(> a[rel="nofollow noopener sponsored"])
+xchina.co,xchina01.com##div[data-block-overlay]
+xchina001.online###core-zone-4
+xchina001.online###z-extra-2
+xchina001.online###z-extra-3
+xchina001.online##.z-gate-mask
+xchina001.online##.z1-strip
+xchina001.online##.z2-slot
+xchina001.online##.z3-root
+xchina01.com##body > div[class$="-root"]
+xchina01.com##body > div[class^="z-"]
+xcite.com.sa##.shadow-sm.bg-white
+xcite.com.sa#?#header > div.w-full:has(> div.grid > div > span > a[href="/privacy"])
+xclacksoverhead.org###LegalCookieNotice
+xclient.info###abptip
+xclient.info###pop_business
+xcloud.host###xcloud-cookie-banner
+xcom-shop.ru###rec-tech-banner
+xcom-shop.ru##.card-head-share
+xcom.me##.cactus-sidebar-content > #text-145
+xconfessions.com###baseModalContainer
+xconvert.com##.m-container
+xconvert.com##.mobile-prompt
+xconvert.com##div[class^="static-footer_component_static-footer"]
+xcum.com##.block-banners
+xcum.com##.btn-ponsor
+xcum.com##.heading > h2:contains(Suggested for you)
+xcum.com#?#.heading > h2:contains(Suggested for you)
+xcums.com##.video_cums
+xda-developers-forum.blogspot.com##.post-share-buttons
+xda-developers.com###newsletter-sidebar-subscribe
+xda-developers.com###twig-top
+xda-developers.com###uniccmp
+xda-developers.com##.btn-share
+xda-developers.com##.et_social_inline
+xda-developers.com##.gift-post
 xda-developers.com##.honor-spon-banner
 xda-developers.com##.newsletters-form-wrapper
 xda-developers.com##.sharing > a.sharing-btn
@@ -648,7 +1032,7 @@ xprime4u.*,movies4u.*##.onclick-input
 xprime4u.lat##.join-div
 xprime4u.lat##.widget-area > section.widget_custom_html:has(.telegram-btn)
 xprime4u.lat##body > div.main-content-parent + div[class*=" "][id]
-xprimehub.bond,rogmovies.cv,vegamoviez.cv,xprimehub.*,rogmovies.*,vegamovies.*##a[class="btn-pill"]
+xprimehub.bond,rogmovies.cv,vegamoviez.im,xprimehub.*,rogmovies.*,vegamovies.*##a[class="btn-pill"]
 xrares.com###linkedblok
 xrares.com###nuevoa
 xrares.com###related_videos > div.row > div > div.well:has(> a[href*="/plugout.php"])
@@ -4022,6 +4406,7 @@ zzzyk.com###Tinfo
 мвд.рф##.table-links-layout
 @@$csp=worker-src 'none',domain=uptostream.com
 @@$generichide,domain=androidpolice.com|babygaga.com|backyardboss.net|carbuzz.com|cbr.com|collider.com|dualshockers.com|footballfancast.com|footballleagueworld.co.uk|gamerant.com|givemesport.com|hardcoregamer.com|hotcars.com|howtogeek.com|makeuseof.com|moms.com|movieweb.com|pocket-lint.com|pocketnow.com|screenrant.com|simpleflying.com|thegamer.com|therichest.com|thesportster.com|thethings.com|thetravel.com|topspeed.com|xda-developers.com
+@@$generichide,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@$popup,domain=datanodes.to,third-party
 @@&ad_type=$domain=ultimate-guitar.com
 @@&http_referer=$domain=chaopx.com
@@ -5972,7 +6357,6 @@ zzzyk.com###Tinfo
 @@||app.usercentrics.eu^$domain=pflanzen-koelle.de
 @@||app.usercentrics.eu^$domain=rsi.ch
 @@||app.usercentrics.eu^$domain=sso.bonify.de
-@@||app.veggly.net/plugins/cordova-plugin-admobpro/www/AdMob.js$script,~3p
 @@||app.veggly.net/plugins/cordova-plugin-admobpro/www/AdMob.js$script,~third-party
 @@||app.veggly.net/plugins/cordova-plugin-x-socialsharing/$script,~third-party
 @@||app.weathercloud.net/assets/*/CookieMonster.min.js
@@ -8896,6 +9280,7 @@ zzzyk.com###Tinfo
 @@||delivery.consentmanager.net^$domain=dw.com
 @@||delivery.consentmanager.net^$domain=kinoheld.de
 @@||delivery.consentmanager.net^$domain=smarketer.shopping
+@@||delivery.rocketcdn.me/wp-content/cache/min/1/wp-content/themes/gurus/elements/widgets/js/counter.js$script,domain=go-next.de
 @@||delivery.satr.jp^$script,domain=mieru-ca.com
 @@||delivery.vidible.tv/jsonp/$script,domain=delivery.vidible.tv
 @@||delmarlearning.com^$1p,script
@@ -10608,6 +10993,7 @@ zzzyk.com###Tinfo
 @@||googleadservices.com/pagead/conversion_async.js$domain=knowledgecity.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=jp.square-enix.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=zubizu.com
+@@||googleadservices.com/pagead/conversion_async.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googleadservices.com/pagead/conversion_async.js^$script,domain=cwtv.com
 @@||googleadservices.com^$domain=cenapaliw.pl
 @@||googleadservices.com^$domain=google.ae|google.at|google.be|google.by|google.ca|google.ch|google.cl|google.cn|google.co.id|google.co.in|google.co.jp|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.bd|google.com.br|google.com.co|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.ng|google.com.pe|google.com.ph|google.com.pk|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.vn|google.de|google.dk|google.ee|google.es|google.fr|google.gr|google.hu|google.ie|google.it|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk|google.tn
@@ -10700,6 +11086,7 @@ zzzyk.com###Tinfo
 @@||googletagmanager.com/gtag/js$script,domain=undawn.game
 @@||googletagmanager.com/gtag/js$script,domain=weathernews.jp
 @@||googletagmanager.com/gtag/js$script,domain=www3.nissan.co.jp
+@@||googletagmanager.com/gtag/js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googletagmanager.com/gtag/js$xmlhttprequest,domain=financemonk.net|rtxkeeda.com|houseofblogger.com|dropgalaxy.com|djxmaza.in
 @@||googletagmanager.com/gtag/js?id=$domain=atozmath.com
 @@||googletagmanager.com/gtag/js?id=$domain=chainreactioncycles.com
@@ -11187,6 +11574,7 @@ zzzyk.com###Tinfo
 @@||googletagservices.com/tag/js/gpt.js$script,domain=phonearena.com
 @@||googletagservices.com/tag/js/gpt.js$script,domain=pitchfork.com
 @@||googletagservices.com/tag/js/gpt.js$script,domain=viz.com
+@@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||googletagservices.com/tag/js/gpt.js?ad_tag=$domain=clipmyhorse.tv
 @@||googletagservices.com/tag/js/gpt_mobile.js$domain=www.vulture.com
 @@||googletagservices.com^$domain=cenapaliw.pl
@@ -11622,7 +12010,6 @@ zzzyk.com###Tinfo
 @@||ikea.cn^*/img/ads/
 @@||ikea.com^*/analyticsEvent.$script,~third-party
 @@||ikea.com^*/cookieconsent-onetrust-js.js
-@@||iko-yo.net/system/ad_images/$~3p
 @@||iko-yo.net/system/ad_images/$~third-party
 @@||ilpuntotecnico.com/forum/RealPopup/blockadblock.js
 @@||ilpuntotecnico.com^$generichide
@@ -12457,7 +12844,6 @@ zzzyk.com###Tinfo
 @@||kickbd.org/ads/ad.js$domain=kickbd.org
 @@||kilimall.co.tz/sensorsdata.min.js$~third-party
 @@||kilimall.com*/js/sensorsdata.min.js$script,domain=kilimall.co.ke
-@@||kincho.co.jp/cm/img/bnr_ad_$image,~3p
 @@||kincho.co.jp/cm/img/bnr_ad_$image,~third-party
 @@||kinepolis.*/js/smart-app-banner.js$~third-party
 @@||kinetico.co.uk/app/plugins/upperdog-analytics/assets/js/cookie-popup.js$~third-party
@@ -13291,7 +13677,6 @@ zzzyk.com###Tinfo
 @@||motherless.xxx/scripts/mobile^
 @@||motika.com.mk/wp-content/plugins/ajax-hits-counter/$xmlhttprequest,1p
 @@||motika.com.mk/wp-content/plugins/ajax-hits-counter/display-hits.rapid.php$~third-party
-@@||motortrader.com.my/advert/$image,~3p
 @@||motortrader.com.my/advert/$image,~third-party
 @@||motortrader.com.my/assets/ads.js
 @@||motortrendondemand.com/advertisements-ad-unit/
@@ -14351,6 +14736,7 @@ zzzyk.com###Tinfo
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=windows7themes.net
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=woprime.com
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=youtubeproxy.info
+@@||pagead2.googlesyndication.com/pagead/show_ads.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||pagead2.googlesyndication.com/pcs/activeview$domain=allmovie.com|allmusic.com
 @@||pagead2.googlesyndication.com/pub-config/$script,domain=sc2casts.com
 @@||pagead2.googlesyndication.com/pub-config/ca-pub-$script,domain=onlinemschool.com
@@ -15433,6 +15819,7 @@ zzzyk.com###Tinfo
 @@||s.206ads.com/helper.js$domain=androidauthority.com
 @@||s.206ads.com/js/data/androidauthority.com.js$domain=androidauthority.com
 @@||s.206ads.com/prebid.js$domain=androidauthority.com
+@@||s.amazon-adsystem.com/aax2/apstag.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||s.aolcdn.com/ads/adsWrapperMSNI.js$domain=outlook.live.com
 @@||s.click.taobao.com^$popup
 @@||s.confluency.site/*.com/4/js/$script
@@ -16047,6 +16434,7 @@ zzzyk.com###Tinfo
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=gentside.*|ohmymag.*
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=jn.pt|ojogo.pt|plataformamedia.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=meteoetradar.com
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=devuploads.com
 @@||securepubads.g.doubleclick.net^$domain=hoyts.com.au
 @@||securepubads.g.doubleclick.net^$script,domain=bearteach.com
