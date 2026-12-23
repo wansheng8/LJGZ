@@ -3,8 +3,8 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-23 02:28:59 +0800
-! Last Modified: 2026-12-23 02:28:59 +0800 (北京时间 UTC+8)
+! Version: 2026-12-23 13:17:56 +0800
+! Last Modified: 2026-12-23 13:17:56 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
 ! Rules: 18507
 
@@ -348,6 +348,7 @@ xnxx-ru.com###video-content > div[class^="ntv"]
 xnxx-ru.com,xnxx.*#$#override-property-read xv.conf.dyn.pps false
 xnxx-ru.com,xnxx.*,xv-ru.com###video-right.mobile-hide
 xnxx-ru.com,xnxx.*,xv-ru.com,xvideos.com#$#prevent-listener DOMContentLoaded /loadAdsDelayed/; override-property-read xv.sda.pp.init noopFunc; override-property-read xv.conf.dyn.exoclick_domain undefined; abort-on-property-read html5player.enableVideoPreRollAds; override-property-read xv.conf.dyn.ads.excld undefined; override-property-read xv.conf.dyn.excld undefined; override-property-read html5player.disableVideoAds true; override-property-read xv.conf.dyn.slcams false
+xnxx-ru.com,xnxx.tv,xnxx.com,xnxx.*#$#prevent-listener DOMContentLoaded f()
 xnxx-ru.com,xvideos.*,tophentaicomics.com##.thumb-ad
 xnxx-sex-videos.com#$#abort-current-inline-script setTimeout /window.location/
 xnxx-sex-videos.com#$#override-property-read user_out false
@@ -3810,7 +3811,7 @@ zzzyk.com###Tinfo
 мвд.рф##.table-links-layout
 @@$csp=worker-src 'none',domain=uptostream.com
 @@$generichide,domain=androidpolice.com|babygaga.com|backyardboss.net|carbuzz.com|cbr.com|collider.com|dualshockers.com|footballfancast.com|footballleagueworld.co.uk|gamerant.com|givemesport.com|hardcoregamer.com|hotcars.com|howtogeek.com|makeuseof.com|moms.com|movieweb.com|pocket-lint.com|pocketnow.com|screenrant.com|simpleflying.com|thegamer.com|therichest.com|thesportster.com|thethings.com|thetravel.com|topspeed.com|xda-developers.com
-@@$generichide,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@$generichide,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@$popup,domain=datanodes.to,third-party
 @@&ad_type=$domain=ultimate-guitar.com
 @@&http_referer=$domain=chaopx.com
@@ -8624,7 +8625,6 @@ zzzyk.com###Tinfo
 @@||dc.ads.linkedin.com/yoc^$domain=youronlinechoices.com
 @@||dc.services.visualstudio.com/v2/track$xmlhttprequest,domain=aiskillsnavigator.microsoft.com
 @@||dcbbwymp1bhlf.cloudfront.net^$script,domain=uploadmall.com
-@@||dcdirtylaundry.com/cdn-cgi/challenge-platform/$~3p
 @@||dcdirtylaundry.com/cdn-cgi/challenge-platform/$~third-party
 @@||dcf.espn.com/TWDC-DTCI/prod/Bootstrap.js$domain=abcnews.go.com
 @@||dcf.espn.com/TWDC-DTCI/prod/Bootstrap.js$domain=disney.*
@@ -10397,7 +10397,7 @@ zzzyk.com###Tinfo
 @@||googleadservices.com/pagead/conversion_async.js$domain=knowledgecity.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=jp.square-enix.com
 @@||googleadservices.com/pagead/conversion_async.js$script,domain=zubizu.com
-@@||googleadservices.com/pagead/conversion_async.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||googleadservices.com/pagead/conversion_async.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||googleadservices.com/pagead/conversion_async.js^$script,domain=cwtv.com
 @@||googleadservices.com^$domain=cenapaliw.pl
 @@||googleadservices.com^$domain=google.ae|google.at|google.be|google.by|google.ca|google.ch|google.cl|google.cn|google.co.id|google.co.in|google.co.jp|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.bd|google.com.br|google.com.co|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.ng|google.com.pe|google.com.ph|google.com.pk|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.vn|google.de|google.dk|google.ee|google.es|google.fr|google.gr|google.hu|google.ie|google.it|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk|google.tn
@@ -10490,7 +10490,7 @@ zzzyk.com###Tinfo
 @@||googletagmanager.com/gtag/js$script,domain=undawn.game
 @@||googletagmanager.com/gtag/js$script,domain=weathernews.jp
 @@||googletagmanager.com/gtag/js$script,domain=www3.nissan.co.jp
-@@||googletagmanager.com/gtag/js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||googletagmanager.com/gtag/js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||googletagmanager.com/gtag/js$xmlhttprequest,domain=financemonk.net|rtxkeeda.com|houseofblogger.com|dropgalaxy.com|djxmaza.in
 @@||googletagmanager.com/gtag/js?id=$domain=atozmath.com
 @@||googletagmanager.com/gtag/js?id=$domain=chainreactioncycles.com
@@ -10978,7 +10978,7 @@ zzzyk.com###Tinfo
 @@||googletagservices.com/tag/js/gpt.js$script,domain=phonearena.com
 @@||googletagservices.com/tag/js/gpt.js$script,domain=pitchfork.com
 @@||googletagservices.com/tag/js/gpt.js$script,domain=viz.com
-@@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||googletagservices.com/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||googletagservices.com/tag/js/gpt.js?ad_tag=$domain=clipmyhorse.tv
 @@||googletagservices.com/tag/js/gpt_mobile.js$domain=www.vulture.com
 @@||googletagservices.com^$domain=cenapaliw.pl
@@ -11033,6 +11033,7 @@ zzzyk.com###Tinfo
 @@||gstatic.com/images/branding/product/*x/translate_24dp.png$image,domain=translate.googleapis.com
 @@||gstatic.com/marketing-cms/assets/images/$image,domain=business.google.com
 @@||gstatic.com/recaptcha/
+@@||gstatic.com/recaptcha/$domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||gstatic.com/uservoice/surveys/resources/prod/js/survey$domain=labs.google.com
 @@||gstatic.com^$script,domain=pornhub.com|pornhub.org|pornhub.net
 @@||gstatic.com^*/firebase-performance-standalone.js$script,domain=flightradar24.com
@@ -11394,7 +11395,6 @@ zzzyk.com###Tinfo
 @@||idtech.com/_nuxt/CookieWarning.$script
 @@||iejima.org/ad-banner/$image,~3p
 @@||iejima.org/ad-banner/$image,~third-party
-@@||ienohikari.net/ad/common/$~3p
 @@||ienohikari.net/ad/common/$~third-party
 @@||ienohikari.net/ad/img/$~third-party
 @@||ievaphone.com/public/javascripts/ads.js
@@ -12380,7 +12380,6 @@ zzzyk.com###Tinfo
 @@||learner.mycreds.ca/assets/*/cookiesConsent.json$xmlhttprequest
 @@||learner.mycreds.ca/assets/js/services/cookiesConsent.min.js$~third-party
 @@||learner.mycreds.ca/r/assets/*/cookiesConsent.json$~third-party
-@@||learnmania.org/js/*.js?_v=$script,~3p
 @@||learnmania.org/js/*.js?_v=$script,~third-party
 @@||learnmania.org^$generichide
 @@||lebigdata.fr/detroitchicago/$script,1p
@@ -12876,6 +12875,7 @@ zzzyk.com###Tinfo
 @@||megaxh.com^$script,~3p
 @@||megaxh.com^$script,~third-party
 @@||mein.eon-energie.at/qpo/portal/eonat/frontend/css/cookiebar.css
+@@||mein.simplygreen.de/js/lib/cookieconsent.js
 @@||meine.postbank.de/*-cookieDisclaimer-*.json$~third-party,xmlhttprequest
 @@||meineems.entega.de/js/lib/cookieconsent.js
 @@||meituan.net/bs/js/*/js/tracker.js
@@ -14142,7 +14142,7 @@ zzzyk.com###Tinfo
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=windows7themes.net
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=woprime.com
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$script,domain=youtubeproxy.info
-@@||pagead2.googlesyndication.com/pagead/show_ads.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||pagead2.googlesyndication.com/pagead/show_ads.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||pagead2.googlesyndication.com/pcs/activeview$domain=allmovie.com|allmusic.com
 @@||pagead2.googlesyndication.com/pub-config/$script,domain=sc2casts.com
 @@||pagead2.googlesyndication.com/pub-config/ca-pub-$script,domain=onlinemschool.com
@@ -15225,7 +15225,7 @@ zzzyk.com###Tinfo
 @@||s.206ads.com/helper.js$domain=androidauthority.com
 @@||s.206ads.com/js/data/androidauthority.com.js$domain=androidauthority.com
 @@||s.206ads.com/prebid.js$domain=androidauthority.com
-@@||s.amazon-adsystem.com/aax2/apstag.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||s.amazon-adsystem.com/aax2/apstag.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||s.aolcdn.com/ads/adsWrapperMSNI.js$domain=outlook.live.com
 @@||s.click.taobao.com^$popup
 @@||s.confluency.site/*.com/4/js/$script
@@ -15840,7 +15840,7 @@ zzzyk.com###Tinfo
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=gentside.*|ohmymag.*
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=jn.pt|ojogo.pt|plataformamedia.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=meteoetradar.com
-@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=srnky.com|clksz.com|lnbzi.com|aii.sh|linegee.net|filecatchers.com|fcportables.com|fast-down.com
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=devuploads.com
 @@||securepubads.g.doubleclick.net^$domain=hoyts.com.au
 @@||securepubads.g.doubleclick.net^$script,domain=bearteach.com
