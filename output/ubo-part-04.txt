@@ -3,11 +3,13 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 11:36:35 +0800
-! Last Modified: 2026-12-24 11:36:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 12:54:55 +0800
+! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 79335
+! Rules: 79331
 
+nhnieuws.nl##+js(set-local-storage-item, udid, $remove$)
+nhnieuws.nl##+js(trusted-click-element, div[class^="ConsentManager_"] > button, containsText:Alles weigeren)
 nhnieuws.nl##+js(trusted-click-element, div[class^="EmbeddedConsentOverlay_"] > button, containsText:Accepteren)
 nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-other, false)
 nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-seen, true)
@@ -3474,6 +3476,7 @@ oko.sh,tii.la##+js(abort-current-script, XMLHttpRequest, .innerHTML)
 oko.sh,tii.la##+js(abort-current-script, document.addEventListener, innerHTML)
 oko.sh,tii.la##+js(abort-current-script, document.createElement, /\.innerHTML|break;case \$\./)
 oko.sh,tii.la##+js(no-xhr-if, /^(?!.*(oko\.sh|tii\.la)).*/ method:GET)
+oko.sh,tii.la##.myads > a:style(visibility: hidden !important;)
 oko.sh,tii.la#$#.myads > a { visibility: hidden !important; }
 oko.sh,tii.la##+js(abort-current-inline-script, XMLHttpRequest, .innerHTML)
 oko.sh,tii.la##+js(abort-current-inline-script, document.addEventListener, innerHTML)
@@ -39035,6 +39038,7 @@ thecambabes.com##.head_ifr
 thecambabes.com##.navigation > ul.primary > li > a:not([href*="thecambabes.com/"])
 thecambabes.com##.main-content > div.content:has(> div.box > iframe[src*="sexedchat.com/"])
 thecambabes.com,celebsroulette.com,heroero.com,thebestshemalevideos.com##.block-video > .table > .opt
+thecanadianpressnews.ca##.tnt-content-width-container.emphasis-h3:contains(Sponsored Content)
 thecanadianpressnews.ca##.tnt-section-newsletters
 thecanadianpressnews.ca##.tnt-share-link
 thecanadianpressnews.ca##.tnt-content-width-container.emphasis-h3:has-text(Sponsored Content)
@@ -66854,7 +66858,6 @@ zzzyk.com###Tinfo
 @@||brighteon.com^$generichide
 @@||brightonandhovenews.org^$ghide
 @@||briian.com/advert.
-@@||britannica.com/mendel-resources/3-52/js/libs/prebid4.$script,~3p
 @@||britannica.com/mendel-resources/3-52/js/libs/prebid4.$script,~third-party
 @@||britannica.com^$csp=script-src 'self' * 'unsafe-inline'
 @@||british-birdsongs.uk^$ghide
@@ -69402,7 +69405,6 @@ zzzyk.com###Tinfo
 @@||doubleclick.net/gpt/pubads_impl$domain=www.gamer.com.tw
 @@||doubleclick.net/gpt/pubads_impl_$script,domain=los40.com
 @@||doubleclick.net/pagead/*$frame,domain=extremereportbot.com
-@@||doubleclick.net/ssai/*/streams$xhr,domain=snippet.univtec.com
 @@||doubleclick.net/ssai/*/streams$xmlhttprequest,domain=snippet.univtec.com
 @@||doubleclick.net/tag/js/gpt.js$script,domain=los40.com
 @@||doubleclick.net/|$xhr,domain=tvnz.co.nz
@@ -70333,7 +70335,6 @@ zzzyk.com###Tinfo
 @@||gammaplus.takeshobo.co.jp/img/ad/$~third-party
 @@||gandalf.segmentify.com^$domain=pttavm.com
 @@||ganji.com/findjob/send_resume.*&ad_type=
-@@||ganma.jp/view/magazine/viewer/pages/advertisement/googleAdSense.html|$~3p,xhr
 @@||ganma.jp/view/magazine/viewer/pages/advertisement/googleAdSense.html|$~third-party,xmlhttprequest
 @@||gannettdigital.com/universal-web-client/master/$xhr,domain=usatoday.com
 @@||ganyancanavari.com/js/fingerprint2.min.js$~third-party
@@ -73038,7 +73039,6 @@ zzzyk.com###Tinfo
 @@||leechall.download^$ghide
 @@||leechall.download^$script,1p
 @@||leechpremium.net^$ghide
-@@||leerolymp.com/_nuxt/300-250.$script,~3p
 @@||leerolymp.com/_nuxt/300-250.$script,~third-party
 @@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~3p
 @@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~third-party
@@ -73400,7 +73400,6 @@ zzzyk.com###Tinfo
 @@||martech.condenastdigital.com/lib/martech.js$domain=wired.com
 @@||martech.condenastdigital.com/lib/martech.js$script,domain=cntraveler.com|wired.com
 @@||martech.condenastdigital.com/lib/martech.js$script,domain=newyorker.com
-@@||martinfowler.com/articles/asyncJS.css$stylesheet,~3p
 @@||martinfowler.com/articles/asyncJS.css$stylesheet,~third-party
 @@||marunouchi.com/_nuxt/CookieBanner.
 @@||mashable.com/images/mashable-$domain=mashable.com
@@ -74912,7 +74911,6 @@ zzzyk.com###Tinfo
 @@||parse.ly/page-data/help/api/analytics/$xhr,1p
 @@||parsely.com/keys/$script,domain=wmmr.com|wrif.com
 @@||parsely.com/keys/skytg24.it$script,domain=tg24.sky.it
-@@||partner-api.jobbio.com/channels/data$xhr,3p,domain=jobs.dailymail.com
 @@||partner-api.jobbio.com/channels/data$xhr,3p,domain=stackoverflow.jobs
 @@||partner-api.jobbio.com/channels/data$xmlhttprequest,third-party,domain=jobs.dailymail.com
 @@||partner-api.jobbio.com/channels/stack-overflow-jobs/feed$xhr,3p,domain=stackoverflow.jobs
@@ -75782,7 +75780,6 @@ zzzyk.com###Tinfo
 @@||recs.richrelevance.com/rrserver/p13n_generated.js$domain=drogaraia.com.br
 @@||redactor.creatium.io^$document
 @@||redbull.com/gtm.js$~third-party
-@@||redcdn.pl/*/TVN-Adserver/*.mp4$xhr,domain=miniminiplus.pl|teletoonplus.pl|tvnturbo.pl|tvn.pl
 @@||redcdn.pl/*/TVN-Adserver/*.mp4$xmlhttprequest,domain=miniminiplus.pl|teletoonplus.pl|tvnturbo.pl|tvn.pl
 @@||reddit.app.link^$removeparam=utm_content,domain=reddit.app.link
 @@||redditenhancementsuite.com/js/jquery.google-analytics.js
@@ -76366,7 +76363,6 @@ zzzyk.com###Tinfo
 @@||search.brave.com/search$xhr
 @@||search.brave.com/search$xmlhttprequest
 @@||search.spotxchange.com/vast/$xhr,domain=rakuten.tv
-@@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xhr,domain=imasdk.googleapis.com
 @@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xmlhttprequest,domain=imasdk.googleapis.com
 @@||search.spotxchange.com^$xhr,domain=bloomberg.*
 @@||searchwithme.net/redirect?tid=$frame,domain=hotpornfile.org

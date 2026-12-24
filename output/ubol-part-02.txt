@@ -3,11 +3,21 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin Lite (MV3) 分卷 2/3
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 11:36:35 +0800
-! Last Modified: 2026-12-24 11:36:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 12:54:55 +0800
+! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 595488
+! Rules: 595499
 
+||outcantniva.click^
+||outcast-online.blogspot.com^
+||outcastalisp.shop^
+||outcastashenroot.shop^
+||outcastinteriors.shop^
+||outcastlabel.shop^
+||outcaststyle.shop^
+||outcavilzena.click^
+||outceptdata.click^
+||outcharmxeno.digital^
 ||outcjgraiuydngwqg.com^
 ||outclerkhub.digital^
 ||outcomedressovercoat.com^
@@ -83696,6 +83706,7 @@
 ||quatzee.xyz^
 ||quatzz.info^
 ||quaukruffed.com^
+||quauouedezpri.online^
 ||quauxzkiglxbvrcci.com^
 ||quav8.fun^
 ||quavang123.com^
@@ -86728,6 +86739,7 @@
 ||qxlkjpfz.biz^
 ||qxllptujvcng.info^
 ||qxlojolfjqkmewstd.org^
+||qxlpapxyvthde.site^
 ||qxlpwxoodkpnvaexp.org^
 ||qxlqmkbogeednjaopi.com^
 ||qxlshnvo.7oh.com^
@@ -233104,6 +233116,7 @@
 ||ssyegvmw.org^
 ||ssyetd.net^
 ||ssyiyou.xyz^
+||ssyjsfnjmkzot.space^
 ||ssylb.com^
 ||ssylji.com^
 ||ssylka-na-kraken-telegram.kraken-ssylka.net^
@@ -465427,6 +465440,7 @@
 ||ymvzpfzvtwohw.space^
 ||ymw4.cc^
 ||ymwcbr.com^
+||ymwdhqqgghmuy.online^
 ||ymweb.garden^
 ||ymwgrmpsicymv.website^
 ||ymwhatsapp.com^
@@ -529038,7 +529052,6 @@ duowan.com##.lolboxapps-qrcode
 duowan.com##.ui-business
 duowan.com##a[adid]
 duplichecker.com###cookie_directive_container
-duplichecker.com##._ap_apex_ad:remove()
 duplichecker.com##.adp_interactive_ad
 duplichecker.com##.container div[class] [class*=" "]:has(> span > a > span.ads-pricing)
 duplichecker.com##.dpn
@@ -559335,7 +559348,6 @@ ithardware.pl###special-section-4:has(a[href^="https://ad.doubleclick.net/"])
 ithardware.pl###t_subpage > .gray-section > .container:has(> .flex-column-full:only-child > div[id^="t_ads_banner"]:only-child)
 ithardware.pl##+js(abort-current-script, document.getElementById, /window\.open|ad\.doubleclick\.net/)
 ithardware.pl##.large-widget[style="width:100%;min-height:310px;"]
-ithardware.pl##.special-section-wrapper:style(background-image: none !important; background-color: #161616 !important; cursor: default !important;)
 ithardware.pl##div[id^="art-"][id*="Baner"]
 ithardware.pl##div[id^="t_ads_banner"]
 ithardware.pl##div[style="width:100%;margin-top:10px;margin-bottom:10px;height:120px;"]
@@ -564501,6 +564513,8 @@ kohls.com###kmnsponsoredbrand-sponsored_top-anchor
 kohls.com###open-drawer
 kohls.com##.kmn-ads-container
 kohls.com##.products_grid.sponsored-product
+kohls.com##[component-export="KmnMarqueeBannerWrapper"]:contains(Sponsored)
+kohls.com##[id^="kmn-leaderboard-"]:contains(Sponsored)
 kohls.com##astro-island[component-export="KmnMarqueeBannerWrapper"]:has(img[alt="Sponsored Banner"])
 kohls.com##div[data-testid^="wallet-wrapper-"]:has(div[class="mt-3 text-xs"])
 kohls.com##li.products_grid:has(p.piq-sponsored)
@@ -589062,6 +589076,7 @@ oko.sh,tii.la##+js(abort-current-script, XMLHttpRequest, .innerHTML)
 oko.sh,tii.la##+js(abort-current-script, document.addEventListener, innerHTML)
 oko.sh,tii.la##+js(abort-current-script, document.createElement, /\.innerHTML|break;case \$\./)
 oko.sh,tii.la##+js(no-xhr-if, /^(?!.*(oko\.sh|tii\.la)).*/ method:GET)
+oko.sh,tii.la##.myads > a:style(visibility: hidden !important;)
 oko.sh,tii.la##+js(abort-current-inline-script, XMLHttpRequest, .innerHTML)
 oko.sh,tii.la##+js(abort-current-inline-script, document.addEventListener, innerHTML)
 oko.sh,tii.la##+js(abort-current-inline-script, document.createElement, /\.innerHTML|break;case \$\./)
@@ -595492,7 +595507,3 @@ play.google.com###gb > div[style*="background-color"]
 play.google.com##.gb_Ad.gb_0c.gb_g[style]
 play.google.com##.searchbox-controller > div[class][ng-non-bindable] > div[class][style*="background-color:"]
 play.google.com##c-wiz > div > div[class][ng-non-bindable] > div[style="background-color: rgb(90, 90, 90);"]
-play.google.com##c-wiz > div > div[class][ng-non-bindable] > div[style="behavior:url(#default#homePage) url(#default#userData);background-color:#5a5a5a"]
-play.google.com##div[data-is-touch-wrapper] > button:has(> span > svg > path[d^="M18 16.08c-"])
-play.google.com##div[id="gb"][style="min-width: 750px;"] > div.gb_nd.gb_Nc[style]
-play.google.com##.gb_g:has-text(cookie)

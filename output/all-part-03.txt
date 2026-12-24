@@ -3,11 +3,21 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 11:36:35 +0800
-! Last Modified: 2026-12-24 11:36:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 12:54:55 +0800
+! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 426049
+! Rules: 426057
 
+email.lc.citaspmu.com$image
+email.lc.citizens-academy.org$image
+email.lc.citizia.ca$image
+email.lc.citrussoftworks.com$image
+email.lc.cityewaste.com$image
+email.lc.cityinvestmentgroup.biz$image
+email.lc.citypneus.fr$image
+email.lc.citytocityhomecleaningllc.com$image
+email.lc.civiveairservices.com$image
+email.lc.cixcrm.com$image
 email.lc.cjbrubacher.com$image
 email.lc.cjccoursecreator.com$image
 email.lc.cjcghl.com$image
@@ -267568,7 +267578,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||maredpt.com^$document
 ||maredpt.com^$popup
 ||mariage-inc.com^$doc
-||marial.pro^$redirect=noop.txt,important,image,media,subdocument,stylesheet,script,xhr,other
 ||marial.pro^$redirect=nooptext,important
 ||marieclaire.co.uk^$csp=script-src-attr 'none'
 ||marieclaire.com^$csp=script-src-attr 'none'
@@ -372624,7 +372633,6 @@ duowan.com##.lolboxapps-qrcode
 duowan.com##.ui-business
 duowan.com##a[adid]
 duplichecker.com###cookie_directive_container
-duplichecker.com##._ap_apex_ad:remove()
 duplichecker.com##.adp_interactive_ad
 duplichecker.com##.container div[class] [class*=" "]:has(> span > a > span.ads-pricing)
 duplichecker.com##.dpn
@@ -405760,7 +405768,6 @@ ithardware.pl###special-section-4:has(a[href^="https://ad.doubleclick.net/"])
 ithardware.pl###t_subpage > .gray-section > .container:has(> .flex-column-full:only-child > div[id^="t_ads_banner"]:only-child)
 ithardware.pl##+js(abort-current-script, document.getElementById, /window\.open|ad\.doubleclick\.net/)
 ithardware.pl##.large-widget[style="width:100%;min-height:310px;"]
-ithardware.pl##.special-section-wrapper:style(background-image: none !important; background-color: #161616 !important; cursor: default !important;)
 ithardware.pl##div[id^="art-"][id*="Baner"]
 ithardware.pl##div[id^="t_ads_banner"]
 ithardware.pl##div[style="width:100%;margin-top:10px;margin-bottom:10px;height:120px;"]
@@ -411401,6 +411408,8 @@ kohls.com###kmnsponsoredbrand-sponsored_top-anchor
 kohls.com###open-drawer
 kohls.com##.kmn-ads-container
 kohls.com##.products_grid.sponsored-product
+kohls.com##[component-export="KmnMarqueeBannerWrapper"]:contains(Sponsored)
+kohls.com##[id^="kmn-leaderboard-"]:contains(Sponsored)
 kohls.com##astro-island[component-export="KmnMarqueeBannerWrapper"]:has(img[alt="Sponsored Banner"])
 kohls.com##div[data-testid^="wallet-wrapper-"]:has(div[class="mt-3 text-xs"])
 kohls.com##li.products_grid:has(p.piq-sponsored)
@@ -426056,4 +426065,3 @@ mirror.co.uk#$#div[id^="div-gpt-ad-"] { position: absolute!important; left: -300
 mirror.co.uk#%#//scriptlet('json-prune', '[].props.slides.[-].adIndex')
 mirror.co.uk#@#div[id^="div-gpt-ad"]
 mirror.co.uk,birminghammail.co.uk,pagesix.com,eltiempo.es##.jw-flag-floating > div.jw-wrapper
-mirror.co.uk,irishstar.com,jauns.lv,fly4free.pl,travlerz.com,vi.nl,hideout.co#%#//scriptlet('trusted-click-element', '#qc-cmp2-container button[mode="primary"]')
