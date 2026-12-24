@@ -3,11 +3,64 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 20:05:11 +0800
-! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 02:03:03 +0800
+! Last Modified: 2026-12-25 02:03:03 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 16441
+! Rules: 16496
 
+youku.com##div[class*="adDrawer"]
+youku.com##div[class^="bullet_wrap_"]:has(> div[class^="yk_card_"] > a[data-spm^="yk_ad_"])
+youku.com##div[class^="clip"]
+youku.com##div[data-adext]
+youku.com##div[id$="_ykbanner"]
+youku.com##div[name="m_pos"] > #FullPromotion
+youla.ru###app > div:has(> div[class^="sc-"] > div[class^="sc-"] > svg + span > a[href^="https://help.mail.ru/legal/terms/youla/recommendation?"])
+youla.ru##.web_push_confirmation
+youla.ru##article[role="alert"]
+youla.ru#?##app > div > div[class]:has(> div[class] > span[data-test-component="OnboardingTooltip"])
+youla.ru#?#[data-test-component="DescriptionList"] > [class]:contains(Поделиться)
+youloveit.com##.btop
+youm7.com###id-custom_banner
+youm7.com##.NEwShare_Icons_DIV > div.Les_ST_Comments
+youm7.com##.topTop
+youmail.com##.privacy-policy-notification_policy-notification-modal__wasyO
+youmath.it###CONT_T
+youmath.it###C_1
+youmath.it###D_1
+youmath.it###contenuto > #T[style="text-align: center;"]:empty
+youmath.it##div[id^="C_"]
+youmath.it##div[id^="D_"]
+youmedemblik.nl###back_to_top + div[id][class*=" "]
+youmelive.com###b2-widget-html-2
+youmoviz.tv##.plugbarremozi
+younetu.*#$#abort-on-property-read doSecondPop
+young-machine.com##.widget_block > div > a[href^="/game/"]
+young-machine.com##.widget_block [href^="/game/"]
+young-pussy.com###playerOverlay
+young-shine.com.tw###rot_ctr1_bod_blk6_custom
+young18.net###uksqrya
+young18.net##.stall > div[class][id]
+youngamateursporn.com###inplayer_block
+younghollywood.com##.bplace
+younghollywood.com##.leaderboard_a
+youngjump.jp##.nav > p.title
+youngpornvideos.com##.adnSpot2
+youngpornvideos.com#?#.sidebar div[class]:has(> a[href^="https://a.bestcontentoperation.top/"])
+youngsexhd.net,eteenporn.com,teenfuckhd.com##.banner-on-player
+youngsextube.me##.player-ad
+youperv.com##li.catmen2:has(> a[href^="https://theporndude.com/"])
+youporn.*###euCookieModal
+youporn.*##.ad-remove
+youporn.*##.ad-remove + .responsiveIframe
+youporn.*##.warning_block
+youporn.*##a[href][data-tracking="track-close-btn-ad"]
+youporn.com###mobileContainer div[class$="Ad"] > div[class*=" "]
+youporn.com##.footer-element-container
+youporn.com##.playWrapper > div[class][id] div[class] > img[src^="data:image"]
+youporn.com##[data-track="ad-iframe-top"]
+youporn.com##aside:has(a.ad-remove)
+youporn.com#$#abort-on-property-read zone_underplayer; abort-on-property-read zone_2545
+youporn.com#?#.playWrapper > #videoWrapper + div[class*=" "]:has(> div[id]:only-child > .adsbytrafficjunky)
 youporn.com,redtube.com###cookie_banner_overlay
 youporn.com,you-porn.com##.right-aside
 youporn.com,you-porn.com##.right-aside > div[class]:not(.videoAutoNext)
@@ -4884,6 +4937,7 @@ zzzyk.com###Tinfo
 @@||cdn.cookielaw.org/consent/*.json$domain=acrobat.adobe.com
 @@||cdn.cookielaw.org/consent/*.json$domain=allrecipes.com
 @@||cdn.cookielaw.org/consent/*.json$domain=amdgaming.com
+@@||cdn.cookielaw.org/consent/*.json$domain=assetstore.unity.com
 @@||cdn.cookielaw.org/consent/*.json$domain=bergfreunde.de|berg-freunde.at|berg-freunde.ch|bergfreunde.nl|bergfreunde.be|bergfreunde.it|bergfreunde.es|bergfreunde.eu|bergfreunde.dk|bergfreunde.se|bergfreunde.no|bergfreunde.fi|alpinetrek.co.uk|alpiniste.fr|campz.ie
 @@||cdn.cookielaw.org/consent/*.json$domain=blick.ch
 @@||cdn.cookielaw.org/consent/*.json$domain=blog.playstation.com
@@ -4957,6 +5011,7 @@ zzzyk.com###Tinfo
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=aldi.hu|aldi.it|aldi-suisse.ch|aldi-sued.de
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=amdgaming.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=apnews.com
+@@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=assetstore.unity.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=authentication.nutmeg.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=bergfreunde.de|berg-freunde.at|berg-freunde.ch|bergfreunde.nl|bergfreunde.be|bergfreunde.it|bergfreunde.es|bergfreunde.eu|bergfreunde.dk|bergfreunde.se|bergfreunde.no|bergfreunde.fi|alpinetrek.co.uk|alpiniste.fr|campz.ie
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=bikeforums.net

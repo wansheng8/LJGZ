@@ -3,11 +3,32 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 20:05:11 +0800
-! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 02:03:03 +0800
+! Last Modified: 2026-12-25 02:03:03 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 92013
+! Rules: 92044
 
+minecraft-mp.com###topadspot
+minecraft-schematics.com##.adsbygoogle
+minecraft-schematics.com##[href^="http://www.pingperfect.com/aff.php"]
+minecraft-schematics.com##a[href^="https://www.pingperfect.com/aff.php?"]
+minecraft-servers.gg##.adp-native-responsive
+minecraft-statistic.net###cookie-privacy-info
+minecraft-turkiye.com##.blockMessage:has(> div.shareButtons)
+minecraft-turkiye.com##a[href="https://minecraft-turkiye.com/threads/minecraft-tuerkiye-reklam-ve-sponsorluk.8692/"] img
+minecraft.buzz##+js(abort-on-property-read, nitroAds)
+minecraft.buzz#%#//scriptlet('abort-on-property-read', 'nitroAds')
+minecraft.tools,opensocietyfoundations.org##div[c_data="c_cookie_main"]
+minecraft20.ru##.store-features__list
+minecraft20.ru#?#.short > div[style] > div[id^="news-id"] > li > center > span:contains(Поделится)
+minecraftbuildinginc.com#%#window.$tieE3 = true;
+minecraftforge.net##+js(nostif, body)
+minecraftforum.net###nav-free-minecraft-server-hosting
+minecraftforum.net##.server-forum-after-comment-ad
+minecraftforum.net##.xt-main-med-rect
+minecraftforum.net##.xt-placement
+minecraftlist.org##.stickywrapper
+minecraftmodlari.com,grausenburger.wien,mostik.info##.wb_cookie_policy
 minecraftpocket-servers.com#?#tbody > tr:has(> td > div.row > div#midadspot)
 minecraftquiz.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
 minecraftraffle.com##+js(abort-current-script, awm, window.location)
@@ -9444,6 +9465,8 @@ nintendoworldreport.com###bonus
 nintendoworldreport.com###hAd
 nintendoworldreport.com###page > div#head
 nintendoworldreport.com##.c2share
+nintendoworldreport.com#$##___gcse_0 > .gsc-control-cse { padding: 0 !important; margin: 0 !important; border: 0 !important; min-height: 0 !important; height: 0 !important; }
+nintendoworldreport.com#$##___gcse_0 { padding: 0 !important; margin: 0 !important; border: 0 !important; min-height: 0 !important; height: 0 !important; }
 nintenduo.com##.ai-viewports
 nintenduo.com##.ngs-after-content
 nintenduo.com##.nintenduo-html-block
@@ -14184,6 +14207,10 @@ openculture.com#?#.execphpwidget:has-text(FREE UPDATES!)
 openculture.com#@##SponsoredLinks
 openculture.com#@##influads_block
 opencv.org##.homepage-email-icon
+opendata.vip###mpFootAd
+opendata.vip##.mpAd
+opendata.vip##.mpSlim
+opendata.vip##.mpSlot
 opendemocracy.net###top-donation-banner
 opendemocracy.net##.donate__sticky-banner
 opendemocracy.net##.donation-cta-contentbottom
@@ -15200,6 +15227,8 @@ ouest-france.fr##+js(trusted-click-element, button[data-trk-consent="J'accepte l
 ouest-france.fr##.bp-revive_x10_x14
 ouest-france.fr##.partage
 ouest-france.fr##.pastilles
+ouest-france.fr##.su-newsletter-subscription
+ouest-france.fr##.su-share
 ouest-france.fr#%#//scriptlet('set-constant', 'ultimediaVisiblePlayer.scrollVisiblePlayer', 'noopFunc')
 ouh.nhs.uk##section[aria-label="share this page"]
 ouifm.fr###cnil-banner
@@ -17272,8 +17301,8 @@ pdfdrive.com#$#.modal-backdrop { display: none !important; }
 pdfdrive.com#$#body { overflow: visible !important; padding-right: 0 !important; }
 pdfdrive.com,armorgames.com##.premium-promo
 pdfdrive.com,onebitco.com##ins[style="display:inline-block;width:728px;height:90px;"]
+pdfdrive.to##.accept-cookie-container
 pdfdrive.to##.content > div.overlay:has(> div.banner)
-pdfdrive.to,linkedin.com##.accept-cookie-container
 pdfescape.com###pdfe_cmp
 pdfforge.org##.adsenseadsense
 pdfforge.org#?##__next > div.GridContainer:has(> div.GridItem > p:contains(Cookie))
@@ -20008,6 +20037,9 @@ plex.tv#%#//scriptlet('prevent-fetch', 'plex.tv/api/v2/ads/vendors', 'emptyStr')
 pley.gg##.e-con-boxed:has(.generic-banner)
 pley.gg##div[class*="-banner"]
 plicy.net##.adGamepageHeaderBase
+plicy.net##.adMiddleRect2Css
+plicy.net##ins.adsbygoogle[data-ad-client]
+plicy.net##ins.adsbygoogle[data-ad-slot]
 pling.com#%#//scriptlet('adjust-setTimeout', 'Download', '*', '0.001')
 pling.com#?#.swiper-wrapper > .slide-item:has(> #iframe-container > div > a[href^="https://shrinkme.io/"])
 plitch.com##.cookiebar-overlay
@@ -27364,7 +27396,6 @@ rbc.ua##a[href="https://t.me/RBC_ua_news"]
 rbc.ua##div[class^="social-likes-"]
 rbc.ua##footer > a[id$="-messanger-link"]
 rbc.ua#?#.nano-content > .item > a[href="https://t.me/RBC_ua_news"]:upward(1)
-rbc.ua,knb.ne.jp,crisisgroup.org##.s-cookie
 rbc.ua,overlord-anime.com##.navi-share
 rbinternational.com.pl##+js(set-local-storage-item, cookie-approvment, 1)
 rbkc.gov.uk##.eu-cookie-compliance-status-null > div#sliding-popup
@@ -28814,7 +28845,6 @@ repack-games.com##.manual-ad-slot
 repack-games.com##.widget_recent_entries ~ .widget_text:has(> .textwidget > p > a[href][target="_blank"])
 repack-games.com#%#//scriptlet("prevent-addEventListener", "contextmenu", "undefined")
 repack-games.com,maclife.vn###single-share
-repack-games.com,zpaste.net,datavaults.co,fuckingfast.net,fuckingfast.co,uploadrar.com##+js(abort-current-script, document.defaultView.atob, )
 repack-games.com,zpaste.net,datavaults.co,fuckingfast.net,fuckingfast.co,uploadrar.com#%#//scriptlet('abort-current-inline-script', 'document.defaultView.atob', '')
 repagalia.com,ejercito.defensa.gob.es##.msgcookie
 repair.wd40.com##+js(set-cookie, has-seen-cookie-notice, true, , reload, 1)
@@ -36233,6 +36263,7 @@ sifted.eu,revolvy.com##div[id^="ad_slot_"]
 sig-global.co.uk##.login-wrapper
 sigaantenado.com.br###bar-lgpd
 sigame.vladimirkhil.com##.cookies__warning
+sigame.vladimirkhil.com##.donateLink
 sigaptech.com,tutorialsaya.com###adb
 sightseeing-kontor.de###sk-info
 sigma-4pc.com###check-also-box
@@ -38307,6 +38338,7 @@ snacknation.com##div[data-advadsredirect]
 snafu-comics.com###bottom-space
 snahp.it#?#.sidebar-content > div.widget:has(> div.textwidget > iframe[src^="https://st.chatango.com/"])
 snakebitefoundation.org,southernwoodenboatsailing.com,worthrises.org##.yui-popup-container-node
+snakeword.org,jpegxl.com,anthropic.com,negi-lab.com,gloria24.pl,gaius-lex.*,finlandiabusiness.fi,sohosystems.co.za,tesco.com,tempgmail.net,gwmanz.com,order.maxburgers.com,gamereplays.org,haafedkgsm.com,ipleaks.io,haafedk2.com,terraform.io,talkai.info,support.github.com,shop.retoura.de,audibkk.de,customsearch.ai,thesimsresource.com###consent-banner
 snap.com#%#//scriptlet('set-cookie', 'sc-cookies-accepted', 'true')
 snap.com,snapchat.com##+js(set-cookie, sc-cookies-accepted, true)
 snapchat.com##+js(set-cookie, EssentialSession, true)
@@ -39747,6 +39779,7 @@ soyoustart.com,kimsufi.com,ovhcloud.com##.cmp-overlay
 soyunpan.com###qblad
 soyunpan.com##.jmwb
 soyuz.ru,pampadu.ru,grandfront-osaka.jp,nobl.ru,allday.com.tr,happylook.ru,e-consystems.com,uaz.ru,nakubani.ru,eksmo.ru,papajohns.com.tr,dreamtv.com.tr,jobinfo.hu,radyod.com,slowturk.com.tr##.cookie-accept
+sozarium.com,statista.com,leaddev.com,letshosting.com,wccftech.com,djmag.com,skysports.com,linuxinsider.com,pianistmagazine.com,meetdownload.com,gobankingrates.com,thestudentroom.co.uk,advertiserandtimes.co.uk,stylecraze.com,mapcarta.com,thetrendspotter.net,examtiger.com,gaana.com,etf.com,northern-scot.co.uk,pornwatchers.com,ftopx.com,dazeddigital.com,agame.com,beeg.com,blogto.com,eurogamer.net,eurogamer.pt,fijivillage.com,flashgames.ru,games.co.id,games.co.uk,gamesgames.com,giochi.it,gioco.it,girlsgogames.co.id,girlsgogames.co.uk,girlsgogames.com,girlsgogames.de,girlsgogames.fr,girlsgogames.it,girlsgogames.ru,globalrph.com,gry.pl,jetzspielen.de,jeu.fr,jeux.fr,juegos.com,juegosdechicas.com,moonbit.co.in,mousebreaker,mousebreaker.com,newsweek.com,ojogos.com.br,ourgames.ru,oyunskor.com,permainan.co.id,pornwatchers.com,spel.nl,spela.se,spelletjes.nl,spielen.com,stileproject.com,unogs.com,velonews.com,videogameschronicle.com##.advert
 sozcu.com.tr###hotelHideaway
 sozcu.com.tr###sz_manset_advertise
 sozcu.com.tr##.AMP-ads
@@ -43360,6 +43393,7 @@ stromnetz.berlin##+js(set-cookie, cookieSelection, required)
 stromnetz.berlin##._cookiebanner::after
 strongtowns.org###homepage-email-2024
 stroyobzor.ua##.bnr-section
+stroyparkdiy.ru,rbc.ua,knb.ne.jp,crisisgroup.org##.s-cookie
 strtape.*##+js(no-window-open-if)
 strtape.*#%#//scriptlet("prevent-window-open")
 strtape.*#@#.google-ad
@@ -43927,13 +43961,7 @@ sukusuku.com,medyatava.net##.share_icons
 sulasok.*,sulasokvid.*,sulasokvids.*#$#abort-current-inline-script  Date.now shouldRun;
 sulasok.*,sulasokvid.*,sulasokvids.*#$#hide-if-matches-xpath './/*[contains(@id,"gate-")]/ancestor-or-self::*[1]'
 sulasok.cz##+js(abort-current-script, Math.floor, window.open)
-sulasok.cz##body > div[style^="position: fixed; top:"][style*="z-index:"]
-sulasok.cz#%#//scriptlet('abort-current-inline-script', 'Math.floor', 'window.open')
 sulasok.uno##+js(remove-node-text, script, lastRunKey)
-sulasok.uno#%#//scriptlet('remove-node-text', 'script', 'lastRunKey')
-sulasok.uno,sulasokvids.net##a[href="https://otits.tv/"]
-sulasokvids.net##.col-md-8 > div[style]:has(> p > a[href="https://Xpinay.tv"])
-sulasokvids.net,sulasok.uno,sulasokvid.net#%#(()=>{if(location.href.includes("/watch.php?id=")){const i=location.href.replace("watch.php","video.php");location.assign(i)}})();
 sulocale.sulopachinews.com,utaitebu.com,josemo.com,mitsmits.com,bi-girl.net,bright-b.com,news-geinou100.com##body > #container + div[id][class*=" "]
 sultanovic.info##+js(set-constant, uShowAdBanner, noopFunc)
 sultanovic.info#%#//scriptlet('set-constant', 'uShowAdBanner', 'noopFunc')
@@ -45971,7 +45999,6 @@ tatararazors.com##+js(trusted-set-cookie, cookie-concent, '{"marketing":false,"s
 tatasky.com#$##spb-block-simplenewssubscription { display: none !important; }
 tatasky.com#$#body { overflow: visible !important; }
 tatgida.com###topbar-hide
-tatilbudur.com,mp4compress.com,memopzk.org,autoparus.by,euroradio.fm,prestigewebagency.com,indianexpress.com,procreate.art,cielotv.it,wday.ru##.share-social
 tatildekirala.com##.cookie-consent-alert
 tatildekirala.com##.css-1px8sx
 tatildekirala.com##div[class^="css-"] > button[class^="css-"] + div[class^="css-"]
@@ -52637,6 +52664,7 @@ tio.ch##div[data-link="@loadAd"]
 tio.ch#$#.push_notifications_alert { position: absolute !important; left: -3000px !important; }
 tio.ch#%#//scriptlet("prevent-addEventListener", "error", "event.triggered")
 tio.ch#@#.ad
+tio.ch,tatilbudur.com,mp4compress.com,memopzk.org,autoparus.by,euroradio.fm,prestigewebagency.com,indianexpress.com,procreate.art,cielotv.it,wday.ru##.share-social
 tiobe.com##.bf-cookie-wrapper
 tiodonghua.com,siracusanews.it###ht-ctc-chat
 tiojoao.com.br##.consentimentoCookie
@@ -61702,9 +61730,9 @@ vidfast.vc#%#//scriptlet("prevent-addEventListener", "mousedown", "shown_at")
 vidhd.*##+js(aopr, AaDetector)
 vidhdthe.online##+js(abort-on-property-read, JSON.parse)
 vidhdthe.online#%#//scriptlet("abort-on-property-read", "JSON.parse")
+vidhigh-embed.com,vidhigh-play.com##+js(json-prune, stream.ads)
 vidhigh-embed.com,vidhigh-play.com#%#//scriptlet('json-prune', 'stream.ads')
 vidhigh-embed.com,vidhigh-play.com#%#//scriptlet('trusted-replace-fetch-response', '"allow_adblock":false', '"allow_adblock":true', 'api/stream')
-vidhigh-play.com##+js(json-prune, stream.ads)
 vidhub.*##.pwd
 vidhub.me,vidhub.tv##.promonk
 vidhub2.top,vidhub3.top,vidhub4.cc,vidhub.me,vidhub.tv##.player-info div[class]:has(> div[class][style] > img[onclick^="window.open"]:first-child + span[style]:last-child)
@@ -61744,11 +61772,11 @@ vidmoly.*#$#abort-current-inline-script addEventListener DOMContentLoaded; abort
 vidmoly.*#$#override-property-read HTMLAnchorElement.prototype.click noopFunc; prevent-listener DOMContentLoaded href;
 vidmoly.*,vidmoly.biz##div[id^="mg_vd"]
 vidmoly.*,vidmoly.biz##img[id^="vope"]
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(addEventListener-defuser, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-fetch, /pagead2\.googlesyndication\.com|doubleclick\.net/)
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, {})
 vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###adsblock
 vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###x-adb-root
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(addEventListener-defuser, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-fetch, /pagead2\.googlesyndication\.com|doubleclick\.net/)
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, {})
 vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##body > div[style*="opacity:"][style*="position: fixed; width:"][style*="z-index:"]
 vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', '/_0x|adsBlocked|custom-overlay/')
 vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-fetch', '/pagead2\.googlesyndication\.com|doubleclick\.net/')
@@ -62701,6 +62729,7 @@ vk.com#@#.share_link
 vk.com#@#[data-ad-cls]
 vk.com#@#div[data-ad-view]
 vk.com#@#div[data-ad]
+vk.com,vk.ru###spa_layout_content div[aria-roledescription="Карусель"]:has(a[href^="https://vk.ru/vk_music#utm_campaign=musbanner"])
 vk.com,vk.ru###system_msg
 vk.com,vk.ru##.PageBottomBanner--unauth
 vk.com,vk.ru##.apps_feedRightAppsBlock_single_app--promo
@@ -78593,6 +78622,7 @@ zzzyk.com###Tinfo
 @@||cdn.cookielaw.org/consent/*.json$domain=acrobat.adobe.com
 @@||cdn.cookielaw.org/consent/*.json$domain=allrecipes.com
 @@||cdn.cookielaw.org/consent/*.json$domain=amdgaming.com
+@@||cdn.cookielaw.org/consent/*.json$domain=assetstore.unity.com
 @@||cdn.cookielaw.org/consent/*.json$domain=bergfreunde.de|berg-freunde.at|berg-freunde.ch|bergfreunde.nl|bergfreunde.be|bergfreunde.it|bergfreunde.es|bergfreunde.eu|bergfreunde.dk|bergfreunde.se|bergfreunde.no|bergfreunde.fi|alpinetrek.co.uk|alpiniste.fr|campz.ie
 @@||cdn.cookielaw.org/consent/*.json$domain=blick.ch
 @@||cdn.cookielaw.org/consent/*.json$domain=blog.playstation.com
@@ -78666,6 +78696,7 @@ zzzyk.com###Tinfo
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=aldi.hu|aldi.it|aldi-suisse.ch|aldi-sued.de
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=amdgaming.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=apnews.com
+@@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=assetstore.unity.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=authentication.nutmeg.com
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=bergfreunde.de|berg-freunde.at|berg-freunde.ch|bergfreunde.nl|bergfreunde.be|bergfreunde.it|bergfreunde.es|bergfreunde.eu|bergfreunde.dk|bergfreunde.se|bergfreunde.no|bergfreunde.fi|alpinetrek.co.uk|alpiniste.fr|campz.ie
 @@||cdn.cookielaw.org/scripttemplates/otSDKStub.js$domain=bikeforums.net
