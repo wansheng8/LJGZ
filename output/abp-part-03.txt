@@ -3,11 +3,694 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 16:12:23 +0800
-! Last Modified: 2026-12-24 16:12:23 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 19:43:40 +0800
+! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 446006
+! Rules: 446492
 
+email.lc.goldbridgemedia.co.uk$image
+email.lc.goldcoastprivate.com$image
+email.lc.goldelitegroup.com$image
+email.lc.goldenbenchmark.com$image
+email.lc.goldenbroomcleaning.com$image
+email.lc.goldenchildtattoo.com$image
+email.lc.goldencrossrealty.com$image
+email.lc.goldeneaglecommercial.com$image
+email.lc.goldeneaglepawn.com$image
+email.lc.goldenempiremortgage.com$image
+email.lc.goldenhoursignings.com$image
+email.lc.goldenleadsolutions.com$image
+email.lc.goldenshieldlifeinsurance.com$image
+email.lc.goldenstatenotarypro.com$image
+email.lc.goldentouchmedspa.com$image
+email.lc.goldenwheelmarketing.com$image
+email.lc.goldenyearsmarketing.com$image
+email.lc.goldex-trader.com$image
+email.lc.goldfinance.au$image
+email.lc.goldilockslist.com$image
+email.lc.goldlinecatering.com$image
+email.lc.goldmindla.com$image
+email.lc.goldmineaisystem.com$image
+email.lc.goldnuggetmarketing.com$image
+email.lc.goldplacevenues.com$image
+email.lc.goldprestige.com.au$image
+email.lc.goldresearchinc.com$image
+email.lc.goldsgymlakeridge.com$image
+email.lc.goldsgymnova.com$image
+email.lc.goldsma.com$image
+email.lc.goldstandardregenerative.com$image
+email.lc.goldstandardwealthmanagement.com$image
+email.lc.goldstarbuildings.com$image
+email.lc.goldsteinpc.com$image
+email.lc.goldstreetsolutions.com$image
+email.lc.goldsummitllc.com$image
+email.lc.goldsystems.io$image
+email.lc.goldycaravans.com$image
+email.lc.goleadsify.com$image
+email.lc.golendzi.org$image
+email.lc.golfipropertymanagement.com$image
+email.lc.golfnasium.com$image
+email.lc.gollimarketing.de$image
+email.lc.golupindigital.com$image
+email.lc.gomaximized.com$image
+email.lc.gomegaleads.com$image
+email.lc.gominisedmonton.com$image
+email.lc.gomonacoexteriors.com$image
+email.lc.gomortgagefree.com$image
+email.lc.goncls.com$image
+email.lc.gonentrenador.es$image
+email.lc.gonextlevel.club$image
+email.lc.goninjaprogram.com$image
+email.lc.gonoma.io$image
+email.lc.gonsteadfamilychiropractic.com$image
+email.lc.gonsteadmethodology.com$image
+email.lc.gonusmile.com$image
+email.lc.good4thepeople.com$image
+email.lc.goodchildteam.com$image
+email.lc.gooddaygoodhealth.net$image
+email.lc.gooddeedprogram.com$image
+email.lc.gooddeedsrei.com$image
+email.lc.goodelife.net$image
+email.lc.goodfamilyk9.com$image
+email.lc.goodgreek.com$image
+email.lc.goodgroovegroup.com$image
+email.lc.goodjob.fr$image
+email.lc.goodlifeinsurancegroup.com$image
+email.lc.goodmorgantherapy.com$image
+email.lc.goodnewsbbq.com$image
+email.lc.goodnightleads.com$image
+email.lc.goodshepherdnz.com$image
+email.lc.goodsuccess.com$image
+email.lc.goodsuccess.net$image
+email.lc.goodvibesbrands.com$image
+email.lc.goodworkflow.co$image
+email.lc.gooeecannabis.com$image
+email.lc.goosecreekflooring.com$image
+email.lc.gopadron.com$image
+email.lc.gopaliimports.com$image
+email.lc.gophantommail.com$image
+email.lc.gopiper.com$image
+email.lc.goplumbernow.com$image
+email.lc.gopromo.co.za$image
+email.lc.goproslink.com$image
+email.lc.gopurefuel.com$image
+email.lc.goradiantsolutions.com$image
+email.lc.gorailtravel.com$image
+email.lc.goraven.digital$image
+email.lc.goredline.net$image
+email.lc.gorewealthmanagement.com$image
+email.lc.gorgeouslemonade.com$image
+email.lc.gorgeousstr.com$image
+email.lc.gorhythms.com$image
+email.lc.gorillaaitools.com$image
+email.lc.goroseandtimberroofing.com$image
+email.lc.goroyalride.com$image
+email.lc.goscottishtours.com$image
+email.lc.goseemly.com$image
+email.lc.goskylaunch.com$image
+email.lc.goskytabpos.com$image
+email.lc.gospelfazenda.com.br$image
+email.lc.gosuccesspro.com$image
+email.lc.gosystemize.io$image
+email.lc.gotai.com$image
+email.lc.gotaios.com$image
+email.lc.goteamstrong.com$image
+email.lc.gothamcapitalfunding.com$image
+email.lc.gothrivedigital.com$image
+email.lc.gotiffanyrose.com$image
+email.lc.gotleadsvictory.com$image
+email.lc.gotmen.org$image
+email.lc.gotmezzanine.com$image
+email.lc.gotmortgagesolutions.com$image
+email.lc.gotocreatives.com$image
+email.lc.gotofunnels.io$image
+email.lc.gotoisp.co$image
+email.lc.gotruestar.com$image
+email.lc.gotrumpowershomeservices.com$image
+email.lc.gottdigitalmedia.com$image
+email.lc.gottlieblawfirm.ca$image
+email.lc.gotwomen.org$image
+email.lc.goulash.ai$image
+email.lc.goulenco.com$image
+email.lc.gounicoroofing.com$image
+email.lc.gounmanaged.com$image
+email.lc.govaldiviaroofing.com$image
+email.lc.govbidder.net$image
+email.lc.govbidderacademy.com$image
+email.lc.govidaplena.com$image
+email.lc.govinemail.com$image
+email.lc.gowaka.co.nz$image
+email.lc.gowaltonresidentialservices.com$image
+email.lc.goweb1.com$image
+email.lc.gowebcommerce.com$image
+email.lc.gowithgratitude.com$image
+email.lc.gowithhippo.ca$image
+email.lc.goxlinq.com$image
+email.lc.gozenagentic.com$image
+email.lc.gpfinancialmarketing.com$image
+email.lc.gpinsurancequote.com$image
+email.lc.gpomariposa.com$image
+email.lc.gprvresort.com$image
+email.lc.gps4mail.site$image
+email.lc.gpscomptable.co$image
+email.lc.gpsfinancier.ca$image
+email.lc.gptechware.com$image
+email.lc.gptlawads.com$image
+email.lc.gptriage.com$image
+email.lc.gpwn.co$image
+email.lc.grabblaw.com$image
+email.lc.grace2growfamilycoaching.com$image
+email.lc.graceanatomyfunctionalhealth.com$image
+email.lc.gracefamilycare.org$image
+email.lc.gracefilledpace.com$image
+email.lc.gracefulfloralcompany.com$image
+email.lc.gracefullymanaged.com$image
+email.lc.gracefullymanagedllc.com$image
+email.lc.gracegrowthstudio.com$image
+email.lc.graceops.com$image
+email.lc.gracewealthfinancial.com$image
+email.lc.gracewealthservices.com$image
+email.lc.graciebarra-events.com$image
+email.lc.graciebarralutzfl.com$image
+email.lc.graciesportsfairfield.com$image
+email.lc.gracify.media$image
+email.lc.gradepointfinancial.com$image
+email.lc.graffiticeramics.com$image
+email.lc.grafterssupergroups.com$image
+email.lc.grahamenglishenterprises.com$image
+email.lc.grainbininspirations.com$image
+email.lc.gramsofhealth.com$image
+email.lc.grand4x4.com.au$image
+email.lc.grandblanclanes.com$image
+email.lc.granddesignbuild.com$image
+email.lc.grandfungp.com$image
+email.lc.grandgardenia.com.mx$image
+email.lc.grandmagazine.com$image
+email.lc.grandprairierotary.com$image
+email.lc.grandpreneur-edits.com$image
+email.lc.grandprixautosales.com$image
+email.lc.grandriverfencecompany.com$image
+email.lc.grandsilver.xyz$image
+email.lc.grandwelcomecapecod.com$image
+email.lc.granitepark.co$image
+email.lc.granitepixel.com$image
+email.lc.granitespaservices.com$image
+email.lc.granitewealthpartners.com$image
+email.lc.grantengineconsulting.com$image
+email.lc.grantforge.ai$image
+email.lc.grantmeknowledge.com$image
+email.lc.graphic-shirts.com$image
+email.lc.graphicsignshop.com$image
+email.lc.graphrootsdesign.com$image
+email.lc.grassedartificial.co.uk$image
+email.lc.grassisgreenerlawncare.com$image
+email.lc.gravesgolf.com$image
+email.lc.gravesgolfmembers.com$image
+email.lc.gravianrobotics.com$image
+email.lc.gravityhoopsleague.com$image
+email.lc.graybeardestates.com$image
+email.lc.graycsa.com$image
+email.lc.graymattermediainc.com$image
+email.lc.graysstudio.com$image
+email.lc.graywolfdesignerconcrete.com$image
+email.lc.grazinggrass.com$image
+email.lc.grcpathways.uk$image
+email.lc.great-plan.com$image
+email.lc.great-teams-international.com$image
+email.lc.greaterimpactministries.org$image
+email.lc.greaterohofs.com$image
+email.lc.greaterwealthshannon.com$image
+email.lc.greatlakeshoney.com$image
+email.lc.greatlakesindustrial.com$image
+email.lc.greatlender.org$image
+email.lc.greatmindhub.com$image
+email.lc.greatnortherndoor.com$image
+email.lc.greatstatebuilders.com$image
+email.lc.greatwaycrm.com$image
+email.lc.greatwhitefunding.com$image
+email.lc.greciagroup.com$image
+email.lc.greedygraffix.com$image
+email.lc.greeksportingclub.co.za$image
+email.lc.greeley.elpueblitoco.net$image
+email.lc.greeleycohvac.com$image
+email.lc.greeleyconcretecontractor.com$image
+email.lc.green-solar.hu$image
+email.lc.greencanarysoftware.com$image
+email.lc.greencointec.com$image
+email.lc.greencollar.ca$image
+email.lc.greencollarny.com$image
+email.lc.greencollarroofing.com$image
+email.lc.greenconsultingofficial.com$image
+email.lc.greenerblast.com$image
+email.lc.greenglamour.co.uk$image
+email.lc.greenguerillas.org$image
+email.lc.greenhomesystems.com$image
+email.lc.greenhousejourney.com$image
+email.lc.greenlandgrouphomes.com$image
+email.lc.greenlanedentalcentre.co.uk$image
+email.lc.greenleafenvironmentalservices.us$image
+email.lc.greenlightnotaries.com$image
+email.lc.greenlizard.co.za$image
+email.lc.greenmangographics.com$image
+email.lc.greenplanetfinance.co.uk$image
+email.lc.greenpowersolutions.co.za$image
+email.lc.greensboronconline.com$image
+email.lc.greenstarsolar.co.uk$image
+email.lc.greenstonesdesign.com$image
+email.lc.greensystemssolutions.com$image
+email.lc.greenvalleytherapy.info$image
+email.lc.greghammons.com$image
+email.lc.gregoryco.com.co$image
+email.lc.gregorymoorenotary.com$image
+email.lc.gregoryrichardsonnotary.com$image
+email.lc.gregoryrosarionotary.com$image
+email.lc.gregorystevenson.com.au$image
+email.lc.gregoryunckseniorscoach.com$image
+email.lc.gregslistdeals.com$image
+email.lc.greop.org$image
+email.lc.gresy-sur-aix.ironbodyfit.com$image
+email.lc.gretchenhoutennotary.com$image
+email.lc.greystonerealestate.us$image
+email.lc.gridironbg.com$image
+email.lc.gridsolar.ie$image
+email.lc.grieftolife.com$image
+email.lc.griffenbradds.com$image
+email.lc.griffinplumbingsc.com$image
+email.lc.griffithproshop.com.au$image
+email.lc.grimesconstructiongrp.com$image
+email.lc.grindtechsolutions.com$image
+email.lc.gringospools.com$image
+email.lc.gritandgrindcoffee.co$image
+email.lc.gritgracemama.com$image
+email.lc.gritmediumdtc.com$image
+email.lc.grizelloneillnotary.com$image
+email.lc.grizzlyraingutters.com$image
+email.lc.grobotpro.com$image
+email.lc.groeneveld-tuinen.nl$image
+email.lc.groeth.com$image
+email.lc.groovehaircut.fr$image
+email.lc.grossiweb.com$image
+email.lc.grothmatticsystems.com$image
+email.lc.grottodigital.com$image
+email.lc.groundbreakers.net$image
+email.lc.groundhoginsulationpros.com$image
+email.lc.groundsguysrc.com$image
+email.lc.groundworkmortgage.com$image
+email.lc.groupe-sierra.ca$image
+email.lc.groupelavoie.com$image
+email.lc.groupeleblanccleroux.com$image
+email.lc.groupesfdl.com$image
+email.lc.groupislandspirit.com$image
+email.lc.groveaspen.com$image
+email.lc.grovebaygroup.com$image
+email.lc.grovehomemortgage.com$image
+email.lc.grow-level.com$image
+email.lc.grow.travel$image
+email.lc.growaccountingfirms.com$image
+email.lc.growachieveprosper.com$image
+email.lc.growagent.app$image
+email.lc.growaiagency.io$image
+email.lc.growandglowsolutions.com$image
+email.lc.growbusinesssolutions.com.br$image
+email.lc.growdeeps.com$image
+email.lc.growdoc.com$image
+email.lc.groweasyautomation.com$image
+email.lc.growfollowupcrm.com$image
+email.lc.growgardens.co.uk$image
+email.lc.growgonstead.com$image
+email.lc.growingnglowing.com$image
+email.lc.growingorganicallypreschool.com$image
+email.lc.growingsystems.it$image
+email.lc.growingus.com.au$image
+email.lc.growlogik.com$image
+email.lc.growmoringa.com$image
+email.lc.growmyhairsalon.com$image
+email.lc.growmyinspectionbusiness.com$image
+email.lc.growmytrade.com.au$image
+email.lc.growpatiently.com$image
+email.lc.growsocially.co$image
+email.lc.growswift.io$image
+email.lc.growth-a.com$image
+email.lc.growth-consulting.co$image
+email.lc.growth-consulting.io$image
+email.lc.growth.dgtal-mkt.com$image
+email.lc.growth1031.com$image
+email.lc.growtharchitect.com.au$image
+email.lc.growthboost.ai$image
+email.lc.growthcomarketing.com$image
+email.lc.growthfactors.net$image
+email.lc.growthfuelmarketing.net$image
+email.lc.growthgenmedia.com$image
+email.lc.growthgetaway.com$image
+email.lc.growthlio.com$image
+email.lc.growthlogiq.co$image
+email.lc.growthmatix.co.uk$image
+email.lc.growthmonster.org$image
+email.lc.growthpartnersagency.com$image
+email.lc.growthpath.one$image
+email.lc.growthplugdigital.com$image
+email.lc.growthpointld.com$image
+email.lc.growthpro-trading.com$image
+email.lc.growthprofitmedia.com$image
+email.lc.growthspace.co$image
+email.lc.growthstackr.io$image
+email.lc.growthsuitehq.com$image
+email.lc.growthtechmarketing.com$image
+email.lc.growthyardcoaching.com$image
+email.lc.growthzecore.com$image
+email.lc.growviaspeakers.com$image
+email.lc.growwithalisa.com$image
+email.lc.growwithamesteam.com$image
+email.lc.growwithblackstonemortgage.org$image
+email.lc.growwithbluelinepropertygroup.com$image
+email.lc.growwithcadencegroup.com$image
+email.lc.growwithfirstcoastmtg.org$image
+email.lc.growwithfulton.com$image
+email.lc.growwithgreekfry.com$image
+email.lc.growwithhausrealtygroup.com$image
+email.lc.growwithkoa.com$image
+email.lc.growwithkomarrealestate.com$image
+email.lc.growwithmrkeysflorida.org$image
+email.lc.growwitholdlinegroup.org$image
+email.lc.growwithprgindiana.com$image
+email.lc.growwithraafatmetwaly.com$image
+email.lc.growwithrmarealty.com$image
+email.lc.growwithtalia.com$image
+email.lc.growwiththelivewellgroup.org$image
+email.lc.growwiththeoneilgroup.com$image
+email.lc.growwithtml.com$image
+email.lc.growwithtopagentcoaching.com$image
+email.lc.growwithursa.com$image
+email.lc.growwithxsellencerealtysa.com$image
+email.lc.growwithzacanaya.org$image
+email.lc.growworks.ai$image
+email.lc.grrosolutions.com$image
+email.lc.grubafreelancesystems.com$image
+email.lc.grubhutbbq.com$image
+email.lc.grupodesisa.mx$image
+email.lc.grupoeon.com.ar$image
+email.lc.gruposempro.com$image
+email.lc.gruposhiftinc.com.br$image
+email.lc.grupot.co$image
+email.lc.grupotravel.com$image
+email.lc.gruppoathena.it$image
+email.lc.grwe.ca$image
+email.lc.grwthmedia.ca$image
+email.lc.grzlymarketing.com$image
+email.lc.gs-cr.com$image
+email.lc.gsdcompany.com$image
+email.lc.gsdtechsolutions.com$image
+email.lc.gshomesolutions-insulationspecialists.co.uk$image
+email.lc.gtbr-nareb.com$image
+email.lc.gtex.org.uk$image
+email.lc.gtfinancialpro.com$image
+email.lc.gtgacall.com$image
+email.lc.gtwealth.ca$image
+email.lc.guadalupemartineznotary.com$image
+email.lc.guaranteedltc.com$image
+email.lc.guardianhome.us$image
+email.lc.guardianprotectionlife.com$image
+email.lc.guardyourfloor.com$image
+email.lc.guerillaapps.com$image
+email.lc.guestandsonsconstruction.com$image
+email.lc.guestflowpro.com$image
+email.lc.guestgetter.co$image
+email.lc.guesthousemanagement.com$image
+email.lc.guiabreu.pt$image
+email.lc.guidance-akashique.fr$image
+email.lc.guidavid.com.br$image
+email.lc.guidedonlinebusiness.com$image
+email.lc.guidedpathtravel.com$image
+email.lc.guidepersonaltraining.com$image
+email.lc.guidepostaccounting.com$image
+email.lc.guilhermefellet.com.br$image
+email.lc.guillermooterorealtor.com$image
+email.lc.guillorystowing.com$image
+email.lc.gunbarrelplumbing.com$image
+email.lc.gundalorium.com$image
+email.lc.gunix.com.br$image
+email.lc.gunslinger-academy.com$image
+email.lc.gurpreetkairnotary.com$image
+email.lc.guru-is.com$image
+email.lc.gururise.com$image
+email.lc.gutglowx.com$image
+email.lc.guthealthcoachbundle.store$image
+email.lc.guthealthrx.com$image
+email.lc.gutierrezexpressmultiservices.com$image
+email.lc.gutterboysnj.com$image
+email.lc.gutterexpertsllc.com$image
+email.lc.gutterhaus.ca$image
+email.lc.guttertech.net$image
+email.lc.guysmeds.co$image
+email.lc.gw-crossroads.com$image
+email.lc.gwcapitaladvisers.com$image
+email.lc.gwebabes.com$image
+email.lc.gwendellewrightnotary.com$image
+email.lc.gwendolynlopesnotary.com$image
+email.lc.gwenmsmith.com$image
+email.lc.gwosteopathy.co.uk$image
+email.lc.gwtwater.com$image
+email.lc.gxgremodelingcorp.com$image
+email.lc.gyakorlatiasangol.hu$image
+email.lc.gyel.org$image
+email.lc.gyerkocjovo.hu$image
+email.lc.h.stemcellsinstitute.net$image
+email.lc.h2hhouses.com$image
+email.lc.h2ocleaningservices.ca$image
+email.lc.h30kmethod.com$image
+email.lc.h8inspections.com$image
+email.lc.haagnetworking.com$image
+email.lc.habiledu.com$image
+email.lc.habitare.com.co$image
+email.lc.habitcloser.com$image
+email.lc.hablemosaba.com$image
+email.lc.hablemosdelimpieza.com$image
+email.lc.hachemarketing.com$image
+email.lc.hackeatuinsomnio.com$image
+email.lc.hackworthmarketing.com$image
+email.lc.hadarfirearms.com$image
+email.lc.haddonheightsfarmersmarket.com$image
+email.lc.haden.ai$image
+email.lc.hadhome.com$image
+email.lc.hadilmarketing.com$image
+email.lc.hail.smartside.ca$image
+email.lc.hailrecoveryteam.co$image
+email.lc.hailrepairnow.com$image
+email.lc.hairbykaleighb.com$image
+email.lc.hairbypamelalee.com$image
+email.lc.hairbysource.com$image
+email.lc.hairempireacademy.com$image
+email.lc.hairgems.co$image
+email.lc.haithcoxphoto.com$image
+email.lc.hajarachepndanotary.com$image
+email.lc.hajnierdelyi.com$image
+email.lc.hakmarketing.com$image
+email.lc.halalceos.com$image
+email.lc.halali.co.uk$image
+email.lc.halanimd.com$image
+email.lc.halcyonhomebody.com$image
+email.lc.haleyhuynhnotary.com$image
+email.lc.halfmoonpizzeria.com$image
+email.lc.halfretire.me$image
+email.lc.halimamohammednotary.com$image
+email.lc.hall-markpremiercleaning.com$image
+email.lc.hallmarkchurch.com$image
+email.lc.haloprofits.com$image
+email.lc.haloturfaz.com$image
+email.lc.hamar.hu$image
+email.lc.hamlakelanes.com$image
+email.lc.hammer-and-pen.com$image
+email.lc.hamptons-cleaning.com$image
+email.lc.hanamedia.io$image
+email.lc.hananiahservices.com$image
+email.lc.hancoutilities.com$image
+email.lc.handsofanangelhomecare.com$image
+email.lc.handsoffceo.com$image
+email.lc.handsonhealing-training.com$image
+email.lc.handsonsewingschool.com$image
+email.lc.handyairfl.com$image
+email.lc.handymanrialtoca.com$image
+email.lc.hang-it-up.com$image
+email.lc.hanginglightsclub.com$image
+email.lc.hannahfinancial.com$image
+email.lc.hannahmang.com$image
+email.lc.hanseipro.net$image
+email.lc.hanstremmel.com$image
+email.lc.hanyhussain.me$image
+email.lc.happpyhomelegacy.org$image
+email.lc.happy-brows.com$image
+email.lc.happy-henrys.co.uk$image
+email.lc.happy2healthy.com$image
+email.lc.happy4life.website$image
+email.lc.happychimneysweeps.com$image
+email.lc.happyfarmer.store$image
+email.lc.happyfeetearlylearning.com$image
+email.lc.happyfewinvest.com$image
+email.lc.happyheartssocialskillsclub.com$image
+email.lc.happyheartzone.com$image
+email.lc.happyinvesting.biz$image
+email.lc.happykidsproduct.com$image
+email.lc.happymaids.com$image
+email.lc.happypetalsalbay.com$image
+email.lc.happypetlist.com$image
+email.lc.happypressurewasher.com$image
+email.lc.happyskin.nl$image
+email.lc.happyvalleynutrition.com$image
+email.lc.happywifecoach.com$image
+email.lc.happywithdogs.com$image
+email.lc.harborfrontdigital.com$image
+email.lc.harbourroad.co.za$image
+email.lc.harbskiacademy.com$image
+email.lc.hard-hat-marketing.com$image
+email.lc.hardingcustombuilders.com$image
+email.lc.hardlineelectrical.com.au$image
+email.lc.hardmoneygary.com$image
+email.lc.hardmoneylenderdirect.com$image
+email.lc.hardmoneyuniversity.com$image
+email.lc.hardwiringhappiness.com$image
+email.lc.hargitafightnight.ro$image
+email.lc.harkiminternational.us$image
+email.lc.harleystacy.org$image
+email.lc.harmeetdhaliwalrealtor.ca$image
+email.lc.harmoniesofwealthbuilding.org$image
+email.lc.harmonimedinsikt.se$image
+email.lc.harmonisedhomehealth.com$image
+email.lc.harmonychironc.com$image
+email.lc.harmonycleaningma.com$image
+email.lc.harmonyforu.com$image
+email.lc.harmonymarketing.us$image
+email.lc.harnessaipartners.com$image
+email.lc.haroldadamsnotary.com$image
+email.lc.haroldschickens.com$image
+email.lc.harperslade.com$image
+email.lc.harringtonearl.online$image
+email.lc.harrisburgdogtrainers.com$image
+email.lc.harrisoncoley.co.uk$image
+email.lc.harrylumpkin.com$image
+email.lc.harshrastogi.world$image
+email.lc.hartsdesiresdmv.com$image
+email.lc.harvestloop.ai$image
+email.lc.harvestoutdoorliving.com$image
+email.lc.harveygrowthproperties.com$image
+email.lc.hashimotoinfo.hu$image
+email.lc.hashtaglocal.com$image
+email.lc.haslabs.io$image
+email.lc.hassanjanitorial.com$image
+email.lc.hasslefreehousesatlanta.com$image
+email.lc.hatfella.com$image
+email.lc.hatleylawgroupapcestateplanning.com$image
+email.lc.hattiemaekimble.org$image
+email.lc.haulawayheroesutah.com$image
+email.lc.hauling805.com$image
+email.lc.haup2itmarketing.com$image
+email.lc.hausofwisdom.com$image
+email.lc.hausone.app$image
+email.lc.haveandshare.net$image
+email.lc.haveniqhome.com$image
+email.lc.havensorthodontics.com$image
+email.lc.hawaiiangrillbbq.com$image
+email.lc.hawaiianwaters.com$image
+email.lc.hawaiicupcakefactory.com$image
+email.lc.hawaiidogtrainers.com$image
+email.lc.hawaiigonsteadchiro.com$image
+email.lc.hawaiiislandexperiences.com$image
+email.lc.hawaiiislandexperiences.net$image
+email.lc.hawbl.com$image
+email.lc.hawki.io$image
+email.lc.hawkinssidingandexteriors.com$image
+email.lc.hawklogisticsllc.com$image
+email.lc.hawraa.online$image
+email.lc.hay-co.com$image
+email.lc.haydendepot.com$image
+email.lc.hayesgroupmarketing.com$image
+email.lc.hayesthehardgainercoach.com$image
+email.lc.hazelamin.com$image
+email.lc.hazelbridge.co.uk$image
+email.lc.hazellynevents.com$image
+email.lc.hazelwoodallied.com$image
+email.lc.hazybearescapes.com$image
+email.lc.hbcon.ca$image
+email.lc.hbdandco.com$image
+email.lc.hbfirstinitiatives.com$image
+email.lc.hbfsadvisors.com$image
+email.lc.hbmusicmarketing.com$image
+email.lc.hceliteservices.com$image
+email.lc.hcidr.com$image
+email.lc.hdhomerentals.com$image
+email.lc.hdoneinvestments.com$image
+email.lc.hdproperty.homes$image
+email.lc.hdrprint.com$image
+email.lc.headhuntercustomsllc.com$image
+email.lc.headlanddigital.com$image
+email.lc.headleyelectric.com$image
+email.lc.headquartersdigital.co$image
+email.lc.headshotcrew.com$image
+email.lc.headspaportugal.com$image
+email.lc.headstartbiz.com$image
+email.lc.headstartcrm.com$image
+email.lc.headtohoofequine.com$image
+email.lc.healandleadwell.com$image
+email.lc.healingandbeauty.com$image
+email.lc.healingartsfunctionalmedicine.com$image
+email.lc.healinghousechiropractic.com$image
+email.lc.healinghouseofyuma.org$image
+email.lc.healingmeafterwe.com$image
+email.lc.healingmindwellness.com$image
+email.lc.healingreligioustrauma.com$image
+email.lc.healingtouchnaturalessentials.com$image
+email.lc.healingwithtiff.com$image
+email.lc.healoutloud.info$image
+email.lc.health-care-depot.com$image
+email.lc.healthandlifefirst.com$image
+email.lc.healthandwealthcare.com$image
+email.lc.healthandwellnessmarketing.co.uk$image
+email.lc.healthandwellnessnm.com$image
+email.lc.healthbenefitstaz.org$image
+email.lc.healthboardadvisors.com$image
+email.lc.healthbykate.com$image
+email.lc.healthbykavi.com$image
+email.lc.healthcarefrontdesk.com$image
+email.lc.healthcarelifesavers.com$image
+email.lc.healthcarenavigator.co$image
+email.lc.healthcoachclosermethod.com$image
+email.lc.healtheboy.co$image
+email.lc.healthenrollcenter.com$image
+email.lc.healthhappinesslongevity.co$image
+email.lc.healthhelpers.co$image
+email.lc.healthhubclinic.com$image
+email.lc.healthinsuranceidaho.com$image
+email.lc.healthloftco.com$image
+email.lc.healthmaxcenter.com$image
+email.lc.healthovators.com$image
+email.lc.healthplannetwork.net$image
+email.lc.healthproai.com$image
+email.lc.healthrevolution.net$image
+email.lc.healthsourcespecials.com$image
+email.lc.healthspanlab.com$image
+email.lc.healthspanwithhaleh.com$image
+email.lc.healthstacker.com$image
+email.lc.healthsummitmed.com$image
+email.lc.healthyerbody.com$image
+email.lc.healthyhabitz.life$image
+email.lc.healthyhomeclean.com$image
+email.lc.healthyknox.com$image
+email.lc.healthyosteo.com$image
+email.lc.healthyr.com.au$image
+email.lc.healthyroi.co$image
+email.lc.healthywarriorsclub.com$image
+email.lc.healthyworksite.com$image
+email.lc.healthyyearround.com$image
+email.lc.healwithhuda.com$image
+email.lc.hearandheal.com$image
+email.lc.hearnhustle.co.uk$image
+email.lc.heartablehealth.com$image
+email.lc.heartandhomepreschoolnj.com$image
+email.lc.heartbreakdelusion.com$image
+email.lc.heartcoreaba.com$image
+email.lc.heartfelt-transitions.com$image
+email.lc.heartfullivinghealing.com$image
+email.lc.heartiq.org$image
+email.lc.heartlessink.ca$image
 email.lc.heartlinknetwork.com$image
 email.lc.heartmapexperience.org$image
 email.lc.heartratefitness.com$image
@@ -245555,6 +246238,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||cdn.jsdelivr.net/npm/@almacareer/cookie-consent-manager
 ||cdn.jsdelivr.net/npm/@datacite/datacite-tracker
 ||cdn.jsdelivr.net/npm/@fancyapps/$domain=hcbdsm.com
+||cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/$domain=adblocktesters.com
 ||cdn.jsdelivr.net/npm/@finsweet/cookie-consent@$domain=vestopazzo.factorial.it
 ||cdn.jsdelivr.net/npm/@get-advantage/advantage$script
 ||cdn.jsdelivr.net/npm/@lmc-eu/cookie-consent-manager$domain=teamio.com
@@ -247386,6 +248070,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||conservativefiringline.com/*/*.jpg$script
 ||console.api.aws/telemetry/
 ||console.aws.a2z.com/telemetry/
+||console.aws.amazon.com/panoramaroute|
 ||console.deno.com/_fresh/js/*/Posthog.js
 ||console.images.stockfeelgroup.com/ads/
 ||consoletarget.com/js/pp.js
@@ -252826,6 +253511,9 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||google.com/uds/?file=orkut&
 ||google.com^*/fastbutton?$third-party
 ||google.com^*/friendconnect.js
+||googleads.g.doubleclick.net/mads/gma$domain=adblockbench.com
+||googleads.g.doubleclick.net/pagead/ads$domain=adblockbench.com
+||googleads.g.doubleclick.net/pagead/viewthroughconversion/$domain=adblockbench.com
 ||googleadservices.
 ||googleadservices.com/pagead/conversion_async.js
 ||googleapis.com/aam.js
@@ -254931,6 +255619,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||imanhuapi.com/style/js/mpmh.js
 ||imasdk.googleapis.com/js/core/$domain=sonyliv.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=sonyliv.com
+||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=adblockbench.com
 ||imasdk.googleapis.com^$subdocument,domain=kotaku.com
 ||imaxcash.com^$popup
 ||imctransfer.com^*/promo/
@@ -261954,6 +262643,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||panini.com.br/*/Amasty_GdprCookie/
 ||panjin.net/ichat2/adhtml.htm
 ||panmeme.com^*/common.js
+||panorama.console.api.aws/panoramaroute|
 ||panoramacharter.click^$document
 ||panpan.org/js/google
 ||panpan.org/other/
@@ -265793,6 +266483,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||secureleadsrn.com^$popup
 ||securemetrics.apple.com/b/ss/*maps$image
 ||secureprovide1.com/*=tracking$image
+||securepubads.g.doubleclick.net/gampad/ads$domain=adblockbench.com
 ||securepubads.g.doubleclick.net/gampad/ads?$domain=golfgalaxy.com|dickssportinggoods.com
 ||securepubads.g.doubleclick.net/gpt/pubads_impl_rendering_$domain=epaper.timesgroup.com
 ||securepubads.g.doubleclick.net/gpt/pubads_impl_rendering_$domain=gumtree.com
@@ -270764,7 +271455,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||uly-sses8888.com^$document
 ||um.viuapi.io/loggingservice/
 ||umami-*.sufrah.net^
-||umami.$domain=~umami.is|~umami.recipes
+||umami.$domain=~umami.is|~umami.recipes|~umami.software
 ||umami.*/script.js|$script
 ||umdc.alibaba-inc.com/ru.gif
 ||umich.edu/apis/umcookieconsent/
@@ -272945,9 +273636,12 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||www.fxxz.com/show/html/$subdocument
 ||www.fxxz.com/skin/know/html/$subdocument
 ||www.glassdoor.*/static/js/gd-user-hardsell-overlay.bundle.js
+||www.google-analytics.com/analytics.js$domain=adblockbench.com
+||www.google-analytics.com/analytics.js$domain=adblocktesters.com
 ||www.google.*/adsense/search/ads.js
 ||www.google.*/ajax/pi/phd?abd=0$xmlhttprequest
 ||www.google.*/velog/
+||www.googletagmanager.com/gtag/js$domain=adblocktesters.com
 ||www.greenxiazai.com/green/
 ||www.hdmp4.cc/js/foot.js
 ||www.hexun.com/hxpage/index.html$subdocument
@@ -319120,6 +319814,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 1688porn.tv##div[id^="slider-"]
 168gamer.com,168gamer.net##.b_tad
 169bbs.com##.a_f
+169bbs.com##.t_f > div[style="text-align:center;overflow:hidden;margin-bottom:10px;"]
+169bbs.com##.wp[style="width:1200px;"]
 169bbs.com#$#hide-if-matches-xpath './/img[@style]/parent::a[contains(@href,"ads")]/ancestor::div[1]'
 16bit-tech.ru,triviatrens.com.br,sport-corner.pl,mseuf.edu.ph,linhauni.com.br,tesda.gov.ph,polizei.de,bafa.de,antyweb.pl,stylevamp.de,venalia.ru###privacy
 16bpp.net,boxy-svg.com,eso.org,execed.business.columbia.edu,geva-spm.com,ncoa.org###privacy-notice
@@ -350494,7 +351190,6 @@ dublininquirer.com##.-alert.-fixed.notice
 dubravka.sk###set-win-coo
 ducati.com##.d-cookie-bar
 duck.ai##[aria-label="Duck.ai works best in our private and free DuckDuckGo app!"]
-duck.ai##main[style^="--dc-layout-reserved-height: 0px;"] > section > div[class]:has(> div[aria-live="polite"]) > div[class][style="--duckai-scrollbar-gutter-width: 0px;"]
 duck.ai##section[data-testid="duckai-sidebar"] + section > div:not([style]):not([data-testid]):has(> a[href^="https://selfserve.decipherinc.com/survey/"])
 duck.ai##section[data-testid="duckai-sidebar"] + section[class] form[data-chat-footer="true"] > div > aside[aria-label="Duck.ai works best in the private and free DuckDuckGo browser!"]
 duck.ai##section[data-testid="duckai-sidebar"] a[href^="https://duck.ai/browser"]
@@ -353564,6 +354259,7 @@ eoshop.cz##.coonfirmoptout
 eostroleka.pl###cookiesRodo
 eostroleka.pl##.news-social > a[href^="javascript:func_fb_share("]
 eow.alc.co.jp,spur.hpplus.jp,digitalist-web.jp,4yougame.ru##.btn-sns
+ep-mediastore-ab.de,slaskie.pl,hostarmada.com,evolushost.com,liv-cycling.com,lwlhome.de,harveynorman.hr,kreuzfahrtstudio.de,swisslayer.com,telenord.it,gdpr.pl,blazingfast.io,theportugalnews.com,giovani2030.it,yourcountdown.to,eldiadezamora.es,charlietemple.com,awm-korntal.eu,yourcountdown.to,giant-bicycles.com,neoserver.ro,gazduirejocuri.ro,wearegarcia.com,zamunda.ch,zamunda.net,upjs.sk##.gdprcookie
 epaderm.com##.notifications
 epam.com##.search-result__share-button-holder
 epaper.freepressjournal.in###ad-code-footer
@@ -418181,6 +418877,8 @@ shop.pricechopper.com##.pch-cookie-policy-bar
 shop.proton.me,shop.menshealth.de##body > section#shopify-pc__banner:has(> div.shopify-pc__banner__wrapper button.shopify-pc__banner__btn-manage-prefs)
 shop.pxmart.com.tw##.cBajnV
 shop.rammstein.de##div[x-show="showCookieConsent"]
+shop.roeder-feuerwerk.de##.js-pseudo-modal
+shop.roeder-feuerwerk.de##.modal-backdrop
 shop.sano.co.il,sportsale-online.com##.accept_cookies_wrapper
 shop.sanrio.co.jp##.l-detail__socialList
 shop.sarar.com,radbag.de###cookienotification-block
@@ -419417,7 +420115,6 @@ slashgear.com##.recommended-heading
 slashlook.com###AdvertisementBottom
 slashlook.com###AdvertismentInline
 slashview.com##div[id^="Advertis"]
-slaskie.pl,hostarmada.com,evolushost.com,liv-cycling.com,lwlhome.de,harveynorman.hr,kreuzfahrtstudio.de,swisslayer.com,telenord.it,gdpr.pl,blazingfast.io,theportugalnews.com,giovani2030.it,yourcountdown.to,eldiadezamora.es,charlietemple.com,awm-korntal.eu,yourcountdown.to,giant-bicycles.com,neoserver.ro,gazduirejocuri.ro,wearegarcia.com,zamunda.ch,zamunda.net,upjs.sk##.gdprcookie
 slate.com##.ad--exco
 slate.com##.ad--inArticleBanner
 slate.com##.ad--lngtd
@@ -442596,6 +443293,7 @@ worldlifestyle.com##.ams-ad-full-wrapper
 worldlifestyle.com##.ams_ad_title
 worldlifestyle.com##.ams_ad_wrapper
 worldlifestyle.com##.fb-mb-share
+worldmap1.com,epicurious.com,ggbases.com,gq.com,sleazyfork.org,bhg.com.au,power-technology.com,food.com,xataka.com.ar,xataka.com.co,3djuegosguias.com,directoalpaladar.com.mx,thefilibusterblog.com,optionsprofitcalculator.com,kimbino.*,eahentai.com,issitedownrightnow.com,terabox.*,fedscoop.com,statescoop.com,edscoop.com,defensescoop.com,cyberscoop.com,halotracker.com,battlefieldtracker.com,destinytracker.com,gocmod.com,ibelieve.com,bleacherreport.com,thewindowsclub.blog,lovetoknow.com,colorxs.com,imaging-resource.com,fieldmag.com,investorplace.com,prosettings.net,gifcandy.net,gingersoftware.com,bitsofco.de,crn.com,techlusive.in,thehentaiworld.com,winporn.net,airport-charles-de-gaulle.com,getdaytrends.com,theurbanlist.com,dynamicwallpaper.club,delfi.lt,updatestar.com,worldstarhiphop.com,pdf.io,online-audio-converter.com,appsious.com,pythontutorial.net,flightglobal.com,outsider.com,servers.fivem.net,psdetch.com,phoneky.com,newsd.in,indiatvnews.com,yokibu.com,macleans.ca,clevelandclinic.org,readingrockets.org,martech.org,earlygame.com,tripadvisor.*,myhoustonmajic.com,gmanetwork.com,businessinsider.com,bgr.in,online-video-cutter.com,alison.com,mysqltutorial.org,sqlservertutorial.net,picmix.com,aim400kg.com,justfall.lol,epson-event-manager-utility.en.lo4d.com,barchart.com,politico.eu,thelayoff.com,ehow.com,tvweb.com,hiperdex.com,infobyip.com,soundclouddownloader.org,r3sub.com,citra-emu.org,ipaddress.com,mobafire.com,movieweb.com,ndtv.com,trafficland.com,forvo.com,apornotube.net,instadp.com,elophant.com,thurrott.com,mtlblog.com,accuweather.com,narcity.com,mywebtimes.com,ancient.eu,gradesaver.com,nytimes.com,nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion,defensesystems.com,whatsmydns.net,newatlas.com,gtplanet.net,investopedia.com,mangafox.la,sexhoundlinks.com,ibc.org,dcode.fr,pinkvilla.com,ranker.com,pornhd.com,history.com,saavn.com,www-technologyreview-com.cdn.ampproject.org,bombhopper.io,worms.lol,satelite.io,javascripttutorial.net,jungle.lol,1v1.lol,tricksplit.io,filehippo.com,supersextube.pro,zipi.com,nejm.org,ertyu.org,howchoo.com,dvdsreleasedates.com##body .ad
 worldof-pcgames.net##.entry > p[style="margin: 15px; text-align: center;"]
 worldof-pcgames.net##center > [target="_blank"] > button
 worldof-pcgames.net##center > button[class^="buttonPress-"]
@@ -445802,215 +446500,3 @@ youporngay.com###adblock_1
 youporngay.com###js_euCookieBanner
 youpornru.com###pbs_block
 youpornru.com##.row > div.hot-videos-country.column-flex+div.eight-column
-youpornru.com##[data-tracking="track-close-btn-ad"]
-youpornru.com,you-porn.com,youporn.*##.adLinkText
-youpornru.com,you-porn.com,youporn.*##.e8-column
-youpornru.com,youporn.*##.playWrapper > div#videoWrapper + aside[class]
-youpornru.com,youporn.*,youporngay.com###js_euCookieModal
-youpornzz.com##a[href*="/videoads.php?"]
-youpouch.com##.amp-social-share
-youpouch.com##.hatena-btn
-youramateurporn.com###mb_gdpr_warning
-youramateurporn.com##.menu > ul > li > a[rel="nofollow"]
-youramateurporn.com##a[href*="out.php?"]
-youramateurporn.com##div[class*="-aff"]
-youramateurporn.com#?##videoTopCarousel:has(a[target="blank"][rel="nofollow"] > img)
-youramateurporn.com#?#.owl-stage > div.owl-item:has(> div.item-col > a[href^="https://www.youramateurporn.com/video/ad-"])
-yourarticlelibrary.com#?##sidebar > div:has(> div[class^="code-block code-block-"][style^="margin: 8px"])
-youravhost.net,asmr18.fans,jmty.jp,openload.mov,jav.direct##div[style^="width: 300px; height: 250px"]
-yourbittorrent.com##.extneed
-yourbittorrent.com##[href*="%20"][href$=".html"]
-yourbittorrent.com,yourbittorrent2.com##.card-footer > div.row > div.text-center > a[href^="http://"]
-yourbittorrent2.com##.card-footer a.extneed[href] > picture
-yourbittorrent2.com##.container > .table-responsive > .torrent-list
-yourcartoonporn.com##div[id^="yourc-"]
-yourchannel.blog.jp###app-follow-banner > .app-button
-yourchannel.blog.jp#@##app-follow-banner
-yourcountdown.to##.adsense-fallback
-yourcountdown.to##.gdpr-toggle
-yourdailypornmovies.ws##.soci
-yourdailypornvideos.com##.span4.column_container > .widget_custom_html a[href][rel="noopener"] > img
-yourdailypornvideos.com#?#.span8.column_container > article[id^="post-"] > p[style^="text-align: center;"]:has(a[href^="https://www.brazzersnetwork.com/landing/"][target="_blank"])
-yourdailypornvideos.ws##.column_container > aside.widget:has(> div.block-title > span:contains(FOLLOW US ON TELEGRAM GROUP)) + aside.widget ~ *
-yourdailypornvideos.ws#?#.column_container > aside.widget:has(> div.block-title > span:contains(FOLLOW US ON TELEGRAM GROUP))
-yourdailypornvideos.ws#?#.column_container > aside.widget:has(> div.block-title > span:contains(FOLLOW US ON TELEGRAM GROUP)) + aside.widget
-yourdailypornvideos.ws#?#.column_container > aside.widget:has(> div.block-title > span:contains(FOLLOW US ON TELEGRAM GROUP)) + aside.widget ~ *
-yourdailypornvideos.ws#?#.column_container > aside.widget:has(> div.textwidget script[src^="https://ads.exosrv.com/"])
-yourdictionary.com##.advertising-container
-yourdictionary.com##.header {top:0;}
-yourdictionary.com##.ui-advertisement
-yourdictionary.com##aside[role="complementary"] > .yd-share-icons
-yourdictionary.com#@##onetrust-consent-sdk
-youredm.com#@#iframe[width="100%"][height="120"]:not([src*="bandcamp.com"], [src*="player-widget.mixcloud.com"])
-youreporter.it###gdpr_modal
-yourharlow.com###single_rhs_ad_col
-yourharlow.com###top_ad_row
-yourharlow.com##.wpb_wrapper:has(> div.td-fix-index > div[class*="adsense-banner"])
-yourharlow.com##.yourh-homepage-top
-yourharlow.com##div[data-advanced-ads-id]
-yourhealthinmind.org##.e-inline-share
-yourkit.com###terms-wrapper-id
-yourlifeupdated.net###nibirumail_cookie_advice
-yourlifeupdated.net##.adsbygoogle
-yourlocalguardian.co.uk,alloaadvertiser.com,andoveradvertiser.co.uk,ardrossanherald.com,asianimage.co.uk,ayradvertiser.com,ayrshire-today.co.uk,barkinganddagenhampost.co.uk,barrheadnews.com,barryanddistrictnews.co.uk,basingstokegazette.co.uk,becclesandbungayjournal.co.uk,bicesteradvertiser.net,birmingham-now.co.uk,bordercountiesadvertizer.co.uk,bordertelegraph.com,borehamwoodtimes.co.uk,bournemouthecho.co.uk,bracknellnews.co.uk,braintreeandwithamtimes.co.uk,brentwoodlive.co.uk,bridgwatermercury.co.uk,bridportnews.co.uk,bromsgroveadvertiser.co.uk,bucksfreepress.co.uk,burnhamandhighbridgeweeklynews.co.uk,burymercury.co.uk,burytimes.co.uk,cambstimes.co.uk,celticway.co.uk,centralfifetimes.com,chardandilminsternews.co.uk,chelmsfordcitynews.co.uk,chelmsfordweeklynews.co.uk,cheshirelife.co.uk,chesterstandard.co.uk,clactonandfrintongazette.co.uk,clydebankpost.co.uk,cornwalllife.co.uk,cotswoldjournal.co.uk,cotswoldlife.co.uk,countypress.co.uk,countytimes.co.uk,cravenherald.co.uk,cumbrialife.co.uk,cumnockchronicle.com,dailyecho.co.uk,darlingtonandstocktontimes.co.uk,denbighshirefreepress.co.uk,derbyshirelife.co.uk,derehamtimes.co.uk,devonlife.co.uk,dissmercury.co.uk,dorsetecho.co.uk,dorsetmagazine.co.uk,dudleynews.co.uk,dumbartonreporter.co.uk,dumfriesandgallowaylife.co.uk,dunfermlinepress.com,dunmowbroadcast.co.uk,eadt.co.uk,ealingtimes.co.uk,eastlondonadvertiser.co.uk,eastlothiancourier.com,eastrennews.co.uk,echo-news.co.uk,edp24.co.uk,elystandard.co.uk,enfieldindependent.co.uk,eppingforestguardian.co.uk,essexcountynews.co.uk,essexlifemag.co.uk,eveningnews24.co.uk,eveshamjournal.co.uk,exchangeandmart.co.uk,exmouthjournal.co.uk,fakenhamtimes.co.uk,falmouthpacket.co.uk,forestryjournal.co.uk,freepressseries.co.uk,gazette-news.co.uk,gazetteandherald.co.uk,gazetteherald.co.uk,gazetteseries.co.uk,glasgowtimes.co.uk,greatbritishlife.co.uk,greatyarmouthmercury.co.uk,greenocktelegraph.co.uk,guardian-series.co.uk,hackneygazette.co.uk,halesowennews.co.uk,halsteadgazette.co.uk,hamhigh.co.uk,hampshire-life.co.uk,hampshirechronicle.co.uk,harrowtimes.co.uk,harwichandmanningtreestandard.co.uk,heartsstandard.co.uk,helensburghadvertiser.co.uk,heraldscotland.com,heraldseries.co.uk,herefordtimes.com,hertsad.co.uk,hexham-courant.co.uk,hibsobserver.co.uk,hillingdontimes.co.uk,huntspost.co.uk,ilfordrecorder.co.uk,ilkleygazette.co.uk,impartialreporter.com,in-cumbria.com,ipswichstar.co.uk,irvinetimes.com,islingtongazette.co.uk,keighleynews.co.uk,kent-life.co.uk,kidderminstershuttle.co.uk,kilburntimes.co.uk,kilmarnocktoday.co.uk,knutsfordguardian.co.uk,lancashirelife.co.uk,lancashiretelegraph.co.uk,largsandmillportnews.com,leaderlive.co.uk,ledburyreporter.co.uk,leighjournal.co.uk,living-magazines.co.uk,london-now.co.uk,lowestoftjournal.co.uk,ludlowadvertiser.co.uk,maldonandburnhamstandard.co.uk,malverngazette.co.uk,messengernewspapers.co.uk,midweekherald.co.uk,milfordmercury.co.uk,newhamrecorder.co.uk,newsandstar.co.uk,newsshopper.co.uk,norfolkmag.co.uk,northernfarmer.co.uk,northnorfolknews.co.uk,northsomersettimes.co.uk,northwaleschronicle.co.uk,northwalespioneer.co.uk,northwichguardian.co.uk,nwemail.co.uk,oxfordmail.co.uk,peeblesshirenews.com,penarthtimes.co.uk,peterboroughmatters.co.uk,pinkun.com,rangersreview.co.uk,readingchronicle.co.uk,redditchadvertiser.co.uk,redhillandreigatelife.co.uk,rhyljournal.co.uk,richmondandtwickenhamtimes.co.uk,romfordrecorder.co.uk,royston-crow.co.uk,runcornandwidnesworld.co.uk,saffronwaldenreporter.co.uk,salisburyjournal.co.uk,scotlandrugbynews.com,sidmouthherald.co.uk,sloughobserver.co.uk,somerset-life.co.uk,somersetcountygazette.co.uk,southendstandard.co.uk,southwalesargus.co.uk,southwalesguardian.co.uk,southwestfarmer.co.uk,sthelensstar.co.uk,stirlingnews.co.uk,stourbridgenews.co.uk,stowmarketmercury.co.uk,stroudnewsandjournal.co.uk,sudburymercury.co.uk,suffolkmag.co.uk,surreycomet.co.uk,sussexlife.co.uk,swindonadvertiser.co.uk,the-gazette.co.uk,theargus.co.uk,theboltonnews.co.uk,thecomet.net,thenational.scot,thenorthernecho.co.uk,theoldhamtimes.co.uk,theresident.co.uk,thescottishfarmer.co.uk,thetelegraphandargus.co.uk,theterrace.scot,thetfordandbrandontimes.co.uk,thetottenhamindependent.co.uk,thewestmorlandgazette.co.uk,thewestonmercury.co.uk,thisisoxfordshire.co.uk,thisiswiltshire.co.uk,thurrockgazette.co.uk,times-series.co.uk,timesandstar.co.uk,tivysideadvertiser.co.uk,walesfarmer.co.uk,wandsworthguardian.co.uk,warringtonguardian.co.uk,watfordobserver.co.uk,wattonandswaffhamtimes.co.uk,wearesunderland.com,wearevoice.co.uk,westerntelegraph.co.uk,wharfedaleobserver.co.uk,whitchurchherald.co.uk,whitehavennews.co.uk,whtimes.co.uk,wiltsglosstandard.co.uk,wiltshiretimes.co.uk,wimbledonguardian.co.uk,wirralglobe.co.uk,wisbechstandard.co.uk,witneygazette.co.uk,worcesternews.co.uk,wymondhamandattleboroughmercury.co.uk,yeovilexpress.co.uk,yorkpress.co.uk,yorkshirelife.co.uk,yourlocalguardian.co.uk##.article-row-container--right__article-display-page-only > div.article-row-container__column.mar-mb-4
-yourlocalguardian.co.uk,alloaadvertiser.com,andoveradvertiser.co.uk,ardrossanherald.com,asianimage.co.uk,ayradvertiser.com,ayrshire-today.co.uk,barkinganddagenhampost.co.uk,barrheadnews.com,barryanddistrictnews.co.uk,basingstokegazette.co.uk,becclesandbungayjournal.co.uk,bicesteradvertiser.net,birmingham-now.co.uk,bordercountiesadvertizer.co.uk,bordertelegraph.com,borehamwoodtimes.co.uk,bournemouthecho.co.uk,bracknellnews.co.uk,braintreeandwithamtimes.co.uk,brentwoodlive.co.uk,bridgwatermercury.co.uk,bridportnews.co.uk,bromsgroveadvertiser.co.uk,bucksfreepress.co.uk,burnhamandhighbridgeweeklynews.co.uk,burymercury.co.uk,burytimes.co.uk,cambstimes.co.uk,celticway.co.uk,centralfifetimes.com,chardandilminsternews.co.uk,chelmsfordcitynews.co.uk,chelmsfordweeklynews.co.uk,cheshirelife.co.uk,chesterstandard.co.uk,clactonandfrintongazette.co.uk,clydebankpost.co.uk,cornwalllife.co.uk,cotswoldjournal.co.uk,cotswoldlife.co.uk,countypress.co.uk,countytimes.co.uk,cravenherald.co.uk,cumbrialife.co.uk,cumnockchronicle.com,dailyecho.co.uk,darlingtonandstocktontimes.co.uk,denbighshirefreepress.co.uk,derbyshirelife.co.uk,derehamtimes.co.uk,devonlife.co.uk,dissmercury.co.uk,dorsetecho.co.uk,dorsetmagazine.co.uk,dudleynews.co.uk,dumbartonreporter.co.uk,dumfriesandgallowaylife.co.uk,dunfermlinepress.com,dunmowbroadcast.co.uk,eadt.co.uk,ealingtimes.co.uk,eastlondonadvertiser.co.uk,eastlothiancourier.com,eastrennews.co.uk,echo-news.co.uk,edp24.co.uk,elystandard.co.uk,enfieldindependent.co.uk,eppingforestguardian.co.uk,essexcountynews.co.uk,essexlifemag.co.uk,eveningnews24.co.uk,eveshamjournal.co.uk,exchangeandmart.co.uk,exmouthjournal.co.uk,fakenhamtimes.co.uk,falmouthpacket.co.uk,forestryjournal.co.uk,freepressseries.co.uk,gazette-news.co.uk,gazetteandherald.co.uk,gazetteherald.co.uk,gazetteseries.co.uk,glasgowtimes.co.uk,greatbritishlife.co.uk,greatyarmouthmercury.co.uk,greenocktelegraph.co.uk,guardian-series.co.uk,hackneygazette.co.uk,halesowennews.co.uk,halsteadgazette.co.uk,hamhigh.co.uk,hampshire-life.co.uk,hampshirechronicle.co.uk,harrowtimes.co.uk,harwichandmanningtreestandard.co.uk,heartsstandard.co.uk,helensburghadvertiser.co.uk,heraldscotland.com,heraldseries.co.uk,herefordtimes.com,hertsad.co.uk,hexham-courant.co.uk,hibsobserver.co.uk,hillingdontimes.co.uk,huntspost.co.uk,ilfordrecorder.co.uk,ilkleygazette.co.uk,impartialreporter.com,in-cumbria.com,ipswichstar.co.uk,irvinetimes.com,islingtongazette.co.uk,keighleynews.co.uk,kent-life.co.uk,kidderminstershuttle.co.uk,kilburntimes.co.uk,kilmarnocktoday.co.uk,knutsfordguardian.co.uk,lancashirelife.co.uk,lancashiretelegraph.co.uk,largsandmillportnews.com,leaderlive.co.uk,ledburyreporter.co.uk,leighjournal.co.uk,living-magazines.co.uk,london-now.co.uk,lowestoftjournal.co.uk,ludlowadvertiser.co.uk,maldonandburnhamstandard.co.uk,malverngazette.co.uk,messengernewspapers.co.uk,midweekherald.co.uk,milfordmercury.co.uk,newhamrecorder.co.uk,newsandstar.co.uk,newsshopper.co.uk,norfolkmag.co.uk,northernfarmer.co.uk,northnorfolknews.co.uk,northsomersettimes.co.uk,northwaleschronicle.co.uk,northwalespioneer.co.uk,northwichguardian.co.uk,nwemail.co.uk,oxfordmail.co.uk,peeblesshirenews.com,penarthtimes.co.uk,peterboroughmatters.co.uk,pinkun.com,rangersreview.co.uk,readingchronicle.co.uk,redditchadvertiser.co.uk,redhillandreigatelife.co.uk,rhyljournal.co.uk,richmondandtwickenhamtimes.co.uk,romfordrecorder.co.uk,royston-crow.co.uk,runcornandwidnesworld.co.uk,saffronwaldenreporter.co.uk,salisburyjournal.co.uk,scotlandrugbynews.com,sidmouthherald.co.uk,sloughobserver.co.uk,somerset-life.co.uk,somersetcountygazette.co.uk,southendstandard.co.uk,southwalesargus.co.uk,southwalesguardian.co.uk,southwestfarmer.co.uk,sthelensstar.co.uk,stirlingnews.co.uk,stourbridgenews.co.uk,stowmarketmercury.co.uk,stroudnewsandjournal.co.uk,sudburymercury.co.uk,suffolkmag.co.uk,surreycomet.co.uk,sussexlife.co.uk,swindonadvertiser.co.uk,the-gazette.co.uk,theargus.co.uk,theboltonnews.co.uk,thecomet.net,thenational.scot,thenorthernecho.co.uk,theoldhamtimes.co.uk,theresident.co.uk,thescottishfarmer.co.uk,thetelegraphandargus.co.uk,theterrace.scot,thetfordandbrandontimes.co.uk,thetottenhamindependent.co.uk,thewestmorlandgazette.co.uk,thewestonmercury.co.uk,thisisoxfordshire.co.uk,thisiswiltshire.co.uk,thurrockgazette.co.uk,times-series.co.uk,timesandstar.co.uk,tivysideadvertiser.co.uk,walesfarmer.co.uk,wandsworthguardian.co.uk,warringtonguardian.co.uk,watfordobserver.co.uk,wattonandswaffhamtimes.co.uk,wearesunderland.com,wearevoice.co.uk,westerntelegraph.co.uk,wharfedaleobserver.co.uk,whitchurchherald.co.uk,whitehavennews.co.uk,whtimes.co.uk,wiltsglosstandard.co.uk,wiltshiretimes.co.uk,wimbledonguardian.co.uk,wirralglobe.co.uk,wisbechstandard.co.uk,witneygazette.co.uk,worcesternews.co.uk,wymondhamandattleboroughmercury.co.uk,yeovilexpress.co.uk,yorkpress.co.uk,yorkshirelife.co.uk,yourlocalguardian.co.uk##.earpiece-ad
-yourlocalguardian.co.uk,alloaadvertiser.com,andoveradvertiser.co.uk,ardrossanherald.com,asianimage.co.uk,ayradvertiser.com,ayrshire-today.co.uk,barkinganddagenhampost.co.uk,barrheadnews.com,barryanddistrictnews.co.uk,basingstokegazette.co.uk,becclesandbungayjournal.co.uk,bicesteradvertiser.net,birmingham-now.co.uk,bordercountiesadvertizer.co.uk,bordertelegraph.com,borehamwoodtimes.co.uk,bournemouthecho.co.uk,bracknellnews.co.uk,braintreeandwithamtimes.co.uk,brentwoodlive.co.uk,bridgwatermercury.co.uk,bridportnews.co.uk,bromsgroveadvertiser.co.uk,bucksfreepress.co.uk,burnhamandhighbridgeweeklynews.co.uk,burymercury.co.uk,burytimes.co.uk,cambstimes.co.uk,celticway.co.uk,centralfifetimes.com,chardandilminsternews.co.uk,chelmsfordcitynews.co.uk,chelmsfordweeklynews.co.uk,cheshirelife.co.uk,chesterstandard.co.uk,clactonandfrintongazette.co.uk,clydebankpost.co.uk,cornwalllife.co.uk,cotswoldjournal.co.uk,cotswoldlife.co.uk,countypress.co.uk,countytimes.co.uk,cravenherald.co.uk,cumbrialife.co.uk,cumnockchronicle.com,dailyecho.co.uk,darlingtonandstocktontimes.co.uk,denbighshirefreepress.co.uk,derbyshirelife.co.uk,derehamtimes.co.uk,devonlife.co.uk,dissmercury.co.uk,dorsetecho.co.uk,dorsetmagazine.co.uk,dudleynews.co.uk,dumbartonreporter.co.uk,dumfriesandgallowaylife.co.uk,dunfermlinepress.com,dunmowbroadcast.co.uk,eadt.co.uk,ealingtimes.co.uk,eastlondonadvertiser.co.uk,eastlothiancourier.com,eastrennews.co.uk,echo-news.co.uk,edp24.co.uk,elystandard.co.uk,enfieldindependent.co.uk,eppingforestguardian.co.uk,essexcountynews.co.uk,essexlifemag.co.uk,eveningnews24.co.uk,eveshamjournal.co.uk,exchangeandmart.co.uk,exmouthjournal.co.uk,fakenhamtimes.co.uk,falmouthpacket.co.uk,forestryjournal.co.uk,freepressseries.co.uk,gazette-news.co.uk,gazetteandherald.co.uk,gazetteherald.co.uk,gazetteseries.co.uk,glasgowtimes.co.uk,greatbritishlife.co.uk,greatyarmouthmercury.co.uk,greenocktelegraph.co.uk,guardian-series.co.uk,hackneygazette.co.uk,halesowennews.co.uk,halsteadgazette.co.uk,hamhigh.co.uk,hampshire-life.co.uk,hampshirechronicle.co.uk,harrowtimes.co.uk,harwichandmanningtreestandard.co.uk,heartsstandard.co.uk,helensburghadvertiser.co.uk,heraldscotland.com,heraldseries.co.uk,herefordtimes.com,hertsad.co.uk,hexham-courant.co.uk,hibsobserver.co.uk,hillingdontimes.co.uk,huntspost.co.uk,ilfordrecorder.co.uk,ilkleygazette.co.uk,impartialreporter.com,in-cumbria.com,ipswichstar.co.uk,irvinetimes.com,islingtongazette.co.uk,keighleynews.co.uk,kent-life.co.uk,kidderminstershuttle.co.uk,kilburntimes.co.uk,kilmarnocktoday.co.uk,knutsfordguardian.co.uk,lancashirelife.co.uk,lancashiretelegraph.co.uk,largsandmillportnews.com,leaderlive.co.uk,ledburyreporter.co.uk,leighjournal.co.uk,living-magazines.co.uk,london-now.co.uk,lowestoftjournal.co.uk,ludlowadvertiser.co.uk,maldonandburnhamstandard.co.uk,malverngazette.co.uk,messengernewspapers.co.uk,midweekherald.co.uk,milfordmercury.co.uk,newhamrecorder.co.uk,newsandstar.co.uk,newsshopper.co.uk,norfolkmag.co.uk,northernfarmer.co.uk,northnorfolknews.co.uk,northsomersettimes.co.uk,northwaleschronicle.co.uk,northwalespioneer.co.uk,northwichguardian.co.uk,nwemail.co.uk,oxfordmail.co.uk,peeblesshirenews.com,penarthtimes.co.uk,peterboroughmatters.co.uk,pinkun.com,rangersreview.co.uk,readingchronicle.co.uk,redditchadvertiser.co.uk,redhillandreigatelife.co.uk,rhyljournal.co.uk,richmondandtwickenhamtimes.co.uk,romfordrecorder.co.uk,royston-crow.co.uk,runcornandwidnesworld.co.uk,saffronwaldenreporter.co.uk,salisburyjournal.co.uk,scotlandrugbynews.com,sidmouthherald.co.uk,sloughobserver.co.uk,somerset-life.co.uk,somersetcountygazette.co.uk,southendstandard.co.uk,southwalesargus.co.uk,southwalesguardian.co.uk,southwestfarmer.co.uk,sthelensstar.co.uk,stirlingnews.co.uk,stourbridgenews.co.uk,stowmarketmercury.co.uk,stroudnewsandjournal.co.uk,sudburymercury.co.uk,suffolkmag.co.uk,surreycomet.co.uk,sussexlife.co.uk,swindonadvertiser.co.uk,the-gazette.co.uk,theargus.co.uk,theboltonnews.co.uk,thecomet.net,thenational.scot,thenorthernecho.co.uk,theoldhamtimes.co.uk,theresident.co.uk,thescottishfarmer.co.uk,thetelegraphandargus.co.uk,theterrace.scot,thetfordandbrandontimes.co.uk,thetottenhamindependent.co.uk,thewestmorlandgazette.co.uk,thewestonmercury.co.uk,thisisoxfordshire.co.uk,thisiswiltshire.co.uk,thurrockgazette.co.uk,times-series.co.uk,timesandstar.co.uk,tivysideadvertiser.co.uk,walesfarmer.co.uk,wandsworthguardian.co.uk,warringtonguardian.co.uk,watfordobserver.co.uk,wattonandswaffhamtimes.co.uk,wearesunderland.com,wearevoice.co.uk,westerntelegraph.co.uk,wharfedaleobserver.co.uk,whitchurchherald.co.uk,whitehavennews.co.uk,whtimes.co.uk,wiltsglosstandard.co.uk,wiltshiretimes.co.uk,wimbledonguardian.co.uk,wirralglobe.co.uk,wisbechstandard.co.uk,witneygazette.co.uk,worcesternews.co.uk,wymondhamandattleboroughmercury.co.uk,yeovilexpress.co.uk,yorkpress.co.uk,yorkshirelife.co.uk,yourlocalguardian.co.uk##div[data-uses-js="dfp-top-ad-fixed"]
-yourlust.com###headC
-yourlust.com##.banner_right_bottoms
-yourlust.com##.fluid_html_on_pause
-yourlust.com##.native-aside
-yourlust.com##.visit_cs
-yourlust.com##body .is-bnr.kt-player .fp-bnr
-yourlust.com,fshare.vn##.banner_right
-yourmystar.jp##.toast-banner-block
-yourmystar.jp##section> div.flex:has(> a[href^="//www.facebook.com/sharer/"])
-youronlinechoices.com##.p15
-youronlinechoices.com#@#a[href*=".adform.net/"]
-yourporngod.com##a[href*="s2.everydaygayporn.com"]
-yourquote.in##.anchor-ad
-yourquote.in##div[title^="Share"][class^="sprite-icon-"]
-yoursavegames.com##ins.adsbygoogle
-yoursoccerdose.com##.cc-simple
-yoursports.stream##div[style^="width:300px;height:250px;"]
-yoursports.stream##iframe[src^="http://yoursports.stream/watch/now.php"]
-yourstorebox.com#@#.react-cookie-law-dialog
-yourstory.com###article_ribbon_bar
-yourstory.com###broadcast-toast
-yourstory.com###mobile-banner-story-def
-yourstory.com##.dJEWSq
-yourstory.com##.eHPTvF
-yourstory.com##.gap-\[10px\]
-yourstory.com##.hAPLOA
-yourstory.com##.text-center > .relative:only-child:has(> div[class^="sc-"][id*="-"][height]:first-child + div[height][width] + a[href^="https://form.jotform.com/"][target="_blank"]:last-child)
-yourstory.com##.unique-progress
-yourstory.com##[href^="https://form.jotform.com/"]
-yourstory.com##header > .text-center > div[class^="sc-"]:has(> .relative:only-child > div[id*="-banner-story-def"])
-yourstory.com##main > .block > div[class^="fixed bottom-"]:has(> a[href^="https://form.jotform.com/"][target="_blank"])
-yourstory.com##main > div[class^="fixed bottom-"]
-yourstory.com#?#[width]:contains(ADVERTISEMENT)
-yourtv.com.au##body span.channel-icon__ad-buffer
-yourtv.com.au##div[class$="-icon--ad"]
-yourtv.com.au##div[class$="fixed-ad"]
-yourupload.com##.kado-button
-yourupload.com##.roms-get-button
-yourweather.co.uk,theweather.net,meteored.*,tempo.pt,tameteo.com###meteored_share
-yourweather.co.uk,theweather.net,tempo.pt,tiempo.com,meteored.*##.descarga-app
-yousign.com###cookie-consent-app
-youskbe.com###pkup
-youskbe.com,gurum.biz,newtoku.jp##.blogroll
-youtg.net###sp-testata
-youtg.net##.bannergroupskinbanner
-youtg.net##.sppb-addon-module div.banneritem
-youth.cn###identifier-pannel
-youth.cn##.hd_pic
-youth.cn##div[style="width:960px;height:90px;margin:0 auto;"]
-youtrack.jetbrains.com##.alertContainer_f7cb
-youtrack.jetbrains.com##div[class="alertContainer_c80e"]
-youtrack.jetbrains.com##div[data-test="alert-container"][class^="ring-ui-manager-alertContainer"]
-youtrannytube.com##.banner-td
-youtube-nocookie.com##.ytp-ad-progress-list
-youtube-nocookie.com,youtube.com###yt-lang-alert-container
-youtube-nocookie.com,youtube.com##.annotation.iv-branding
-youtube-nocookie.com,youtube.com##.annotation.iv-promo
-youtube-nocookie.com,youtube.com##.iv-promo-video
-youtube-nocookie.com,youtube.com##.video-annotations
-youtube-nocookie.com,youtube.com##.ytp-cards-teaser
-youtube-nocookie.com,youtube.com##.ytp-paid-content-overlay
-youtube-thumbnail-grabber.com###extension-container
-youtube.com###alert-banner > .ytd-browse > .yt-alert-with-actions-renderer
-youtube.com###bottom-sheet-wrapper ytm-share-target-renderer:not(:has(> a[href^="mailto:?"]))
-youtube.com###consent-bump
-youtube.com###content > .style-scope > .ytd-compact-promoted-item-renderer
-youtube.com###contents > ytd-rich-item-renderer:has(> ytd-ad-slot-renderer)
-youtube.com###description-inner > ytd-merch-shelf-renderer > #main.ytd-merch-shelf-renderer
-youtube.com###notification-footer
-youtube.com###offer-module
-youtube.com###shopping-timely-shelf
-youtube.com###shorts-inner-container > .ytd-shorts:has(> .ytd-reel-video-renderer > ytd-ad-slot-renderer)
-youtube.com###sticker-layer
-youtube.com###ticker-content
-youtube.com###yt-feedback
-youtube.com###yt-hitchhiker-feedback
-youtube.com###yt-lang-alert-container
-youtube.com##.YtmPaidContentOverlayHost
-youtube.com##.grid.ytd-browse > #primary > .style-scope > .ytd-rich-grid-renderer > .ytd-rich-grid-renderer > .ytd-ad-slot-renderer
-youtube.com##.icon-share_arrow
-youtube.com##.mealbar-promo-renderer
-youtube.com##.share-panel-services-container > div#share-services-container
-youtube.com##.video-ads .ytp-ad-player-overlay, .video-ads .ytp-ad-player-overlay-layout
-youtube.com##.yt-consent
-youtube.com##.yt-consent-banner
-youtube.com##.yt-mealbar-promo-renderer
-youtube.com##.yt-third-party-share-target-section-renderer > yt-share-target-renderer:not(:first-of-type)
-youtube.com##.ytShoppingTimelyShelfContentViewModelHost
-youtube.com##.ytd-primetime-promo-renderer
-youtube.com##.ytd-rich-item-renderer.style-scope > .ytd-rich-item-renderer > .ytd-ad-slot-renderer.style-scope
-youtube.com##.ytd-section-list-renderer > .ytd-item-section-renderer > ytd-search-pyv-renderer.ytd-item-section-renderer
-youtube.com##.ytd-single-option-survey-option-renderer
-youtube.com##.ytd-statement-banner-renderer
-youtube.com##.ytd-two-column-browse-results-renderer > ytd-rich-grid-renderer > #masthead-ad.ytd-rich-grid-renderer
-youtube.com##.ytd-watch-flexy > .ytd-watch-next-secondary-results-renderer > ytd-ad-slot-renderer.ytd-watch-next-secondary-results-renderer
-youtube.com##.ytd-watch-flexy > ytd-merch-shelf-renderer > #main.ytd-merch-shelf-renderer
-youtube.com##.ytmPaidContentOverlayHost
-youtube.com##.ytp-paid-content-overlay
-youtube.com##.ytp-subscribe-card
-youtube.com##.ytp-suggested-action > .ytp-suggested-action-badge
-youtube.com##.ytp-timely-shelf-overlay
-youtube.com##AD-SLOT-RENDERER
-youtube.com##a[href^="http://www.blogger.com/blog-this.g?"]
-youtube.com##a[href^="https://twitter.com/intent/tweet?"]
-youtube.com##body yt-third-party-share-target-section-renderer > .yt-third-party-share-target-section-renderer ~ yt-icon-button#scroll-button-forward
-youtube.com##button[title="Facebook"]
-youtube.com##button[title="WhatsApp"]
-youtube.com##div #main-container.style-scope.ytd-promoted-video-renderer
-youtube.com##div #player-ads.style-scope.ytd-watch-flexy
-youtube.com##div #root.style-scope.ytd-display-ad-renderer.yt-simple-endpoint
-youtube.com##div #sparkles-container.style-scope.ytd-promoted-sparkles-web-renderer
-youtube.com##div[class^="ytd-consent"]
-youtube.com##iron-overlay-backdrop
-youtube.com##player-fullscreen-controls .ytmSlimMetadataButtonRendererHost:has(> .icon-share_arrow:only-child)
-youtube.com##tp-yt-iron-dropdown[class="style-scope ytd-popup-container"][horizontal-align="right"]
-youtube.com##tp-yt-paper-dialog:has(> .ytd-popup-container > #options.ytd-checkbox-survey-renderer)
-youtube.com##yt-mealbar-promo-renderer
-youtube.com##yt-overlay-product-sticker
-youtube.com##ytd-brand-video-singleton-renderer
-youtube.com##ytd-engagement-panel-section-list-renderer[target-id^="engagement-panel-ads"]
-youtube.com##ytd-item-section-renderer > .ytd-item-section-renderer > ytd-ad-slot-renderer.style-scope
-youtube.com##ytd-popup-container > iron-dropdown .ytd-popup-container[position-type="OPEN_POPUP_POSITION_BOTTOMLEFT"]
-youtube.com##ytd-popup-container ytd-mealbar-promo-renderer
-youtube.com##ytd-popup-container[class="style-scope ytd-app"] > iron-dropdown[force-close-on-outside-click="true"]
-youtube.com##ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer)
-youtube.com##ytd-statement-banner-renderer
-youtube.com#$#override-property-read yt.ads.biscotti.getId_ undefined
-youtube.com#$#override-property-read yt.ads.biscotti.lastId_ undefined
-youtube.com#?#.ytd-metadata-row-container-renderer:has(> div.style-scope > ytd-rich-metadata-renderer > a[href="https://www.youtubekids.com/"])
-youtube.com#?#ytd-rich-grid-row > #contents > ytd-rich-item-renderer:has(> #content > ytd-display-ad-renderer)
-youtube.com#@##consent-bump
-youtube.com#@##description-inner > ytd-merch-shelf-renderer > #main.ytd-merch-shelf-renderer
-youtube.com#@##player-ads
-youtube.com#@##sticker-layer
-youtube.com#@#.share-bar
-youtube.com#@#.show-share
-youtube.com,cloud.google.com##.glue-cookie-notification-bar
-youtube4kdownloader.com###fixed-addon-banner
-youtube4kdownloader.com##.banner-bottom
-youtube4kdownloader.com,wantedbabes.com##.banner-center
-youtubelike.com###header-top
-youtubelike.com##.bottom-thumbs
-youtubelike.com##.bottom-top
-youtubemultidownloader.com#@#.ad-placement
-youtubers.me###sharer-side
-youtubetotranscript.com###api-floating-card
-youtubetranscript.com###video_col a[target="_blank"] > img
-youvteme.online##.stream-item-below-post-comments
-youvteme.online,mikrotiklab.ru,coursecouponclub.com###media_image-2
-youx.xxx##.gallery-link
-youx.xxx##.thumb_banner
-youxi.baidu.com###coupletBanner
-youxi.kugou.com###scrollUp
-youxi.youth.cn##.youth_gw
-youzik.com##a[href^="https://adsrv.me/"]
-yovizag.com##.jeg_column:has(> .jeg_wrapper > .jeg_ad)
-yovizag.com##div[id^="v-yovizag-"]
-yow.ca###sticky
-yoyaku-top10.jp##.jack

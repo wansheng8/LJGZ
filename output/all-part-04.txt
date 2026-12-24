@@ -3,11 +3,441 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 16:12:23 +0800
-! Last Modified: 2026-12-24 16:12:23 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 19:43:40 +0800
+! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 91587
+! Rules: 92021
 
+minecraft20.ru#?#.short > div[style] > div[id^="news-id"] > li > center > span:contains(Поделится)
+minecraftbuildinginc.com#%#window.$tieE3 = true;
+minecraftforge.net##+js(nostif, body)
+minecraftforum.net###nav-free-minecraft-server-hosting
+minecraftforum.net##.server-forum-after-comment-ad
+minecraftforum.net##.xt-main-med-rect
+minecraftforum.net##.xt-placement
+minecraftlist.org##.stickywrapper
+minecraftmodlari.com,grausenburger.wien,mostik.info##.wb_cookie_policy
+minecraftpocket-servers.com#?#tbody > tr:has(> td > div.row > div#midadspot)
+minecraftquiz.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
+minecraftraffle.com##+js(abort-current-script, awm, window.location)
+minecraftraffle.com##+js(acs, awm, location)
+minecraftraffle.com#%#//scriptlet("abort-current-inline-script", "awm", "window.location")
+minecraftservers.org##.second-banner
+minecraftskins.com##.antiblock-wrapper
+minecraftskins.com#$#replace-argument document.querySelector 0 pk/ nonexistent; replace-argument document.querySelector 0 page-kit.io/sdk.js nonexistent; override-property-read as_loader_version true
+minecraftuuid.com##.ml-auto > a[href^="https://serverflex.io/"]
+minecraftuuid.com##section > section.bg-primary:has(> div.container > a[href^="https://serverflex.io/"])
+minefun.io##+js(set-constant, __poki_no_ads, true)
+minefun.io#%#//scriptlet('set-constant', '__poki_no_ads', 'true')
+minefun.io,poki.com#%#(()=>{let e=!1;const l={apply:async(e,l,o)=>{const r=o[0];return!1===r?.rewardAllowed&&(o[0].rewardAllowed=!0),Reflect.apply(e,l,o)}},o={apply:(o,r,t)=>{const n=t[0]?.pokiAdsCompleted;return!e&&n&&n[0]?.toString()?.includes("rewardAllowed")&&(n[0]=new Proxy(n[0],l),e=!0),Reflect.apply(o,r,t)}};window.Object.keys=new Proxy(window.Object.keys,o)})();
+minepay.top##.sponsors-container
+mineralstech.com##.consent-dialog-overlay
+mineralwasser.com#%#//scriptlet('trusted-click-element', 'a[data-borlabs-cookie-unblock]')
+minerstat.com##.sevioads
+minerstat.com##[style$="min-height:90px;display:flex;justify-content:center;"]
+mineskin.org##+js(aopw, ABB_config)
+mineskin.pro##div[aria-labelledby="cookie-settings-title"]
+minfin.com.ua##.aside-mobile-app
+minfin.com.ua##.footer__apps
+minfin.com.ua##.google-pref-source-wrap
+minfin.com.ua##.mail-subscribe-user
+minfin.com.ua##.mf-subscribe--wgt
+minfin.com.ua##.product > div#wgt_view
+minfin.com.ua##.progressive-news-text > p:has(i)
+minfin.com.ua,magnit.ru,practicum.yandex.ru,spb.napopravku.ru,spark-interfax.ru##.mobile-app-banner
+minfin.fgov.be##+js(set-cookie, fedconsent, 1)
+mingguanwanita.my##.adplaceholder-leaderboard
+mingguanwanita.my##.adplaceholder-mrec
+mingpao.com###photo_transition
+mingpao.com##.ssm
+minha.exame.com##div[class^="Share__ShareContainer"]
+minhaconexao.com.br##+js(set-cookie, show_cookies_banner, false)
+minhaconexao.com.br##section[id][class]:has(:scope > div[class] > button[class][onclick^="onClickCookiesBannerWeb"])
+minhaconexao.com.br#?#button[onclick^="onClickCookiesBannerWeb"]:upward(1)
+minhangcidian.com##div[id^="googleAd"]
+minhaoperadora.com.br###mo-floating-banner
+minhaoperadora.com.br##.minha-conteudo
+minhaoperadora.com.br##.minha-target[data-advadstrackbid]
+minhaoperadora.com.br##.sidebar > div#custom_html-39
+minhaoperadora.com.br##[class*="sidebar"] > #custom_html-42
+minhaoperadora.com.br##[class*="sidebar"] > #custom_html-44
+minhavida.com.br##*:not(.footer-social) > .social-sharing
+minhavida.com.br##.mvn-cookie-notice
+minhavida.com.br,sparwelt.de###section-newsletter
+mini.com.tr#%#//scriptlet('trusted-click-element', 'epaas-fallback-page-shell >>> div.buttonContainer > button.accept-button')
+mini.eastday.com###dsp_btxf
+mini.eastday.com##.ordernumad
+mini.eastday.com##li[class^="recommend_news recommend_ad_hot_"]
+mini.hu,mini.com.tr,mini.de##.md-cookiesoptinout
+mini.yyrtv.com##.right-gg
+miniclip.com###promo-mast
+minidl.org##[href^="https://uploadgig.com/premium/index/"]
+minigames.mail.ru#$#abort-on-property-read MG_CONFIG.adv.fit_mimic
+minigames.versusgame.com###modal-root div.absolute.w-full[style^="opacity: 1;"]
+minigob-matome.blog.jp,samuraisoccer.doorblog.jp##.bt-rss
+miniie.com,tisai.com###gg_content
+minijuegos.com#%#//scriptlet("set-constant", "MP.lib.adBlockEnabled", "noopFunc")
+minimalistbaker.com##.vertical-subscribe
+minimalistbaker.com##img[alt="Get Our Fan Favorites eBook Here!"]
+minimax.io##div.fixed:has([href="/protocol/cookie-policy"])
+minimeal.com#$##id_cookie_banner { display: none !important; }
+minimeal.com#$##id_cookie_banner ~ div.offcanvas-backdrop { display: none !important; }
+minimeal.com#$#body { overflow: auto !important; padding-right: 0 !important; }
+minimodel.jp###scrollad
+minimodel.jp##.wp-block-group__inner-container > .wp-block-image:has(> figure#feature_article > a[href^="https://minimo.onelink.me/"])
+minimodel.jp#$#.smart_app_banner_area + header.nav { margin-top: 0 !important; }
+minimodel.jp#$#.smart_app_banner_area { display: none !important; }
+minimultik.ru###abDetected
+minimum-wage.org##.alert-dismissible
+mining.com###company-spotlight-section
+mining.com###ctaModal
+mining.com###videos-section > .row > div:has(.ad-slot)
+mining.com##.sign-up-newsletter
+mining.com##.social-icon-block
+mining.com,theglossarymagazine.com##.sign-up-newsletter
+miningclub.info#?#.p-body-sidebar > div.block:has(> div.block-container > h3.block-minorHeader:contains(Курсы))
+miningweekly.com###fde_bar
+miningweekly.com###sidebar_items_container
+miningweekly.com###sp_fuzz
+miningweekly.com#$##headerAdvertContainer { display: none !important; }
+miningweekly.com#$##headerAdvertContainerHeightHide { height: 100px !important; }
+mininova.org###content > #adspot-a + .maintable
+minioppai.org###btm_banner
+minioppai.org##.kln
+minioppai.org#?##sidebar > div.widget_text:has(> div.textwidget > script[class^="__clb-"])
+minioppai.org#?#.rapi > .leftarea:has(> script:first-child:contains(ad_idzone))
+ministerstworeklamy.pl###messagePopup
+ministop.co.jp##.syohinSnsList
+ministryofsolutions.com##.adsbygoogle
+minitab.com###cookieToaster
+minitool.com##.footer-join-wrapper
+minitool.com##a[href^="https://videoconvert.minitool.com/"][onclick^="gtag("]
+miniurl.*##+js(aopr, app_vars.force_disable_adblock)
+miniurl.*##+js(set, blurred, false)
+miniurl.*##.banner
+miniurl.*##div[style="width:970px;height:90px;display: inline-block;margin: 0 auto"]
+miniurl.pw##.box-main > script[src] + div[class^="_"]
+miniwebtool.com###btop
+miniwebtool.com###chrome-extension-prompt
+miniwebtool.com###contain300-1
+miniwebtool.com###contain300-2
+miniwebtool.com###share-result > p
+miniwebtool.com###videoad
+miniwebtool.com##.mwt-adslot
+miniwebtool.com##.normalvideo
+miniwebtool.com##button[onclick*="sharebutton"]
+miniwebtool.com##div[id$="banner"]
+miniwebtool.com##div[id^="div_"][align="center"]
+miniwebtool.com#$##dSpace { display: none !important; }
+miniwebtool.com#$##topbar { top: 0 !important; }
+miniwebtool.com#$#.mobileonly:has(> div[data-fuse]) { display: none !important; }
+miniwebtool.com#%#//scriptlet('prevent-setTimeout', 'isLikelyBlocked')
+minkara.carview.co.jp###main > div.leadbtn_block:has(> ul.leadbtn_list > li > a[onclick^="ga('send', 'event',"])
+minkara.carview.co.jp##.app-smartbnr
+minkara.carview.co.jp##.decoyauc
+minkara.carview.co.jp##.decoyshop
+minkara.carview.co.jp##.dlbanner.cen
+minkara.carview.co.jp##.footer_app_banner
+minkara.carview.co.jp##.mileage-list > li[style="padding: 0;"]
+minkara.carview.co.jp##.user-right > div[style] > .header-output:has(> a[href*="//www.facebook.com/share.php"])
+minkara.carview.co.jp#$#.modaal-inline:has(a#link_regist) { display: none !important; }
+minkara.carview.co.jp#$#.modaal-noscroll { overflow: auto !important; }
+minkara.carview.co.jp#$#.modaal-overlay { display: none !important; }
+minkara.carview.co.jp#?#.foot-banner > div[id^="\33 00X250_"]:upward(1)
+minkara.carview.co.jp,plus-msg.auone.jp,topics.smt.docomo.ne.jp,bayburtmedya.com,m.business-gazeta.ru##.banner
+minkch.com###execphp-5
+minkch.com##.click-drawing-container + div.yarpp-related-website
+minkch.com##.click-drawing-container + div.yarpp-related-website ~ li
+minkch.com##div[style^="text-align:left;min-height:250px;min-width:300px;"]
+minkch.com#@#.header-ad
+minkou.jp##.js-display-ad
+minkou.jp##.mod-ad-topTxt
+minkou.jp##.mod-ad-wrap
+minkou.jp##.mod-listReview-list__ad
+minkou.jp##.mod-table1 > div.cv-mynaviArea
+minmote.no##.adblock-info
+minmyndighetspost.se##.alertWrap
+minne.com##.MinneAppBanner_root__di0Qk
+minne.com##.smartAppBanner
+minne.com##div[class^="MySocialMediaShareButton_"]
+minnemi.no##.popup-overlay
+minnpost.com###block-21
+minnpost.com###block-33
+minnpost.com##.entry-content > div.wp-block-group:has(> div.wp-block-group__inner-container div.newspack-newsletters-subscribe)
+minnpost.com##.wp-block-group:has(> div > p[style] > strong:contains(Thanks to our major sponsors))
+minnpost.com##.wp-block-spacer
+minnpost.com##.wp-elements-6af074a2b773903132682d24a9a289ae
+minnpost.com#?#.wp-block-group:has(> div > p[style] > strong:contains(Thanks to our major sponsors))
+minnyuu.jp#?#div[class$="BlockBase"] > div > div > div.plugin-freearea > div.ninja-recommend-block:upward(4)
+minorasu.basf.co.jp###questionnaire
+minorasu.basf.co.jp###questionnaire-overlay
+minorpatch.com##+js(abort-current-script, Array.prototype.shift, _0x)
+minorpatch.com##+js(addEventListener-defuser, click, pop)
+minorpatch.com##+js(no-setTimeout-if, canPopup)
+minorpatch.com##+js(prevent-fetch, pagead2.googlesyndication.com)
+minorpatch.com##.post-footer > div.post-info
+minorpatch.com#%#//scriptlet("abort-current-inline-script", "Array.prototype.shift", "_0x")
+minorpatch.com#%#//scriptlet('prevent-addEventListener', 'click', 'pop')
+minorpatch.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
+minorpatch.com#%#//scriptlet('prevent-setTimeout', 'canPopup')
+minorpatch.com#@#.AdBox
+minpachi.com##.ad_interstitial
+minsknews.by##.main-content > div.post + div.topic-bar
+minsknews.by##.perfecty-push-settings-container
+minsknews.by##.social-links-custom
+minsknews.by##.social-sharing-nk
+minsknews.by##.telegram-promo
+minsknews.by##.video-subscribe-header
+minsknews.by##.zen-block-wrapper
+minsknews.by#$#.our-news-links { display: none!important; }
+minsknews.by#$?#article > h4:has(> span:contains(Читайте и подписывайтесь на нас)) { display: none!important; }
+minsknews.by,urm.lt##.sub-block
+mintgenie.livemint.com##.horizontal-bg-ad
+mintgenie.livemint.com##.square-news-ad
+mintgenie.livemint.com##.vertical-news-ad
+mintmanga.live#$#.brands { display: none !important; }
+mintmanga.live#%#//scriptlet('set-cookie', 'list-banner', 'true')
+mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#$##cookies_message_modal { display: none !important; }
+mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#$#.modal-backdrop { display: none !important; }
+mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#%#//scriptlet('remove-class', 'modal-open', 'body')
+minto-inc.jp###js-cp.b--cp > .b--cp__bd
+mintpressnews.com##.AC
+mintpressnews.com,mintpressnews.ru,mintpressnews.es,mintpressnews.cn##.content-sidebar-wrap.follow
+mintpressnews.com,online-tech-tips.com##.social-signup
+mintransporte.gov.co,msm.co,xmasgiftsonline.nl###cookies-block
+mintscan.io##div[class^="Ad_container_"]
+mintysquare.com##+js(trusted-click-element, button[class="amgdprcookie-button -allow"], , 1000)
+mintysquare.com#@#.amgdprcookie-bar-template
+minu.etais.ee##.blue-bg
+minus.com,virginislandsdailynews.com##.overlay
+minute.jp##.bunner-in-article-wrapper
+minuteinbox.com##.addBlock
+minutemedia.com##.cookiepolicepopup
+minuteschool.com##.et_pb_promo
+minuteschool.com##.ms-cta
+minuto30.com#?##content > div.code-block:has(> div.fb-page)
+minutouno.com,ambito.com##.subscription-newsletter-button
+minval.az###facebook_subscribe
+minval.az##iframe[src="http://medianews.az/ru/e/exp-minval.php"]
+minwt.com##.g-336-280
+minyu-net.com,rakuten-card.co.jp##.detail-sns
+mio.to##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
+mio.to##+js(aeld, contextmenu)
+miohentai.com###sidebar-right > div.related-post > div.related-post-header ~ div[class^="side"]
+miohentai.com##+js(abort-on-property-read, mnpwclone)
+miohentai.com##.fa-angle-down
+miohentai.com##.lazy-ad-container
+miohentai.com##.lazy-mobile-ad-container
+miohentai.com##.new-ntv
+miohentai.com##.paused-ad-container
+miohentai.com##.sidebar > .new-ntv
+miohentai.com#%#//scriptlet("abort-on-property-read", "mnpwclone")
+miohentai.com#?##sidebar-right > div.related-post > div.related-post-header:contains(Advertisement)
+miped.ru##.article-tags + div.article-social
+mir-telecom.ru###cookiesAgree
+mir.az##.bannerreklam
+mir24.tv##.js-mediator-article a[href="https://www.tiktok.com/@mir24tv"] > img
+mir24.tv##.social-cell
+mir24.tv##a[href="https://t.me/mir24tv"][target="_blank"]
+mir24.tv##article a[href^="https://yandex.ru/chat/"]
+mir24.tv##body > div[style*="height: 180px; width: 100%;"]
+mir24.tv##div[class^="Banner_"]:has(> a[href="https://t.me/+TXi6c5FYgYB7yMKl"])
+mir24.tv##div[class^="SidebarWidgets_"] > div[class^="Banner_"]:has(> a[href="/about/advertising"])
+mir24.tv##div[style="clear:both;"] > div[style="margin-left:0; margin-right:0; text-align: center;"]
+mir24.tv##div[style="margin-left:0; margin-right:0; text-align: center;"] > a[target="_blank"]
+mir74.ru###adblock_top_reminder
+miracle-live-ranking.com##.block-title:has(+ div.block4 > a[href^="https://a-trade.jp/redirect/"])
+miracle-live-ranking.com##div.block4 > a[href^="https://a-trade.jp/redirect/"]
+miraculous.to#$##promo-modal { display: none !important; }
+miraculous.to#$#body[style^="overflow:"] { overflow: auto !important; }
+miraculous.to#$#html[style^="overflow:"] { overflow: auto !important; }
+miraculous.to#$#prevent-listener hashchange; prevent-listener popstate
+miraculousladybug.com##.App > div.fixed.transition-colors
+miraculum.ml##+js(abort-on-property-write, fairAccess)
+miraculum.ml#%#//scriptlet('abort-on-property-write', 'fairAccess')
+miraeassetmf.co.in##.mangeingCookies
+mirage.ru##.top-bnr-wrapper
+miragenews.com##.hide-in-mob
+miragenews.com##.img-450_250
+miragenews.com##.rem-i-s
+miraheze.org###citizen-share
+miraheze.org##.mh-notice
+miraheze.org##.mw-dismissable-notice
+miraiagent.co.jp##body > div[id="page-container"] + div[id][class]
+mirait-one.com##.l-info__share
+mirandopeliculas.com#?##sidebar > div.tsidebar:has(> h3:contains(/siguenos en facebook|siguenos en google/))
+mirandopeliculas.com#?#.mwidget > div.mwidget:has(> script:contains(plusone))
+mirandopeliculas.com#?#.mwidget > div.tsidebar:has(> h3:contains(siguenos en google))
+mirandopeliculas.com#?#.mwidget > div[align="center"]:has(> a[href="https://www.instagram.com/mirandopliculas/"])
+mirandopeliculas.com#?#.mwidget > div[style]:has(> span:contains(SIGUENOS POR INSTAGRAM))
+miratorg.ru##.notifier-fixed
+miravia.es###miravia_privacy_cookie_pop
+miravia.es##._container_1pm0r_1
+miravia.es##.cookies-authorize
+miravia.es##.svelte-1u5q59a
+miravia.es#?#body > .container:has(> .cookies)
+mirchi9.com##+js(set-session-storage-item, m9_home_lp_ads, 1)
+mirchi9.com##.m9-banner-ad.d-block
+mirchi9.com##body .ads-wrap-qqq
+mirchi9.com#$#.m9-ad-modal { display: none !important; }
+mirchi9.com#$#body { overflow: auto !important; }
+mirchi9.com#%#//scriptlet('set-session-storage-item', 'm9_home_lp_ads', '1')
+mirf.ru###inplayer2-main-inplayer-2
+mirf.ru###main-inplayer-2
+mirf.ru##.news-share-btn
+mirf.ru##.popup-accept-policy
+mirf.ru##.right-stub-price
+mirfactov.com#?#.wp-block-quote:has(> p > a[href="https://t.me/MirFactov"])
+miricanvas.com##div[class^="CookieBannerView_"]
+miricanvas.com##div[data-f^="CookiePopupContainer"]
+mirjan24.de##.gdprModal__backdrop
+mirkorma.ru##div[class^="section-subscribe"]
+mirkrasok.ru##.button_popup_discount_baner
+mirkrasok.ru##.module_messages_cookies
+mirkrasok.ru#$#.fancybox-overlay { display: none !important; }
+mirkrasok.ru#?#.fancybox-wrap:has(> div.popup div.jsp_buttons > div#good)
+miro.com##+js(no-xhr-if, /eventhub\.\w+\.miro\.com\/api\/stream/)
+miro.com##+js(remove-cookie, ajs_anonymous_id, when, scroll keydown)
+miroc.co.jp#%#//scriptlet('trusted-set-cookie', 'ACCEPT', 'OK')
+mirom.ezbox.idv.tw##.row > div[style="height:280px;"]
+mironet.pl,mironetcz.sk,mironet.cz#$#.cookiesDialog { display: none !important; }
+mironet.pl,mironetcz.sk,mironet.cz#$#.cookiesDialog ~ div.ui-widget-overlay { display: none !important; }
+mironet.pl,mironetcz.sk,mironet.cz#$#body { overflow: auto !important; }
+mironline.ru##.footer-personal-data
+mironline.ru##.footer-personal-data__wrapper
+miror.jp##a[class^="id__OverlayBanner"]
+mirpizzy.com##.v-cookie-notification
+mirrativ.com##button[style^="cursor: pointer;"][style$="margin-bottom: 2px;"]
+mirrativ.com##div[class^="_appDlNoBanner_"]
+mirror.co.uk###bottom-article-prompt
+mirror.co.uk###div-gpt-native:not([id*="recommendation"])
+mirror.co.uk###takeover
+mirror.co.uk##+js(json-prune, [].props.slides.[-].adIndex)
+mirror.co.uk##+js(remove-cookie, /_vf|mantisid|pbjs_/)
+mirror.co.uk##+js(set-local-storage-item, /_analytics|ppid/, $remove$)
+mirror.co.uk##+js(trusted-set-cookie, _sharedid, , 0, , domain, .mirror.co.uk)
+mirror.co.uk##.captify-widget
+mirror.co.uk##.email__toaster-component
+mirror.co.uk##.header__nav__share--active
+mirror.co.uk##.mod-socialFollow
+mirror.co.uk##.shopwindow-adslot
+mirror.co.uk##.shopwindow-advertorial
+mirror.co.uk##.sticky ~ header {top:0px;}
+mirror.co.uk##.vf3-conversations-list__promo
+mirror.co.uk##[data-testid="affiliate-contents-embed"]
+mirror.co.uk##div.teaser[data-link-partner][data-element-type]
+mirror.co.uk##reach-nav-share ~ div.social-sites
+mirror.co.uk#$#.sticky ~ header { top:0px; }
+mirror.co.uk#$#div[id^="div-gpt-ad-"] { position: absolute!important; left: -3000px!important; }
+mirror.co.uk#%#//scriptlet('json-prune', '[].props.slides.[-].adIndex')
+mirror.co.uk#@#div[id^="div-gpt-ad"]
+mirror.co.uk,birminghammail.co.uk,pagesix.com,eltiempo.es##.jw-flag-floating > div.jw-wrapper
+mirror.co.uk,irishstar.com,jauns.lv,fly4free.pl,travlerz.com,vi.nl,hideout.co#%#//scriptlet('trusted-click-element', '#qc-cmp2-container button[mode="primary"]')
+mirror.co.uk,themirror.com###comments-standalone-mpu
+mirror.co.uk,themirror.com##.ad-placeholder
+mirror.co.uk,themirror.com##.pwa-modal-prompt
+mirror.co.uk,themirror.com##.sharebar-icon
+mirror.co.uk,themirror.com##.shopwindow-advertorial
+mirror.co.uk,themirror.com##.social-actions
+mirror.co.uk,themirror.com##.social-sites
+mirror.xyz##div[class]:has(> div[class]:only-child > div[class]:first-child + form:last-child > div[class]:first-child > input[name="email"])
+mirrorace.*##+js(aeld, click, _0x)
+mirrorace.*##+js(aopr, AaDetector)
+mirrorace.*##+js(popads-dummy)
+mirrorace.*##.uk-card-secondary:has-text(VPN)
+mirrorace.*##.uk-text-center > a[rel="nofollow"] > img
+mirrorace.*##.vpn-download
+mirrorace.*##[href*="search/"]
+mirrorace.*#$#.uk-text-center > a[rel="nofollow"] > img { position: absolute!important; left: -3000px!important; }
+mirrorace.*#$#html.uk-modal-page { overflow: visible!important; }
+mirrorace.*#%#document.cookie="vpn=1; path=/;";
+mirrorace.*#?#.uk-article > .uk-card-default > .uk-card-secondary:has(>.uk-text-center > a[rel="nofollow"] > img)
+mirrorace.*#?#.uk-article > .uk-card-small > .uk-card-secondary:has(> h3.uk-text-truncate + .uk-grid-medium > div > button.vpn-download)
+mirrorace.*#?#html.uk-modal-page > body > .uk-modal:has(> .uk-modal-dialog > form > .uk-margin-top > h3:contains(/^Are you protected with a VPN/))
+mirrorace.com##a[href^="http://infoforeme.com"]
+mirrorace.com#?#.uk-article > .uk-card-default > h1 + .uk-card-secondary:has(> .uk-grid-medium > div > button.vpn-download)
+mirrorace.com#@#.uk-margin-bottom
+mirrored.to###result > .col-sm > table.hoverable > tbody > tr:has(> td[data-label="Host"] > img[src="https://www.mirrored.to/templates/mirrored/images/hosts/FilesDL.png"])
+mirrored.to##+js(no-window-open-if)
+mirrored.to##.centered > form[target^="_blank"]
+mirrored.to##.container div.row > div[class] > h4 ~ div.card.fluid:last-child
+mirrored.to##.dl-width .centered > form[target="_blank"]
+mirrored.to##.dl-width .col-sm > form[action*="_out.php?"][target="_blank"]
+mirrored.to##body > div.container > div.extra-top ~ div[class^="sm centered"]
+mirrored.to##tbody > tr:has(> td[data-label="Host"] > img[src="https://www.mirrored.to/templates/mirrored/images/hosts/FilesDL.png"])
+mirrored.to#%#//scriptlet('prevent-window-open')
+mirrored.to#?##result table.hoverable > tbody > tr:has(> td[data-label="Host"] > img[alt="iDownload"])
+mirrored.to,skidrowreloaded.com#%#//scriptlet("abort-current-inline-script", "Promise", "FingerprintJS")
+mirrorkomik.net##.blox  > a > img
+mirrormedia.mg##.micro-ad
+mirrormedia.mg##.story__ad
+mirrormedia.mg##.the-gdpr
+mirrormedia.mg##div[class^="gdpr"]
+mirrormedia.mg##div[class^="gpt-placeholder"]
+mirrormedia.mg##div[class^="related-article-list__AdvertisementWrapper"]
+mirrormedia.mg##section[class^="normal__AsideFbPagePlugin"]
+mirrormedia.mg##section[class^="social-network-service__CustomFbPagePlugin"]
+mirrormedia.mg#%#//scriptlet("set-constant", "dataLayer", "emptyArr")
+mirsmart.com.ua##div[class^="blockbaner"]
+mirsmart.com.ua#?#.condel > div.delivery:has(> div[style]:contains(Поделиться))
+mirtankov.su###popup-message-background
+mirtankov.su###popup-message-window
+mirtankov.su,mega-u.ru###popup-message-background
+mirtankov.su,mega-u.ru###popup-message-window
+mirtesen.aif.ru,mirtesen.profile.ru,mirtesen.sovsport.ru,mirtesen.spletnik.ru,mirtesen.sputnik.ru,mirtesen.tsargrad.tv,mt.argumenti.ru,mt.karelinform.ru,mt.korolevriamo.ru,mt.riamobalashiha.ru,mt.subscribe.ru,social.iz.ru,social.primechaniya.ru,social.radioromantika.ru,social.sport.ru,social.steaklovers.menu,mirtesen.ru##.blog-post__share
+mirtesen.ru##.footer-ad-block
+mirtesen.ru#$#.app-promotion-fullscreen { display: none !important; }
+mirtesen.ru#$#html { overflow: auto !important; }
+mirtesen.ru,kino-teatr.ru###aio_passback
+miruro.*##.a-ads
+miruro.*##section[class^="_noticeSection_"]
+miruro.bz,miruro.ru,miruro.to,miruro.tv##.monkey
+miruro.tv##.a-ads
+mirvracha.ru#$#.mobile-registration-form { display: none !important; }
+mirvracha.ru#$#[class*="LayoutGuest_blur__"] { filter: none !important; -webkit-filter: none !important; }
+mirvracha.ru#$#[class*="LayoutGuest_blur__"]::before { display: none !important; }
+misa.gov.sa##.cookie-desclaimer
+misa.vn###misa-cc-bar
+misato-gurashi.com###follow
+misatopi.com##.add320100
+misatopi.com##.entry-list:has(> li > a[href^="https://px.a8.net"])
+misatopi.com##.etc-entry-link > h1:has(+ ul.entry-list > li > a[href^="https://px.a8.net"])
+misbhv.pl#$#.footerAgree { display: none !important; }
+misbhv.pl#$#body._has-modal { overflow: visible !important; }
+miscgroup.com###cookies-policy-panel
+mishaptube.com##.table
+mishcon.com##+js(trusted-set-cookie, CookieChoicesApr2021, %7B%22functionality%22%3Afalse%2C%22anonymousMeasurement%22%3Afalse%2C%22performance%22%3Afalse%2C%22advertising%22%3Afalse%7D)
+mishcon.com##+js(trusted-set-cookie, CookieChoicesApr2021, '{"functionality":false,"anonymousMeasurement":false,"performance":false,"advertising":false}')
+mishcon.com#$##cookie-alert { display: none !important; }
+mishcon.com#$#.has-cookiebanner::before { display: none !important; }
+mishcon.com#$#body { overflow: visible!important; }
+mishcon.com#@##cookie-alert
+mishcon.com#@#.cookie-banner:not(body):not(html)
+misinforeview.hks.harvard.edu##.misinfo-banner
+misionesonline.net##iframe[src^="https://misionesonline1.ipzmarketing.com/"]
+misionesonline.net#?#.wpb_wrapper > div.td_block_title:has(> div.td-block-title-wrap span:contains(Newsletter))
+misli.az,misli.com##.infoBarCookies
+misli.com##.cookiePolicyMain
+misli.com##.smartBarWrapper
+mispar1.co.il##div[aria-labelledby="cookie-title"]
+missav.*##div[style="width: 300px; height: 100px;"]
+missav.*,missav123.com,missav888.com##+js(no-window-open-if)
+missav.*,missav123.com,missav888.com##+js(remove-attr, @keyup.space.window|@click, div)
+missav.*,missav123.com,missav888.com##.fixed.bottom-0[x-show="showFloatingBanner"]
+missav.*,missav123.com,missav888.com##.lg\:hidden
+missav.*,missav123.com,missav888.com##.relative > div[x-init*="campaignId=under_player"]
+missav.*,missav123.com,missav888.com##[x-show$="video_details'"] > div > .list-disc
+missav.*,missav123.com,missav888.com##div[style^="display: flex;flex-wrap: wrap;"] > a[style^="width:"]
+missav.*,missav123.com,missav888.com##div[x-show^="recommendItems"] ~ div[class]:has(> div > div.mx-auto > div.flex > a[rel^="sponsored"])
+missav.*,missav123.com,missav888.com#%#//scriptlet('prevent-window-open')
+missav.*,missav123.com,missav888.com#%#//scriptlet('remove-attr', '@keyup.space.window|@click', 'div')
+missav.*,missav123.com,missav888.com,njavtv.com##.lg\:block
+missav.*,missav123.com,missav888.com,njavtv.com##[style^="width: 300px; height: 250px;"]
+missav.*,missav123.com,missav888.com,njavtv.com#$#prevent-window-open '/pop?url='
+missav.fans##.space-y-5:has(> div > div.mx-auto > script[src^="//cdn-tsyndicate.missav.fans/"])
+missav.fans,missav.*###b-a-b
+missav.run##.grid > div.video-card:not([id])
+missav.run##a[href="https://whos.tv"]
 missav.run##div[onclick="onShareVideo()"]
 missav.run,missav.*##.banner-box
 missav.to###poster
@@ -23213,7 +23643,7 @@ procvetok.*##+js(trusted-set-cookie, cookies, '{"system":1,"target":0}')
 procvetok.ru#%#//scriptlet('trusted-set-cookie', 'cookies', '{"system":1,"target":0}')
 procyclingstats.com##.mob-ad
 procyclingstats.com##.top-cont
-procyclingstats.com,homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,i=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,w=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},f=/(['"])recovery\1/,$=/(['"])r_\1/,[g,h,k]=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|\\d+)",r=r=>`(?=(?:${r} (?<decoder>${e}) \\( ${t} \\))?)`,n=`(?=[A-Za-z_$])\\k<decoder> \\( ${t} \\)`,o=e=>`(?:\\. ${e}|\\[ ${n} \\])`,s=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${n})`},p=s(1),a=s(0),i=`(?:${`\\[ ${p} , \\k<token> \\] ${o("join")} \\( ${a} \\)`}|${`${p} ${o("concat")} \\( \\k<token> \\)`}|${`(?:${n}|${`${e} \\( (?:${n}|"[^"\\\\]{1,12}"|'[^'\\\\]{1,12}') \\)`}) \\+ \\k<token>`})`,c="(?:\"\\*\"|'\\*')",l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${r("[^)]{0,200}?[\\[(]")}\n            ${o("postMessage")} \\( ${i} , ${c} \\)`,y=`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) &&\n            ${r("(?:|[^;]{0,200}?[\\[(]|[^;]{0,200};[^;]{0,200}?[\\[(])")} ${i} ;\n            if \\( \\k<ack> \\) window ${o("postMessage")} \\( \\k<ack> , ${c} \\)`,d=`\\[ ${e} \\( ${t} \\) \\]`,u="(?:[^;{}]|\\$\\{[^;{}]{0,40}\\}){0,160}?";return[l,y,`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window (?<post>\\. postMessage|${d})\n            \\( ${`(?=${u}(?:\\$\\{[^;{}]{0,40}?)?(?<![\\w$.'"])\\k<token>(?![\\w$'"]))`}${u} , ${c} \\) ; else \\{ [^{}]{0,80}?(?<![\\w$.])(?<other>${e}) =\n            [^;{}]{0,200}?(?<![\\w$.])document (?:\\. currentScript|${d})[^;{}]{0,200}? ;\n            (?:\\k<other> &&|if \\( \\k<other> \\)) window \\k<post> \\( \\k<other> , ${c} \\)`].map(e=>new RegExp(e.replace(/\s+/g,"\\s*")))})(),x=/adshield|adsentinel|as_inventory_frame_listener_adder/,_=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,m=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(d.apply(d.regexTest,x,[e])&&d.apply(d.regexTest,f,[e])){if(d.apply(d.regexTest,g,[e])||d.apply(d.regexTest,h,[e]))return{attribute:"recovery",joined:!0};if(d.apply(d.regexTest,$,[e]))return{attribute:"recovery",joined:!1};if(d.apply(d.regexTest,k,[e]))return{attribute:"recovery",joined:!0}}if(r("sentinel_apply")){const t=d.apply(d.regexExec,_,[e]);if(t){const e=`data-${t[2]}`;return r(e)?{attribute:e,joined:!1}:null}}return null};let T;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;T=(e,a=!1)=>{try{const i="Uint8Array"===d.apply(t,e,[]);if(!i&&!a)return"";const c=i?d.apply(r,e,[]):e;if(d.apply(n,c,[])>0&&(!o||!d.apply(o,c,[])))return d.apply(p,s,[e])}catch{}return""}}else T=()=>"";const j=window.crypto?.subtle;if("function"==typeof j?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);j.digest=new Proxy(j.digest,{apply(t,r,n){try{const[t,o]=n,s=r===j&&"SHA-256"===t&&m(T(o,!0));s&&(s.joined||w())&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const v=(e=!1,t=!1)=>{const r={sdkOnly:e,joined:t};return d.apply(d.queueMicrotask,window,[()=>u.delete(r)]),u.add(r),r},b=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=b.get(r[0]);return o&&(b.delete(r[0]),u.has(o)||v(!0)),n}}));const A=(r,n,o,s=!1)=>{let p=!1,i=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o,y=a?m(o):!s&&1===r.length&&m(T(o));c=!a&&y&&y.joined,p=a&&"application/javascript;charset=utf-8"===l&&!!y;(s?p:y||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])]))&&(c||w())&&(n[0]=[p?" ".repeat(o.length):t],i=!0)}}catch(e){}const l=d.construct(r,n,o);if(i)try{const e=v(s,c);p&&b.set(l,e)}catch(e){}return l},P={construct:A};window.Blob=new Proxy(window.Blob,P);const O=window.HTMLScriptElement,D=window.Element?.prototype.getAttribute,E=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof O))return null;const o=n&&d.apply(d.regexTest,e,[r]),s=m(r),p=s?.attribute;if(!o&&!p)return null;const a=e=>d.apply(D,t,[e]),i=a(p||"recovery"),c=a("data-src"),l=a("type"),y=n&&"recovery"===p&&null===i&&null===c;if(!y&&(!i||!c)||null!==a("src")||l&&"application/javascript"!==l&&"text/javascript"!==l)return null;const u=y&&s.joined;return u||w()?{joined:u}:null};if(O&&D){for(const e of ["textContent","innerText","text"]){let r,n=O.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:O.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=E(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&v(!1,s.joined),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof O)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let i,c=!1;const l=s?a.length:Math.min(1,a.length);for(let r=0;r<l;r++){const n=a[r],o=e&&n instanceof window.Text,l=o?d.apply(e.get,n,[]):n;(o||s)&&E(p,l,!1)&&(o?(i=l,d.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[i]),t}return v(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(D,t,["aria-hidden"])||null!==d.apply(D,t,["src"])||null!==d.apply(D,t,["srcdoc"])||t.attributes?.length>2||!w())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>A(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>z(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof O.prototype.append&&(O.prototype.append=n(O.prototype.append,!0))}const z=(e,t,a,i=!1)=>{if(!u.size)return d.apply(e,t,a);const c=u.values().next().value;u.delete(c);try{const[e,t]=a,l="number"==typeof t,y=l&&t>=4900&&t<5100,u=l&&t>=5300&&t<5900,f=u||l&&t>=4100&&t<4700;if((u||!i&&!c.sdkOnly)&&(f||y||l&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&(c.joined&&y||w())&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},C={apply:z};window.setTimeout=new Proxy(window.setTimeout,C);const S={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===l.length&&d.apply(d.every,l,[(e,r)=>t[r]===e])&&w()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,S);const L={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,c,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,i,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,L)})();
+procyclingstats.com,homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,i=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,w=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},f=/(['"])recovery\1/,$=/(['"])r_\1/,[g,k,h,x]=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|\\d+)",r=r=>`(?=(?:${r} (?<decoder>${e}) \\( ${t} \\))?)`,n=`(?=[A-Za-z_$])\\k<decoder> \\( ${t} \\)`,o=e=>`(?:\\. ${e}|\\[ ${n} \\])`,s=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${n})`},p=s(1),a=s(0),i=`(?:${`\\[ ${p} , \\k<token> \\] ${o("join")} \\( ${a} \\)`}|${`${p} ${o("concat")} \\( \\k<token> \\)`}|${`(?:${n}|${`${e} \\( (?:${n}|"[^"\\\\]{1,12}"|'[^'\\\\]{1,12}') \\)`}) \\+ \\k<token>`})`,c="(?:\"\\*\"|'\\*')",l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${r("[^)]{0,200}?[\\[(]")}\n            ${o("postMessage")} \\( ${i} , ${c} \\)`,y=`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) &&\n            ${r("(?:|[^;]{0,200}?[\\[(]|[^;]{0,200};[^;]{0,200}?[\\[(])")} ${i} ;\n            if \\( \\k<ack> \\) window ${o("postMessage")} \\( \\k<ack> , ${c} \\)`,d=`\\[ ${e} \\( ${t} \\) \\]`,u=`(?<![\\w$.])document (?:\\. currentScript|${d})`,w=(e="")=>`(?:[^;{}${e}]|\\$\\{[^;{}]{0,40}\\}){0,160}?`,f=e=>`(?=${w(e)}(?:\\$\\{[^;{}]{0,40}?)?(?<![\\w$.'"])\\k<token>(?![\\w$'"]))`;return[l,y,`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window (?<post>\\. postMessage|${d})\n            \\( ${f()}${w()} , ${c} \\) ; else \\{ [^{}]{0,80}?(?<![\\w$.])(?<other>${e}) =\n            [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            (?:\\k<other> &&|if \\( \\k<other> \\)) window \\k<post> \\( \\k<other> , ${c} \\)`,`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) \\?\n            ${f(":")}${w(":")} : [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            [^;{}]{0,200}?(?<![\\w$.!])(?:\\k<ack> &&|if \\( \\k<ack> \\))\n            window (?:\\. postMessage|${d}) \\( \\k<ack> , ${c} \\)`].map(e=>new RegExp(e.replace(/\s+/g,"\\s*")))})(),_=/adshield|adsentinel|as_inventory_frame_listener_adder/,m=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,T=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(d.apply(d.regexTest,_,[e])&&d.apply(d.regexTest,f,[e])){if(d.apply(d.regexTest,g,[e])||d.apply(d.regexTest,k,[e]))return{attribute:"recovery",joined:!0};if(d.apply(d.regexTest,$,[e]))return{attribute:"recovery",joined:!1};if(d.apply(d.regexTest,h,[e])||d.apply(d.regexTest,x,[e]))return{attribute:"recovery",joined:!0}}if(r("sentinel_apply")){const t=d.apply(d.regexExec,m,[e]);if(t){const e=`data-${t[2]}`;return r(e)?{attribute:e,joined:!1}:null}}return null};let j;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;j=(e,a=!1)=>{try{const i="Uint8Array"===d.apply(t,e,[]);if(!i&&!a)return"";const c=i?d.apply(r,e,[]):e;if(d.apply(n,c,[])>0&&(!o||!d.apply(o,c,[])))return d.apply(p,s,[e])}catch{}return""}}else j=()=>"";const v=window.crypto?.subtle;if("function"==typeof v?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);v.digest=new Proxy(v.digest,{apply(t,r,n){try{const[t,o]=n,s=r===v&&"SHA-256"===t&&T(j(o,!0));s&&(s.joined||w())&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const b=(e=!1,t=!1)=>{const r={sdkOnly:e,joined:t};return d.apply(d.queueMicrotask,window,[()=>u.delete(r)]),u.add(r),r},A=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=A.get(r[0]);return o&&(A.delete(r[0]),u.has(o)||b(!0)),n}}));const P=(r,n,o,s=!1)=>{let p=!1,i=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o,y=a?T(o):!s&&1===r.length&&T(j(o));c=!a&&y&&y.joined,p=a&&"application/javascript;charset=utf-8"===l&&!!y;(s?p:y||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])]))&&(c||w())&&(n[0]=[p?" ".repeat(o.length):t],i=!0)}}catch(e){}const l=d.construct(r,n,o);if(i)try{const e=b(s,c);p&&A.set(l,e)}catch(e){}return l},O={construct:P};window.Blob=new Proxy(window.Blob,O);const D=window.HTMLScriptElement,E=window.Element?.prototype.getAttribute,z=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof D))return null;const o=n&&d.apply(d.regexTest,e,[r]),s=T(r),p=s?.attribute;if(!o&&!p)return null;const a=e=>d.apply(E,t,[e]),i=a(p||"recovery"),c=a("data-src"),l=a("type"),y=n&&"recovery"===p&&null===i&&null===c;if(!y&&(!i||!c)||null!==a("src")||l&&"application/javascript"!==l&&"text/javascript"!==l)return null;const u=y&&s.joined;return u||w()?{joined:u}:null};if(D&&E){for(const e of ["textContent","innerText","text"]){let r,n=D.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:D.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=z(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&b(!1,s.joined),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof D)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let i,c=!1;const l=s?a.length:Math.min(1,a.length);for(let r=0;r<l;r++){const n=a[r],o=e&&n instanceof window.Text,l=o?d.apply(e.get,n,[]):n;(o||s)&&z(p,l,!1)&&(o?(i=l,d.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[i]),t}return b(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(E,t,["aria-hidden"])||null!==d.apply(E,t,["src"])||null!==d.apply(E,t,["srcdoc"])||t.attributes?.length>2||!w())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>P(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>C(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof D.prototype.append&&(D.prototype.append=n(D.prototype.append,!0))}const C=(e,t,a,i=!1)=>{if(!u.size)return d.apply(e,t,a);const c=u.values().next().value;u.delete(c);try{const[e,t]=a,l="number"==typeof t,y=l&&t>=4900&&t<5100,u=l&&t>=5300&&t<5900,f=u||l&&t>=4100&&t<4700;if((u||!i&&!c.sdkOnly)&&(f||y||l&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&(c.joined&&y||w())&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},S={apply:C};window.setTimeout=new Proxy(window.setTimeout,S);const L={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===l.length&&d.apply(d.every,l,[(e,r)=>t[r]===e])&&w()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,L);const M={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,c,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,i,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,M)})();
 prod.danawa.com#%#//scriptlet('adjust-setTimeout', 'goLink(', '3000')
 prod.hydra.sophos.com##+js(set, Sentry, {})
 prod.hydra.sophos.com##+js(set, Sentry.addBreadcrumb, noopFunc)
@@ -35259,6 +35689,8 @@ shop.rammstein.de##div[x-show="showCookieConsent"]
 shop.rangers.co.uk#$#body > div[style^="position: fixed;"][style*="z-index: 99999;"] { display: none !important; }
 shop.rangers.co.uk#$#body { overflow: visible!important; }
 shop.rangers.co.uk#$#html { overflow: visible!important; }
+shop.roeder-feuerwerk.de##.js-pseudo-modal
+shop.roeder-feuerwerk.de##.modal-backdrop
 shop.sano.co.il,sportsale-online.com##.accept_cookies_wrapper
 shop.sanrio.co.jp##.l-detail__socialList
 shop.sarar.com,radbag.de###cookienotification-block
@@ -37004,7 +37436,6 @@ slashview.com##+js(prevent-fetch, pagead2.googlesyndication.com)
 slashview.com##div[id^="Advertis"]
 slashview.com#$##SlashviewAdDetector { display: block !important; }
 slashview.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-slaskie.pl,hostarmada.com,evolushost.com,liv-cycling.com,lwlhome.de,harveynorman.hr,kreuzfahrtstudio.de,swisslayer.com,telenord.it,gdpr.pl,blazingfast.io,theportugalnews.com,giovani2030.it,yourcountdown.to,eldiadezamora.es,charlietemple.com,awm-korntal.eu,yourcountdown.to,giant-bicycles.com,neoserver.ro,gazduirejocuri.ro,wearegarcia.com,zamunda.ch,zamunda.net,upjs.sk##.gdprcookie
 slate.com##+js(aeld, , /adbl/i)
 slate.com##+js(aeld, error, , elements, [src])
 slate.com##+js(nostif, /adbl/i)
@@ -67842,6 +68273,7 @@ worldlifestyle.com##.ams_ad_wrapper
 worldlifestyle.com##.fb-mb-share
 worldmak.com##+js(remove-node-text, script, detectAdBlock)
 worldmak.com#%#//scriptlet('remove-node-text', 'script', 'detectAdBlock')
+worldmap1.com,epicurious.com,ggbases.com,gq.com,sleazyfork.org,bhg.com.au,power-technology.com,food.com,xataka.com.ar,xataka.com.co,3djuegosguias.com,directoalpaladar.com.mx,thefilibusterblog.com,optionsprofitcalculator.com,kimbino.*,eahentai.com,issitedownrightnow.com,terabox.*,fedscoop.com,statescoop.com,edscoop.com,defensescoop.com,cyberscoop.com,halotracker.com,battlefieldtracker.com,destinytracker.com,gocmod.com,ibelieve.com,bleacherreport.com,thewindowsclub.blog,lovetoknow.com,colorxs.com,imaging-resource.com,fieldmag.com,investorplace.com,prosettings.net,gifcandy.net,gingersoftware.com,bitsofco.de,crn.com,techlusive.in,thehentaiworld.com,winporn.net,airport-charles-de-gaulle.com,getdaytrends.com,theurbanlist.com,dynamicwallpaper.club,delfi.lt,updatestar.com,worldstarhiphop.com,pdf.io,online-audio-converter.com,appsious.com,pythontutorial.net,flightglobal.com,outsider.com,servers.fivem.net,psdetch.com,phoneky.com,newsd.in,indiatvnews.com,yokibu.com,macleans.ca,clevelandclinic.org,readingrockets.org,martech.org,earlygame.com,tripadvisor.*,myhoustonmajic.com,gmanetwork.com,businessinsider.com,bgr.in,online-video-cutter.com,alison.com,mysqltutorial.org,sqlservertutorial.net,picmix.com,aim400kg.com,justfall.lol,epson-event-manager-utility.en.lo4d.com,barchart.com,politico.eu,thelayoff.com,ehow.com,tvweb.com,hiperdex.com,infobyip.com,soundclouddownloader.org,r3sub.com,citra-emu.org,ipaddress.com,mobafire.com,movieweb.com,ndtv.com,trafficland.com,forvo.com,apornotube.net,instadp.com,elophant.com,thurrott.com,mtlblog.com,accuweather.com,narcity.com,mywebtimes.com,ancient.eu,gradesaver.com,nytimes.com,nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion,defensesystems.com,whatsmydns.net,newatlas.com,gtplanet.net,investopedia.com,mangafox.la,sexhoundlinks.com,ibc.org,dcode.fr,pinkvilla.com,ranker.com,pornhd.com,history.com,saavn.com,www-technologyreview-com.cdn.ampproject.org,bombhopper.io,worms.lol,satelite.io,javascripttutorial.net,jungle.lol,1v1.lol,tricksplit.io,filehippo.com,supersextube.pro,zipi.com,nejm.org,ertyu.org,howchoo.com,dvdsreleasedates.com##body .ad
 worldof-pcgames.net##.entry > p[style="margin: 15px; text-align: center;"]
 worldof-pcgames.net##center > [target="_blank"] > button
 worldof-pcgames.net##center > button[class^="buttonPress-"]
@@ -86363,6 +86795,7 @@ zzzyk.com###Tinfo
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,domain=calculla.com
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,domain=heim.jp
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,domain=radioviainternet.nl
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,from=plicy.net
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,domain=giphy.com
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,domain=topsporter.net
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xhr,domain=app.axenthost.com
@@ -86902,6 +87335,7 @@ zzzyk.com###Tinfo
 @@||plex.tv/wp-content/themes/plex/assets/js/conditional/lib/fastclick.min.js
 @@||plground.live^$stealth=referrer
 @@||plibcdn.com/media/$stealth=ip
+@@||plicy.net^$ghide
 @@||plplayer.online/log_event$~third-party,xmlhttprequest
 @@||plugin.intuitcdn.net/ua-parser-js/*/ua-parser.min.js$script,domain=qbo.intuit.com
 @@||plugin.intuitcdn.net/vep-collab-smlk-ui/assets/vendor/glance/cobrowse/
