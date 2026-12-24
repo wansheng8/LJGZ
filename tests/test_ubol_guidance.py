@@ -11,7 +11,7 @@ QQ 浏览器里的 uBO Lite 订阅了 `ubo.txt` 与 `ubo-part-01..04` 四卷。u
 导入列表 0 条生效（`userDnrRuleCount` 被清空），症状就是「广告全部回来」。
 
 修法：给 uBOL 一份**专用订阅链接 `ubol.txt`**——只有整域块 + 白名单，uBOL 合并后实测
-1,324,014 条 → 567 条 DNR 规则（0 条被拒），稳在 30,000 预算内。
+1,319,024 条 → 22 条 DNR 规则（0 条被拒），稳在 30,000 预算内。
 
 这些事实必须留在文档/产物里，防止回归：
 1. README 不得再把 uBO Lite 归到 `ubo.txt` 那一行；
@@ -56,7 +56,7 @@ class UbolGuidanceTest(unittest.TestCase):
         self.assertTrue(rows, "README 缺少 uBO Lite (MV3) 的订阅行")
         row = rows[0]
         self.assertIn("ubol.txt", row, "uBO Lite 行必须指向专用链接 ubol.txt")
-        self.assertTrue("567" in row or "30,000" in row or "30000" in row,
+        self.assertTrue("22 条 DNR" in row or "30,000" in row or "30000" in row,
                         "uBO Lite 行必须带上 DNR 条数/上限，否则用户看不出为什么不能订 ubo.txt")
 
     def test_readme_publishes_dnr_cap(self):
@@ -69,7 +69,7 @@ class UbolGuidanceTest(unittest.TestCase):
 
     def test_blocking_limits_records_official_constants(self):
         for token in ("MAX_NUMBER_OF_DYNAMIC_RULES", "30000",
-                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "567"):
+                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "22 条 DNR"):
             self.assertIn(token, self.limits,
                           "docs/blocking-limits.md 缺少 MV3 上限小节的关键数字/常量: %r" % token)
 
@@ -133,6 +133,8 @@ class UbolGuidanceTest(unittest.TestCase):
                 rules += 1
                 if line.startswith("||") and line.endswith("^") and "$" not in line:
                     continue
+                if line.startswith("||") and line.endswith("$important"):
+                    continue  # extra_rules 里的 ||host^$important（仍是整域层）
                 if line.startswith("@@") and ("^|" in line or line.endswith("^")
                                               or "$important" in line):
                     continue  # DNS 白名单例外 (@@|d^| / @@||d^$important)
