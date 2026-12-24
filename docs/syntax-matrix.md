@@ -147,7 +147,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | `all.txt` | @adguard/agtree 5.0.1 `RuleParser.parse` | 逐行 2,032,137 条 **0 语法错误** |
 | `ubol.txt` | uBOL 2026.1103.1743 自带 `static-filtering-parser.js` + `ubo-parser.js`（`measure2.mjs` 离线编译） | 9,744 DNR / regex 50 + 129,474 域名级元素隐藏 + 25,779 scriptlet |
 
-**ABP 构建期归一（`ljgz/dialects.py` 的 `ABP_RENAME` + `_abp_rename_token`）**：ABP 解析器不认缩写——`3p`→`third-party`、`1p`→`~third-party`、`~3p`→`~third-party`、`~1p`→`third-party`、`first-party`/`firstparty`→`~third-party`、`object-subrequest`→`object`；`$domain=` 里的非 ASCII 域转 punycode（`скачатьофис.рф`→`xn--80aayfwofft0a1d.xn--p1ai`）；短于 ABP 长度下限的通用 URL（`||ad.`、`||gg.`）与无域 `#?#` 直接丢弃（ABP 判非法：adblockpluscore `lib/filters/index.js:254-264`、`filter_elemhideemulation_nodomain`）。守护测试 `tests/test_dialects.py::OfficialSyntaxTest`（新增 5 条）。
+**ABP 构建期归一（`ljgz/dialects.py` 的 `ABP_RENAME` + `_abp_rename_token`）**：ABP 解析器不认缩写——`3p`→`third-party`、`1p`→`~third-party`、`~3p`→`~third-party`、`~1p`→`third-party`、`first-party`/`firstparty`→`~third-party`、`object-subrequest`→`object`；`$domain=` 里的非 ASCII 域转 punycode（`скачатьофис.рф`→`xn--80aayfwofft0a1d.xn--p1ai`）；短于 ABP 长度下限的通用 URL（`||ad.`、`||gg.`）与无域 `#?#` 直接丢弃（ABP 判非法：adblockpluscore `lib/filters/index.js:254-264`、`filter_elemhideemulation_nodomain`）。守护测试 `tests/test_dialects.py::OfficialSyntaxTest`（新增 6 条）。
 
 **MV3 硬上限（官方值，逐个核对过）**
 
@@ -173,7 +173,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | 分隔符识别与最长优先 | `ljgz/parser.py` `COSMETIC_SEPS` / `_find_cosmetic()` | `tests/test_parsing.py` |
 | 正则规则 `@@/regex/$options` 切分 | `ljgz/parser.py` `_split_modifiers()` | `tests/test_parsing.py::test_exception_regex_options_split` |
 | uBO 选项白名单 | `ljgz/dialects.py` `UBO_OPTIONS` | `tests/test_dialects.py::OfficialSyntaxTest` |
-| ABP 选项白名单 / 别名 | `ljgz/dialects.py` `ABP_OPTIONS` / `ABP_RENAME` / `_abp_rename_token` / `_idna_domain_value` / `_abp_generic_too_short`（2026-12-24 按 adblockpluscore `contentTypes`+`filters/index.js` 重建：删 3p/1p/first-party/object-subrequest，改由 `ABP_RENAME` 归一） | `tests/test_dialects.py::OfficialSyntaxTest`（3p/1p 改写、object-subrequest→object、IDN、短通用 URL、无域 `#?#`） |
+| ABP 选项白名单 / 别名 | `ljgz/dialects.py` `ABP_OPTIONS` / `ABP_RENAME` / `_abp_rename_token` / `_idna_domain_value` / `_abp_generic_too_short`（2026-12-24 按 adblockpluscore `contentTypes`+`filters/index.js` 重建：删 3p/1p/first-party/object-subrequest，改由 `ABP_RENAME` 归一） | `tests/test_dialects.py::OfficialSyntaxTest`（3p/1p 改写、object-subrequest→object、IDN、短通用 URL、无域 `#?#`、改名后语义重复） |
 | scriptlet 参数合法性 | `ljgz/parser.py` `parse_line()` + `ljgz/dialects.py` `to_ubo()` | `test_scriptlet_inner_unbalanced_parens_kept` / `test_upstream_unbalanced_js_kept` / `test_truncated_scriptlet_still_dropped`（uBO 口径：`static-filtering-parser.js:2393` / `:2401` 只要求整行以 `)` 收尾） |
 | AdGuard HTML 过滤 `$$` → `##^` | `ljgz/dialects.py` `_split_adg_html()` / `_adg_html_to_ubo()` | `test_adguard_html_filter_to_ubo` / `test_adguard_html_filter_dropped_when_unsupported` |
 | `#$#` 两种语义分流（CSS 注入 vs ABP snippet） | `ljgz/dialects.py` `is_css_injection()` | `TestSnippetToUbo` / `test_abp_snippet_kept` / `test_css_injection_dropped` |
