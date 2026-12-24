@@ -356,6 +356,16 @@ class OfficialSyntaxTest(unittest.TestCase):
         self.assertEqual(keep, ["a.com#?#div:-abp-has(.ad)"])
         self.assertEqual(st.reasons, {"abp-elemhideemulation-nodomain": 1})
 
+    def test_abp_semantic_duplicate_after_rename_dropped(self):
+        """`~3p` 归一成 `~third-party` 后, 可能与既有规则只差选项顺序 →
+        语义重复 (tools/rule_lint.py `_sem_key` 同口径), 只留先到的那条。"""
+        keep, st = dialects.to_abp([
+            "||a.com/x$subdocument,~third-party",
+            "||a.com/x$~3p,subdocument",
+        ])
+        self.assertEqual(keep, ["||a.com/x$subdocument,~third-party"])
+        self.assertEqual(st.reasons, {"abp-semantic-duplicate": 1})
+
     def test_scriptlet_inner_unbalanced_parens_kept(self):
         """参数内部括号不配对 ≠ 非法规则。
 

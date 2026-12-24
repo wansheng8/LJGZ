@@ -535,9 +535,21 @@ def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
     return None, "not-abp-syntax"
 
 
+def _abp_sem_key(pattern: str, tokens: List[str]) -> str:
+    """语义去重键: 规则模式 + 排序后的修饰符 (与 tools/rule_lint.py `_sem_key` 同口径)。
+    选项顺序不同但语义相同的两条规则, 在 ABP 引擎里就是同一条 —— 归一后只留先到的那条。
+    """
+    norm = []
+    for t in tokens:
+        key, sep, val = t.strip().partition("=")
+        norm.append(key.strip().lower() + sep + val)
+    return pattern + "|" + ",".join(sorted(norm))
+
+
 def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
     st = DialectStats()
     out: List[str] = []
+    seen = set()
     for raw in lines:
         line = raw.rstrip("\r\n")
         if not line or line.startswith("!"):
@@ -570,6 +582,11 @@ def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
             if _abp_generic_too_short(line):
                 st.drop("abp-generic-too-short")
                 continue
+            key = _abp_sem_key(line, [])
+            if key in seen:
+                st.drop("abp-semantic-duplicate")
+                continue
+            seen.add(key)
             out.append(line)
             st.kept += 1
             continue
@@ -606,6 +623,11 @@ def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
         if not any(_token_name(t) == "domain" for t in kept) and _abp_generic_too_short(pattern):
             st.drop("abp-generic-too-short")
             continue
+        key = _abp_sem_key(pattern, kept)
+        if key in seen:
+            st.drop("abp-semantic-duplicate")
+            continue
+        seen.add(key)
         out.append(f"{pattern}${','.join(kept)}" if kept else pattern)
         if renamed:
             st.converted += 1
