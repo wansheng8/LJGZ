@@ -40,18 +40,31 @@ CONFIG = os.path.join(REPO, "config.json")
 DECOY_EXCEPTION = "@@||advibe.click/decoy/"
 
 # AdBlockBench 的 bait 类名 (上游 48 源全都没有, 只能本地补)
+# 2026-12-24 以站点 bundle (assets/index-*.js) 的 13 组 markup.classNames 为准:
+# 55 个 unique 类名 (此前只有 11 个 → 实跑 64/100, 补齐后 6 个 cosmetic 测试转通过)。
 BAIT_CLASSES = [
-    "player-ad-wrapper",
-    "ad-video-slot",
-    "social-feed-ad",
-    "mobile-ad-banner",
-    "rich-media-ad-container",
-    "interactive-ad",
-    "expandable-ad",
-    "bottom-ad-unit",
-    "native-content-ad-container",
-    "TRC_RelatedList",
-    "google-text-ad",
+    "adsbygoogle", "ad-unit", "leaderboard", "google-ad", "ad-banner-top",
+    "medium-rectangle", "banner-ad", "skyscraper", "sidebar-ad",
+    "video-ad-container", "player-ad-wrapper", "ad-video-slot", "ima-ad-container",
+    "interstitial-ad", "fullscreen-ad", "ad-overlay", "popup-ad", "modal-ad",
+    "social-feed-ad", "sponsored-post", "feed-ad",
+    "ad-container", "ad-slot", "ad-banner", "ad-block", "mobile-ad-banner", "mobile-banner",
+    "ad-box", "ad-wrap", "ad-wrapper", "rich-media-ad-container",
+    "interactive-ad", "expandable-ad",
+    "sticky-ad-container", "anchor-ad", "sticky-footer-ad", "bottom-ad-unit",
+    "native-content-ad-container", "sponsored-content", "OUTBRAIN", "TRC_RelatedList",
+    "text-ad", "textAd", "text-advertisement", "google-text-ad",
+    "ad", "ads", "adsbox", "ad-placement", "banner_ad", "sponsored_ad",
+    "affiliate-link-container", "affiliate-ad", "partner-links", "sponsored-links",
+]
+
+# 站点探针 (网络层) 缺口: uBOL 只认 ubol.txt 里的 $domain= 层 (v3 起包含),
+# 其它客户端走 global 规则; 这些 $domain=adblockbench.com 规则补齐。
+BAIT_PROBE_RULES = [
+    "||s.pinimg.com/ct/core.js$domain=adblockbench.com",
+    "||redditstatic.com/ads/pixel.js$domain=adblockbench.com",
+    "||dev.siliconsquire.com/matomo.js$domain=adblockbench.com",
+    "||openfpcdn.io^$domain=adblockbench.com",
 ]
 
 
@@ -77,6 +90,13 @@ class TestAdBlockBenchFixes(unittest.TestCase):
         for cls in BAIT_CLASSES:
             rule = f"adblockbench.com##.{cls}"
             self.assertIn(rule, extras, f"缺少 cosmetic 规则: {rule}")
+
+    def test_config_declares_probe_domain_rules(self):
+        """网络探针缺口 (pinterest / reddit pixel / matomo / fingerprintjs)
+        用 $domain=adblockbench.com 限定规则补齐 (零误伤)。"""
+        extras = load_config()["extra_rules"]
+        for rule in BAIT_PROBE_RULES:
+            self.assertIn(rule, extras, f"缺少探针规则: {rule}")
 
     def test_bait_rules_are_domain_scoped(self):
         """cosmetic 规则必须带域名限定 (上游惯例), 避免全局误伤正常页面。"""

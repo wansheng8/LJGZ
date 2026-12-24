@@ -135,7 +135,7 @@ jobs:
           # ubol.txt (uBO Lite / MV3): 只放 uBOL 真正能兑现的类 —— 整域块 ||d^、网络例外 @@、
           # 上游 $important、域名级元素隐藏 (## / #@#)、域名级 scriptlet (##+js)。
           # uBOL 把导入列表编译成 DNR 动态规则 (上限 MAX_NUMBER_OF_DYNAMIC_RULES=30000):
-          # 整域块被合并 (1.3M → 22 条), 例外/重要规则 1 条 = 1 条 DNR (实测合计 9,744),
+          # 整域块被合并 (1.3M → 22 条), 例外/重要规则 1 条 = 1 条 DNR (实测合计 13,700),
           # 元素隐藏/scriptlet 走 content script 不占 DNR; ##^ / #$# / #%# / #?# 与
           # 无域名(通用)元素隐藏会被 uBOL 丢弃 (compile-filters.js:132-135) → 不该出现
           if [ -f output/ubol.txt ]; then

@@ -222,6 +222,13 @@ def _ubol_extra(ubo_body: List[str], exclude: Optional[set] = None) -> List[str]
                     continue    # 与整域块 ||host^$important 语义重复 (rule_lint: 修饰符顺序不同)
             out.append(ln)                          # 上游 $important 强拦
             continue
+        if "#" not in ln and "domain=" in ln:
+            # v3: 带 $domain= 的站点限定拦截 —— uBOL 能把它编译成 DNR 的
+            # requestDomains/initiatorDomains 条件 (1 条 = 1 条 DNR, 实测 6,125 条
+            # → DNR 9,744 → 13,700, 仍远低于 30,000 预算)。缺了这一层, uBOL 对
+            # "只在某些站点上拦" 的规则 (基准站探针 / 站点特化规则) 全部失守。
+            out.append(ln)
+            continue
         if "##+js(" in ln:
             if not ln.startswith("##+js("):
                 out.append(ln)                      # 域名级 scriptlet
