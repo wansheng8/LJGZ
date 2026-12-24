@@ -48,6 +48,22 @@ class TestConfigHasFixRules(unittest.TestCase):
             self.assertNotIn(rule, CONFIG,
                              f"FB/Twitter 应为全局拦截, 不应回退到测试站限定: {rule}")
 
+    # 站点 37 项实跑里的 10 个 CSS Bait (cosmetic)。uBOL 丢弃无域名通用 ## →
+    # 必须域名限定, 否则在 uBOL 里全部 "Not Blocked" (2026-12-24 实测 25/37)。
+    AT_CSS_BAITS = [
+        "advert", "ad-container", "google-ad", "sponsored-content", "adsbygoogle",
+        "doubleclick-ad", "banner-advertisement", "textAd", "ad-banner", "adsbox",
+    ]
+
+    def test_css_bait_cosmetic_rules_present(self):
+        for cls in self.AT_CSS_BAITS:
+            rule = f"adblocktesters.com##.{cls}"
+            self.assertIn(rule, CONFIG, f"缺少 CSS Bait 规则: {rule}")
+
+    def test_fingerprintjs_probe_rule_present(self):
+        """Trackers 4/5 里唯一漏的 FingerprintJS (openfpcdn.io) 必须补齐。"""
+        self.assertIn("||openfpcdn.io^$domain=adblocktesters.com", CONFIG)
+
 
 class TestProbeLogic(unittest.TestCase):
     """adt_probe 复用 abb_probe 的 decide(); 这里补 domain/party 语义测试。"""

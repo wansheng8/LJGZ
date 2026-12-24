@@ -11,7 +11,7 @@ QQ 浏览器里的 uBO Lite 订阅了 `ubo.txt` 与 `ubo-part-01..04` 四卷。u
 导入列表 0 条生效（`userDnrRuleCount` 被清空），症状就是「广告全部回来」。
 
 修法：给 uBOL 一份**专用订阅链接 `ubol.txt`**——整域块 + 网络例外 + 上游 $important
-+ 域名级元素隐藏/scriptlet，实测 1,489,528 条 → 9,744 条 DNR（另 155k 条走 content script，
++ 域名级元素隐藏/scriptlet，实测 ≈149.5 万条 → 13,700 条 DNR（另 155k 条走 content script，
 不占 DNR），稳在 30,000 预算内。
 
 这些事实必须留在文档/产物里，防止回归：
@@ -58,7 +58,7 @@ class UbolGuidanceTest(unittest.TestCase):
         self.assertTrue(rows, "README 缺少 uBO Lite (MV3) 的订阅行")
         row = rows[0]
         self.assertIn("ubol.txt", row, "uBO Lite 行必须指向专用链接 ubol.txt")
-        self.assertTrue("9,744 条 DNR" in row or "30,000" in row or "30000" in row,
+        self.assertTrue("13,700 条 DNR" in row or "30,000" in row or "30000" in row,
                         "uBO Lite 行必须带上 DNR 条数/上限，否则用户看不出为什么不能订 ubo.txt")
 
     def test_readme_publishes_dnr_cap(self):
@@ -71,7 +71,7 @@ class UbolGuidanceTest(unittest.TestCase):
 
     def test_blocking_limits_records_official_constants(self):
         for token in ("MAX_NUMBER_OF_DYNAMIC_RULES", "30000",
-                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "9,744 条 DNR", "时拦时不拦"):
+                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "13,700 条 DNR", "时拦时不拦"):
             self.assertIn(token, self.limits,
                           "docs/blocking-limits.md 缺少 MV3 上限小节的关键数字/常量: %r" % token)
 
@@ -127,7 +127,8 @@ class UbolGuidanceTest(unittest.TestCase):
             self.skipTest("output/ubol.txt 不在仓库里（未跑过流水线）")
         rules = 0
         bad = []
-        classes = {"domain": 0, "exception": 0, "important": 0, "cosmetic": 0, "scriptlet": 0}
+        classes = {"domain": 0, "exception": 0, "important": 0,
+                   "domain_scoped": 0, "cosmetic": 0, "scriptlet": 0}
         forbidden = ("##^", "#$#", "#$?#", "#%#", "#?#")
         with open(path, encoding="utf-8", errors="ignore") as f:
             for line in f:
@@ -146,6 +147,9 @@ class UbolGuidanceTest(unittest.TestCase):
                     continue
                 if "#" not in line and "$important" in line:
                     classes["important"] += 1
+                    continue
+                if "#" not in line and "domain=" in line:
+                    classes["domain_scoped"] += 1
                     continue
                 if "##+js(" in line and not line.startswith("##+js("):
                     classes["scriptlet"] += 1
