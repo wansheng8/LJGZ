@@ -51,7 +51,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 >
 > ⚠️ **uBO Lite（MV3）千万不要订阅 `ubo.txt` 或四卷分卷 —— 会整批安装失败、规则数归零。** uBOL 把导入列表编译成 `declarativeNetRequest` 动态规则，Chromium 的硬上限是 `MAX_NUMBER_OF_DYNAMIC_RULES = 30000`（[Chrome 扩展文档](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)）。用 uBOL 2026.1103.1743 自带编译器实测：`ubo-part-01..04` = 89 + 12,747 + 31,371 + 9,628 = **53,835 条 DNR 规则 > 30,000**，`updateDynamicRules` 被整体拒绝（先删旧规则再装新的），结果导入列表 **0 条生效**，浏览器里所有广告都会回来；其中 `ubo-part-03` 单独就 31,371 条，装不下。**uBOL 只订 `ubol.txt`**（整域块 + 白名单 1,319,024 条 → 实测 **22 条 DNR 规则**，稳在 30,000 预算内；分卷 `ubol-part-01..02` 同理）。`adguard.txt` 是 AdGuard Home 的 DNS 版，内容近似但别混用。
 >
-> **发布状态（2026-12-24 10:08 实测，CI run #476 全绿后，commit `2bc84be`）**：`ubo.txt` 200 / 59,342,614 B、`abp.txt` 200 / 55,062,103 B、`all.txt` 200 / 60,306,162 B、`ubol.txt` 200 / 28,750,121 B（**uBO Lite 专用，本轮新增**），Pages 已部署（48/48 源全 ok，线上 stats 与仓库一致：`ubo_rules` 2,025,345、`ubol_rules` 1,319,024）；分卷 `ubo-part-01..04`、`abp-part-01..04`、`all-part-01..04`、`ubol-part-01..02` 同样已发布，每卷 < 20MB。规则覆盖已按两个公开测试站校准并接入 CI 阻断门禁：adblockbench.com 14/14（门禁 3.5）、adblocktesters.com 27/27 满分（门禁 3.6）。
+> **发布状态（2026-12-24 10:22 实测，CI run #477 全绿后，commit `b0a3054`）**：`ubo.txt` 200 / 59,342,682 B、`abp.txt` 200 / 55,062,171 B、`all.txt` 200 / 60,306,230 B、`ubol.txt` 200 / 28,750,189 B（**uBO Lite 专用**），Pages 已部署（48/48 源全 ok，线上 stats 与仓库一致：`ubo_rules` 2,025,348、`ubol_rules` 1,319,027）；分卷 `ubo-part-01..04`、`abp-part-01..04`、`all-part-01..04`、`ubol-part-01..02` 同样已发布，每卷 < 20MB。规则覆盖已按两个公开测试站校准并接入 CI 阻断门禁：adblockbench.com 14/14（门禁 3.5）、adblocktesters.com 27/27 满分（门禁 3.6）。
 > ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `ubo-part-01.txt`（18,827,075 B）/ `abp-part-01.txt`（18,827,104 B）/ `whitelist.txt` 实测 200（2026-12-14 14:58）—— 需要 jsDelivr 时请订阅分卷，别订阅整份。
 
 > [!NOTE]
@@ -61,7 +61,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 | 指标 | 当前值 |
 |---|---|
-| 上游源 | **45 个**（全部成功才发布） |
+| 上游源 | **48 个**（全部成功才发布） |
 | 拦截域名 | **约 133 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
 | 规则总数 | **约 196 万**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
 | uBO 专用 | **约 195 万条**（`ubo.txt`：脚本注入已归一到 `##+js(...)`） |
@@ -80,7 +80,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 ```mermaid
 flowchart LR
-    A["45 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
+    A["48 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
     B["并发下载<br/>6 线程 · 退避重试<br/>+ 上游完整性基线"]
     C["AST 解析门禁<br/>不可解析 → InvalidRule"]
     C2["parse_line()<br/>八类词法分诊"]
@@ -235,7 +235,7 @@ flowchart LR
 - **scriptlet 强校验** — 本项目自研文件要求 `<域名>##+js(<内置名>, <参数>)` 或 `#%#//scriptlet(...)`（uBO 官方允许无域名的通用 `##+js(...)`，本项目为避免误伤不接收）。校验域名合法性、括号配对、scriptlet 名称非空。任一失败直接 `ValueError`，CI 阻断发布（比客户端更严格：客户端只会忽略该条）。订阅只能调用客户端内置 scriptlet，无法下发任意 JS；当前校验只查形状，**不保证名称确实存在**，拼错会静默失效。
 - **源下载（源级契约 + 分级容错）** — `config.json` 里每个源除 `name` / `url` 外可声明 `critical` / `timeout` / `retries` / `max_bytes`，**不写就用全局默认（30s / 3 次 / 32MB）**，新增上游只改配置不动代码。失败先用 `.cache/sources` 里上一次成功的内容兜底并标 `stale`（CI 用 `actions/cache` 持久化，默认 7 天过期后不再接受）；只有 `critical` 源无兜底失败、或普通源失败超过 3 个才阻断发布，其余情况照常出包。400/401/403/404/405/406/410 不重试，429 等网络错误指数退避；响应超过 `max_bytes` 或返回 HTML 错误页一律拒绝，避免上游异常把产物污染成垃圾。
 - **分卷** — 按行累积切卷，阈值 18,000,000 字节并预留 4096 字节头部余量，保证单卷不超过 18MB；每卷自带完整头部与 `[Adblock Plus 2.0]`，多卷全订阅 == 完整 `all.txt`，用于受限客户端；每轮清理过期分卷。
-- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 463 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
+- **自检** — `python merge_filters.py --test` 跑内置冒烟用例；`python -m unittest discover -s tests` 跑 498 项离线测试，其中 `test_abp_testpages.py` 按 ABP 官方测试页语法（路径拦截、元素隐藏、扩展选择器、remove/inline-css、资源类型、例外、CSP、rewrite、sitekey、snippets）做回归，并对 `tests/data/abp-testcase-subscription.txt` 官网订阅快照做全量解析。
 - **规则静态 lint** — `tools/rule_lint.py` 对产物逐条容错解析：不可解析行、未知/空/重复修饰符、hosts 格式、元素隐藏空选择器、死规则、重复/近似重复与冗余通配符，均带 `文件:行号`；支持 `--baseline` 做版本 diff 与例外覆盖回归检测。CI 把静态检查与版本差分合并成**一次** `output/all.txt` 全量解析（`--baseline` 模式下 `scan()` 本就包含完整静态检查，原先后跑两遍白烧约 25s），除未知修饰符（沿用 ≤10 阈值）外全部要求为 0。
 - **AST 与上游完整性门禁** — `tools/pipeline_gate.py` 读取 `stats.json`：AST 不可解析率 > 2% 即阻断；逐源可解析规则数较上一版跌幅 > 30%（且上版 ≥200 条）视为疑似行边界截断（语法仍合法，只有完整性对比能发现），同样阻断。
 - **差分门禁** — CI 用 `git show HEAD:output/all.txt` 作为上一版基线，`rule_lint --baseline` 要求新增例外覆盖既有拦截数 = 0、移除规则占比 ≤ 20%，防止版本间语义回退。

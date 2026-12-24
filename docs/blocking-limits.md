@@ -63,14 +63,14 @@ data.cm_info.ads`、`set-constant ...AD_DESTROY` 这一类），广告仍在，�
 
 ## 3. 拦不住的第二类：源抓取稳定性
 
-45 个上游源里，大列表（EasyList China、adrules、anti-AD 等）单文件 3–10 MB，本地并发 6 路
+48 个上游源里，大列表（EasyList China、adrules、anti-AD 等）单文件 3–10 MB，本地并发 6 路
 抓取时偶发超时/限流：
 
 | 场景 | 结果 |
 |---|---|
-| 本轮 CI（GitHub Actions，45 源） | 45/45 成功 |
-| 事后单独探活（`probe_sources.py`） | 45/45 返回 200 |
-| 本地 6 路并发重跑（历史） | 32/45 成功，产物 ~38MB |
+| CI（GitHub Actions，48 源） | 48/48 成功 |
+| 事后单独探活（`probe_sources.py`） | 48/48 返回 200 |
+| 本地 6 路并发重跑（历史，45 源时期） | 32/45 成功，产物 ~38MB |
 
 也就是说"本地只拿到 32 个源"是**抓取时序**问题，不是规则丢失。判断方法：看 `stats.json`
 的 `sources_ok` / `sources_failed`，不要用产物字节数推断。
