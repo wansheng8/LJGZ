@@ -3,11 +3,14 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 19:43:40 +0800
-! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 20:05:11 +0800
+! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 446492
+! Rules: 446491
 
+email.lc.golandscalers.com$image
+email.lc.golconda.gr$image
+email.lc.goldbergsgroup.com$image
 email.lc.goldbridgemedia.co.uk$image
 email.lc.goldcoastprivate.com$image
 email.lc.goldelitegroup.com$image
@@ -242216,6 +242219,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||api.apiimg.com/huaer/xiahe.js
 ||api.atlassian.com/metal/ingest
 ||api.atmosvere.eu/api/*/traffic/*/collect-update
+||api.atomicmail.io/v*/nudges/visit
+||api.atomicmail.io/v*/users/analytics/
 ||api.auchan.fr/tracking/
 ||api.audio.com/analytics/event
 ||api.autogram.site/api/tracking/track.js
@@ -246001,6 +246006,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||cdn.app.cfigroup.com/webmon/$script
 ||cdn.appdynamics.com/adrum
 ||cdn.apsiyon.com/*/js/js.cookie
+||cdn.askruna.ai^$domain=xpertbeauty.ro
 ||cdn.autoevolution.com/_js/prebid*.js
 ||cdn.avantisvideo.com^$domain=smokingmeatforums.com
 ||cdn.awsli.com.br/production/static/analytics/owa.min.js
@@ -329687,6 +329693,9 @@ atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > i
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > img[alt="Ai Features"])
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > img[src*=".atomicmail.io/Promo"])
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] a[href^="https://atomicmail.onelink.me/"])
+atomicmail.io##div[class^="_messages_"] > ul > li[class^="_root_"]:has(> div > a + button)
+atomicmail.io##div[class^="_sidebar__banner_"]
+atomicmail.io##section[data-testid="mailbox-loading-wrapper"] > div[class^="_card_"]:has(> a[class^="_cta_"])
 atomixhq.*,pctfenix.*,pctnew.*##.ads
 atomohd.*##.ads
 atomtickets.com##.mobile-leaderboard-container
@@ -344146,8 +344155,6 @@ coolrom.com.au##table[width="980"] > tbody > tr[height="100%"] td[width="100%"] 
 coolrom.com.au##table[width] > tbody > tr > td:has(> a[href^="/offers/"])
 coolrom.com.au#?#font table[width][cellpadding="3"]:has(> tbody > tr > td > b:contains(/^Share:$/))
 coolsaid.com##iframe[src="http://coolsaid.com/gmifr_lei.html"]
-coolsoft.altervista.org###block-block-30
-coolsoft.altervista.org###content-right-floatbox
 cooltechzone.com##.field-name-ds-share
 cooltechzone.com##.links-bar
 cooltechzone.com,cybernews.com##.subscribe__modal
@@ -356693,6 +356700,7 @@ fantrax.com##.placeholder--skyscraper
 fantrax.com##side-ad > .placeholder--fluid
 fantrax.com#?#.toast.ng-trigger-enterLeave:has(> article[role="alert"] > p:contains(We use cookies to improve your experience))
 fantuan.tv##.app-guide
+fanucci.it,ulefone.com###shopify-section-popup
 fanyi.baidu.com###app-read
 fanyi.baidu.com###multiContainer > div[style*="background-color:"]
 fanyi.baidu.com##.ant-tooltip
@@ -435967,7 +435975,6 @@ ukvarminting.com#@#.ipsAd
 ul.se#@#section.cookie-bar
 ulefone.com###div_mask
 ulefone.com###middle_banner
-ulefone.com###shopify-section-popup
 ulefone.com##.footermsg
 ulifestyle.com.hk###Open-appLink-banner
 ulifestyle.com.hk##.ad-zone-mobile
@@ -446492,11 +446499,3 @@ youporn.com##[data-track="ad-iframe-top"]
 youporn.com##aside:has(a.ad-remove)
 youporn.com#$#abort-on-property-read zone_underplayer; abort-on-property-read zone_2545
 youporn.com#?#.playWrapper > #videoWrapper + div[class*=" "]:has(> div[id]:only-child > .adsbytrafficjunky)
-youporn.com,redtube.com###cookie_banner_overlay
-youporn.com,you-porn.com##.right-aside
-youporn.com,you-porn.com##.right-aside > div[class]:not(.videoAutoNext)
-youporn.com,you-porn.com#@#.right-aside
-youporngay.com###adblock_1
-youporngay.com###js_euCookieBanner
-youpornru.com###pbs_block
-youpornru.com##.row > div.hot-videos-country.column-flex+div.eight-column

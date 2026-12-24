@@ -3,14 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 19:43:40 +0800
-! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 20:05:11 +0800
+! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 79669
+! Rules: 79667
 
-newyorker.com#@#.ad-container
-newyorker.com,self.com,gq.com,vanityfair.com,vogue.com,allure.com,teenvogue.com##div[data-testid="message-banner"]
-newyorker.com,vogue.com##.ad.ad-body.ad-slot.ad-content[style*="width: 1px"][style*="height: 1px"]:style(display: block !important;)
 newyorker.com,vogue.com#$#.ad.ad-body.ad-slot.ad-content[style*="width: 1px"][style*="height: 1px"] { display: block !important; }
 newyorker.com,wired.com##.newsletter-subscribe-form
 newyorkhauntedhouses.com##.nl-modal
@@ -48492,7 +48489,6 @@ ul.se##+js(set-cookie, ulse_atc, no, , reload, 1)
 ul.se#@#section.cookie-bar
 ulefone.com###div_mask
 ulefone.com###middle_banner
-ulefone.com###shopify-section-popup
 ulefone.com##.footermsg
 uliege.be##+js(trusted-set-cookie, orejime, '{%22mandatory%22:true%2C%22matomo-tag-manager%22:false}')
 ulifestyle.com.hk###Open-appLink-banner
@@ -60439,6 +60435,8 @@ xpaja.net###advertisement
 xpaja.net##+js(acs, String.fromCharCode, atob)
 xpeng.com.au###noticeModal > .modal-dialog-centered
 xperiablog.net,burningangel.com#@#.header-ad
+xpertbeauty.ro,chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,istories.media,soulkyn.com,restaurantclub.pl,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$##cc-main { display: none !important; }
+xpertbeauty.ro,chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$#html.disable--interaction.show--consent:not(#style_important) { overflow: auto !important; }
 xpgamesaves.com##.discussionListItems > li.samListItem:not([id^="thread-"])
 xpgamesaves.com,avforums.com##.WidgetFramework_WidgetRenderer_ShareThisPage
 xphone.co.il##.elementor-element-7f094b47

@@ -3,11 +3,18 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin Lite (MV3) 分卷 3/3
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 19:43:40 +0800
-! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 20:05:11 +0800
+! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 73966
+! Rules: 73972
 
+notipostingt.com##+js(adjust-setInterval, window.location.href= atob(, 1000, 0.02)
+notizie.it##.fbbsb-buttons
+notizie.tiscali.it###stk_container
+notizie.tiscali.it##.pull-right .nplr > a img
+notizie.tiscali.it##div[data-old="search-form-h"]
+notizie.tiscali.it##div[id*="SkinAuto"]
+notizie.tiscali.it##div[style="width:100%"] > div[style="margin:44px 0px"]
 notizie.tiscali.it##div[style="width:100%"] > div[class]:has(a[href^="https://casa.tiscali.it/promo/"])
 notiziemusica.it##+js(aopw, adBlockDetected)
 notmeter.com##.exitlag-badge
@@ -43733,7 +43740,6 @@ ul.se##+js(set-cookie, ulse_atc, no, , reload, 1)
 ul.se#@#section.cookie-bar
 ulefone.com###div_mask
 ulefone.com###middle_banner
-ulefone.com###shopify-section-popup
 ulefone.com##.footermsg
 uliege.be##+js(trusted-set-cookie, orejime, '{%22mandatory%22:true%2C%22matomo-tag-manager%22:false}')
 ulifestyle.com.hk###Open-appLink-banner

@@ -3,10 +3,10 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 19:43:40 +0800
-! Last Modified: 2026-12-24 19:43:40 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 20:05:11 +0800
+! Last Modified: 2026-12-24 20:05:11 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 2025369
+! Rules: 2025377
 
 ||0--0-0-0apache-metric-ejemplo.supertms.com^
 ||0--4.com^
@@ -357674,6 +357674,7 @@
 ||dqcjbcrtqq.com^
 ||dqcnhcmiaosjv.online^
 ||dqcudwi.info^
+||dqcvbyxbzzoxa.online^
 ||dqczuwbnyy.org^
 ||dqd5t8xfxmhi7.cloudfront.net^
 ||dqd9qjk.cn^
@@ -539348,6 +539349,7 @@
 ||hspnotifications.com^
 ||hspoezeqqxuoh.site^
 ||hspqur.happy-size.ch^
+||hsprtsnolzrho.space^
 ||hsprzf.shinhwaworld.com^
 ||hspsa.org^
 ||hspxiidvxwdmvbdva.org^
@@ -857225,6 +857227,7 @@
 ||pijlerrendemio.pro^
 ||pijper.io^
 ||pijqsrqlijyy.xyz^
+||pijsrixbgcqqe.site^
 ||pijtk6cbfb.9.sub-site.eu^
 ||pijucnqmdyc.xyz^
 ||pijuku.com^
@@ -962438,6 +962441,7 @@
 ||safwaboutiquehub.shop^
 ||safwaboutiquestyle.shop^
 ||safydomainredyr.info^
+||safzzlmoaafhm.space^
 ||sag-fashion.com^
 ||sag.ceo^
 ||sag.ie^
@@ -1761188,6 +1761192,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||api.apiimg.com/huaer/xiahe.js
 ||api.atlassian.com/metal/ingest
 ||api.atmosvere.eu/api/*/traffic/*/collect-update
+||api.atomicmail.io/v*/nudges/visit
+||api.atomicmail.io/v*/users/analytics/
 ||api.auchan.fr/tracking/
 ||api.audio.com/analytics/event
 ||api.autogram.site/api/tracking/track.js
@@ -1765617,6 +1765623,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||cdn.app.cfigroup.com/webmon/$script
 ||cdn.appdynamics.com/adrum
 ||cdn.apsiyon.com/*/js/js.cookie
+||cdn.askruna.ai^$domain=xpertbeauty.ro
 ||cdn.auth0.com/*/analytics.min.js$script,redirect=noopjs,domain=tomsguide.com
 ||cdn.autoevolution.com/_js/prebid*.js
 ||cdn.avantisvideo.com^$domain=smokingmeatforums.com
@@ -1857596,6 +1857603,9 @@ atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > i
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > img[alt="Ai Features"])
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] > img[src*=".atomicmail.io/Promo"])
 atomicmail.io##body > div[class^="_backdrop_"]:has(> div[class^="_content_"] a[href^="https://atomicmail.onelink.me/"])
+atomicmail.io##div[class^="_messages_"] > ul > li[class^="_root_"]:has(> div > a + button)
+atomicmail.io##div[class^="_sidebar__banner_"]
+atomicmail.io##section[data-testid="mailbox-loading-wrapper"] > div[class^="_card_"]:has(> a[class^="_cta_"])
 atomicmail.io##+js(trusted-click-element, body > div[class^="_backdrop_"] > div[class^="_content_"] > button[title="Close"], , 3000)
 atomixhq.*,pctfenix.*,pctnew.*##+js(aopw, adcashMacros)
 atomixhq.*,pctfenix.*,pctnew.*##+js(nowoif, !/download\/|link/)
@@ -1872085,8 +1872095,6 @@ chplatan.pl##+js(set-local-storage-item, enableAllCookies, false)
 chrdk.ru##.detail-nav__item_share
 chrispederick.com###sponsor
 chrisshennan.com##[data-controller="newsletter"]
-chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,istories.media,soulkyn.com,restaurantclub.pl,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$##cc-main { display: none !important; }
-chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$#html.disable--interaction.show--consent:not(#style_important) { overflow: auto !important; }
 chrissmoove.com#@##adserver
 christian.org.uk##.content__sharing
 christian.org.uk##.footer__mailing
@@ -1876217,8 +1876225,6 @@ coolrom.com.au##+js(adjust-setTimeout, download())
 coolrom.com.au##+js(abort-current-inline-script, confirm, /offers)
 coolrom.com.au##font table[width][cellpadding="3"]:has(> tbody > tr > td > b:has-text(/^Share:$/))
 coolsaid.com##iframe[src="http://coolsaid.com/gmifr_lei.html"]
-coolsoft.altervista.org###block-block-30
-coolsoft.altervista.org###content-right-floatbox
 coolsoft.altervista.org##+js(no-setTimeout-if, let _)
 coolsoft.altervista.org##+js(prevent-setTimeout, let _)
 coolstuff.*##+js(trusted-set-cookie, ConsentStatus, %7B%22necessary%22%3Atrue%2C%22siteFeatures%22%3Atrue%2C%22statistics%22%3Afalse%2C%22marketing%22%3Afalse%7D, , , reload, 1)
@@ -1892334,6 +1892340,7 @@ fantrax.com##.toast.ng-trigger-enterLeave:has(> article[role="alert"] > p:has-te
 fantricks.com##+js(acs, jQuery, contextmenu)
 fantricks.com##body:style(-webkit-touch-callout: default !important;-webkit-user-select: text !important;-moz-user-select: text !important;-ms-user-select: text !important;user-select: text !important;)
 fantuan.tv##.app-guide
+fanucci.it,ulefone.com###shopify-section-popup
 fanvue.com##+js(set-cookie, fv.cookies_accepted, dismissed)
 fanyi-app.baidu.com#$#body.sharepage-new.out-fy-app .top-bn { display: none !important; }
 fanyi-app.baidu.com#$#body.sharepage-new.out-fy-app { padding-top: 0 !important; }
@@ -1994192,7 +1994199,6 @@ ul.se##+js(set-cookie, ulse_atc, no, , reload, 1)
 ul.se#@#section.cookie-bar
 ulefone.com###div_mask
 ulefone.com###middle_banner
-ulefone.com###shopify-section-popup
 ulefone.com##.footermsg
 uliege.be##+js(trusted-set-cookie, orejime, '{%22mandatory%22:true%2C%22matomo-tag-manager%22:false}')
 ulifestyle.com.hk###Open-appLink-banner
@@ -2006139,6 +2006145,8 @@ xpaja.net###advertisement
 xpaja.net##+js(acs, String.fromCharCode, atob)
 xpeng.com.au###noticeModal > .modal-dialog-centered
 xperiablog.net,burningangel.com#@#.header-ad
+xpertbeauty.ro,chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,istories.media,soulkyn.com,restaurantclub.pl,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$##cc-main { display: none !important; }
+xpertbeauty.ro,chrissiecosmetics.com.pl,kalkulatorinwestycyjny.pl,novodom.pl,gapafashion.pl,redcart.pl,fanpass.net,houseflipper2.com,footymetrics.com,serelseramik.com.tr,sbahn-meldungen.de,every-foods.com,zamowienia.tpizza.pl,houseflippergame.com,subiektywnieofinansach.pl,atlasbus.by,mrgugu.com,dietly.pl,avifly.pl#$#html.disable--interaction.show--consent:not(#style_important) { overflow: auto !important; }
 xpgamesaves.com##.discussionListItems > li.samListItem:not([id^="thread-"])
 xpgamesaves.com,avforums.com##.WidgetFramework_WidgetRenderer_ShareThisPage
 xphone.co.il##.elementor-element-7f094b47
