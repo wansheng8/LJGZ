@@ -3,11 +3,14 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 10:38:16 +0800
-! Last Modified: 2026-12-24 10:38:16 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 10:59:28 +0800
+! Last Modified: 2026-12-24 10:59:28 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
 ! Rules: 431295
 
+email.lc.coachlightins.com$image
+email.lc.coachloftin.com$image
+email.lc.coachmanugill.com$image
 email.lc.coachmattrogers.com$image
 email.lc.coachouafalife.nl$image
 email.lc.coachpipes.com$image
@@ -431300,6 +431303,3 @@ nexusmods.com##+js(set-constant, blockingAds, false)
 nexusmods.com##+js(adjust-setInterval, remaining--;)
 neyagawa-np.jp##.wp-share-buttons
 neyimvar.gov.tr##app-root > app-cerez-bilgilendirme
-neyrologos.gr##+js(acs, document.oncontextmenu)
-neyrologos.gr##+js(aopr, disableSelection)
-nezavisli.cz##.fun-eu-cookies
