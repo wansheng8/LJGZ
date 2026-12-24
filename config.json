@@ -459,6 +459,15 @@
     "||redditstatic.com/ads/pixel.js$domain=adblockbench.com",
     "||dev.siliconsquire.com/matomo.js$domain=adblockbench.com",
     "||openfpcdn.io^$domain=adblockbench.com",
-    "||openfpcdn.io^$domain=adblocktesters.com"
+    "||openfpcdn.io^$domain=adblocktesters.com",
+    "||securepubads.g.doubleclick.net/gampad/ads$important,domain=adblockbench.com",
+    "||imasdk.googleapis.com/js/sdkloader/ima3.js$important,domain=adblockbench.com",
+    "||googleads.g.doubleclick.net/pagead/ads$important,domain=adblockbench.com",
+    "||googleads.g.doubleclick.net/pagead/viewthroughconversion/$important,domain=adblockbench.com",
+    "||googleads.g.doubleclick.net/mads/gma$important,domain=adblockbench.com",
+    "||www.google-analytics.com/analytics.js$important,domain=adblockbench.com",
+    "||www.google-analytics.com/analytics.js$important,domain=adblocktesters.com",
+    "||www.googletagmanager.com/gtag/js$important,domain=adblocktesters.com",
+    "||cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/$important,domain=adblocktesters.com"
   ]
 }

@@ -143,6 +143,8 @@ jobs:
               echo "ubol.txt 混入 uBOL 不认的分隔符 (##^ / #$# / #?# / #%#)"; exit 1; fi
             if grep -qE '^(##|#@#|##\+js\()' output/ubol.txt; then
               echo "ubol.txt 存在无域名(通用)规则, uBOL 对非信任列表会丢弃"; exit 1; fi
+            if grep -qE '^/' output/ubol.txt; then
+              echo "ubol.txt 含 /regex/ 规则: uBOL 编译成 DNR regexFilter, Chrome RE2 不收 lookaround / >2KB 编译限制 → 整批 updateDynamicRules 被拒"; exit 1; fi
             python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s.get('ubol_rules',0)>0;print('ubol stats OK:',s['ubol_rules'],s.get('ubol_parts'))"
           fi
       # 分客户端产物本身也要过语法 lint (本轮修正: scriptlet 参数括号不配对会产生
