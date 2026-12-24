@@ -3,11 +3,13 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 10:05:07 +0800
-! Last Modified: 2026-12-24 10:05:07 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 10:19:18 +0800
+! Last Modified: 2026-12-24 10:19:18 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
 ! Rules: 446793
 
+email.lc.fullcircleleads.com$image
+email.lc.fullcolor.com$image
 email.lc.fullercenterdelaware.org$image
 email.lc.fullframesigns.com$image
 email.lc.fullmerfilms.com$image
@@ -446799,5 +446801,3 @@ yesvids.com,tranny.one##.flirt-block > div[class^="ads"]
 yesweekly.com##.block-newsletter-signup
 yeswegays.com##.header > .nav > ul > li > a[href^="https://www.flirt4free.com/"]
 yeswegays.com##.spot-bottom
-yeswegays.com##.thumb_spots
-yeswegays.com##.twocolumn > .r-col > .side-spot

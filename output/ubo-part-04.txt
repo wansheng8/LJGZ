@@ -3,11 +3,15 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 10:05:07 +0800
-! Last Modified: 2026-12-24 10:05:07 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 10:19:18 +0800
+! Last Modified: 2026-12-24 10:19:18 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 79502
+! Rules: 79506
 
+nfcw.com##.email-sidebar-signup
+nfcw.com##.sidebar-display
+nfhost.me###cookie-law-banner
+nfib.com##.connected
 nfl.com###main-content > section > div.container > div.flex > div:has(> div.justify-center > div[id^="ad-slot-"])
 nfl.com##+js(set-constant, Object.prototype.bannerIds, undefined)
 nfl.com##.application-shell > div[data-reactid] > div[data-radium][style*="z-index"][style*="padding-bottom"]
