@@ -132,11 +132,22 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | uBlock Origin（完整版，MV2 / Firefox） | `output/ubo.txt`（+ `ubo-part-NN.txt`） | `##+js(...)` 脚本注入、`##^` HTML 过滤（uBO wiki `ubowiki.md:163/1371/1429`）、`#$#sel{decl}` CSS 注入（uBO 内部转换）、ABP 全量网络选项 | `#%#` 裸 JS、`#?#` 的 ABP 伪类（构建期已丢弃/改写）；`$stealth`、`$cookie` 等 AdGuard 专有选项（uBO wiki 无此节，见 §3.2） |
 | uBlock Origin Lite (MV3) | **`output/ubol.txt`**（+ `ubol-part-NN.txt`） | 整域块 `||d^` + 网络例外 `@@` + 上游 `$important` + **域名级**元素隐藏（`##` / `#@#`）+ 域名级 scriptlet（`##+js`）：uBOL 2026.1103.1743 编译器实测 1,489,528 条 → **9,744 条 DNR**（整域块合并 22 条、例外/重要规则逐条 1:1） + 129,474 条域名级元素隐藏 + 25,779 条 scriptlet（content script / userscript，不占 DNR） | `ubo.txt` / `ubo-part-01..04`：53,835 条 DNR > `MAX_NUMBER_OF_DYNAMIC_RULES = 30000`（`chrome_dnr.html:5848`）整批被拒；通用（无域名）元素隐藏被丢（`compile-filters.js:132-135`）；`##^` / `#$#` / `#%#` / `#?#` 不认（构建期已剔除） |
 | AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三家超集：`#%#//scriptlet()`、`#$#` CSS 注入、`#?#` 扩展 CSS、`##^`、`$stealth`、`$cookie`、`$removeparam`、`$redirect`…（AdGuard KB create-own-filters） | 无（全量超集） |
-| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | 网络语法 + `#?#` 扩展 CSS + `#$#snippetName args`（ABP cheatsheet「Snippet filters」）；`$csp`（3.1+）、`$rewrite=abp-resource:`（3.5+） | `##+js(...)` / `#%#` / `##^`（ABP 无脚本注入、无 HTML 过滤）；`#$#sel{decl}`（ABP 把 `#$#` 当 snippet，CSS 注入会被当 snippet 解析）；`$removeparam` / `$redirect` / `$all` / `$stealth` / `$cookie` |
+| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | 网络语法 + `#?#` 扩展 CSS（必须绑域名）+ `#$#snippetName args`（ABP cheatsheet「Snippet filters」）；`$csp`（3.1+）、`$rewrite=abp-resource:`（3.5+）；条件词只认 `third-party` / `~third-party` | `##+js(...)` / `#%#` / `##^`（ABP 无脚本注入、无 HTML 过滤）；`#$#sel{decl}`（ABP 把 `#$#` 当 snippet，CSS 注入会被当 snippet 解析）；`$removeparam` / `$redirect` / `$all` / `$stealth` / `$cookie`；**abp.txt 已是 ABP 解析器实测 0 非法的形态**：`3p`/`1p`/`first-party`/`~3p` 已改写（ABP 不认缩写，只认 `third-party`/`~third-party`）、`object-subrequest`→`object`（ABP 4.x 已移除该类型）、`$domain=` 非 ASCII 域转 punycode、短于 ABP 下限的通用 URL（`||ad.`/`||gg.`）与无域 `#?#` 已丢弃 |
 | AdGuard Home / AdGuard DNS | `output/adguard.txt` | `||d^` + DNS 修饰符（`$dnstype`、`$denyallow` 等）+ DNS 白名单（AdGuard KB DNS filtering syntax） | 元素隐藏 / 脚本注入（DNS 层不执行） |
 | Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只有 `0.0.0.0 domain` | 整个浏览器语法层 |
 | Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名，一行一域 | 同上 |
 | DNS 白名单（AGH 的第二条订阅） | `output/whitelist.txt` | `@@|d^|` / `@@||d^$important` 整域例外 | 不是通用误杀兜底 |
+
+**客户端解析器实测（2026-12-24，用各家自己的解析器跑本地产物）**
+
+| 产物 | 客户端自己的解析器 | 实测结果 |
+|---|---|---|
+| `ubo.txt` | @gorhill/ubo-core 0.1.30 `StaticNetFilteringEngine.useLists` + `matchRequest` | 2,025,152 行加载 19.8s，18/18 探针（BLOCK/allow）符合预期 |
+| `abp.txt` | adblockpluscore 0.11.1 `Filter.fromText`（ABP 4.x 源码） | 1,979,243 条规则 **0 条 InvalidFilter**（修前 1,644 条：`3p`/`1p`/`~3p` 1,594、`object-subrequest` 46、短通用 URL 2、非 ASCII `$domain=` 1、通用 `#?#` 1） |
+| `all.txt` | @adguard/agtree 5.0.1 `RuleParser.parse` | 逐行 2,032,137 条 **0 语法错误** |
+| `ubol.txt` | uBOL 2026.1103.1743 自带 `static-filtering-parser.js` + `ubo-parser.js`（`measure2.mjs` 离线编译） | 9,744 DNR / regex 50 + 129,474 域名级元素隐藏 + 25,779 scriptlet |
+
+**ABP 构建期归一（`ljgz/dialects.py` 的 `ABP_RENAME` + `_abp_rename_token`）**：ABP 解析器不认缩写——`3p`→`third-party`、`1p`→`~third-party`、`~3p`→`~third-party`、`~1p`→`third-party`、`first-party`/`firstparty`→`~third-party`、`object-subrequest`→`object`；`$domain=` 里的非 ASCII 域转 punycode（`скачатьофис.рф`→`xn--80aayfwofft0a1d.xn--p1ai`）；短于 ABP 长度下限的通用 URL（`||ad.`、`||gg.`）与无域 `#?#` 直接丢弃（ABP 判非法：adblockpluscore `lib/filters/index.js:254-264`、`filter_elemhideemulation_nodomain`）。守护测试 `tests/test_dialects.py::OfficialSyntaxTest`（新增 5 条）。
 
 **MV3 硬上限（官方值，逐个核对过）**
 
@@ -162,7 +173,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | 分隔符识别与最长优先 | `ljgz/parser.py` `COSMETIC_SEPS` / `_find_cosmetic()` | `tests/test_parsing.py` |
 | 正则规则 `@@/regex/$options` 切分 | `ljgz/parser.py` `_split_modifiers()` | `tests/test_parsing.py::test_exception_regex_options_split` |
 | uBO 选项白名单 | `ljgz/dialects.py` `UBO_OPTIONS` | `tests/test_dialects.py::OfficialSyntaxTest` |
-| ABP 选项白名单 / 别名 | `ljgz/dialects.py` `ABP_OPTIONS` / `ABP_RENAME` | 同上 |
+| ABP 选项白名单 / 别名 | `ljgz/dialects.py` `ABP_OPTIONS` / `ABP_RENAME` / `_abp_rename_token` / `_idna_domain_value` / `_abp_generic_too_short`（2026-12-24 按 adblockpluscore `contentTypes`+`filters/index.js` 重建：删 3p/1p/first-party/object-subrequest，改由 `ABP_RENAME` 归一） | `tests/test_dialects.py::OfficialSyntaxTest`（3p/1p 改写、object-subrequest→object、IDN、短通用 URL、无域 `#?#`） |
 | scriptlet 参数合法性 | `ljgz/parser.py` `parse_line()` + `ljgz/dialects.py` `to_ubo()` | `test_scriptlet_inner_unbalanced_parens_kept` / `test_upstream_unbalanced_js_kept` / `test_truncated_scriptlet_still_dropped`（uBO 口径：`static-filtering-parser.js:2393` / `:2401` 只要求整行以 `)` 收尾） |
 | AdGuard HTML 过滤 `$$` → `##^` | `ljgz/dialects.py` `_split_adg_html()` / `_adg_html_to_ubo()` | `test_adguard_html_filter_to_ubo` / `test_adguard_html_filter_dropped_when_unsupported` |
 | `#$#` 两种语义分流（CSS 注入 vs ABP snippet） | `ljgz/dialects.py` `is_css_injection()` | `TestSnippetToUbo` / `test_abp_snippet_kept` / `test_css_injection_dropped` |

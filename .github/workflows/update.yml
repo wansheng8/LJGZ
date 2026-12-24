@@ -126,6 +126,11 @@ jobs:
           if grep -q '##^' output/abp.txt; then echo "abp.txt 残留 HTML 过滤 ##^"; exit 1; fi
           if grep -qE '\$(~)?(removeparam|redirect|all|stealth|cookie|specifichide|sitekey)\b' output/abp.txt; then
             echo "abp.txt 残留 ABP 不支持的选项"; exit 1; fi
+          # ABP 解析器 (adblockpluscore) 不认缩写: 3p / 1p / first-party / object-subrequest
+          # 会判 filter_unknown_option → 构建期由 ABP_RENAME 改写, 这里防止回退。
+          if grep -qE '\$(.*,)?(~)?(3p|1p|first-party|firstparty|object-subrequest)(,|$)' output/abp.txt; then
+            echo "abp.txt 残留 ABP 解析器不认的缩写选项 (3p/1p/first-party/object-subrequest)"; exit 1; fi
+          if grep -qE '^#\?#|^#@\?#' output/abp.txt; then echo "abp.txt 存在无域名 #?# (ABP 判 filter_elemhideemulation_nodomain)"; exit 1; fi
           python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s['ubo_rules']>0 and s['abp_rules']>0;print('dialect stats OK:',s['ubo_rules'],s['abp_rules'])"
           # ubol.txt (uBO Lite / MV3): 只放 uBOL 真正能兑现的类 —— 整域块 ||d^、网络例外 @@、
           # 上游 $important、域名级元素隐藏 (## / #@#)、域名级 scriptlet (##+js)。
