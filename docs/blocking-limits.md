@@ -119,6 +119,8 @@ uBOL 官方 FAQ 也写明：Chromium 全局静态规则上限 330K，超出的�
 - Safari 内容拦截器更紧：AdGuard for Safari 为此把列表拆成 6 个 blocker、每块最多 50,000 条
   （<https://kb.adguard.com/kb/adguard-mini-for-mac/features/settings/safari-extensions/>）。
 
+**症状「时拦时不拦」怎么来的**：uBOL 每编译/更新完一份导入列表都会整批重装动态规则（`updateUserRules()` → `delete old` → `updateDynamicRules`）。分卷是逐个编译完成的——part-01+02 时 85+12,770=12,855 ≤ 30,000，安装成功（广告被拦）；等 part-03/04 也编译完，累计 53,835 超过上限，**整批被拒且旧规则已经被先删掉** → 0 条生效（广告回来）。所以同一台机器会「有时拦、有时不拦」，直到订阅改成 `ubol.txt`（22 条 DNR）才会稳定。
+
 ## 4. 客户端侧还能加的（不属于规则能解决的部分）
 
 | 客户端 | 可开的东西 | 效果 |

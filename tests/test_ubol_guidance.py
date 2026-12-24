@@ -69,7 +69,7 @@ class UbolGuidanceTest(unittest.TestCase):
 
     def test_blocking_limits_records_official_constants(self):
         for token in ("MAX_NUMBER_OF_DYNAMIC_RULES", "30000",
-                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "22 条 DNR"):
+                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "22 条 DNR", "时拦时不拦"):
             self.assertIn(token, self.limits,
                           "docs/blocking-limits.md 缺少 MV3 上限小节的关键数字/常量: %r" % token)
 
