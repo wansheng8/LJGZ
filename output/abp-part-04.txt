@@ -3,11 +3,12 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 12:54:55 +0800
-! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 13:23:35 +0800
+! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 16351
+! Rules: 16353
 
+yourstory.com##.text-center > .relative:only-child:has(> div[class^="sc-"][id*="-"][height]:first-child + div[height][width] + a[href^="https://form.jotform.com/"][target="_blank"]:last-child)
 yourstory.com##.unique-progress
 yourstory.com##[href^="https://form.jotform.com/"]
 yourstory.com##header > .text-center > div[class^="sc-"]:has(> .relative:only-child > div[id*="-banner-story-def"])
@@ -14212,6 +14213,7 @@ zzzyk.com###Tinfo
 @@||sstats.omahasteaks.com/b/ss/
 @@||st-*.dynamicyield.com/spa/json?sec=$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st*&inHead=true&id=*&jsession=*scriptVersion=*&noConsent=
+@@||st-*.dynamicyield.com/st/$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st?$script,domain=easytoys.pl|easytoys.nl|easytoys.be|easytoys.es|easytoys.it
 @@||st-*.dynamicyield.com/st?sec=$domain=platekompaniet.no
 @@||st-eu.dynamicyield.com/st$domain=amorelie.de

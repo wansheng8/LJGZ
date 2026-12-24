@@ -3,14 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 12:54:55 +0800
-! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 13:23:35 +0800
+! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 426057
+! Rules: 426056
 
-email.lc.citaspmu.com$image
-email.lc.citizens-academy.org$image
-email.lc.citizia.ca$image
 email.lc.citrussoftworks.com$image
 email.lc.cityewaste.com$image
 email.lc.cityinvestmentgroup.biz$image
@@ -248259,6 +248256,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||assets.uchi.ru/assets/check_cookies$script
 ||assets.versus.io/js/prebid-
 ||assets.vidora.com/*/validate?api_key=
+||assets.voyado.com/jsfiles/analytics_*.min.js
 ||assets.webinfcdn.net/img/sponsored.gif
 ||assets.yoursurprise.com/build/AnalyticsService.
 ||assets.yumpu.com/release/*/tracking.js
@@ -249965,6 +249963,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||blog.count.ly/_/batch
 ||blog.esuteru.com/js/azrank/swiper.min.js
 ||blog.germanos.gr/core/*/statistics.php
+||blog.hatena.ne.jp/api/log?
 ||blog.ipleaders.in/wp-content/uploads/2018/11/IPLEADERS-BLOG-calling-for-ads-1.png
 ||blog.ipleaders.in/wp-content/uploads/2018/11/lawsikho-ad-22112018.gif
 ||blog.ipleaders.in/wp-content/uploads/2021/01/Internship-Banner.jpg

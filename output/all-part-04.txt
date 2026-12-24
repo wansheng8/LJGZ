@@ -3,10 +3,10 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 12:54:55 +0800
-! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 13:23:35 +0800
+! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 91689
+! Rules: 91691
 
 mirror.co.uk,irishstar.com,jauns.lv,fly4free.pl,travlerz.com,vi.nl,hideout.co#%#//scriptlet('trusted-click-element', '#qc-cmp2-container button[mode="primary"]')
 mirror.co.uk,themirror.com###comments-standalone-mpu
@@ -8649,11 +8649,12 @@ nhentai.net#%#//scriptlet('set-constant', '_n_app.popunder', 'null')
 nhentai.net,elcorreogallego.es,vip-front.video.g.fc2.com,m.huffingtonpost.jp,video.fc2.com,gotporn.com,m.haberturk.com##.advertisement
 nhentai.to###content
 nhentai.to##+js(addEventListener-defuser, DOMContentLoaded, adsbygoogle)
-nhentai.to##.container > .sw-card:has(> a[rel*="sponsored"])
+nhentai.to##.gal-slot-b
 nhentai.to##.hdr-slot-m
 nhentai.to##.od-card
 nhentai.to##.site-content > a[target="_blank"] > img
 nhentai.to##.site-content:has(> a[target="_blank"]:only-child > img)
+nhentai.to##.sw-card:has(> a[rel~="sponsored"])
 nhentai.to##a[target="_blank"]#nb-band
 nhentai.to#$#hide-if-matches-xpath '//a[contains(@rel,"sponsored")][parent::body] | //a[contains(@rel,"sponsored")]/parent::div|//iframe[@title="Sponsored"]/parent::div'
 nhentai.to#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'adsbygoogle')
@@ -9508,6 +9509,7 @@ nohat.cc##+js(set-constant, adblock, 1)
 nohat.cc#%#//scriptlet("set-constant", "adblock", "1")
 nohat.cc,psd.world,png.is##+js(prevent-fetch, pagead2.googlesyndication.com)
 nohat.cc,psd.world,png.is#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
+nohmi.co.jp,touken-world.jp,e-aidem.com,kochinews.co.jp,kookbang.dema.mil.kr,saintseiya-anime.com,busan.com,postshare.co.kr,donga.com,m.focus.kr##.sns_box
 noi.md##.comment-block ~ div.row > div.text-center.p-0
 noi.md##.sharepointset > div[class="col-1 p-0"]
 noice.com##+js(set-constant, adsBlocked, false)
@@ -53831,7 +53833,6 @@ touhoulostword.com,vap.co.jp,smbc-card.com,pokemon.co.jp,web-ace.jp##.footer-sns
 toujoursmikes.order-online.ai#%#//scriptlet('trusted-click-element', 'footer > div > button[data-variant="outline"]', 'containsText:Preferences')
 toujoursmikes.order-online.ai#%#//scriptlet('trusted-click-element', 'footer > div > button[data-variant="primary"]', 'containsText:Save my preferences')
 touken-hanamaru.jp###reShare
-touken-world.jp,e-aidem.com,kochinews.co.jp,kookbang.dema.mil.kr,saintseiya-anime.com,busan.com,postshare.co.kr,donga.com,m.focus.kr##.sns_box
 toulouscope.fr##.newsletter-popin-overlay
 toulousemetro3.fr##.janusbanner
 toumpano.net###sp-feature
@@ -89091,6 +89092,7 @@ zzzyk.com###Tinfo
 @@||sstats.omahasteaks.com/b/ss/
 @@||st-*.dynamicyield.com/spa/json?sec=$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st*&inHead=true&id=*&jsession=*scriptVersion=*&noConsent=
+@@||st-*.dynamicyield.com/st/$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st?$script,domain=easytoys.pl|easytoys.nl|easytoys.be|easytoys.es|easytoys.it
 @@||st-*.dynamicyield.com/st?sec=$domain=platekompaniet.no
 @@||st-eu.dynamicyield.com/st$domain=amorelie.de

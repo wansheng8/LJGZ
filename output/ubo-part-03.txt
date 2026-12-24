@@ -3,13 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 12:54:55 +0800
-! Last Modified: 2026-12-24 12:54:55 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 13:23:35 +0800
+! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 431237
+! Rules: 431238
 
-email.lc.consumersinformationservices.com$image
-email.lc.contact-hero.com$image
 email.lc.contactability.com.au$image
 email.lc.contadormx.net$image
 email.lc.contalim.fr$image
@@ -247675,6 +247673,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||assets.uchi.ru/assets/check_cookies$script
 ||assets.versus.io/js/prebid-
 ||assets.vidora.com/*/validate?api_key=
+||assets.voyado.com/jsfiles/analytics_*.min.js
 ||assets.webinfcdn.net/img/sponsored.gif
 ||assets.yoursurprise.com/build/AnalyticsService.
 ||assets.yumpu.com/release/*/tracking.js
@@ -249365,6 +249364,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||blog.count.ly/_/batch
 ||blog.esuteru.com/js/azrank/swiper.min.js
 ||blog.germanos.gr/core/*/statistics.php
+||blog.hatena.ne.jp/api/log?
 ||blog.ipleaders.in/wp-content/uploads/2018/11/IPLEADERS-BLOG-calling-for-ads-1.png
 ||blog.ipleaders.in/wp-content/uploads/2018/11/lawsikho-ad-22112018.gif
 ||blog.ipleaders.in/wp-content/uploads/2021/01/Internship-Banner.jpg
@@ -431188,11 +431188,12 @@ nhentai.net##+js(set-constant, N_BetterJsPop.object, emptyObj)
 nhentai.net,elcorreogallego.es,vip-front.video.g.fc2.com,m.huffingtonpost.jp,video.fc2.com,gotporn.com,m.haberturk.com##.advertisement
 nhentai.to###content
 nhentai.to##+js(addEventListener-defuser, DOMContentLoaded, adsbygoogle)
-nhentai.to##.container > .sw-card:has(> a[rel*="sponsored"])
+nhentai.to##.gal-slot-b
 nhentai.to##.hdr-slot-m
 nhentai.to##.od-card
 nhentai.to##.site-content > a[target="_blank"] > img
 nhentai.to##.site-content:has(> a[target="_blank"]:only-child > img)
+nhentai.to##.sw-card:has(> a[rel~="sponsored"])
 nhentai.to##a[target="_blank"]#nb-band
 nhentai.to##+js(hide-if-matches-xpath, '//a[contains(@rel\,"sponsored")][parent::body], |, //a[contains(@rel\,"sponsored")]/parent::div|//iframe[@title="Sponsored"]/parent::div')
 nhentai.to##+js(prevent-addEventListener, DOMContentLoaded, adsbygoogle)
