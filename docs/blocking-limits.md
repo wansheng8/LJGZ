@@ -104,14 +104,14 @@ uBOL 官方 FAQ 也写明：Chromium 全局静态规则上限 330K，超出的�
 | `ubo-part-04.txt` | 13,481（+40,736 / 7,538） | 9,628 | ✅ |
 | 四卷合计 | 1,764,369 | **53,835** | ❌ `updateDynamicRules` 整批被拒 |
 | `adguard.txt` | 1,275,103（整域块 + 21 条白名单） | **642** | ✅（AdGuard Home 用） |
-| `ubol.txt`（本次新增） | 1,324,014（整域块 + 白名单） | **567** | ✅ uBOL 专用订阅 |
+| `ubol.txt`（uBOL 专用订阅） | 1,319,024（整域块 + 白名单） | **22** | ✅ 预算内（30,000） |
 | `ubo.txt`（完整版） | 2,029,737 | ≈ 四卷之和 | ❌ |
 
 结论与订阅规则：
 
 - **uBO 完整版** → `ubo.txt`（或分卷），内存引擎无条数上限；1.98M 条在 `@gorhill/ubo-core`
   上实测加载 13–17 秒、常驻约 690MB。
-- **uBO Lite (MV3)** → 只订 `ubol.txt`（整域块 + 白名单，实测 567 条 DNR）；
+- **uBO Lite (MV3)** → 只订 `ubol.txt`（整域块 + 白名单，实测 22 条 DNR）；
   **不要**订 `ubo.txt` / 四卷。uBOL 的 `updateUserRules()` 先删旧规则再整批 `updateDynamicRules`，
   一旦超限整批失败 → 导入列表 0 条生效（症状就是「广告突然全部不拦了」）。
 - 元素隐藏 / 脚本注入在 uBOL 里不占 DNR 规则（走 content script），但**通用**（无域名）规则要求
