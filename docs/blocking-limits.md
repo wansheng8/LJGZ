@@ -150,3 +150,37 @@ print(n,d,round(100*d/n,1))"
 python tools/rule_lint.py output/ubo.txt
 node tools/ubo_parse_probe.mjs output/ubo.txt   # 需要先按该文件头部注释准备 uBO 源码
 ```
+
+## 6. uBO Lite 导入列表「导入成功却 0 条生效」的根因（2026-12-24 实测并修复）
+
+现象：uBOL 控制面板显示分卷都已启用、共 38,853 条规则，但页面拦截毫无变化；
+读 LevelDB 发现 `userDnrRuleCount` 键不存在（`getEffectiveUserRules()` 返回 0）——
+编译产物进了 storage，Chrome 的 `updateDynamicRules` 却整批拒收。
+
+根因（两层，均有官方文档/源码依据）：
+
+1. **regex 配额**：Chrome 文档 *Rule limits*：`MAX_NUMBER_OF_REGEX_RULES = 1000`
+   （dynamic 与 session regex 共用），uBOL 默认 `strictBlockMode: true`
+   (`js/config.js:35`)；`updateStrictBlockRules()` (`js/ruleset-manager.js:260-330`)
+   把 badware/urlhaus 编成 **749 条 session regex redirect**，加上 uBOL 自带 200 条
+   special dynamic regex，已占 949/1000；ubol.txt 再带 214 条 regex → 1,163 > 1,000
+   → Chrome 回 `Dynamic rule count for regex rules exceeded`。
+2. **非法 regexFilter**：关掉严格模式后，214 条里仍有 41 条被 Chrome 拒：17 条用
+   lookaround `(?!…)`（RE2 不支持）、24 条编译后超 2KB（docs: *each rule must be
+   less than 2KB once compiled*）→ 同样整批拒收
+   （`Rule with id … specifies an incorrect value for the "regexFilter" key`）。
+   `updateUserRules()` (`js/ruleset-manager.js:745-822`) 先删旧、整批 add，任一非法即全灭。
+
+修复：`ljgz/output.py::_ubol_extra` 不再收 `/…/` 形式的 uBO regex 规则（`^/` 直接跳过），
+CI 加 `grep -qE '^/' output/ubol.txt` 阻断守卫。去掉 214 条 regex 后，动态规则
+4,095 条一次过（block 3,335 / redirect 791 / modifyHeaders 10）。
+
+附带结论：
+- **优先级**：uBOL 给导入列表的 DNR priority 是 10，低于内置规则集的 redirect
+  （11/16）→ 同一 URL 有内置 redirect 时 block 打不过。基准站探针用
+  `$important,domain=<站>` 把 priority 提到 41 才生效（config.json 的 9 条补刀）。
+- **编译超时**：uBOL `background.js parseRawFilters` 有 60 秒硬超时；实测 Node 里
+  parse 只要 2.4s，**minimizeRuleset/minimizeRules/validateRules 要 43.9s**（134 万条
+  网络规则）。列表走 GitHub Pages 慢下载（十几 MB 要几十秒）就必然超时。→ 用
+  `gcore.jsdelivr.net` 镜像（实测直连 2.5MB/s）+ 3 卷逐个启用（对已编译卷复用缓存，
+  每卷只花 24s / 17s / 2s）可稳定编进。
