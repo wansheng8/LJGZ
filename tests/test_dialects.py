@@ -312,6 +312,50 @@ class OfficialSyntaxTest(unittest.TestCase):
         self.assertEqual(keep, [])
         self.assertEqual(st.reasons, {"option:_": 1})
 
+    def test_abp_third_party_aliases_renamed(self):
+        """ABP 解析器只认 `third-party` / `~third-party`
+        (adblockpluscore lib/filters/index.js:214 `case "THIRD-PARTY"`)。
+        `3p` / `1p` / `first-party` 在 ABP 里是 filter_unknown_option →
+        abp.txt 实测 1,594 条被判非法 (2026-12-24 adblockpluscore 0.11.1)。
+        """
+        keep, st = dialects.to_abp(["||a.com^$script,3p,domain=b.com"])
+        self.assertEqual(keep, ["||a.com^$script,third-party,domain=b.com"])
+        self.assertEqual(st.converted, 1)
+        keep, _ = dialects.to_abp(["$image,1p,domain=b.com"])
+        self.assertEqual(keep, ["$image,~third-party,domain=b.com"])
+        keep, _ = dialects.to_abp(["$image,~3p,domain=b.com"])
+        self.assertEqual(keep, ["$image,~third-party,domain=b.com"])
+        keep, _ = dialects.to_abp(["$image,~1p,domain=b.com"])
+        self.assertEqual(keep, ["$image,third-party,domain=b.com"])
+        keep, _ = dialects.to_abp(["||a.com^$first-party"])
+        self.assertEqual(keep, ["||a.com^$~third-party"])
+
+    def test_abp_object_subrequest_to_object(self):
+        """ABP 4.x 的 contentTypes 只剩 OBJECT, `object-subrequest` 已移除
+        (lib/contentTypes.js 无该键) → 原名会被判 filter_unknown_option。"""
+        keep, _ = dialects.to_abp(["||a.com/x.swf$object-subrequest"])
+        self.assertEqual(keep, ["||a.com/x.swf$object"])
+
+    def test_abp_idn_domain_punycoded(self):
+        """ABP 只认 punycode 域 (lib/filters/index.js:268-269
+        `filter_invalid_domain`); `$domain=` 里的非 ASCII 域要转。"""
+        keep, _ = dialects.to_abp(["||a.com/w/$domain=example.com|скачатьофис.рф"])
+        self.assertEqual(keep, ["||a.com/w/$domain=example.com|xn--80aayfwofft0a1d.xn--p1ai"])
+
+    def test_abp_generic_url_too_short_dropped(self):
+        """ABP 的通用 URL 规则最短长度 4, 以 `|` 开头 +1, `||` 再 +1
+        (lib/filters/index.js:39 `MIN_GENERIC_URL_FILTER_PATTERN_LENGTH`,
+        :254-264 `filter_url_not_specific_enough`)。"""
+        keep, st = dialects.to_abp(["||ad.", "||gg.", "||longenough.com^"])
+        self.assertEqual(keep, ["||longenough.com^"])
+        self.assertEqual(st.reasons, {"abp-generic-too-short": 2})
+
+    def test_abp_generic_ext_css_dropped(self):
+        """ABP 的 `#?#` 必须绑域名 (adblockpluscore: filter_elemhideemulation_nodomain)。"""
+        keep, st = dialects.to_abp(["#?##adbd.overdiv", "a.com#?#div:-abp-has(.ad)"])
+        self.assertEqual(keep, ["a.com#?#div:-abp-has(.ad)"])
+        self.assertEqual(st.reasons, {"abp-elemhideemulation-nodomain": 1})
+
     def test_scriptlet_inner_unbalanced_parens_kept(self):
         """参数内部括号不配对 ≠ 非法规则。
 

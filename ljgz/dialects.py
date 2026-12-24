@@ -68,22 +68,27 @@ UBO_OPTIONS = frozenset({
     "redirect-rule", "removeparam", "replace", "uritransform", "urlskip",
 })
 
-# ABP 选项表: cheatsheet 选项表 + help.adblockplus.org 高级选项
+# ABP 选项表: 以 ABP 自己的解析器为准 (adblockpluscore lib/contentTypes.js 的键
+#   + lib/filters/index.js:204-239 的 switch: match-case / domain / third-party /
+#   sitekey / rewrite)。ABP 不认任何缩写: 没有 3p / 1p / first-party, 没有
+#   object-subrequest (已在 ABP 4.x 移除, contentTypes 只剩 OBJECT) —— 这些由
+#   ABP_RENAME 归一到 ABP 的写法。
 #   `$csp=`  — ABP 3.1+, "Injects a Content Security Policy header into the response
 #              for a page or frame the filter matches"; 例外规则带同一选项可覆盖
 #   `$rewrite=` — ABP 3.5+, 写作 `abp-resource:name` (空占位资源)
-#   `$addheader=`/`$header` — ABP 4.32+, 但语料里 0 条, 暂不列入以免误判
+#   `$header=`/`$responseheader=` — ABP 4.32+ 有 HEADER 类型, 语料里 0 条。
 ABP_OPTIONS = frozenset({
-    "document", "doc", "elemhide", "ehide", "generichide", "ghide",
-    "genericblock", "third-party", "thirdparty", "3p", "first-party",
-    "firstparty", "1p", "match-case", "domain", "sitekey", "image", "media",
-    "object", "object-subrequest", "script", "stylesheet", "subdocument",
-    "frame", "xmlhttprequest", "xhr", "font", "websocket", "ping", "other",
-    "popup", "csp", "rewrite",
+    "document", "elemhide", "generichide",
+    "genericblock", "third-party", "match-case", "domain", "sitekey",
+    "image", "media", "object", "script", "stylesheet", "subdocument",
+    "xmlhttprequest", "font", "websocket", "webrtc", "ping", "other",
+    "popup", "csp", "rewrite", "header",
 })
 
-# 同一语义的别名改写: uBO 专有别名 → ABP 文档里的正式写法
-# (cheatsheet 选项表只列 document/elemhide/generichide/xmlhttprequest/subdocument/stylesheet)
+# 同一语义的别名改写: uBO / AdGuard 专有写法 → ABP 解析器认的写法。
+# ABP 只有 `third-party` 与取反写法 `~third-party` 两种 (lib/filters/index.js:214);
+# 条件词不认 `3p` / `1p` / `first-party`, 旧类型 `object-subrequest` 也没有。
+# 改写时带 `~` 的取反要跟着翻 (见 _abp_rename_token)。
 ABP_RENAME = {
     "from": "domain",
     "css": "stylesheet",
@@ -92,7 +97,60 @@ ABP_RENAME = {
     "ghide": "generichide",
     "xhr": "xmlhttprequest",
     "frame": "subdocument",
+    "3p": "third-party",
+    "thirdparty": "third-party",
+    "1p": "~third-party",
+    "first-party": "~third-party",
+    "firstparty": "~third-party",
+    "object-subrequest": "object",
 }
+
+
+def _abp_rename_token(tok: str) -> Tuple[str, bool]:
+    """把单个修饰符 token 改写成 ABP 解析器认的写法, 处理 `~` 取反与 `=value`。
+
+    `~3p` → `~third-party`; `~1p` → `third-party` (双重取反抵消)。
+    """
+    neg = tok.startswith("~")
+    body = tok[1:] if neg else tok
+    val = None
+    if "=" in body:
+        body, val = body.split("=", 1)
+    name = body.strip().lower()
+    new = ABP_RENAME.get(name, name)
+    if new == name:
+        return tok, False
+    if new.startswith("~"):
+        new = new[1:] if neg else new
+    elif neg:
+        new = "~" + new
+    return (new if val is None else f"{new}={val}"), True
+
+
+def _idna_domain_value(val: str) -> Optional[str]:
+    """`$domain=` 的值: 非 ASCII 域名转 punycode (ABP 只认 punycode,
+    lib/filters/index.js:268-269 `filter_invalid_domain`)。失败返回 None。"""
+    parts = []
+    for p in val.split("|"):
+        neg = p.startswith("~")
+        host = p[1:] if neg else p
+        if any(ord(ch) > 127 for ch in host):
+            try:
+                host = host.encode("idna").decode("ascii")
+            except Exception:
+                return None
+        parts.append(("~" if neg else "") + host)
+    return "|".join(parts)
+
+
+def _abp_generic_too_short(pattern: str) -> bool:
+    """ABP 对「无域上下文」URL 规则有最短长度限制 (adblockpluscore
+    lib/filters/index.js:39/254-264: 4, 以 `|` 开头 +1, `||` 再 +1, 含 `*` 豁免)。"""
+    if "*" in pattern:
+        return False
+    min_len = (4 + (1 if pattern.startswith("|") else 0)
+                 + (1 if pattern.startswith("||") else 0))
+    return 0 < len(pattern) < min_len
 
 # ABP 无优先级概念, 但去掉 `$important` 语义不变 (仍拦, 例外仍优先) → 剥离而非丢弃
 _ABP_STRIPPABLE = frozenset({"important"})
@@ -452,6 +510,9 @@ def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
             return None, "not-abp-extended-css"
         return f"{dom}{sep}{body}", "kept"
     if sep in ("#?#", "#@?#"):
+        if dom in ("", "*"):
+            # ABP 的扩展 CSS 必须绑域名 (adblockpluscore: filter_elemhideemulation_nodomain)
+            return None, "abp-elemhideemulation-nodomain"
         if _ABP_EXT_BAD.search(body):
             return None, "not-abp-extended-css"
         if sep == "#@?#":
@@ -505,6 +566,10 @@ def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
 
         pattern, mods = _split_modifiers(line)
         if not mods or not _looks_like_mods(mods):
+            # 无选项的「通用 URL 规则」也要过 ABP 的最短长度检查 (`||ad.` 这类)
+            if _abp_generic_too_short(line):
+                st.drop("abp-generic-too-short")
+                continue
             out.append(line)
             st.kept += 1
             continue
@@ -517,18 +582,30 @@ def to_abp(lines: List[str]) -> Tuple[List[str], DialectStats]:
             st.drop("option:" + bad)
             continue
         kept, renamed = [], 0
+        drop_why = None
         for tok in tokens:
             name = _token_name(tok)
             if name in _ABP_STRIPPABLE:
                 renamed += 1                     # `$important` 直接剥离
                 continue
-            new_name = ABP_RENAME.get(name, name)
-            if new_name != name:
-                val = tok.split("=", 1)[1] if "=" in tok else None
-                kept.append(new_name if val is None else f"{new_name}={val}")
+            new_tok, changed = _abp_rename_token(tok)
+            if _token_name(new_tok) == "domain" and "=" in new_tok:
+                nm, val = new_tok.split("=", 1)
+                fixed = _idna_domain_value(val)
+                if fixed is None:
+                    drop_why = "abp-idn-domain"
+                    break
+                new_tok = f"{nm}={fixed}"
+            kept.append(new_tok)
+            if changed:
                 renamed += 1
-            else:
-                kept.append(tok)
+        if drop_why:
+            st.drop(drop_why)
+            continue
+        # ABP 对「通用 URL 规则」的长度下限 (adblockpluscore lib/filters/index.js:254-264)
+        if not any(_token_name(t) == "domain" for t in kept) and _abp_generic_too_short(pattern):
+            st.drop("abp-generic-too-short")
+            continue
         out.append(f"{pattern}${','.join(kept)}" if kept else pattern)
         if renamed:
             st.converted += 1
