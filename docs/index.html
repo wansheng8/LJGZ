@@ -304,12 +304,18 @@ const PAGES= 'https://wansheng8.github.io/LJGZ/';
 const RAW  = 'https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/';
 const MIR  = 'https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/';
 const P = [
- {i:'🧩', n:'uBlock Origin', a:'uBlock Origin · uBO Lite (MV3)', f:'ubo.txt',
+ {i:'🧩', n:'uBlock Origin', a:'uBlock Origin 完整版 · Firefox / MV2（不含 uBO Lite，见下方卡片）', f:'ubo.txt',
   d:'脚本注入已归一到 ##+js(...)；#$# CSS 注入由 uBO 内部转换，原样保留。',
   u:[['★ 首选 完整版', PAGES+'ubo.txt'],
      ['镜像 · ghproxy', MIR+'ubo.txt'],
      ['备用 Raw', RAW+'ubo.txt']],
   t:'uBO 请订阅 ubo.txt，不要用 all.txt —— uBO 不认 #%# / #$# / #?# 分隔符，直接订阅 all.txt 会静默丢掉数万条规则。'},
+ {i:'🧩', n:'uBO Lite (MV3)', a:'Chrome / Edge / QQ 浏览器 · 动态规则上限 30,000', f:'ubol.txt',
+  d:'整域块 + 白名单；uBOL 编译时把整域块合并成极少量 DNR 规则：1,324,014 条 → 实测 567 条。',
+  u:[['★ 首选 完整版', PAGES+'ubol.txt'],
+     ['镜像 · ghproxy', MIR+'ubol.txt'],
+     ['备用 Raw', RAW+'ubol.txt']],
+  t:'⚠️ 不要订阅 ubo.txt / ubo-part-01..04：uBOL 把导入列表编译成 declarativeNetRequest 动态规则，Chromium 上限 MAX_NUMBER_OF_DYNAMIC_RULES = 30000；四卷实测 53,835 条 > 30,000，updateDynamicRules 整批被拒 → 本次导入 0 条生效（广告全回来）。'},
  {i:'🧩', n:'AdGuard 浏览器扩展', a:'AdGuard for Chrome / Edge / Firefox', f:'all.txt',
   d:'AdGuard 方言超集：网络规则 + 元素隐藏 + 脚本注入 + HTML 过滤 + 例外。',
   u:[['★ 首选 完整版', PAGES+'all.txt'],
@@ -408,6 +414,7 @@ fetch('stats.json').then(r => {
   renderParts('all.txt', s.all_parts);
   renderParts('ubo.txt', s.ubo_parts);
   renderParts('abp.txt', s.abp_parts);
+  renderParts('ubol.txt', s.ubol_parts);
   const f = n => n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n);
   const total = (s.domains_unique || 0) + (s.network_unique || 0) +
                  (s.cosmetic_unique || 0) + (s.exceptions_unique || 0);

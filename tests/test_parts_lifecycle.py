@@ -16,6 +16,7 @@ def _result(n_domains):
     res.all_blocks = [f"||d{i:07d}.example.com^" for i in range(n_domains)]
     res.all_network, res.all_cosmetic, res.all_exceptions = [], [], []
     res.adguard_dns, res.hosts, res.domains = [], [], []
+    res.adguard_blocks = [f"||d{i:07d}.example.com^" for i in range(n_domains)]
     res.whitelist = []
     res.stats = {"domains_unique": n_domains, "network_unique": 0,
                  "cosmetic_unique": 0, "exceptions_unique": 0,
@@ -76,6 +77,32 @@ class TestPartLifecycle(unittest.TestCase):
             with open(os.path.join(td, "stats.json"), encoding="utf-8") as f:
                 stats = json.load(f)
             self.assertEqual([], stats["all_parts"])
+
+    def test_ubol_variant_is_domain_layer_only(self):
+        """uBO Lite (MV3) 专用产物: 只有整域块 + 白名单, 分卷进 stats.ubol_parts。
+
+        依据: uBOL 把导入列表编译成 DNR 动态规则, Chromium 上限
+        MAX_NUMBER_OF_DYNAMIC_RULES = 30000; 整域块会被合并 (1.3M 条 → 实测 567 条 DNR),
+        非整域网络规则 1 条 = 1 条 DNR, 所以 ubol.txt 不能混进路径/元素隐藏/脚本注入。
+        """
+        with tempfile.TemporaryDirectory() as td:
+            res = _result(300)
+            res.whitelist = ["@@|good.example^|"]
+            mf.write_outputs(res, td, title="t", now="x", max_part_bytes=2000)
+            p = os.path.join(td, "ubol.txt")
+            self.assertTrue(os.path.exists(p), "write_outputs 未写出 ubol.txt")
+            with open(p, encoding="utf-8") as f:
+                body = [ln for ln in f.read().splitlines() if ln and ln[0] not in "!["]
+            self.assertTrue(body, "ubol.txt 没有规则行")
+            bad = [ln for ln in body
+                   if not (ln.startswith("||") or ln.startswith("@@|"))]
+            self.assertEqual([], bad, f"ubol.txt 混入非整域层规则: {bad[:3]}")
+            with open(os.path.join(td, "stats.json"), encoding="utf-8") as f:
+                stats = json.load(f)
+            self.assertEqual(301, stats["ubol_rules"])
+            files = sorted(f for f in os.listdir(td) if f.startswith("ubol-part-"))
+            self.assertEqual(files, sorted(stats["ubol_parts"]))
+            self.assertGreaterEqual(len(files), 2, "小阈值下 ubol 应切卷")
 
 
 if __name__ == "__main__":

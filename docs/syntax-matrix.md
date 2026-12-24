@@ -8,9 +8,12 @@
 
 | 引擎 | 文档 | 落盘大小 | 说明 |
 |---|---|---|---|
-| uBlock Origin | [Static-filter-syntax](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax)（wiki 原文 markdown） | 75,344 B | 选项索引在 `## Extended syntax` 列表（`:169` 起），逐项 `#### \`name\`` 小节 |
+| uBlock Origin | [Static-filter-syntax](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax)（wiki 原文 markdown，落盘名 `ubowiki.md`） | 75,344 B | 选项索引在 `## Extended syntax` 列表（`:169` 起），逐项 `#### \`name\`` 小节 |
 | AdGuard | [Create your own filters](https://adguard.com/kb/general/ad-filtering/create-own-filters/)（KnowledgeBase markdown 源） | 224,846 B | 每个修饰符一个 `#### **\`$name\`**` 小节，共 53 个 |
 | Adblock Plus | [Filter cheatsheet](https://adblockplus.org/filter-cheatsheet) + [How to write filters](https://help.adblockplus.org/hc/en-us/articles/360062733293) | 65,353 B / 127,303 B | cheatsheet 给选项表，help 页给 `$csp` / `$rewrite` / `$addheader` 等高级选项 |
+
+| uBlock Origin Lite (uBOL) | [FAQ](https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-(FAQ))（wiki 原文 markdown）+ [README](https://github.com/uBlockOrigin/uBOL-home/blob/main/README.md) | 16,117 B / 3,024 B | 落盘名 `ubol_faq.md` / `ubol_home_readme.md`；DNR 上限、导入列表怎么被编译都在这两份里（行号见 §6） |
+| Chrome 扩展 API | [declarativeNetRequest](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) | 369,546 B | 落盘名 `chrome_dnr.html`；`MAX_NUMBER_OF_DYNAMIC_RULES` / `MAX_NUMBER_OF_REGEX_RULES` / `GUARANTEED_MINIMUM_STATIC_RULES` 的官方取值与正文（行号见 §6） |
 
 复现（三个 URL 均可直连，无需代理）：
 
@@ -119,19 +122,38 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | ABP 丢 `option:removeparam` / `$all` / `$redirect` | 2,927 / 1,515 / 1,594 | ABP 无这些选项；`$redirect=noop.js` 理论上可映射到 `$rewrite=abp-resource:blank-js`，但内置资源名不一一对应，不做 |
 | ABP 丢 `option:stealth` / `option:cookie` | 1,882 / 1,143 | AdGuard 专有 |
 
-## 6. 订阅归纳（客户端 → 文件 → 依据）
+## 6. 订阅归纳（客户端 → 订阅链接 → 能用的语法 → 依据）
 
-| 客户端 | 订阅文件 | 依据 | 当前状态（2026-12-14 实测） |
+每个客户端只发它能解析的语法，产物一一对应。**同一份 `all.txt`（AdGuard 超集）不要喂给 uBO / ABP，
+更不要喂给 uBO Lite（MV3）**——它装不下（见本节「MV3 硬上限」）。
+
+| 客户端 | 订阅链接 | 能用的语法（官方依据） | 用不了 / 会出事的写法 |
 |---|---|---|---|
-| uBlock Origin（含 Lite MV3） | `output/ubo.txt` + `ubo-part-NN.txt` | uBO 认 `##+js` / `#$#{css}` / `##^`；不认 `#%#` 裸 JS、`#?#` 的 ABP 伪类、`#$#snippet`（已改写为 `##+js`） | 已发布：Pages **200** / 59,136,277 B（2026-12-14 14:58，CI #419） |
-| AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三种方言的超集，`all.txt` 原样喂 | 已发布：Pages **200** / 60,296,965 B（同上） |
-| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | ABP 无 `##+js` / `#%#` / `##^`；`#$#` 是 **snippet**（保留 2,236 条），CSS 注入丢弃 | 已发布：Pages **200** / 55,349,715 B（同上） |
-| Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只吃 `0.0.0.0 domain` | 已发布：37,349,760 B |
-| AdGuard Home / AdGuard DNS | `output/adguard.txt` | 吃 `||d^$dnsrewrite` 等 DNS 语法 | 已发布：28,681,425 B |
-| Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名 | 已发布：26,676,040 B |
-| DNS 白名单 | `output/whitelist.txt` | `@@||d^$important` / `@@|d^|` | 已发布：941 B / 21 条 |
+| uBlock Origin（完整版，MV2 / Firefox） | `output/ubo.txt`（+ `ubo-part-NN.txt`） | `##+js(...)` 脚本注入、`##^` HTML 过滤（uBO wiki `ubowiki.md:163/1371/1429`）、`#$#sel{decl}` CSS 注入（uBO 内部转换）、ABP 全量网络选项 | `#%#` 裸 JS、`#?#` 的 ABP 伪类（构建期已丢弃/改写）；`$stealth`、`$cookie` 等 AdGuard 专有选项（uBO wiki 无此节，见 §3.2） |
+| uBlock Origin Lite (MV3) | **`output/ubol.txt`**（+ `ubol-part-NN.txt`） | 只有整域块 `||d^` + 白名单 `@@|d^|`：uBOL 把导入列表编译成 `declarativeNetRequest` 动态规则，整域块被合并——1,324,014 条 → **567 条 DNR**（0 条被拒）；路径层/元素隐藏/脚本注入由 uBOL 自带静态规则集提供（uBOL README `ubol_home_readme.md:16-21`：uBlock filters + EasyList + EasyPrivacy + Peter Lowe） | `ubo.txt` 与 `ubo-part-01..04`：实测 89+12,747+31,371+9,628 = **53,835 条 DNR > `MAX_NUMBER_OF_DYNAMIC_RULES = 30000`**（Chrome 文档 `chrome_dnr.html:5848`）→ `updateDynamicRules` 整批被拒 → **0 条生效**；导入列表里的通用元素隐藏（`hn === '*'`）被丢（uBOL 源码 `compile-filters.js:132-135`，非 trusted 源才允许）；`#%#` / `#?#` / `$stealth` 等一律不认 |
+| AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三家超集：`#%#//scriptlet()`、`#$#` CSS 注入、`#?#` 扩展 CSS、`##^`、`$stealth`、`$cookie`、`$removeparam`、`$redirect`…（AdGuard KB create-own-filters） | 无（全量超集） |
+| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | 网络语法 + `#?#` 扩展 CSS + `#$#snippetName args`（ABP cheatsheet「Snippet filters」）；`$csp`（3.1+）、`$rewrite=abp-resource:`（3.5+） | `##+js(...)` / `#%#` / `##^`（ABP 无脚本注入、无 HTML 过滤）；`#$#sel{decl}`（ABP 把 `#$#` 当 snippet，CSS 注入会被当 snippet 解析）；`$removeparam` / `$redirect` / `$all` / `$stealth` / `$cookie` |
+| AdGuard Home / AdGuard DNS | `output/adguard.txt` | `||d^` + DNS 修饰符（`$dnstype`、`$denyallow` 等）+ DNS 白名单（AdGuard KB DNS filtering syntax） | 元素隐藏 / 脚本注入（DNS 层不执行） |
+| Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只有 `0.0.0.0 domain` | 整个浏览器语法层 |
+| Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名，一行一域 | 同上 |
+| DNS 白名单（AGH 的第二条订阅） | `output/whitelist.txt` | `@@|d^|` / `@@||d^$important` 整域例外 | 不是通用误杀兜底 |
 
-**CDN 上限（实测）**：jsDelivr 对单文件 >20 MB 直接 `403 File size exceeded the configured limit of 20 MB`——`all.txt` 403、`hosts.txt` 403；同一仓库的 `all-part-01.txt`（17,996,328 B）与 `all-part-03.txt` 均 **200**，`output/whitelist.txt` 200。结论：走 jsDelivr 只能订阅**分卷**，不能订阅整份大文件；Pages（`wansheng8.github.io/LJGZ/*.txt`）与 `raw.githubusercontent.com` 无此限制，`ghproxy.net` 可作国内镜像。
+**MV3 硬上限（官方值，逐个核对过）**
+
+| 常量 / 说法 | 值 | 官方出处（本地快照行号） |
+|---|---|---|
+| `MAX_NUMBER_OF_DYNAMIC_RULES`（uBOL 把**导入列表**装在这里） | 30000 | Chrome 扩展文档 `developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest`，`chrome_dnr.html:5848`（正文 `:4710`） |
+| `MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES`（含 `regexFilter` 等） | 5000 | 同上 `chrome_dnr.html:5893`（正文 `:4707`） |
+| `MAX_NUMBER_OF_REGEX_RULES`（动态/静态分开计） | 1000 | 同上 `chrome_dnr.html:5867`（正文 `:4717`） |
+| `GUARANTEED_MINIMUM_STATIC_RULES` | 30000 | 同上 `chrome_dnr.html:5829`（正文 `:4682`） |
+| Chromium 全局静态规则上限 330K，超出的 `will not be enforced` | — | uBOL FAQ `ubol_faq.md:125` |
+| 「uBOL 里没有过滤器列表这回事」，导入列表被编译成 rulesets；2026-06 起才支持订阅外部列表 | — | uBOL FAQ `ubol_faq.md:104`、`:184` |
+| Safari 单 content blocker 上限：AdGuard 拆 6 块、每块最多 50,000 条 | — | AdGuard KB「Safari extensions」 |
+| jsDelivr 单文件 >20 MB 直接 `403 File size exceeded the configured limit of 20 MB` | — | 实测（见 README）；只能订分卷 |
+
+**产物规模以 `output/stats.json` 为准**（`ubol_rules` / `ubol_parts` 等），文档不写死字节数。
+源码落点：`ljgz/output.py::write_outputs` 里 `ubol_body = res.adguard_blocks + res.whitelist`；
+守护测试 `tests/test_ubol_guidance.py`。
 
 ## 7. 代码与文档的对应关系
 
@@ -148,6 +170,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | uBO 官方解析器交叉验证（离线工具） | `tools/ubo_parse_probe.mjs` | 人工执行；本文件 §5「uBO 残留上游畸形规则」即其输出 |
 | 修饰符合法性 lint | `ljgz/merger.py` `_OFFICIAL_MODS` | `tests/test_quality_gate.py` |
 | 产物方言清洁度（CI 阻断） | `.github/workflows/update.yml`「分客户端方言自检」 | grep `#%#` / `#?#` / `#$#` / `##+js` / `##^` / `$stealth` 等 |
+| uBO Lite 专用产物（整域层 + 白名单） | `ljgz/output.py::write_outputs`（`ubol_body = res.adguard_blocks + res.whitelist`） | `tests/test_ubol_guidance.py`（README 链接、产物形态、DNR 预算说明） |
 | 分客户端产物语法 lint（CI 阻断） | `.github/workflows/update.yml`「分客户端产物语法 lint」 | `rule_lint.py output/ubo.txt` + `output/abp.txt` |
 
 改语法口径的顺序：**先改本文件 → 再改代码常量 → 再补上面的守护测试 → 跑 `python -m unittest discover -s tests`**。
