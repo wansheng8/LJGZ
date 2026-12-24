@@ -212,6 +212,12 @@ def _ubol_extra(ubo_body: List[str], exclude: Optional[set] = None) -> List[str]
             continue
         if exclude and ln in exclude:
             continue
+        if ln.startswith("/"):
+            # /regex/ 形式：uBOL 会把它编译成 DNR 的 regexFilter。Chrome 的 RE2 不支持
+            # lookaround/反向引用，且编译后 >2KB 的 regex 规则也会被拒——实测 214 条
+            # regex 里 41 条非法，导致整批 updateDynamicRules 被拒、用户规则 0 条生效。
+            # 故 ubol 层一律不收 regex 规则（uBO 本身的 regex 语义也以 RE2 为准）。
+            continue
         if ln.startswith("@@"):
             out.append(ln)                          # 网络例外: 整域块别误杀站点
             continue
