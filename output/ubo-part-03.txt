@@ -3,296 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 13:23:35 +0800
-! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 16:12:23 +0800
+! Last Modified: 2026-12-24 16:12:23 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 431238
+! Rules: 431118
 
-email.lc.contactability.com.au$image
-email.lc.contadormx.net$image
-email.lc.contalim.fr$image
-email.lc.contentcreatingacademy.com$image
-email.lc.contentcreatorprogpt.com$image
-email.lc.contenthero.org$image
-email.lc.contentkingdom.co$image
-email.lc.contentmait.com$image
-email.lc.contentpit.com$image
-email.lc.contentrebels.co$image
-email.lc.contentscalingsecrets.com$image
-email.lc.contern.ironbodyfit.lu$image
-email.lc.contex.com.co$image
-email.lc.continentalscfl.com$image
-email.lc.continuingcaremarketing.com$image
-email.lc.continuliving.com$image
-email.lc.contractoranswer.com$image
-email.lc.contractorcovergence.com$image
-email.lc.contractorfreedom.live$image
-email.lc.contractorshub.net$image
-email.lc.contractorslicenseguru.com$image
-email.lc.contractorview.net$image
-email.lc.contractstacking.com$image
-email.lc.contracttoclosesolutions.com$image
-email.lc.contrastwindowcleaning.ca$image
-email.lc.contraxtly.com$image
-email.lc.controlinksystems.com$image
-email.lc.convention.photos$image
-email.lc.convergencecollective.ai$image
-email.lc.conversifi.ai$image
-email.lc.conversion360.co.uk$image
-email.lc.conversionbees.com$image
-email.lc.conversioncoaching.ai$image
-email.lc.conversioncrews.com$image
-email.lc.conversionengine.com$image
-email.lc.conversionmagnetpros.com$image
-email.lc.conversionsystem.com$image
-email.lc.convertandflow.com$image
-email.lc.convertial.co$image
-email.lc.convertlever.com$image
-email.lc.convertmaxx.com$image
-email.lc.convertory.com$image
-email.lc.convertria.com$image
-email.lc.convertsource.com$image
-email.lc.convertyourgarage.com$image
-email.lc.convierteleads.com$image
-email.lc.convinicar.net$image
-email.lc.convocadora.org$image
-email.lc.conwatch.io$image
-email.lc.cooeewealth.com.au$image
-email.lc.cookbrit.com$image
-email.lc.cookingwithgaspodcast.com$image
-email.lc.cookingwithsocial.com$image
-email.lc.cooksbuildco.com$image
-email.lc.coolblueva.com$image
-email.lc.coolhandyluke.com$image
-email.lc.coolpeaches.com$image
-email.lc.coolrenewmedspapromos.com$image
-email.lc.cooltourbar.hu$image
-email.lc.coopbusinessclub.com$image
-email.lc.cooperhealthclinic.com$image
-email.lc.cooperjamesproperty.co.uk$image
-email.lc.cooperremodelingco.com$image
-email.lc.coopsheatingandairplus.com$image
-email.lc.coparentspathcoaching.com$image
-email.lc.copierrentalstore.com$image
-email.lc.copilot-x.com$image
-email.lc.coppergroundhomes.com$image
-email.lc.copperpropertiesus.com$image
-email.lc.copresto.com$image
-email.lc.copyklar.ro$image
-email.lc.coquikidspreschool.com$image
-email.lc.corajhoffman.com$image
-email.lc.coral-med.com$image
-email.lc.coralgables.ironbodyfit.us$image
-email.lc.coralgablescosmetics.com$image
-email.lc.corallanes.net$image
-email.lc.coralstonelending.com$image
-email.lc.coralstonepropertyservices.com$image
-email.lc.corammers.com$image
-email.lc.corasuite.digital$image
-email.lc.coraustralia.com$image
-email.lc.corazoninsuranceagencyllc.com$image
-email.lc.corazonmediasupport.com$image
-email.lc.corbettirrigation.com$image
-email.lc.cordatedesignco.com$image
-email.lc.coreauthenticity.com$image
-email.lc.coreblendtraining-north.com$image
-email.lc.coreconnect.com$image
-email.lc.coreconnecthub.com$image
-email.lc.coreevents.uk$image
-email.lc.corefinancialmortgages.com$image
-email.lc.coregroupinternational.com.au$image
-email.lc.coregrowthstrategies.com$image
-email.lc.coreintegratedtechnologies.com$image
-email.lc.coreperformance.us$image
-email.lc.coreplumbingsd.com$image
-email.lc.corereputation.com$image
-email.lc.coresummittech.com$image
-email.lc.corevitalpeptides.com$image
-email.lc.corewebgroup.com$image
-email.lc.coreymorris.com$image
-email.lc.coricooper.com$image
-email.lc.corirustiknotary.com$image
-email.lc.corknclover.com$image
-email.lc.corksbarbershop.com$image
-email.lc.cornerstone-lawgroup.com$image
-email.lc.cornerstonebusinessconsultingllc.com$image
-email.lc.cornerstonefinancialsolutions.org$image
-email.lc.cornerstoneinn.com$image
-email.lc.cornerstoneroofs.com$image
-email.lc.cornerstonesmileconsult.co.uk$image
-email.lc.cornerstonevegas.com$image
-email.lc.coroflex.com$image
-email.lc.coronadofitnessclub.com$image
-email.lc.coronatopropertygroup.com$image
-email.lc.corporateevent.com$image
-email.lc.corposostenibile.com$image
-email.lc.correctcap.com$image
-email.lc.corsimarticreogioie.com$image
-email.lc.cortnermanagement.com$image
-email.lc.cortneychaite.com$image
-email.lc.corvex.com.br$image
-email.lc.cosmetic-aesthetics-academy.co.uk$image
-email.lc.cosmicadubai.com$image
-email.lc.cosmicsoulbalance.com$image
-email.lc.cosmosuite.in$image
-email.lc.cospireinsurancegroup.com$image
-email.lc.costaricaayurveda.com$image
-email.lc.costaricadentalteam.com$image
-email.lc.costguard.bluerescue.com$image
-email.lc.cosuite.com$image
-email.lc.coterna.com$image
-email.lc.cothorimmo.ca$image
-email.lc.cotswoldgloss.co.uk$image
-email.lc.cottagegrovechiro.com$image
-email.lc.cottle.digital$image
-email.lc.cottonsilencepro.com$image
-email.lc.cottonwoodmedia1.com$image
-email.lc.cottrellphotographers.com$image
-email.lc.council4bbe.org$image
-email.lc.countercortisol.com$image
-email.lc.countrybuildingco.com$image
-email.lc.countryfinancialwhitmoreteam.com$image
-email.lc.countryhillsmontessori.net$image
-email.lc.countrymanoracres.com$image
-email.lc.countrysidebarns.com$image
-email.lc.countrysidecanine.com$image
-email.lc.countrywidecontainers.com$image
-email.lc.coupleofchiros.com$image
-email.lc.couplerebuildtrust.com$image
-email.lc.courseiq.app$image
-email.lc.courselaunchr.com$image
-email.lc.courses.khadijahafidi.com$image
-email.lc.courteneyhureskinnotary.com$image
-email.lc.courtneybicandi.com$image
-email.lc.courtneydixonnotary.com$image
-email.lc.courtneydoyleministries.com$image
-email.lc.courtneymerritt.com$image
-email.lc.couturereicoach.com$image
-email.lc.covalencecore.com$image
-email.lc.covaralife.com$image
-email.lc.coveragebycatrina.com$image
-email.lc.coveredwithcare.net$image
-email.lc.coveringamericainsurance.com$image
-email.lc.coversavvy.com$image
-email.lc.coverskyn.com$image
-email.lc.covesmart.com$image
-email.lc.covocreative.com$image
-email.lc.cowansville.ironbodyfit.ca$image
-email.lc.cowboytrailrv.ca$image
-email.lc.cowindshield.com$image
-email.lc.cowtownbowling.com$image
-email.lc.cowtownmaids.com$image
-email.lc.coxbrosllc.com$image
-email.lc.coxferguson.co.nz$image
-email.lc.coxinterior.com$image
-email.lc.coyotecoach.com$image
-email.lc.cozmicjedi.com$image
-email.lc.cpaibusinessbuilders.com$image
-email.lc.cparlingtonelite.com$image
-email.lc.cpbusinesssales.com$image
-email.lc.cpfi.com.au$image
-email.lc.cpgint.org$image
-email.lc.cpmnotifications.com$image
-email.lc.cprnowflorida.com$image
-email.lc.cptstrategies.com$image
-email.lc.cpwf.de$image
-email.lc.craft-inn.shop$image
-email.lc.craftaclick.org$image
-email.lc.craftbuilders.ai$image
-email.lc.craftopiastudiosplusllc.com$image
-email.lc.craftsmanshipmarketing.com$image
-email.lc.craftusta.com$image
-email.lc.craigbrownnotary.com$image
-email.lc.craigmsnyder.com$image
-email.lc.craigsenior.com$image
-email.lc.craneyins.com$image
-email.lc.cranswickinternational.com$image
-email.lc.crashthecourts.com$image
-email.lc.crawlbyte.ai$image
-email.lc.crayo.ai$image
-email.lc.crayondigital.co.uk$image
-email.lc.crazygoodsex.com$image
-email.lc.crbusinesssuite.com$image
-email.lc.cre.ab.ca$image
-email.lc.creacionesdentales.com$image
-email.lc.creamycaramelcoffee.com$image
-email.lc.creaphism.com$image
-email.lc.createandreachva.com$image
-email.lc.createchangelab.com$image
-email.lc.createclout.co$image
-email.lc.createcures.org$image
-email.lc.createdcomplete.com$image
-email.lc.creategreat.biz$image
-email.lc.createresponsemarketing.com$image
-email.lc.createur-ia.com$image
-email.lc.createursnomades.com$image
-email.lc.createwealthbydesign.com$image
-email.lc.createyourcallingnow.com$image
-email.lc.creatingalpha.online$image
-email.lc.creationvirale.com$image
-email.lc.creativamedia.co$image
-email.lc.creative12company.com$image
-email.lc.creativeadventures.co.za$image
-email.lc.creativeairbnb.com$image
-email.lc.creativeboss.sg$image
-email.lc.creativebusinesscouncil.com$image
-email.lc.creativecomadre.com$image
-email.lc.creativedealmaker.com$image
-email.lc.creativedgemarketing.com$image
-email.lc.creativedoc.net$image
-email.lc.creativefireclasses.ca$image
-email.lc.creativehomescam.com$image
-email.lc.creativekarmaqld.com.au$image
-email.lc.creativekeyhomes.com$image
-email.lc.creativelearnerspreschool.com$image
-email.lc.creativelytechy.com$image
-email.lc.creativepassport.co$image
-email.lc.creativereplay.com$image
-email.lc.creativesbyjherb.com$image
-email.lc.creativespamentoring.com$image
-email.lc.creativestudio.mx$image
-email.lc.creativetechassistant.com$image
-email.lc.creator-playbook.com$image
-email.lc.creatorclube.com.br$image
-email.lc.creatorgame.com$image
-email.lc.creatorgrove.com$image
-email.lc.creatormonetization.io$image
-email.lc.creatumejorversion.com$image
-email.lc.creaturecomfortssc.com$image
-email.lc.creavox.cc$image
-email.lc.creazionidigeasewing.com$image
-email.lc.crebbgroup.com$image
-email.lc.crececonizary.com$image
-email.lc.crediblelaw.com$image
-email.lc.credibletaxpros.com$image
-email.lc.credific.com.au$image
-email.lc.creditdanny.com$image
-email.lc.creditjumpsolutions.com$image
-email.lc.creditprocounsel.com$image
-email.lc.creditremedyllc.com$image
-email.lc.creditsecretsunlock.com$image
-email.lc.creditstrategyqueen.net$image
-email.lc.creeaverse.com$image
-email.lc.creeksidehomes.net$image
-email.lc.creeksidervresort.com$image
-email.lc.creete.es$image
-email.lc.crenshawcoffeeco.com$image
-email.lc.creomortgage.com$image
-email.lc.crescensmundi.app$image
-email.lc.crescentretreats.com$image
-email.lc.crest-enterprises.com$image
-email.lc.crestcleanaz.com$image
-email.lc.crestlinehomeexperts.com$image
-email.lc.crewelectricalservices.com$image
-email.lc.crewmotive.com$image
-email.lc.crews2u.com.au$image
-email.lc.cribrei.com$image
-email.lc.crimsonoaks.com.ng$image
-email.lc.crisalandscapingca.com$image
-email.lc.crisbeautysalonmiami.com$image
-email.lc.cristeniris.com$image
-email.lc.cristianodecavalcantinotary.com$image
-email.lc.cristiantorres.es$image
 email.lc.cristinalopezbarrio.com$image
 email.lc.cristinamerolla.it$image
 email.lc.cristinatinglenotary.com$image
@@ -252231,6 +251946,9 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||classic.comunio.de/external/ct^
 ||classicalchurch.com^$doc
 ||classicgames.me/ads/*.html
+||classicrank.com/api/hi?
+||classicrank.com/assets/ads/
+||classicrank.com/assets/cr-analytics.js^
 ||classistatic.com^*/js/lib/prebid-7.5.0.min.js$script,domain=kijiji.ca
 ||classy-online.jp/wp-content/plugins/wp-associate-post-r2/js/click-tracking.js
 ||claude-ai.cyou^$all
@@ -253227,6 +252945,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||consentpro.com^$third-party
 ||conservativebrief.com/18ep/
 ||conservativefiringline.com/*/*.jpg$script
+||console.api.aws/telemetry/
+||console.aws.a2z.com/telemetry/
 ||console.deno.com/_fresh/js/*/Posthog.js
 ||console.images.stockfeelgroup.com/ads/
 ||consoletarget.com/js/pp.js
@@ -254771,6 +254491,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||deutsche-mittelstands-nachrichten.de/wp-content/wptouch-data/include/js/dmn_interstitial_mobile.js
 ||deutsche-rechner.de/*/trackevents
 ||dev-7614646544.pantheonsite.io^$all
+||dev.siliconsquire.com/matomo.js$domain=adblockbench.com
 ||dev.to/bb/sidebar_left^
 ||dev.to/billboards/sidebar_left^
 ||dev.to/fallback_activity_recorder
@@ -270104,6 +269825,8 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||opencart.com/application/view/image/banner/
 ||openculture.com/wp-admin/admin-ajax.php*^action=rxn_
 ||opendesktop.org/l/fp
+||openfpcdn.io^$domain=adblockbench.com
+||openfpcdn.io^$domain=adblocktesters.com
 ||openlive.chat^$all
 ||openmindter.com^$popup
 ||openoffice.de^$doc
@@ -273778,6 +273501,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||redditstatic.com/*/PushNotifications.
 ||redditstatic.com/accountmanager/sentry.
 ||redditstatic.com/ads/pixel.js
+||redditstatic.com/ads/pixel.js$domain=adblockbench.com
 ||redditstatic.com/button/button*.$domain=~reddit.com
 ||redditstatic.com/shreddit/*/xpromo-untagged-content-blocking-modal-$script
 ||redditstatic.com/shreddit/en-US/xpromo-nsfw-bypassable-modal-desktop-$script
@@ -274602,6 +274326,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||s.pdfroom.com/api/event
 ||s.pemsrv.com^$all
 ||s.pinimg.com/ct/core.js
+||s.pinimg.com/ct/core.js$domain=adblockbench.com
 ||s.pixfs.net/js/pixlogger.min.js
 ||s.pixfs.net/visitor.pixplug.in/
 ||s.ppomppu.co.kr/*^target=aHR0c$doc,urlskip=?target -base64
@@ -334672,22 +334397,76 @@ adblock.turtlecute.org##[src*="blob:"]
 adblock.turtlecute.org##button[style*="data:image"]
 adblock.turtlecute.org##+js(abort-on-property-read, Element.prototype.attachShadow)
 adblock.turtlecute.org##+js(inject-css-in-shadow-dom, button[aria-label^="Learn more about "] { display: none !important; }, .notice_stack)
+adblockbench.com##.OUTBRAIN
 adblockbench.com##.TRC_RelatedList
+adblockbench.com##.ad
+adblockbench.com##.ad-banner
+adblockbench.com##.ad-banner-top
+adblockbench.com##.ad-block
+adblockbench.com##.ad-box
+adblockbench.com##.ad-container
+adblockbench.com##.ad-overlay
+adblockbench.com##.ad-placement
+adblockbench.com##.ad-slot
+adblockbench.com##.ad-unit
 adblockbench.com##.ad-video-slot
+adblockbench.com##.ad-wrap
+adblockbench.com##.ad-wrapper
+adblockbench.com##.ads
+adblockbench.com##.adsbox
+adblockbench.com##.adsbygoogle
+adblockbench.com##.affiliate-ad
+adblockbench.com##.affiliate-link-container
+adblockbench.com##.anchor-ad
+adblockbench.com##.banner-ad
+adblockbench.com##.banner_ad
 adblockbench.com##.bottom-ad-unit
 adblockbench.com##.expandable-ad
+adblockbench.com##.feed-ad
+adblockbench.com##.fullscreen-ad
+adblockbench.com##.google-ad
 adblockbench.com##.google-text-ad
+adblockbench.com##.ima-ad-container
 adblockbench.com##.interactive-ad
+adblockbench.com##.interstitial-ad
+adblockbench.com##.leaderboard
+adblockbench.com##.medium-rectangle
 adblockbench.com##.mobile-ad-banner
+adblockbench.com##.mobile-banner
+adblockbench.com##.modal-ad
 adblockbench.com##.native-content-ad-container
+adblockbench.com##.partner-links
 adblockbench.com##.player-ad-wrapper
+adblockbench.com##.popup-ad
 adblockbench.com##.rich-media-ad-container
+adblockbench.com##.sidebar-ad
+adblockbench.com##.skyscraper
 adblockbench.com##.social-feed-ad
+adblockbench.com##.sponsored-content
+adblockbench.com##.sponsored-links
+adblockbench.com##.sponsored-post
+adblockbench.com##.sponsored_ad
+adblockbench.com##.sticky-ad-container
+adblockbench.com##.sticky-footer-ad
+adblockbench.com##.text-ad
+adblockbench.com##.text-advertisement
+adblockbench.com##.textAd
+adblockbench.com##.video-ad-container
 adblockeronstreamtape.*,adblockplustape.com,adblockstreamtape.*,adblockstrtape.link,baytorrent.eu.org,dood.*,doods.*,doodstream.*,dooodster.*,europixhd.com,europixhd.net,fileflares.com,gledajonline.net,govid.*,hdeuropix.io,hxfile.co,isohunt.lol,isohuntz.net,javjunkies.com,javmost.com,latinblog.tv,limetorrents.info,loadsubs.net,mixdrop.*,mypiratebay.*,myyouporn.com,openpirate.org,piratebay.cloud,piratebay.live,piratebay.party,piratebay.world,piratebayproxy.live,piratebays.wtf,pirateproxy.earth,pirateproxy.live,pirateproxy.surf,pirateproxy.us,proxyninja.org,shavetape.cash,stapadblockuser.xyz,stapewithadblock.monster,strcloud.*,streamadblocker.xyz,streamadblockplus.com,streamadblockplus.xyz,streamta.pe,streamtape.*,strtape.*,strtapeadblock.me,tapewithadblock.org,thehiddenbay.com,thepiratebay.org,thepiratebay.vip,thepiratebay.zone,thepiratebay0.org,thepiratebay10.org,topeuropix.net,tpb.party,tpb.red,vidoz8.com,vidshare.tv,voe.sx,youdbox.com##+js(abort-on-property-write, _pop)
 adblockeronstreamtape.*,adblockplustape.com,adblockstreamtape.*,advertape.*,noblocktape.com,shavetape.cash,stapadblockuser.xyz,stapewithadblock.monster,strcloud.*,streamadblocker.xyz,streamadblockplus.com,streamadblockplus.xyz,streamtape.*,streamtapeadblock.art,strtape.*,tapewithadblock.org##+js(abort-current-inline-script, JSON.parse, Promise;, abort-current-inline-script, document.createElement, adblock;)
 adblockeronstreamtape.*,adblockplustape.com,adblockstreamtape.*,mixdrop.*,shavetape.cash,stapadblockuser.xyz,stapewithadblock.monster,strcloud.*,streamadblocker.xyz,streamadblockplus.com,streamadblockplus.xyz,streamta.pe,streamtape.*,strtape.*,strtapeadblock.me,tapewithadblock.org##+js(abort-on-property-write, _pao)
 adblockplus.org###cookiebar
 adblockplus.org###social-list
+adblocktesters.com##.ad-banner
+adblocktesters.com##.ad-container
+adblocktesters.com##.adsbox
+adblocktesters.com##.adsbygoogle
+adblocktesters.com##.advert
+adblocktesters.com##.banner-advertisement
+adblocktesters.com##.doubleclick-ad
+adblocktesters.com##.google-ad
+adblocktesters.com##.sponsored-content
+adblocktesters.com##.textAd
 adbuck.cc###col_publi
 adbug.cn#@#.google_ads
 adbull.*##+js(ra, onclick)
@@ -341195,8 +340974,7 @@ arcadeprehacks.com##+js(abort-current-script, Math.random, #cpmstar)
 arcadeprehacks.com##+js(acs, Math.random, zonefile)
 arcadeprehacks.com##+js(abort-current-inline-script, Math.random, #cpmstar)
 arcadepunks.com###wpfront-notification-bar
-arcadepunks.com##+js(aopr, penci_adlbock)
-arcadepunks.com##+js(noeval)
+arcadepunks.com##+js(rmnt, script, .offsetHeight)
 arcadepunks.com##.custom-html-widget:not(.custom-html-widget:has([href*="arcadepunks.com"]))
 arcadepunks.com##.footer-widget-style-1 > aside#custom_html-41
 arcadepunks.com##.header-banner
@@ -341208,6 +340986,7 @@ arcadepunks.com##[class*="ads"]:not(#jetblocker-detect)
 arcadepunks.com##[href^="https://gameroomsolutions.com/"]
 arcadepunks.com##[href^="https://www.arcadepunks.com/go/"]
 arcadepunks.com##a[href="https://www.arcadepunks.com/go/arcade_systems_skyscraper/"]
+arcadepunks.com##a[href][rel*="sponsored"]
 arcadepunks.com##a[href^="https://www.arcadepunks.com/go/grs-foot-"]
 arcadepunks.com##a[rel="noopener nofollow sponsored"]
 arcadepunks.com,thesaltysoldier.com,tvappapk.com##+js(abort-current-script, document.createElement, adsbygoogle.js)
@@ -358285,6 +358064,9 @@ classicgames.me##.download-rom-section > div[style="width: 300px;height:250px;"]
 classicgames.me,bdnews24.com##div[class^="ad-slot"]
 classichotel.it##+js(set-cookie, gdpr-banner, reject)
 classicpornvids.com##.right_col
+classicrank.com##.cr-dwing
+classicrank.com##.gad-rail
+classicrank.com##aside.djnote
 classicreload.com###content-top
 classicreload.com###main-dialog-window
 classicreload.com###sliding-popup.sliding-popup-bottom
@@ -383366,6 +383148,7 @@ freeyou.ag#$#.cookies { display: none !important; }
 freeyou.ag##+js(remove-class, fixed-body, body\,html)
 freeyou.ag#@##cookie-banner
 freeyourmusic.com##div[class*="CookieConsentBar_cookieConsent"]
+freeyourmusic.com,smartrepairpeople.co.uk,innofy.ai,packet.ai,flamegrid.sh,help.instagram.com,ghostsims.com,smartdomaincheck.com,jefit.com,workbrew.com,authaction.com,sundaybiblereadings.com,unlistedhub.com,solidbackup.net,whois.whoisxmlapi.com,easyway.ua,rescana.com,gamebook.pl,hessian.sh,walconmarine.com,carbongap.org,vaultimate.net,onebrand.company,artemislifemedicine.com,crusade.com.sg,nexusacademyuk.com,ampravda.ru,myownconference.com,amibeingpwned.com,paysend.com,formbyeats.co.uk,code.market,propelmusic.co.nz,lagless.gg,sotellus.com,abetterrouteplanner.com,eyou.social,getedumail.com,digiparser.com,gemini.com##div[aria-label="Cookie consent"]
 freieliste.li###wm-cookies-cookiebar
 freiepresse.de###aboBanner
 freiepresse.de###cookie_note
@@ -431246,3 +431029,100 @@ nhm.org##.social-story-bottom
 nhnieuws.nl##.theo-pip-bottom-left > div.theo-player-wrapper
 nhnieuws.nl##div[class^="BrowserPushPopup_"]
 nhnieuws.nl##+js(set-local-storage-item, cs_fpid, $remove$)
+nhnieuws.nl##+js(set-local-storage-item, udid, $remove$)
+nhnieuws.nl##+js(trusted-click-element, div[class^="ConsentManager_"] > button, containsText:Alles weigeren)
+nhnieuws.nl##+js(trusted-click-element, div[class^="EmbeddedConsentOverlay_"] > button, containsText:Accepteren)
+nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-other, false)
+nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-seen, true)
+nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-social, true)
+nhregister.com###ad
+nhs.uk###global-cookies-banner
+nhsborders.scot.nhs.uk#@#.cookie-law
+nhungcaunoihay.net##.text > a[href^="/away.php?file="][rel="nofollow"] > img
+nhutgg.com##+js(set-constant, CheckAdsBlocked, noopFunc)
+nhutgg.com##+js(set-constant, checkDomain, noopFunc)
+ni.dk#@#a[href*=".adform.net/"]
+niagarafallsreview.ca##.preferredSourceCta
+niagarafallsreview.ca##.subscriber-premium > #tncms-region-article_bottom_content:has(>  .tncms-block div.promo-design)
+niagarafallsreview.ca,stcatharinesstandard.ca,therecord.com,thespec.com,thestar.com,wellandtribune.ca##.article-pe-video-wrapper
+niagarafallsreview.ca,stcatharinesstandard.ca,therecord.com,thespec.com,thestar.com,wellandtribune.ca##.globalHeaderBillboard
+niagarathisweek.com##.polarBlock:has(.polarAds)
+niagarathisweek.com##.sticky-parent
+niakhera.es##.igkc-cookie-info
+nianticlabs.com##.nl-cpb
+nianticlabs.com##.supplementary-webstore-mhn-app
+nianticlabs.com##.supplementary-webstore-pgo-app
+nianticlabs.com##body > .nl-cpb
+nianticlabs.com,lightship.dev##.LayoutBlog__layout__sidebar__share
+niaogebiji.com##.adImgBox
+nibc.*##+js(trusted-set-cookie, dbh-cookie-consent, Essential=1)
+nibelungen-kurier.de##+js(set, nlf.custom.userCapabilities, false)
+nibelungen-kurier.de##+js(set-cookie, user_consent, 1)
+nic.ru###inform-notification
+niceareas.co.uk##.rayAlertBox
+nicegram.app##div[class*="styles_wrapper_"]:has(> p > a[href*="/privacy-policy"])
+nicegram.app##div[class^="app_hub_sc__sc_styles_position_"]:has(> a[href^="https://play.google.com/store/apps/details?id=app.nicegram"])
+nicegram.app##div[class^="nicegram_hub_sc_styles_header"] > div[class^="nicegram_hub_sc_styles_position_"]
+nicegram.app##+js(set-cookie, SAW_POPUP_WITH_PROMO_SESSION, true)
+nicekkk.com###custom_html-2
+nicekkk.com##+js(rmnt, script, debugger)
+nicekkk.com##+js(prevent-setInterval, debugger;)
+nicekkk.com,briian.com###custom_html-4
+nicematin.com###nm-newsletter-inread
+nicematin.com##+js(aeld, , AdB)
+nicematin.com##.newsletter_block
+nicephotos.com.br##.div-lgpd-cookie
+nicequest.com##+js(set-cookie, nicequest_optIn, 1)
+nicequest.com##.ac
+nicequest.com##.dialog-cookies
+nicequest.com##.qk.qj.qi
+nichegamer.com#$?#.custom-html-widget > div[style^="position: fixed; bottom:"]:has(iframe[src^="https://www.youtube.com/embed/"]) { remove: true; }
+nichepcgamer.com##+js(rc, dragscroll)
+nichiban.co.jp##.section_sns
+nicjp.niad.ac.jp##.sp-cookie2
+nick.com,tvland.com##.page-overlay_wrapper
+nick.com.pl##+js(set-constant, gon.viacom_config.ads.game_ads.enabled, false)
+nick.com.pl,comedycentral.tv,viva.tv##.viacomcookiebar
+nicke.tech##.cookie-consent-bar
+nickelodeon.hu###cookie-policy-msg
+nickelodeon.hu##.mtvn-mpu-ad
+nickfinder.com###europe_cookies_siht
+nickles.de##+js(set-constant, Nickles.Consent.show, noopFunc)
+nickles.de##div:has(> #nickles_subscribe)
+nickosfishbar.co.uk##+js(set-local-storage-item, flipdish-cookies-preferences, necessary)
+nickosfishbar.co.uk##+js(trusted-set-local-storage-item, flipdish-cookies-expiry, $now$)
+nicoad.nicovideo.jp#@#.ad-point
+nicolaibergmann.com,globo-lighting.com##.cookie-permission-popup
+nicolasbustamante.com##+js(trusted-set-local-storage-item, pub-106583-subscribe-prompt-next-shown-at, 99999999999999)
+nicolasbustamante.com##+js(trusted-set-local-storage-item, pub-106583-takeover-next-shown-at, 99999999999999)
+nicolasbustamante.com,blog.bytebytego.com,architecture-weekly.com,latent.space,pragmaticengineer.com,gamefile.news##.pencraft > button.pencraft:has(> svg > path[d^="M4 12v8a2"])
+nicolasbustamante.com,blog.bytebytego.com,substack.com##.pencraft > div.style-compressed > a.no-label.post-ufi-button[href^="javascript"] > svg
+nicolasbustamante.com,read.engineerscodex.com,sources.news,nicolasbustamante.com,thegamebusiness.com,secondthoughts.ai,pragmaticengineer.com##.navbar-buttons button[data-testid="noncontributor-cta-button"]
+nicolasbustamante.com,read.engineerscodex.com,sources.news,thegamebusiness.com,architecture-weekly.com,substack.com##.pencraft:has(> div[class*="font-text-"]:has-text(/Facebook|Bluesky|LinkedIn|Reddit|Pinterest|Hacker News|X \(Twitter\)|Share to |Start at/))
+nicomanga.com###listImgs > img ~ center
+nicomanga.com##.max-w-lg.my-6.bg-green-600\/90
+nicomanga.com##.owl-stage > .owl-item:has([title="ADS Support"])
+nicomanga.com##div[class^="col-"] > center:has(> h3 > b > a[href="https://nicomanga.com/remove-all-ads/"])
+nicomanga.com##.card-dark:has(> div.card-body > center > a[href="https://kutt.it/lovehugapk"])
+nicomanga.com##.row > div.col-md-4:has(> center > iframe[height="300px"])
+nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net##+js(set-cookie, unlock_chapter_guest, 1)
+nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net#$##unlock_box { display: none !important; }
+nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net#$##unlock_box ~ #imgChapter[style*="none"] { display: block !important; }
+nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net##+js(trusted-replace-argument, String.prototype.includes, 0, unlock, unlock)
+nicotv.me##.clearfix-ads
+nicotv.me##.container > div.slide[style="padding-bottom:0px"]
+nicotv.me#$#.gg_margin_nav { margin-top: 0!important; }
+nicovideo.jp###jsMarqueeContainer
+nicovideo.jp###jsSmartAppBanner
+nicovideo.jp##+js(no-fetch-if, stella)
+nicovideo.jp##+js(no-xhr-if, stella)
+nicovideo.jp##.PreVideoStartPremiumLinkOnEconomyTimeContainer
+nicovideo.jp##.SharePanelVisibleActionButton
+nicovideo.jp##.SpecialPickupBannerContainer
+nicovideo.jp##.TagRelatedBannerContainer.Card
+nicovideo.jp##.TwitterShareButton
+nicovideo.jp##.article-share-footer
+nicovideo.jp##.watch-ActionMenu_Share
+nicovideo.jp##a[href^="http://x.com/intent/tweet?"]
+nicovideo.jp##a[href^="https://click.speee-ad.jp"]
+nicovideo.jp##button[data-element-name="share"]

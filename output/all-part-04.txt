@@ -3,117 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 13:23:35 +0800
-! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 16:12:23 +0800
+! Last Modified: 2026-12-24 16:12:23 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 91691
+! Rules: 91587
 
-mirror.co.uk,irishstar.com,jauns.lv,fly4free.pl,travlerz.com,vi.nl,hideout.co#%#//scriptlet('trusted-click-element', '#qc-cmp2-container button[mode="primary"]')
-mirror.co.uk,themirror.com###comments-standalone-mpu
-mirror.co.uk,themirror.com##.ad-placeholder
-mirror.co.uk,themirror.com##.pwa-modal-prompt
-mirror.co.uk,themirror.com##.sharebar-icon
-mirror.co.uk,themirror.com##.shopwindow-advertorial
-mirror.co.uk,themirror.com##.social-actions
-mirror.co.uk,themirror.com##.social-sites
-mirror.xyz##div[class]:has(> div[class]:only-child > div[class]:first-child + form:last-child > div[class]:first-child > input[name="email"])
-mirrorace.*##+js(aeld, click, _0x)
-mirrorace.*##+js(aopr, AaDetector)
-mirrorace.*##+js(popads-dummy)
-mirrorace.*##.uk-card-secondary:has-text(VPN)
-mirrorace.*##.uk-text-center > a[rel="nofollow"] > img
-mirrorace.*##.vpn-download
-mirrorace.*##[href*="search/"]
-mirrorace.*#$#.uk-text-center > a[rel="nofollow"] > img { position: absolute!important; left: -3000px!important; }
-mirrorace.*#$#html.uk-modal-page { overflow: visible!important; }
-mirrorace.*#%#document.cookie="vpn=1; path=/;";
-mirrorace.*#?#.uk-article > .uk-card-default > .uk-card-secondary:has(>.uk-text-center > a[rel="nofollow"] > img)
-mirrorace.*#?#.uk-article > .uk-card-small > .uk-card-secondary:has(> h3.uk-text-truncate + .uk-grid-medium > div > button.vpn-download)
-mirrorace.*#?#html.uk-modal-page > body > .uk-modal:has(> .uk-modal-dialog > form > .uk-margin-top > h3:contains(/^Are you protected with a VPN/))
-mirrorace.com##a[href^="http://infoforeme.com"]
-mirrorace.com#?#.uk-article > .uk-card-default > h1 + .uk-card-secondary:has(> .uk-grid-medium > div > button.vpn-download)
-mirrorace.com#@#.uk-margin-bottom
-mirrored.to###result > .col-sm > table.hoverable > tbody > tr:has(> td[data-label="Host"] > img[src="https://www.mirrored.to/templates/mirrored/images/hosts/FilesDL.png"])
-mirrored.to##+js(no-window-open-if)
-mirrored.to##.centered > form[target^="_blank"]
-mirrored.to##.container div.row > div[class] > h4 ~ div.card.fluid:last-child
-mirrored.to##.dl-width .centered > form[target="_blank"]
-mirrored.to##.dl-width .col-sm > form[action*="_out.php?"][target="_blank"]
-mirrored.to##body > div.container > div.extra-top ~ div[class^="sm centered"]
-mirrored.to##tbody > tr:has(> td[data-label="Host"] > img[src="https://www.mirrored.to/templates/mirrored/images/hosts/FilesDL.png"])
-mirrored.to#%#//scriptlet('prevent-window-open')
-mirrored.to#?##result table.hoverable > tbody > tr:has(> td[data-label="Host"] > img[alt="iDownload"])
-mirrored.to,skidrowreloaded.com#%#//scriptlet("abort-current-inline-script", "Promise", "FingerprintJS")
-mirrorkomik.net##.blox  > a > img
-mirrormedia.mg##.micro-ad
-mirrormedia.mg##.story__ad
-mirrormedia.mg##.the-gdpr
-mirrormedia.mg##div[class^="gdpr"]
-mirrormedia.mg##div[class^="gpt-placeholder"]
-mirrormedia.mg##div[class^="related-article-list__AdvertisementWrapper"]
-mirrormedia.mg##section[class^="normal__AsideFbPagePlugin"]
-mirrormedia.mg##section[class^="social-network-service__CustomFbPagePlugin"]
-mirrormedia.mg#%#//scriptlet("set-constant", "dataLayer", "emptyArr")
-mirsmart.com.ua##div[class^="blockbaner"]
-mirsmart.com.ua#?#.condel > div.delivery:has(> div[style]:contains(Поделиться))
-mirtankov.su###popup-message-background
-mirtankov.su###popup-message-window
-mirtankov.su,mega-u.ru###popup-message-background
-mirtankov.su,mega-u.ru###popup-message-window
-mirtesen.aif.ru,mirtesen.profile.ru,mirtesen.sovsport.ru,mirtesen.spletnik.ru,mirtesen.sputnik.ru,mirtesen.tsargrad.tv,mt.argumenti.ru,mt.karelinform.ru,mt.korolevriamo.ru,mt.riamobalashiha.ru,mt.subscribe.ru,social.iz.ru,social.primechaniya.ru,social.radioromantika.ru,social.sport.ru,social.steaklovers.menu,mirtesen.ru##.blog-post__share
-mirtesen.ru##.footer-ad-block
-mirtesen.ru#$#.app-promotion-fullscreen { display: none !important; }
-mirtesen.ru#$#html { overflow: auto !important; }
-mirtesen.ru,kino-teatr.ru###aio_passback
-miruro.*##.a-ads
-miruro.*##section[class^="_noticeSection_"]
-miruro.bz,miruro.ru,miruro.to,miruro.tv##.monkey
-miruro.tv##.a-ads
-mirvracha.ru#$#.mobile-registration-form { display: none !important; }
-mirvracha.ru#$#[class*="LayoutGuest_blur__"] { filter: none !important; -webkit-filter: none !important; }
-mirvracha.ru#$#[class*="LayoutGuest_blur__"]::before { display: none !important; }
-misa.gov.sa##.cookie-desclaimer
-misa.vn###misa-cc-bar
-misato-gurashi.com###follow
-misatopi.com##.add320100
-misatopi.com##.entry-list:has(> li > a[href^="https://px.a8.net"])
-misatopi.com##.etc-entry-link > h1:has(+ ul.entry-list > li > a[href^="https://px.a8.net"])
-misbhv.pl#$#.footerAgree { display: none !important; }
-misbhv.pl#$#body._has-modal { overflow: visible !important; }
-miscgroup.com###cookies-policy-panel
-mishaptube.com##.table
-mishcon.com##+js(trusted-set-cookie, CookieChoicesApr2021, %7B%22functionality%22%3Afalse%2C%22anonymousMeasurement%22%3Afalse%2C%22performance%22%3Afalse%2C%22advertising%22%3Afalse%7D)
-mishcon.com##+js(trusted-set-cookie, CookieChoicesApr2021, '{"functionality":false,"anonymousMeasurement":false,"performance":false,"advertising":false}')
-mishcon.com#$##cookie-alert { display: none !important; }
-mishcon.com#$#.has-cookiebanner::before { display: none !important; }
-mishcon.com#$#body { overflow: visible!important; }
-mishcon.com#@##cookie-alert
-mishcon.com#@#.cookie-banner:not(body):not(html)
-misinforeview.hks.harvard.edu##.misinfo-banner
-misionesonline.net##iframe[src^="https://misionesonline1.ipzmarketing.com/"]
-misionesonline.net#?#.wpb_wrapper > div.td_block_title:has(> div.td-block-title-wrap span:contains(Newsletter))
-misli.az,misli.com##.infoBarCookies
-misli.com##.cookiePolicyMain
-misli.com##.smartBarWrapper
-mispar1.co.il##div[aria-labelledby="cookie-title"]
-missav.*##div[style="width: 300px; height: 100px;"]
-missav.*,missav123.com,missav888.com##+js(no-window-open-if)
-missav.*,missav123.com,missav888.com##+js(remove-attr, @keyup.space.window|@click, div)
-missav.*,missav123.com,missav888.com##.fixed.bottom-0[x-show="showFloatingBanner"]
-missav.*,missav123.com,missav888.com##.lg\:hidden
-missav.*,missav123.com,missav888.com##.relative > div[x-init*="campaignId=under_player"]
-missav.*,missav123.com,missav888.com##[x-show$="video_details'"] > div > .list-disc
-missav.*,missav123.com,missav888.com##div[style^="display: flex;flex-wrap: wrap;"] > a[style^="width:"]
-missav.*,missav123.com,missav888.com##div[x-show^="recommendItems"] ~ div[class]:has(> div > div.mx-auto > div.flex > a[rel^="sponsored"])
-missav.*,missav123.com,missav888.com#%#//scriptlet('prevent-window-open')
-missav.*,missav123.com,missav888.com#%#//scriptlet('remove-attr', '@keyup.space.window|@click', 'div')
-missav.*,missav123.com,missav888.com,njavtv.com##.lg\:block
-missav.*,missav123.com,missav888.com,njavtv.com##[style^="width: 300px; height: 250px;"]
-missav.*,missav123.com,missav888.com,njavtv.com#$#prevent-window-open '/pop?url='
-missav.fans##.space-y-5:has(> div > div.mx-auto > script[src^="//cdn-tsyndicate.missav.fans/"])
-missav.fans,missav.*###b-a-b
-missav.run##.grid > div.video-card:not([id])
-missav.run##a[href="https://whos.tv"]
 missav.run##div[onclick="onShareVideo()"]
 missav.run,missav.*##.banner-box
 missav.to###poster
@@ -9950,6 +9844,7 @@ notesfrompoland.com##.latacz
 notesfrompoland.com##.popup-trigger
 nothiefsallowed.com#@#.twitter-timeline
 nothing.tech##.flow-root > section[data-section-type="signupSection"]
+notholy.com,service.justiz.de##section[data-testid="cookie-banner"]
 notice.sp-prod.net#%#//scriptlet('trusted-click-element', 'button.message-component:last-child')
 noticer.news##.elementor-element-49328748
 noticer.news##.elementor-element-4d71da2
@@ -34155,7 +34050,6 @@ serverstoplist.com#$##firsttime { display: none !important; }
 serverstoplist.com#$#body.modal-open { overflow: visible !important; }
 serververify.com##div[hx-get="https://serververify.com/advertisement/load"]
 service-public.fr##.col-home-follow
-service.justiz.de##section[data-testid="cookie-banner"]
 service.mcafee.com#@#.social-networks
 service.ocn.ne.jp###floatingBanner
 service.smt.docomo.ne.jp###app_ad_bnr
@@ -35066,6 +34960,8 @@ shiftdelete.net##.thb-google-news
 shiftdelete.net##body > div.uys:has(> a[href^="https://play.google.com/store/apps/"])
 shiftdelete.net##body > efilli-layout-dynamic
 shiftdelete.net##button[aria-label="Bağlantıyı paylaş"]
+shifter.io###shifter-bench-root
+shifter.io#%#//scriptlet('remove-node-text', 'script', 'shifter-cmp-root')
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc###ignielAdBlock:style(display: none !important;)
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc#$##ignielAdBlock { display: none !important; }
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,shsaahid4u.net,shahiid4u.net,shahidd4u.net,neosatsu.com,indokontraktor.com,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc##body:style(overflow: auto !important;)
@@ -35141,6 +35037,7 @@ shineads.in#$#body { overflow: auto !important; }
 shineads.in#%#//scriptlet('abort-on-property-read', 'Datad1d6cd127')
 shineads.in,javbest.cc,persianhive.com,juegoscocinarpasteleria.org,joyeditor.ru,teknotaci.com,onlinecoursebay.com,scrapywar.com,worldpremiumware.online,nulljungle.com,fikiri.net,cardiagn.com,dr-farfar.com,onlinefreecourse.net,themeslide.com,usb-antivirus.com,freewebcart.com,choq.fm,tehnografi.com,tunovelaligera.com##+js(abort-on-property-read, mdpDeBlocker)
 shineads.in,javbest.cc,persianhive.com,juegoscocinarpasteleria.org,joyeditor.ru,teknotaci.com,onlinecoursebay.com,scrapywar.com,worldpremiumware.online,nulljungle.com,fikiri.net,cardiagn.com,dr-farfar.com,onlinefreecourse.net,themeslide.com,usb-antivirus.com,freewebcart.com,choq.fm,tehnografi.com,tunovelaligera.com#%#//scriptlet("abort-on-property-read", "mdpDeBlocker")
+shinfdn.org##div._p1m > div.box:has(> div > a[href^="https://www.facebook.com/sharer/sharer.php"])
 shingakunet.com###banner_area
 shingakunet.com###kikakuKomaArea > div[style="margin:20px 0 0 0;"]
 shingakunet.com##.banner1
@@ -37618,7 +37515,6 @@ smartprix.com##.tanner-smpx
 smartprix.com##sm-dap
 smartpropertyinvestment.com.au###mailchimpSubscribeForm
 smartpropertyinvestment.com.au##.b-leaderboard
-smartrepairpeople.co.uk,innofy.ai,packet.ai,flamegrid.sh,help.instagram.com,ghostsims.com,smartdomaincheck.com,jefit.com,workbrew.com,authaction.com,sundaybiblereadings.com,unlistedhub.com,solidbackup.net,whois.whoisxmlapi.com,easyway.ua,rescana.com,gamebook.pl,hessian.sh,walconmarine.com,carbongap.org,vaultimate.net,onebrand.company,artemislifemedicine.com,crusade.com.sg,nexusacademyuk.com,ampravda.ru,myownconference.com,amibeingpwned.com,paysend.com,formbyeats.co.uk,code.market,propelmusic.co.nz,lagless.gg,sotellus.com,abetterrouteplanner.com,eyou.social,getedumail.com,digiparser.com,gemini.com##div[aria-label="Cookie consent"]
 smartsavebank.co.uk##+js(set-cookie, consent_to_cookies, true)
 smartshanghai.com##.bigboxes:has(> a[href^="https://www.smartshanghai.com/ads/"])
 smartshanghai.com##.wallpaper-ad-link
@@ -61385,9 +61281,9 @@ vidfast.vc#%#//scriptlet("prevent-addEventListener", "mousedown", "shown_at")
 vidhd.*##+js(aopr, AaDetector)
 vidhdthe.online##+js(abort-on-property-read, JSON.parse)
 vidhdthe.online#%#//scriptlet("abort-on-property-read", "JSON.parse")
+vidhigh-embed.com,vidhigh-play.com#%#//scriptlet('json-prune', 'stream.ads')
+vidhigh-embed.com,vidhigh-play.com#%#//scriptlet('trusted-replace-fetch-response', '"allow_adblock":false', '"allow_adblock":true', 'api/stream')
 vidhigh-play.com##+js(json-prune, stream.ads)
-vidhigh-play.com#%#//scriptlet('json-prune', 'stream.ads')
-vidhigh-play.com#%#//scriptlet('trusted-replace-fetch-response', '"allow_adblock":false', '"allow_adblock":true', 'api/stream')
 vidhub.*##.pwd
 vidhub.me,vidhub.tv##.promonk
 vidhub2.top,vidhub3.top,vidhub4.cc,vidhub.me,vidhub.tv##.player-info div[class]:has(> div[class][style] > img[onclick^="window.open"]:first-child + span[style]:last-child)
@@ -61427,15 +61323,15 @@ vidmoly.*#$#abort-current-inline-script addEventListener DOMContentLoaded; abort
 vidmoly.*#$#override-property-read HTMLAnchorElement.prototype.click noopFunc; prevent-listener DOMContentLoaded href;
 vidmoly.*,vidmoly.biz##div[id^="mg_vd"]
 vidmoly.*,vidmoly.biz##img[id^="vope"]
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###adsblock
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###x-adb-root
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(addEventListener-defuser, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-fetch, /pagead2\.googlesyndication\.com|doubleclick\.net/)
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, {})
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##body > div[style*="opacity:"][style*="position: fixed; width:"][style*="z-index:"]
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', '/_0x|adsBlocked|custom-overlay/')
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-fetch', '/pagead2\.googlesyndication\.com|doubleclick\.net/')
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('set-constant', 'adsbygoogle', 'emptyObj')
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###adsblock
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###x-adb-root
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##body > div[style*="opacity:"][style*="position: fixed; width:"][style*="z-index:"]
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', '/_0x|adsBlocked|custom-overlay/')
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('prevent-fetch', '/pagead2\.googlesyndication\.com|doubleclick\.net/')
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to#%#//scriptlet('set-constant', 'adsbygoogle', 'emptyObj')
 vidmoly.to###adsblock
 vidmoly.to###dos_vlock
 vidmoly.to##+js(no-setTimeout-if, =document['createElement'])
@@ -69227,11 +69123,11 @@ x.com###layers div[class="css-1dbjc4n r-l5o3uw r-97e31f"]
 x.com###react-root > div > div > .rn-gvpnoh
 x.com##+js(json-prune, $.data..["entries"\,"items"][?(@.*["content"\,"itemContent"].*["ad_metadata_container"\,"adMetadataContainer"\,"advertiser_results"])])
 x.com##+js(json-prune, data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults)
-x.com##+js(no-fetch-if, method:/POST/i timeline.json)
+x.com##+js(no-fetch-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, method:/POST/i timeline.json)
+x.com##+js(no-xhr-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})

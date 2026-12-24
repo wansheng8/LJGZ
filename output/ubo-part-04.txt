@@ -3,108 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 13:23:35 +0800
-! Last Modified: 2026-12-24 13:23:35 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 16:12:23 +0800
+! Last Modified: 2026-12-24 16:12:23 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 79332
+! Rules: 79239
 
-nhnieuws.nl##+js(set-local-storage-item, udid, $remove$)
-nhnieuws.nl##+js(trusted-click-element, div[class^="ConsentManager_"] > button, containsText:Alles weigeren)
-nhnieuws.nl##+js(trusted-click-element, div[class^="EmbeddedConsentOverlay_"] > button, containsText:Accepteren)
-nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-other, false)
-nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-seen, true)
-nhnieuws.nl,omroepbrabant.nl##+js(set-local-storage-item, psh:cookies-social, true)
-nhregister.com###ad
-nhs.uk###global-cookies-banner
-nhsborders.scot.nhs.uk#@#.cookie-law
-nhungcaunoihay.net##.text > a[href^="/away.php?file="][rel="nofollow"] > img
-nhutgg.com##+js(set-constant, CheckAdsBlocked, noopFunc)
-nhutgg.com##+js(set-constant, checkDomain, noopFunc)
-ni.dk#@#a[href*=".adform.net/"]
-niagarafallsreview.ca##.preferredSourceCta
-niagarafallsreview.ca##.subscriber-premium > #tncms-region-article_bottom_content:has(>  .tncms-block div.promo-design)
-niagarafallsreview.ca,stcatharinesstandard.ca,therecord.com,thespec.com,thestar.com,wellandtribune.ca##.article-pe-video-wrapper
-niagarafallsreview.ca,stcatharinesstandard.ca,therecord.com,thespec.com,thestar.com,wellandtribune.ca##.globalHeaderBillboard
-niagarathisweek.com##.polarBlock:has(.polarAds)
-niagarathisweek.com##.sticky-parent
-niakhera.es##.igkc-cookie-info
-nianticlabs.com##.nl-cpb
-nianticlabs.com##.supplementary-webstore-mhn-app
-nianticlabs.com##.supplementary-webstore-pgo-app
-nianticlabs.com##body > .nl-cpb
-nianticlabs.com,lightship.dev##.LayoutBlog__layout__sidebar__share
-niaogebiji.com##.adImgBox
-nibc.*##+js(trusted-set-cookie, dbh-cookie-consent, Essential=1)
-nibelungen-kurier.de##+js(set, nlf.custom.userCapabilities, false)
-nibelungen-kurier.de##+js(set-cookie, user_consent, 1)
-nic.ru###inform-notification
-niceareas.co.uk##.rayAlertBox
-nicegram.app##div[class*="styles_wrapper_"]:has(> p > a[href*="/privacy-policy"])
-nicegram.app##div[class^="app_hub_sc__sc_styles_position_"]:has(> a[href^="https://play.google.com/store/apps/details?id=app.nicegram"])
-nicegram.app##div[class^="nicegram_hub_sc_styles_header"] > div[class^="nicegram_hub_sc_styles_position_"]
-nicegram.app##+js(set-cookie, SAW_POPUP_WITH_PROMO_SESSION, true)
-nicekkk.com###custom_html-2
-nicekkk.com##+js(rmnt, script, debugger)
-nicekkk.com##+js(prevent-setInterval, debugger;)
-nicekkk.com,briian.com###custom_html-4
-nicematin.com###nm-newsletter-inread
-nicematin.com##+js(aeld, , AdB)
-nicematin.com##.newsletter_block
-nicephotos.com.br##.div-lgpd-cookie
-nicequest.com##+js(set-cookie, nicequest_optIn, 1)
-nicequest.com##.ac
-nicequest.com##.dialog-cookies
-nicequest.com##.qk.qj.qi
-nichegamer.com#$?#.custom-html-widget > div[style^="position: fixed; bottom:"]:has(iframe[src^="https://www.youtube.com/embed/"]) { remove: true; }
-nichepcgamer.com##+js(rc, dragscroll)
-nichiban.co.jp##.section_sns
-nicjp.niad.ac.jp##.sp-cookie2
-nick.com,tvland.com##.page-overlay_wrapper
-nick.com.pl##+js(set-constant, gon.viacom_config.ads.game_ads.enabled, false)
-nick.com.pl,comedycentral.tv,viva.tv##.viacomcookiebar
-nicke.tech##.cookie-consent-bar
-nickelodeon.hu###cookie-policy-msg
-nickelodeon.hu##.mtvn-mpu-ad
-nickfinder.com###europe_cookies_siht
-nickles.de##+js(set-constant, Nickles.Consent.show, noopFunc)
-nickles.de##div:has(> #nickles_subscribe)
-nickosfishbar.co.uk##+js(set-local-storage-item, flipdish-cookies-preferences, necessary)
-nickosfishbar.co.uk##+js(trusted-set-local-storage-item, flipdish-cookies-expiry, $now$)
-nicoad.nicovideo.jp#@#.ad-point
-nicolaibergmann.com,globo-lighting.com##.cookie-permission-popup
-nicolasbustamante.com##+js(trusted-set-local-storage-item, pub-106583-subscribe-prompt-next-shown-at, 99999999999999)
-nicolasbustamante.com##+js(trusted-set-local-storage-item, pub-106583-takeover-next-shown-at, 99999999999999)
-nicolasbustamante.com,blog.bytebytego.com,architecture-weekly.com,latent.space,pragmaticengineer.com,gamefile.news##.pencraft > button.pencraft:has(> svg > path[d^="M4 12v8a2"])
-nicolasbustamante.com,blog.bytebytego.com,substack.com##.pencraft > div.style-compressed > a.no-label.post-ufi-button[href^="javascript"] > svg
-nicolasbustamante.com,read.engineerscodex.com,sources.news,nicolasbustamante.com,thegamebusiness.com,secondthoughts.ai,pragmaticengineer.com##.navbar-buttons button[data-testid="noncontributor-cta-button"]
-nicolasbustamante.com,read.engineerscodex.com,sources.news,thegamebusiness.com,architecture-weekly.com,substack.com##.pencraft:has(> div[class*="font-text-"]:has-text(/Facebook|Bluesky|LinkedIn|Reddit|Pinterest|Hacker News|X \(Twitter\)|Share to |Start at/))
-nicomanga.com###listImgs > img ~ center
-nicomanga.com##.max-w-lg.my-6.bg-green-600\/90
-nicomanga.com##.owl-stage > .owl-item:has([title="ADS Support"])
-nicomanga.com##div[class^="col-"] > center:has(> h3 > b > a[href="https://nicomanga.com/remove-all-ads/"])
-nicomanga.com##.card-dark:has(> div.card-body > center > a[href="https://kutt.it/lovehugapk"])
-nicomanga.com##.row > div.col-md-4:has(> center > iframe[height="300px"])
-nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net##+js(set-cookie, unlock_chapter_guest, 1)
-nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net#$##unlock_box { display: none !important; }
-nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net#$##unlock_box ~ #imgChapter[style*="none"] { display: block !important; }
-nicomanga.com,nihonkuni.com,rawinu.com,weloma.*,love4u.net##+js(trusted-replace-argument, String.prototype.includes, 0, unlock, unlock)
-nicotv.me##.clearfix-ads
-nicotv.me##.container > div.slide[style="padding-bottom:0px"]
-nicotv.me#$#.gg_margin_nav { margin-top: 0!important; }
-nicovideo.jp###jsMarqueeContainer
-nicovideo.jp###jsSmartAppBanner
-nicovideo.jp##+js(no-fetch-if, stella)
-nicovideo.jp##+js(no-xhr-if, stella)
-nicovideo.jp##.PreVideoStartPremiumLinkOnEconomyTimeContainer
-nicovideo.jp##.SharePanelVisibleActionButton
-nicovideo.jp##.SpecialPickupBannerContainer
-nicovideo.jp##.TagRelatedBannerContainer.Card
-nicovideo.jp##.TwitterShareButton
-nicovideo.jp##.article-share-footer
-nicovideo.jp##.watch-ActionMenu_Share
-nicovideo.jp##a[href^="http://x.com/intent/tweet?"]
-nicovideo.jp##a[href^="https://click.speee-ad.jp"]
-nicovideo.jp##button[data-element-name="share"]
 nicovideo.jp##+js(hide-if-matches-xpath, './/li[@class="count, ads"]/parent::ul/ancestor::li[contains(@class\,"adVideoItem")]';, hide-if-matches-xpath, './/h1[text()="Niconico, Ads"]/following::img[contains(@class\,"UadVideoItem-image")]/parent::div[contains(@class\,"UadVideoItem")]/ancestor::div[contains(@class\,"UadVideosContainer")]';, hide-if-matches-xpath, './/img[contains(@class\,"NicoadVideoItem")]/parent::a[contains(@class\,"NicoadVideoItem")]/ancestor::div[starts-with(@class\,"NicoadVideosContainer")]';, hide-if-matches-xpath, './/div[@data-nicoad-sponsor]/following::a[starts-with(@class\,"NicoAdContainer")]/parent::div[contains(@class\,"NicoAdContainer")]/ancestor::section[@class="TopPage-section"]';, hide-if-matches-xpath, './/img[contains(@class\,"UadVideoItem")]/parent::div[starts-with(@class\,"UadVideoItem")]/ancestor::div[contains(@class\,"UadVideosContainer")]';)
 nicovideo.jp##+js(hide-if-matches-xpath, './/li[@class="count, ads"]/parent::ul/ancestor::li[contains(@class\,"adVideoItem")]';, hide-if-matches-xpath, './/h1[text()="Niconico, Ads"]/following::img[contains(@class\,"UadVideoItem-image")]/parent::div[contains(@class\,"UadVideoItem")]/ancestor::div[contains(@class\,"UadVideosContainer")]';, hide-if-matches-xpath, './/img[contains(@class\,"NicoadVideoItem")]/parent::a[contains(@class\,"NicoadVideoItem")]/ancestor::div[starts-with(@class\,"NicoadVideosContainer")]';, hide-if-matches-xpath, './/div[@data-nicoad-sponsor]/following::a[starts-with(@class\,"NicoAdContainer")]/parent::div[contains(@class\,"NicoAdContainer")]/ancestor::section[@class="TopPage-section"]';, hide-if-matches-xpath, './/img[contains(@class\,"UadVideoItem")]/parent::div[starts-with(@class\,"UadVideoItem")]/ancestor::div[contains(@class\,"UadVideosContainer")]';, hide-if-matches-xpath, './/div[text()="ニコニ広告"]/ancestor::a[contains(@data-anchor-href\,"watch/")]/ancestor::div[contains(@class\,"pl_")]';, hide-if-matches-xpath, './/div[@class="RightSideAdContainer-banner"]/parent::div[@class="RightSideAdContainer"][@style]';)
 nicovideo.jp##+js(prevent-fetch, stella.nicovideo.jp)
@@ -1214,6 +1117,7 @@ notesfrompoland.com##.latacz
 notesfrompoland.com##.popup-trigger
 nothiefsallowed.com#@#.twitter-timeline
 nothing.tech##.flow-root > section[data-section-type="signupSection"]
+notholy.com,service.justiz.de##section[data-testid="cookie-banner"]
 notice.sp-prod.net##+js(trusted-click-element, button.message-component:last-child)
 noticer.news##.elementor-element-49328748
 noticer.news##.elementor-element-4d71da2
@@ -24865,7 +24769,6 @@ serverstoplist.com#$##firsttime { display: none !important; }
 serverstoplist.com#$#body.modal-open { overflow: visible !important; }
 serververify.com##div[hx-get="https://serververify.com/advertisement/load"]
 service-public.fr##.col-home-follow
-service.justiz.de##section[data-testid="cookie-banner"]
 service.mcafee.com#@#.social-networks
 service.ocn.ne.jp###floatingBanner
 service.smt.docomo.ne.jp###app_ad_bnr
@@ -25760,6 +25663,8 @@ shiftdelete.net##.thb-google-news
 shiftdelete.net##body > div.uys:has(> a[href^="https://play.google.com/store/apps/"])
 shiftdelete.net##body > efilli-layout-dynamic
 shiftdelete.net##button[aria-label="Bağlantıyı paylaş"]
+shifter.io###shifter-bench-root
+shifter.io##+js(remove-node-text, script, shifter-cmp-root)
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc###ignielAdBlock:style(display: none !important;)
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc#$##ignielAdBlock { display: none !important; }
 shii4u.media,sahid4u.com,shaheed4u.day,shaheiid4u.net,shahheid4u.net,shhahhed4u.net,shiid4u.day,shaahed4u.net,shah4u.*,sd4u.net,sshahid4u.*,shahid-4u.*,shahid4u.*,shhahid4u.*,shaid4u.day,shahhid4u.cam,shsaahid4u.net,shahiid4u.net,shahidd4u.net,neosatsu.com,indokontraktor.com,nguyenvanbao.com,ak4ar.*,akw.to,xn--mgba7fjn.*,ak4eg.*,adnews.me,traffic1s.com,ipacrack.com,oii.io,note1s.com,fc.lc##body:style(overflow: auto !important;)
@@ -25829,6 +25734,7 @@ shineads.in##a[href^="https://namecheap.pxf.io/"] > img
 shineads.in#$##brave_popup_54194 { display: none !important; }
 shineads.in#$#body { overflow: auto !important; }
 shineads.in,javbest.cc,persianhive.com,juegoscocinarpasteleria.org,joyeditor.ru,teknotaci.com,onlinecoursebay.com,scrapywar.com,worldpremiumware.online,nulljungle.com,fikiri.net,cardiagn.com,dr-farfar.com,onlinefreecourse.net,themeslide.com,usb-antivirus.com,freewebcart.com,choq.fm,tehnografi.com,tunovelaligera.com##+js(abort-on-property-read, mdpDeBlocker)
+shinfdn.org##div._p1m > div.box:has(> div > a[href^="https://www.facebook.com/sharer/sharer.php"])
 shingakunet.com###banner_area
 shingakunet.com###kikakuKomaArea > div[style="margin:20px 0 0 0;"]
 shingakunet.com##.banner1
@@ -28235,7 +28141,6 @@ smartprix.com##.tanner-smpx
 smartprix.com##sm-dap
 smartpropertyinvestment.com.au###mailchimpSubscribeForm
 smartpropertyinvestment.com.au##.b-leaderboard
-smartrepairpeople.co.uk,innofy.ai,packet.ai,flamegrid.sh,help.instagram.com,ghostsims.com,smartdomaincheck.com,jefit.com,workbrew.com,authaction.com,sundaybiblereadings.com,unlistedhub.com,solidbackup.net,whois.whoisxmlapi.com,easyway.ua,rescana.com,gamebook.pl,hessian.sh,walconmarine.com,carbongap.org,vaultimate.net,onebrand.company,artemislifemedicine.com,crusade.com.sg,nexusacademyuk.com,ampravda.ru,myownconference.com,amibeingpwned.com,paysend.com,formbyeats.co.uk,code.market,propelmusic.co.nz,lagless.gg,sotellus.com,abetterrouteplanner.com,eyou.social,getedumail.com,digiparser.com,gemini.com##div[aria-label="Cookie consent"]
 smartsavebank.co.uk##+js(set-cookie, consent_to_cookies, true)
 smartshanghai.com##.bigboxes:has(> a[href^="https://www.smartshanghai.com/ads/"])
 smartshanghai.com##.wallpaper-ad-link
@@ -51423,8 +51328,9 @@ vidfast.vc##+js(addEventListener-defuser, mousedown, shown_at)
 vidfast.vc##+js(prevent-addEventListener, mousedown, shown_at)
 vidhd.*##+js(aopr, AaDetector)
 vidhdthe.online##+js(abort-on-property-read, JSON.parse)
+vidhigh-embed.com,vidhigh-play.com##+js(json-prune, stream.ads)
+vidhigh-embed.com,vidhigh-play.com##+js(trusted-replace-fetch-response, "allow_adblock":false, "allow_adblock":true, api/stream)
 vidhigh-play.com##+js(json-prune, stream.ads)
-vidhigh-play.com##+js(trusted-replace-fetch-response, "allow_adblock":false, "allow_adblock":true, api/stream)
 vidhub.*##.pwd
 vidhub.me,vidhub.tv##.promonk
 vidhub2.top,vidhub3.top,vidhub4.cc,vidhub.me,vidhub.tv##.player-info div[class]:has(> div[class][style] > img[onclick^="window.open"]:first-child + span[style]:last-child)
@@ -51462,14 +51368,15 @@ vidmoly.*##+js(abort-current-inline-script, addEventListener, DOMContentLoaded;,
 vidmoly.*##+js(override-property-read, HTMLAnchorElement.prototype.click, noopFunc;, prevent-listener, DOMContentLoaded, href;)
 vidmoly.*,vidmoly.biz##div[id^="mg_vd"]
 vidmoly.*,vidmoly.biz##img[id^="vope"]
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###adsblock
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###x-adb-root
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(addEventListener-defuser, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-fetch, /pagead2\.googlesyndication\.com|doubleclick\.net/)
 vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, {})
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##body > div[style*="opacity:"][style*="position: fixed; width:"][style*="z-index:"]
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-addEventListener, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
-vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, emptyObj)
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###adsblock
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to###x-adb-root
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##body > div[style*="opacity:"][style*="position: fixed; width:"][style*="z-index:"]
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-addEventListener, DOMContentLoaded, /_0x|adsBlocked|custom-overlay/)
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(prevent-fetch, /pagead2\.googlesyndication\.com|doubleclick\.net/)
+vidmoly.org,vidmoly.biz,vidmoly.me,vidmoly.net,vidmoly.to##+js(set-constant, adsbygoogle, emptyObj)
 vidmoly.to###adsblock
 vidmoly.to###dos_vlock
 vidmoly.to##+js(no-setTimeout-if, =document['createElement'])
@@ -59039,11 +58946,11 @@ x.com###layers div[class="css-1dbjc4n r-l5o3uw r-97e31f"]
 x.com###react-root > div > div > .rn-gvpnoh
 x.com##+js(json-prune, $.data..["entries"\,"items"][?(@.*["content"\,"itemContent"].*["ad_metadata_container"\,"adMetadataContainer"\,"advertiser_results"])])
 x.com##+js(json-prune, data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults)
-x.com##+js(no-fetch-if, method:/POST/i timeline.json)
+x.com##+js(no-fetch-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, method:/POST/i timeline.json)
+x.com##+js(no-xhr-if, method:/POST/i /timeline\.json|update\.json/)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})
