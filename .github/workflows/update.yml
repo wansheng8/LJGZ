@@ -127,15 +127,17 @@ jobs:
           if grep -qE '\$(~)?(removeparam|redirect|all|stealth|cookie|specifichide|sitekey)\b' output/abp.txt; then
             echo "abp.txt 残留 ABP 不支持的选项"; exit 1; fi
           python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s['ubo_rules']>0 and s['abp_rules']>0;print('dialect stats OK:',s['ubo_rules'],s['abp_rules'])"
-          # ubol.txt (uBO Lite / MV3): 只能是整域块 ||d^ + 白名单例外。
+          # ubol.txt (uBO Lite / MV3): 只放 uBOL 真正能兑现的类 —— 整域块 ||d^、网络例外 @@、
+          # 上游 $important、域名级元素隐藏 (## / #@#)、域名级 scriptlet (##+js)。
           # uBOL 把导入列表编译成 DNR 动态规则 (上限 MAX_NUMBER_OF_DYNAMIC_RULES=30000):
-          # 整域块会被合并 (1.32M 条 → 实测 567 条), 非整域网络规则 1 条 = 1 条 DNR,
-          # 元素隐藏/脚本注入在导入列表里还会被丢 → 混进来就是白占预算 (见 docs/syntax-matrix.md §6)
+          # 整域块被合并 (1.3M → 22 条), 例外/重要规则 1 条 = 1 条 DNR (实测合计 9,744),
+          # 元素隐藏/scriptlet 走 content script 不占 DNR; ##^ / #$# / #%# / #?# 与
+          # 无域名(通用)元素隐藏会被 uBOL 丢弃 (compile-filters.js:132-135) → 不该出现
           if [ -f output/ubol.txt ]; then
-            if grep -qE '##|#%#|#\?#|#\$#|#@' output/ubol.txt; then
-              echo "ubol.txt 混入元素隐藏/脚本注入, uBOL 装不下"; exit 1; fi
-            if grep -qE '\$(removeparam|redirect|csp|redirect-rule|denyallow|stealth|cookie)\b' output/ubol.txt; then
-              echo "ubol.txt 混入非整域选项"; exit 1; fi
+            if grep -qE '##\^|#\$#|#\$\?#|#%#|#\?#' output/ubol.txt; then
+              echo "ubol.txt 混入 uBOL 不认的分隔符 (##^ / #$# / #?# / #%#)"; exit 1; fi
+            if grep -qE '^(##|#@#|##\+js\()' output/ubol.txt; then
+              echo "ubol.txt 存在无域名(通用)规则, uBOL 对非信任列表会丢弃"; exit 1; fi
             python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s.get('ubol_rules',0)>0;print('ubol stats OK:',s['ubol_rules'],s.get('ubol_parts'))"
           fi
       # 分客户端产物本身也要过语法 lint (本轮修正: scriptlet 参数括号不配对会产生

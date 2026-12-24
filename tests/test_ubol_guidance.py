@@ -10,14 +10,16 @@ QQ 浏览器里的 uBO Lite 订阅了 `ubo.txt` 与 `ubo-part-01..04` 四卷。u
 `updateUserRules()` 先删旧规则、再整批 `updateDynamicRules`，超限即整批被拒 →
 导入列表 0 条生效（`userDnrRuleCount` 被清空），症状就是「广告全部回来」。
 
-修法：给 uBOL 一份**专用订阅链接 `ubol.txt`**——只有整域块 + 白名单，uBOL 合并后实测
-1,319,024 条 → 22 条 DNR 规则（0 条被拒），稳在 30,000 预算内。
+修法：给 uBOL 一份**专用订阅链接 `ubol.txt`**——整域块 + 网络例外 + 上游 $important
++ 域名级元素隐藏/scriptlet，实测 1,489,528 条 → 9,744 条 DNR（另 155k 条走 content script，
+不占 DNR），稳在 30,000 预算内。
 
 这些事实必须留在文档/产物里，防止回归：
 1. README 不得再把 uBO Lite 归到 `ubo.txt` 那一行；
 2. README 必须写出 30,000 上限与 uBOL 专用链接 `ubol.txt`；
 3. `docs/blocking-limits.md` / `docs/syntax-matrix.md` 必须记录官方常量与实测 DNR 数；
-4. `output/ubol.txt` 只能是整域层（uBOL 才不会超预算）。
+4. `output/ubol.txt` 只能是 uBOL 能兑现的类（整域块/例外/$important/域名级元素隐藏/域名级 scriptlet），
+   且不得含 uBOL 不认的分隔符（##^ / #$# / #%# / #?#）与无域名(通用)规则。
 """
 import json
 import os
@@ -56,7 +58,7 @@ class UbolGuidanceTest(unittest.TestCase):
         self.assertTrue(rows, "README 缺少 uBO Lite (MV3) 的订阅行")
         row = rows[0]
         self.assertIn("ubol.txt", row, "uBO Lite 行必须指向专用链接 ubol.txt")
-        self.assertTrue("22 条 DNR" in row or "30,000" in row or "30000" in row,
+        self.assertTrue("9,744 条 DNR" in row or "30,000" in row or "30000" in row,
                         "uBO Lite 行必须带上 DNR 条数/上限，否则用户看不出为什么不能订 ubo.txt")
 
     def test_readme_publishes_dnr_cap(self):
@@ -69,7 +71,7 @@ class UbolGuidanceTest(unittest.TestCase):
 
     def test_blocking_limits_records_official_constants(self):
         for token in ("MAX_NUMBER_OF_DYNAMIC_RULES", "30000",
-                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "22 条 DNR", "时拦时不拦"):
+                      "GUARANTEED_MINIMUM_STATIC_RULES", "53,835", "9,744 条 DNR", "时拦时不拦"):
             self.assertIn(token, self.limits,
                           "docs/blocking-limits.md 缺少 MV3 上限小节的关键数字/常量: %r" % token)
 
@@ -118,13 +120,15 @@ class UbolGuidanceTest(unittest.TestCase):
         self.assertGreaterEqual(domain_only / rules, 0.99,
                                 "adguard.txt 混进了非整域规则：uBOL 里这些规则 1 条占 1 个 DNR 名额")
 
-    def test_ubol_artifact_is_domain_layer_and_listed(self):
-        """output/ubol.txt: 只有 ||d^ 与 @@|d^|，且 stats.ubol_parts 指向真实分卷。"""
+    def test_ubol_artifact_only_holds_ubol_usable_classes(self):
+        """output/ubol.txt: 只放 uBOL 能兑现的类；不得含它不认的分隔符或无域名规则。"""
         path = os.path.join(REPO, "output", "ubol.txt")
         if not os.path.exists(path):
             self.skipTest("output/ubol.txt 不在仓库里（未跑过流水线）")
         rules = 0
         bad = []
+        classes = {"domain": 0, "exception": 0, "important": 0, "cosmetic": 0, "scriptlet": 0}
+        forbidden = ("##^", "#$#", "#$?#", "#%#", "#?#")
         with open(path, encoding="utf-8", errors="ignore") as f:
             for line in f:
                 line = line.strip()
@@ -132,16 +136,35 @@ class UbolGuidanceTest(unittest.TestCase):
                     continue
                 rules += 1
                 if line.startswith("||") and line.endswith("^") and "$" not in line:
+                    classes["domain"] += 1
                     continue
                 if line.startswith("||") and line.endswith("$important"):
-                    continue  # extra_rules 里的 ||host^$important（仍是整域层）
-                if line.startswith("@@") and ("^|" in line or line.endswith("^")
-                                              or "$important" in line):
-                    continue  # DNS 白名单例外 (@@|d^| / @@||d^$important)
-                bad.append(line)
+                    classes["domain"] += 1
+                    continue
+                if line.startswith("@@"):
+                    classes["exception"] += 1
+                    continue
+                if "#" not in line and "$important" in line:
+                    classes["important"] += 1
+                    continue
+                if "##+js(" in line and not line.startswith("##+js("):
+                    classes["scriptlet"] += 1
+                    continue
+                if line.startswith(("##", "#@#", "##+js(")):
+                    bad.append(("hostless", line))
+                    continue
+                if any(tok in line for tok in forbidden):
+                    bad.append(("forbidden", line))
+                    continue
+                if "##" in line or "#@#" in line:
+                    classes["cosmetic"] += 1
+                    continue
+                bad.append(("unknown", line))
         self.assertGreater(rules, 1000000, "ubol.txt 规则数异常少")
-        self.assertEqual([], bad[:5],
-                         f"ubol.txt 混入非整域层规则（uBOL 会 1 条占 1 个 DNR 名额）: {bad[:3]}")
+        self.assertEqual([], bad[:5], f"ubol.txt 有 uBOL 不能兑现/不认的规则: {bad[:3]}")
+        self.assertGreater(classes["cosmetic"], 100000, "uBOL 产物应带域名级元素隐藏")
+        self.assertGreater(classes["scriptlet"], 10000, "uBOL 产物应带域名级 scriptlet")
+        self.assertGreater(classes["exception"], 1000, "uBOL 产物应带网络例外（别把整域块变成误杀）")
         stats = json.loads(_read("output", "stats.json"))
         self.assertEqual(rules, stats.get("ubol_rules"),
                          "stats.ubol_rules 与 ubol.txt 实际规则数不一致")
