@@ -78,11 +78,53 @@ data.cm_info.ads`、`set-constant ...AD_DESTROY` 这一类），广告仍在，�
 改善方向（本轮不做）：降并发、指数退避重试、ETag 条件请求。CI 侧全量成功，所以订阅产物
 本身是完整的。
 
+## 3b. 客户端硬上限：MV3 / uBO Lite 装不下完整列表
+
+浏览器扩展的能力不只看方言，还看它能把多少条规则**装进去**。uBO 完整版（MV2）把规则读进内存引擎，
+没有条数硬上限；uBOL / 其它 MV3 扩展只能把规则编译成 `declarativeNetRequest` 规则，受 Chromium 配额约束：
+
+| 常量（Chrome 扩展文档） | 值 | 含义 |
+|---|---|---|
+| `MAX_NUMBER_OF_DYNAMIC_RULES` | 30000 | 动态规则总数上限（uBOL 把**导入列表**装在这里） |
+| `MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES` | 5000 | 其中「不安全」动态规则（含 `regexFilter`）上限 |
+| `MAX_NUMBER_OF_REGEX_RULES` | 1000 | 正则规则上限（动态 / 静态分开计） |
+| `GUARANTEED_MINIMUM_STATIC_RULES` | 30000 | 静态规则集保底条数（超出计入全局限额） |
+
+来源：<https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest>（常量表原值）。
+uBOL 官方 FAQ 也写明：Chromium 全局静态规则上限 330K，超出的规则 `will not be enforced`。
+
+**实测**（用 uBOL 2026.1103.1743 自带的 `js/static-filtering-parser.js` + `js/ubo-parser.js`
+走它的编译管线，输入是本仓库产物）：
+
+| 产物 | 输入规则 | 编译出的 DNR 规则 | 能否装进 uBOL(30,000) |
+|---|---|---|---|
+| `ubo-part-01.txt` | 831,957 | 89 | ✅（纯整域块，被合并） |
+| `ubo-part-02.txt` | 668,660 | 12,747 | ✅ |
+| `ubo-part-03.txt` | 250,271（+142,801 元素隐藏 / 18,130 脚本注入） | 31,371 | ❌ 单独就超 |
+| `ubo-part-04.txt` | 13,481（+40,736 / 7,538） | 9,628 | ✅ |
+| 四卷合计 | 1,764,369 | **53,835** | ❌ `updateDynamicRules` 整批被拒 |
+| `adguard.txt` | 1,275,103（整域块 + 21 条白名单） | **642** | ✅（AdGuard Home 用） |
+| `ubol.txt`（本次新增） | 1,324,014（整域块 + 白名单） | **567** | ✅ uBOL 专用订阅 |
+| `ubo.txt`（完整版） | 2,029,737 | ≈ 四卷之和 | ❌ |
+
+结论与订阅规则：
+
+- **uBO 完整版** → `ubo.txt`（或分卷），内存引擎无条数上限；1.98M 条在 `@gorhill/ubo-core`
+  上实测加载 13–17 秒、常驻约 690MB。
+- **uBO Lite (MV3)** → 只订 `ubol.txt`（整域块 + 白名单，实测 567 条 DNR）；
+  **不要**订 `ubo.txt` / 四卷。uBOL 的 `updateUserRules()` 先删旧规则再整批 `updateDynamicRules`，
+  一旦超限整批失败 → 导入列表 0 条生效（症状就是「广告突然全部不拦了」）。
+- 元素隐藏 / 脚本注入在 uBOL 里不占 DNR 规则（走 content script），但**通用**（无域名）规则要求
+  列表被信任，第三方订阅的 `##.ad` 这类通用规则会被丢弃。
+- Safari 内容拦截器更紧：AdGuard for Safari 为此把列表拆成 6 个 blocker、每块最多 50,000 条
+  （<https://kb.adguard.com/kb/adguard-mini-for-mac/features/settings/safari-extensions/>）。
+
 ## 4. 客户端侧还能加的（不属于规则能解决的部分）
 
 | 客户端 | 可开的东西 | 效果 |
 |---|---|---|
-| uBO / uBO Lite | "Quick fixes"、"uBlock filters – Badware risks"、中文语言列表 | 补充上游未覆盖的新站点 |
+| uBO 完整版 | "Quick fixes"、"uBlock filters – Badware risks"、中文语言列表 | 补充上游未覆盖的新站点 |
+| uBO Lite (MV3) | 只能订整域块（`adguard.txt`，642 条 DNR）；内置规则集必须开着当兜底 | 装不下 `ubo.txt` / 分卷，见 §3b |
 | uBO 高级模式 | `trusted-*` scriptlet 权限（默认关） | 启用 `trusted-replace-fetch-response` 一类改写型规则 |
 | AdGuard 扩展 | 语言过滤"中文"、注入脚本、ExtendedCss | 与 `all.txt` 叠加 |
 | Pi-hole / AdGuard Home | 订阅 `hosts.txt` / `domains.txt` / `adguard.txt` | 挡独立广告域（同域贴片无效） |

@@ -37,9 +37,10 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 | 场景 | 首选 (GitHub Pages) | 备选 (ghproxy 镜像；jsDelivr 仅白名单) | 备用 (Raw) |
 |---|---|---|---|
-| 🧩 **uBlock Origin**<br><sub>uBO · uBO Lite (MV3)</sub> | [**ubo.txt**](https://wansheng8.github.io/LJGZ/ubo.txt)<br><sub>脚本注入已转 `##+js(...)` · 约 57MB</sub> | [ubo.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) | [ubo.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) |
+| 🧩 **uBlock Origin**<br><sub>uBO 完整版 · Firefox / MV2 浏览器</sub> | [**ubo.txt**](https://wansheng8.github.io/LJGZ/ubo.txt)<br><sub>脚本注入已转 `##+js(...)` · 约 57MB</sub> | [ubo.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) | [ubo.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) |
 | 🧩 **AdGuard 浏览器扩展**<br><sub>AdGuard for Chrome / Edge / Firefox</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>AdGuard 方言超集 · 约 58MB</sub><br><sub>分卷：[1](https://wansheng8.github.io/LJGZ/all-part-01.txt) 起，卷数以订阅页为准</sub> | [all.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
 | 🧩 **Adblock Plus**<br><sub>ABP 4.x · 不支持脚本注入</sub> | [**abp.txt**](https://wansheng8.github.io/LJGZ/abp.txt)<br><sub>已剥离 `#%#` / `##+js` / CSS 注入 · 保留 ABP snippet · 约 53MB</sub> | [abp.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) | [abp.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) |
+| 🧩 **uBO Lite (MV3)**<br><sub>Chrome / Edge / QQ 浏览器 · 动态规则上限 30,000</sub> | [**ubol.txt**](https://wansheng8.github.io/LJGZ/ubol.txt)<br><sub>整域块 + 白名单 · 1,324,014 条 → 实测编译成 **567 条 DNR 规则**（预算内）· 约 29MB</sub><br><sub>分卷：`ubol-part-01` 起，卷数以订阅页为准</sub> | [ubol.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubol.txt) | [ubol.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubol.txt) |
 | 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
 | 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
 | 📃 **纯域名列表**<br><sub>Cloudflare Gateway · NextDNS</sub> | [domains.txt](https://wansheng8.github.io/LJGZ/domains.txt) | [domains.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) | [domains.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/domains.txt) |
@@ -48,7 +49,9 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 > [!IMPORTANT]
 > **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
 >
-> **发布状态（2026-12-16 10:40 实测，CI run 全绿后）**：`ubo.txt` 200 / 58,205,405 B、`abp.txt` 200 / 53,941,135 B、`all.txt` 200 / 59,129,668 B，Pages 已部署（48/48 源全 ok，线上 stats 与仓库一致）；分卷 `ubo-part-01..04`、`abp-part-01..03`、`all-part-01..04` 同样已发布，每卷 < 20MB。规则覆盖已按两个公开测试站校准并接入 CI 阻断门禁：adblockbench.com 14/14（门禁 3.5）、adblocktesters.com 27/27 满分（门禁 3.6）。
+> ⚠️ **uBO Lite（MV3）千万不要订阅 `ubo.txt` 或四卷分卷 —— 会整批安装失败、规则数归零。** uBOL 把导入列表编译成 `declarativeNetRequest` 动态规则，Chromium 的硬上限是 `MAX_NUMBER_OF_DYNAMIC_RULES = 30000`（[Chrome 扩展文档](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)）。用 uBOL 2026.1103.1743 自带编译器实测：`ubo-part-01..04` = 89 + 12,747 + 31,371 + 9,628 = **53,835 条 DNR 规则 > 30,000**，`updateDynamicRules` 被整体拒绝（先删旧规则再装新的），结果导入列表 **0 条生效**，浏览器里所有广告都会回来；其中 `ubo-part-03` 单独就 31,371 条，装不下。**uBOL 只订 `ubol.txt`**（整域块 + 白名单 1,324,014 条 → 实测 **567 条 DNR 规则**，稳在 30,000 预算内；分卷 `ubol-part-01..02` 同理）。`adguard.txt` 是 AdGuard Home 的 DNS 版，内容近似但别混用。
+>
+> **发布状态（2026-12-24 02:26 实测，CI run #475 全绿后，commit `fd6067a`）**：`ubo.txt` 200 / 59,421,626 B、`abp.txt` 200 / 55,141,477 B、`all.txt` 200 / 60,384,817 B，Pages 已部署（48/48 源全 ok，线上 stats 与仓库一致：`ubo_rules` 2,029,737）；分卷 `ubo-part-01..04`、`abp-part-01..03`、`all-part-01..04` 同样已发布，每卷 < 20MB。规则覆盖已按两个公开测试站校准并接入 CI 阻断门禁：adblockbench.com 14/14（门禁 3.5）、adblocktesters.com 27/27 满分（门禁 3.6）。
 > ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `ubo-part-01.txt`（18,827,075 B）/ `abp-part-01.txt`（18,827,104 B）/ `whitelist.txt` 实测 200（2026-12-14 14:58）—— 需要 jsDelivr 时请订阅分卷，别订阅整份。
 
 > [!NOTE]
@@ -97,7 +100,7 @@ flowchart LR
 | ③ 合并 | `Merger` | 精确去重 + 修饰符排序后语义去重，`$badfilter` 失效，`@@` 例外保护 |
 | ④ 仲裁 | `finalize()` | 子域折叠、同域 type 规则消解、DNS 能力筛选 |
 | ⑤ 输出 | `write_outputs()` | 5 种格式、stats.json、徽章 SVG |
-| ⑥ 发布 | `update.yml` | 489 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
+| ⑥ 发布 | `update.yml` | 498 项测试 → ABP 订阅语法检查（阻断）→ 恢复源内容缓存 → 合并 → 源体检表（仅记录）→ AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归（161 样本）/ 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交（定时跳过部署）→ commit/push → 部署 Pages |
 
 ## 产物
 
@@ -105,7 +108,8 @@ flowchart LR
 |---|---|---|---|
 | `all.txt` | ABP / uBO / AdGuard | 浏览器扩展 | 全语法版，保留规则原文（少数例外/死规则/预处理处理见“会主动改写”表），**不做域名截断** |
 | `all-part-NN.txt` | ABP 分卷 | 限制单文件体积的客户端 | `all.txt` 按约 18MB 切卷（卷数随体积变化），各卷自带完整头部；全部分卷一起订阅 == 完整版 |
-| `ubo.txt` / `ubo-part-NN.txt` | uBlock Origin | uBO / uBO Lite | 在 `all.txt` 基础上按 uBO wiki 口径归一：`#%#//scriptlet()` → `##+js()`、`#?#` → `##`、`#@?#` → `#@#`、ABP snippet `#$#name args` → `##+js(name, args)`，丢弃 uBO 不认的 `#%#` 裸 JS、`$stealth`、`$cookie`、`$genericblock`、`$webrtc`、无域名的 `##+js()`；AdGuard CSS 注入 `#$#sel{decl}` 原样保留（uBO 会内部转换） |
+| `ubo.txt` / `ubo-part-NN.txt` | uBlock Origin | uBO（完整版）；uBO Lite 见 `ubol.txt` | 在 `all.txt` 基础上按 uBO wiki 口径归一：`#%#//scriptlet()` → `##+js()`、`#?#` → `##`、`#@?#` → `#@#`、ABP snippet `#$#name args` → `##+js(name, args)`，丢弃 uBO 不认的 `#%#` 裸 JS、`$stealth`、`$cookie`、`$genericblock`、`$webrtc`、无域名的 `##+js()`；AdGuard CSS 注入 `#$#sel{decl}` 原样保留（uBO 会内部转换） |
+| `ubol.txt` / `ubol-part-NN.txt` | uBlock Origin Lite (MV3) | uBOL 2026.1103.1743 | 只含整域块 `||d^` + DNS 白名单（`@@|d^|`）。uBOL 把导入列表编译成 `declarativeNetRequest` 动态规则（Chromium 上限 `MAX_NUMBER_OF_DYNAMIC_RULES = 30000`，Chrome 扩展文档 `chrome_dnr.html:5848`）；整域块会被合并（1.32M 条 → 实测 567 条 DNR），非整域网络规则 1 条 = 1 条 DNR，所以路径层留给 uBOL 内置的 EasyList / uBO filters（manifest 里默认开） |
 | `abp.txt` / `abp-part-NN.txt` | Adblock Plus | ABP 4.x | 剥离 ABP 不支持的脚本/CSS 注入（`##+js`、`#%#`、`#@%#`、AdGuard CSS 注入 `#$#sel{decl}`、`#$?#`、`##^`）与 `$removeparam`/`$redirect`/`$all`/`$stealth`/`$cookie`；**保留 ABP 官方 snippet 语法 `domains#$#scriptletName args`**（cheatsheet "Snippet filters"）；别名归一为文档写法（`doc`→`document`、`xhr`→`xmlhttprequest`、`frame`→`subdocument`、`ehide`→`elemhide`、`ghide`→`generichide`），保留 `$csp`（ABP 3.1+）与 `$rewrite=abp-resource:`（ABP 3.5+） |
 | `adguard.txt` | AdGuard Home | DNS 服务器 | 子域折叠 + `$dnstype` / `$denyallow` 等 DNS 修饰符规则 + 白名单 |
 | `hosts.txt` | hosts | Pi-hole / 路由器 | `0.0.0.0 domain`，按主机名精确匹配（子域各自单独成条） |
@@ -245,7 +249,7 @@ flowchart LR
 <summary><b>🚀 自动更新与部署</b></summary>
 
 - 工作流：`.github/workflows/update.yml`（cron `0 0 * * *` + `0 12 * * *` UTC = 北京 08:00 / 20:00，`TZ=Asia/Shanghai`）
-- 流程：489 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 48 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
+- 流程：498 项测试 → ABP 官方测试订阅语法检查（拉官网最新版，新增未知语法即阻断；网络失败回退离线快照）→ 恢复源内容缓存（`actions/cache`）→ 下载 48 源 → 源体检表（仅记录）→ 合并 → AST/完整性 / 质量 / 静态 lint+差分 / 方言 / 分客户端 lint / 匹配回归 / 源分级+体积（均阻断）→ 跑分（仅错误阻断）→ 无变化跳过提交，有变化自动 commit + push → 部署 Pages（定时触发且无变化时跳过，push / 手动触发始终部署）
 - 另有两个纯清理 cron（06:00 / 18:00 UTC），只删本工作流的旧 Actions 历史，保留最新 3 条
 - 输出头部含 `! Last Modified: ... (北京时间 UTC+8)` 与 `! Expires: 12 hours`
 - 徽章 SVG 由引擎每次运行重新生成，数字始终与最新合并一致
@@ -275,7 +279,7 @@ tools/match_probe.py           # 域名锚定匹配回归探针
 tools/fuzz_parse.py            # 解析器 / 合并器确定性模糊测试
 docs/index.html                # 在线订阅中心 (GitHub Pages)
 docs/logo.svg                  # Logo
-tests/                         # 489 项测试, 全部无网络
+tests/                         # 498 项测试, 全部无网络
   data/adblock-tester.html     #   adblock-tester 页面快照 (浏览器跑分输入)
   data/mobileproxy-missed.json #   移动端漏拦样本 (proxy 跑分输入)
   data/regressions.tsv         #   匹配回归正/负样本 (阻断发布)
@@ -322,7 +326,7 @@ git clone https://github.com/wansheng8/LJGZ.git
 cd LJGZ
 
 python merge_filters.py --test              # 冒烟自检
-python -m unittest discover -s tests         # 489 项测试
+python -m unittest discover -s tests         # 498 项测试
 python merge_filters.py                      # 下载合并 → ./output/
 python benchmark.py --out output/benchmark.json   # 离线覆盖率跑分
 ```

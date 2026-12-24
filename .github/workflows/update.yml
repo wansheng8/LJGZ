@@ -127,12 +127,24 @@ jobs:
           if grep -qE '\$(~)?(removeparam|redirect|all|stealth|cookie|specifichide|sitekey)\b' output/abp.txt; then
             echo "abp.txt 残留 ABP 不支持的选项"; exit 1; fi
           python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s['ubo_rules']>0 and s['abp_rules']>0;print('dialect stats OK:',s['ubo_rules'],s['abp_rules'])"
+          # ubol.txt (uBO Lite / MV3): 只能是整域块 ||d^ + 白名单例外。
+          # uBOL 把导入列表编译成 DNR 动态规则 (上限 MAX_NUMBER_OF_DYNAMIC_RULES=30000):
+          # 整域块会被合并 (1.32M 条 → 实测 567 条), 非整域网络规则 1 条 = 1 条 DNR,
+          # 元素隐藏/脚本注入在导入列表里还会被丢 → 混进来就是白占预算 (见 docs/syntax-matrix.md §6)
+          if [ -f output/ubol.txt ]; then
+            if grep -qE '##|#%#|#\?#|#\$#|#@' output/ubol.txt; then
+              echo "ubol.txt 混入元素隐藏/脚本注入, uBOL 装不下"; exit 1; fi
+            if grep -qE '\$(removeparam|redirect|csp|redirect-rule|denyallow|stealth|cookie)\b' output/ubol.txt; then
+              echo "ubol.txt 混入非整域选项"; exit 1; fi
+            python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s.get('ubol_rules',0)>0;print('ubol stats OK:',s['ubol_rules'],s.get('ubol_parts'))"
+          fi
       # 分客户端产物本身也要过语法 lint (本轮修正: scriptlet 参数括号不配对会产生
       # 137 条 invalid 规则, 客户端静默忽略 → 等于死规则)
       - name: 分客户端产物语法 lint (阻断)
         run: |
           python tools/rule_lint.py output/ubo.txt --max-unknown 10
           python tools/rule_lint.py output/abp.txt --max-unknown 10
+          python tools/rule_lint.py output/ubol.txt --max-unknown 10
 
       # 门禁 2: 差分 —— 与上一版已提交产物比较。新增例外覆盖既有拦截即
       # 语义回退 (max-regression 0); 移除规则占比异常说明上游/合并逻辑

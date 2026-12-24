@@ -203,6 +203,11 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
 
     · all.txt: 全格式 (域名拦截 + 网络规则 + 元素隐藏 + 例外), AdGuard 超集
     · ubo.txt / abp.txt: 由 all.txt 派生, 只保留该客户端认得的语法
+    · ubol.txt: uBlock Origin Lite (MV3) 专用 —— 只有整域块 + 白名单例外。
+      uBOL 把导入列表编译成 declarativeNetRequest 动态规则, Chromium 上限
+      MAX_NUMBER_OF_DYNAMIC_RULES=30000 (Chrome 扩展文档); 整域块会被合并
+      (1.3M 条 ||d^ → 实测 567 条 DNR), 非整域网络规则 1 条 = 1 条 DNR,
+      所以这个产物只放整域层, 路径层交给 uBOL 内置的 EasyList/uBO filters。
     · adguard.txt: AdGuard Home DNS 订阅
     · hosts.txt / domains.txt / whitelist.txt: DNS 层与纯域名
     *-part-*.txt: 正文按 max_part_bytes 切卷, 每卷自带完整头部 (含
@@ -276,6 +281,13 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
                                ubo_body, max_part_bytes, paths)
     abp_parts = _write_variant(outdir, title, now, "abp", "Adblock Plus",
                                abp_body, max_part_bytes, paths)
+    # uBO Lite (MV3): 只放 uBOL 能在 30,000 条 DNR 预算里装下的整域层 + 白名单。
+    # 实测 (uBOL 2026.1103.1743 自带编译器): 本产物 1,324,014 条 → 567 条 DNR,
+    # 0 条被拒; 对照 ubo-part-01..04 合计 53,835 条 DNR > 30,000 → 整批安装失败。
+    ubol_body = res.adguard_blocks + res.whitelist
+    ubol_parts = _write_variant(outdir, title, now, "ubol",
+                                "uBlock Origin Lite (MV3)",
+                                ubol_body, max_part_bytes, paths)
 
     paths["stats"] = os.path.join(outdir, "stats.json")
     import json as _json
@@ -283,6 +295,9 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
     res.stats["all_parts"] = all_parts
     res.stats["ubo_parts"] = ubo_parts
     res.stats["abp_parts"] = abp_parts
+    res.stats["ubol_parts"] = ubol_parts
+    res.stats["ubol_rules"] = sum(1 for ln in ubol_body
+                                  if ln and not ln.startswith("!"))
     res.stats["ubo_rules"] = sum(1 for ln in ubo_body
                                  if ln and not ln.startswith("!"))
     res.stats["abp_rules"] = sum(1 for ln in abp_body
