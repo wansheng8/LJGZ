@@ -78,28 +78,41 @@ class TestPartLifecycle(unittest.TestCase):
                 stats = json.load(f)
             self.assertEqual([], stats["all_parts"])
 
-    def test_ubol_variant_is_domain_layer_only(self):
-        """uBO Lite (MV3) 专用产物: 只有整域块 + 白名单, 分卷进 stats.ubol_parts。
+    def test_ubol_variant_only_keeps_ubol_usable_classes(self):
+        """uBO Lite (MV3) 专用产物: 整域块 + 网络例外 + 域名级元素隐藏/scriptlet，分卷进 stats.ubol_parts。
 
         依据: uBOL 把导入列表编译成 DNR 动态规则, Chromium 上限
-        MAX_NUMBER_OF_DYNAMIC_RULES = 30000; 整域块会被合并 (1.3M 条 → 实测 567 条 DNR),
-        非整域网络规则 1 条 = 1 条 DNR, 所以 ubol.txt 不能混进路径/元素隐藏/脚本注入。
+        MAX_NUMBER_OF_DYNAMIC_RULES = 30000; 整域块被合并 (1.3M 条 → 实测 22 条 DNR),
+        例外/路径规则 1 条 = 1 条 DNR; 域名级元素隐藏/scriptlet 走 content script 不占 DNR;
+        无域名(通用)规则 uBOL 对非信任列表直接丢弃 (compile-filters.js:132-135)。
         """
         with tempfile.TemporaryDirectory() as td:
             res = _result(300)
             res.whitelist = ["@@|good.example^|"]
+            res.all_exceptions = ["@@||good.example^"]
+            res.all_cosmetic = [
+                "a.example##.banner",
+                "b.example##+js(set, x, 1)",
+                "##.generic-ad",          # 无域名 → 必须被丢掉
+                "c.example##^script",     # ##^ uBOL 不认 → 必须被丢掉
+                "d.example#$#div { color: red; }",  # CSS 注入 uBOL 不认 → 丢掉
+            ]
             mf.write_outputs(res, td, title="t", now="x", max_part_bytes=2000)
             p = os.path.join(td, "ubol.txt")
             self.assertTrue(os.path.exists(p), "write_outputs 未写出 ubol.txt")
             with open(p, encoding="utf-8") as f:
                 body = [ln for ln in f.read().splitlines() if ln and ln[0] not in "!["]
             self.assertTrue(body, "ubol.txt 没有规则行")
-            bad = [ln for ln in body
-                   if not (ln.startswith("||") or ln.startswith("@@|"))]
-            self.assertEqual([], bad, f"ubol.txt 混入非整域层规则: {bad[:3]}")
+            self.assertIn("a.example##.banner", body)
+            self.assertIn("b.example##+js(set, x, 1)", body)
+            self.assertIn("@@||good.example^", body)
+            self.assertNotIn("##.generic-ad", body, "无域名元素隐藏必须丢掉")
+            self.assertNotIn("c.example##^script", body, "##^ 必须丢掉")
+            self.assertNotIn("d.example#$#div { color: red; }", body, "CSS 注入必须丢掉")
             with open(os.path.join(td, "stats.json"), encoding="utf-8") as f:
                 stats = json.load(f)
-            self.assertEqual(301, stats["ubol_rules"])
+            # 300 整域块 + 1 例外 + 2 域名级元素隐藏/scriptlet = 303
+            self.assertEqual(303, stats["ubol_rules"])
             files = sorted(f for f in os.listdir(td) if f.startswith("ubol-part-"))
             self.assertEqual(files, sorted(stats["ubol_parts"]))
             self.assertGreaterEqual(len(files), 2, "小阈值下 ubol 应切卷")

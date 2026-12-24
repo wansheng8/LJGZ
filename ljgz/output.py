@@ -196,6 +196,44 @@ def write_badge_files(outdir: str, stats: dict, now: str,
     return paths
 
 
+def _ubol_extra(ubo_body: List[str], exclude: Optional[set] = None) -> List[str]:
+    """从 ubo_body 挑出 uBOL 能兑现、且不占/少占 DNR 预算的规则。
+
+    依据 uBOL 2026.1103.1743 的编译管线 (js/offscreen/compile-filters.js)：
+      · 网络规则 → declarativeNetRequest 规则 (整域块被合并; 1 条 urlFilter = 1 条 DNR)
+      · 域名级元素隐藏 (## / #@#) 与域名级 scriptlet (##+js) → content script / userscript, 不占 DNR
+      · 通用(无域名)元素隐藏、##^、#$#、#%#、#?# → uBOL 不支持或对非信任列表丢弃
+    网络例外 (@@) 与上游 $important 各 1 条 = 1 条 DNR，实测合计 ~1 万条，仍在 30,000 预算内。
+    exclude 里的行(即 adguard_blocks 整域块)已由调用方提供，不再重复。
+    """
+    out = []
+    for ln in ubo_body:
+        if not ln or ln[0] in "![":
+            continue
+        if exclude and ln in exclude:
+            continue
+        if ln.startswith("@@"):
+            out.append(ln)                          # 网络例外: 整域块别误杀站点
+            continue
+        if "#" not in ln and "$important" in ln:
+            if ln.startswith("||") and ln.endswith("$important"):
+                host = ln[2:-len("$important")]
+                if exclude and ("||%s^$important" % host) in exclude:
+                    continue    # 与整域块 ||host^$important 语义重复 (rule_lint: 修饰符顺序不同)
+            out.append(ln)                          # 上游 $important 强拦
+            continue
+        if "##+js(" in ln:
+            if not ln.startswith("##+js("):
+                out.append(ln)                      # 域名级 scriptlet
+            continue
+        if "##^" in ln or "#$#" in ln or "#$?#" in ln:
+            continue
+        if "##" in ln or "#@#" in ln:
+            if not ln.startswith(("##", "#@#")):
+                out.append(ln)                      # 域名级元素隐藏 / 例外
+    return out
+
+
 def write_outputs(res: MergeResult, outdir: str, *, title: str,
                   now: Optional[str] = None,
                   max_part_bytes: int = 18_000_000) -> Dict[str, str]:
@@ -281,10 +319,11 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
                                ubo_body, max_part_bytes, paths)
     abp_parts = _write_variant(outdir, title, now, "abp", "Adblock Plus",
                                abp_body, max_part_bytes, paths)
-    # uBO Lite (MV3): 只放 uBOL 能在 30,000 条 DNR 预算里装下的整域层 + 白名单。
-    # 实测 (uBOL 2026.1103.1743 自带编译器): 本产物 1,319,024 条 → 22 条 DNR,
-    # 0 条被拒; 对照 ubo-part-01..04 合计 53,835 条 DNR > 30,000 → 整批安装失败。
-    ubol_body = res.adguard_blocks + res.whitelist
+    # uBO Lite (MV3) 专用订阅: 整域块 + 网络例外 + 域名级元素隐藏/scriptlet。
+    # uBOL 2026.1103.1743 自带编译器实测: 整域块被合并成 22 条 DNR; 例外/路径规则
+    # 1 条 = 1 条 DNR; 元素隐藏与 scriptlet 走 content script/userscript 不占 DNR。
+    # 合计 ~1.49M 条 → ~10.3k 条 DNR ≤ 30,000; 对照 ubo-part-01..04 合计 53,835 条 DNR 会整批被拒。
+    ubol_body = res.adguard_blocks + _ubol_extra(ubo_body, exclude=set(res.adguard_blocks))
     ubol_parts = _write_variant(outdir, title, now, "ubol",
                                 "uBlock Origin Lite (MV3)",
                                 ubol_body, max_part_bytes, paths)
