@@ -3,273 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-24 10:59:28 +0800
-! Last Modified: 2026-12-24 10:59:28 +0800 (北京时间 UTC+8)
+! Version: 2026-12-24 11:36:35 +0800
+! Last Modified: 2026-12-24 11:36:35 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 446795
+! Rules: 446725
 
-email.lc.fugleman.com.au$image
-email.lc.fuglemangroup.com.au$image
-email.lc.fulcrum.business$image
-email.lc.fulfillmentinfo.com$image
-email.lc.fulfilpotential.com$image
-email.lc.fullbloomcoaching.org$image
-email.lc.fullcircleleads.com$image
-email.lc.fullcolor.com$image
-email.lc.fullercenterdelaware.org$image
-email.lc.fullframesigns.com$image
-email.lc.fullmerfilms.com$image
-email.lc.fullrideu.com$image
-email.lc.fullsalessystem.com$image
-email.lc.fullsalvationapparel.com$image
-email.lc.fullsendwellness.com$image
-email.lc.fullstackcloser.ai$image
-email.lc.fulltablesystem.com$image
-email.lc.fullthrottletraders.com$image
-email.lc.fulltimepressure.com$image
-email.lc.fulltimepurposetraining.com$image
-email.lc.fullyactivated.co$image
-email.lc.fullyalivegcc.com$image
-email.lc.fullyautomated.io$image
-email.lc.fullychargedself.com$image
-email.lc.fullyexxposed.com$image
-email.lc.fullyinvested.com$image
-email.lc.fultonsheenapostolate.org$image
-email.lc.fulwoodfinancial.com$image
-email.lc.funandbliss.com$image
-email.lc.functionalfitnessin.com$image
-email.lc.funda2res.com$image
-email.lc.fundacionecap.org$image
-email.lc.fundamed.com$image
-email.lc.funddirect.ca$image
-email.lc.fundedbybolt.com$image
-email.lc.funders.es$image
-email.lc.fundingpipes.com$image
-email.lc.fundingsolutionsgroup.com$image
-email.lc.fundingtraders.com$image
-email.lc.funesfunds.org$image
-email.lc.funlifecoaching.com$image
-email.lc.funnelcrafters.com$image
-email.lc.funnelcrisp.com$image
-email.lc.funnelgenie.io$image
-email.lc.funnelhackexperts.com$image
-email.lc.funneljunkiesuniversity.co.za$image
-email.lc.funnelonomy.com$image
-email.lc.funnelpandit.com$image
-email.lc.funnelscake.com$image
-email.lc.funnelscene.com$image
-email.lc.funnelsfox.com$image
-email.lc.funnelsocean.com$image
-email.lc.funnelsolutions.io$image
-email.lc.funnelsurge.com$image
-email.lc.funnelsystem.io$image
-email.lc.funneltechllc.com$image
-email.lc.funnycenter.it$image
-email.lc.funnychristy.com$image
-email.lc.funschhealthandlife.org$image
-email.lc.funsizefarmsllc.com$image
-email.lc.funsystems.io$image
-email.lc.funtimeservices.com$image
-email.lc.fuoridallatrappola.it$image
-email.lc.fur-pawz.com$image
-email.lc.furlong-group.com$image
-email.lc.furrondy.net$image
-email.lc.fusion-solar.co.uk$image
-email.lc.fusionartcolearning.com$image
-email.lc.fusionautocraft.co.uk$image
-email.lc.fusionflowpro.com$image
-email.lc.fusionprocrm.com$image
-email.lc.fusionwellness.life$image
-email.lc.futurauniform.com$image
-email.lc.future-growth.nl$image
-email.lc.futurecareer.net$image
-email.lc.futurecept.com$image
-email.lc.futurehomes.com$image
-email.lc.futurehypnotist.com$image
-email.lc.futureleaderspreschool.com$image
-email.lc.futurelittlelearnersacademy.com$image
-email.lc.futureproofauthor.com$image
-email.lc.futurereadyhospitals.com$image
-email.lc.futures.org.au$image
-email.lc.futurevib.com$image
-email.lc.fuxremodela.buildtosell.pro$image
-email.lc.fuxsystem.de$image
-email.lc.fuzedelectricmaryland.com$image
-email.lc.fuzion.fit$image
-email.lc.fwatraining.co$image
-email.lc.fwusweden.se$image
-email.lc.fxbgneighbors.com$image
-email.lc.fyfenterprise.com$image
-email.lc.fyndyou.com$image
-email.lc.fyntro.ai$image
-email.lc.fysiofuture.nl$image
-email.lc.fysiomosae.nl$image
-email.lc.fysiotherapiewommels.nl$image
-email.lc.ga-guns.com$image
-email.lc.gabbysandscoaching.com$image
-email.lc.gabemade.co$image
-email.lc.gabeslifeplan.com$image
-email.lc.gablegrassroots.com$image
-email.lc.gabmartinelli.com$image
-email.lc.gabrielfinejewelers.com$image
-email.lc.gabriellapineronotary.com$image
-email.lc.gabrielleallennotarypublic.com$image
-email.lc.gademasonrylandscaping.com$image
-email.lc.gaetaproperties.com$image
-email.lc.gaffney-group.com$image
-email.lc.gafgoods.com$image
-email.lc.gafl-alarms.com$image
-email.lc.gagebowl.net$image
-email.lc.gagnonandwendt.com$image
-email.lc.gagpindustries.net$image
-email.lc.gaia-dental-studio.com$image
-email.lc.gaiafloor.com$image
-email.lc.gaiawellbeingmarketing.com$image
-email.lc.gainacre.com$image
-email.lc.galaxyaba.com$image
-email.lc.galeiguchinotary.com$image
-email.lc.galender.co$image
-email.lc.galicia.wine$image
-email.lc.galindo-media.com$image
-email.lc.gallaecia.com.mx$image
-email.lc.gallant.solutions$image
-email.lc.gallerianj.com$image
-email.lc.galyaofficial.com$image
-email.lc.gamache-construction.com$image
-email.lc.gambittech.net$image
-email.lc.gambyl.com$image
-email.lc.gamechangingaillc.com$image
-email.lc.gamerzdojo.org$image
-email.lc.ganaconkris.com$image
-email.lc.ganlife.com$image
-email.lc.ganocosmetics.com$image
-email.lc.gaowaschool.com$image
-email.lc.garagecabinetsunlimited.com$image
-email.lc.garagedooronfl.com$image
-email.lc.garageflow.vip$image
-email.lc.garageforce.com$image
-email.lc.garazsmedia.hu$image
-email.lc.gardainsurance.com$image
-email.lc.gardenergnome.com$image
-email.lc.gardenplacehotelbuffalo.com$image
-email.lc.gardensofprestige.ca$image
-email.lc.garmantrucking.net$image
-email.lc.garmentfactorydoctor.com$image
-email.lc.garnerautomation.com$image
-email.lc.garoofadvisors.com$image
-email.lc.garrettearthworks.com$image
-email.lc.garrettgunderson.com$image
-email.lc.garrettsmithnotary.com$image
-email.lc.garronproperties.com$image
-email.lc.garsen.es$image
-email.lc.gary.incomecollective.co.uk$image
-email.lc.garysamuelian.com$image
-email.lc.gasaccountants.com$image
-email.lc.gasket.agency$image
-email.lc.gate-keypers.com$image
-email.lc.gatewaydistribution.net$image
-email.lc.gatorepoxysolutions.com$image
-email.lc.gavin-baker.org$image
-email.lc.gayatriayurveda.ca$image
-email.lc.gaynor-elizabeth.com$image
-email.lc.gbdownersgrove.com$image
-email.lc.gbeaulieu.com$image
-email.lc.gbgobeyond.acr.fit$image
-email.lc.gbimmobilier.ca$image
-email.lc.gbkreality.com$image
-email.lc.gbmotorsdetailing.com$image
-email.lc.gboutdoors.ca$image
-email.lc.gcien.com$image
-email.lc.gciserviceca.com$image
-email.lc.gckconstruction.com$image
-email.lc.gcroofingtx.com$image
-email.lc.gcsit.ai$image
-email.lc.gd-leads.com$image
-email.lc.gdfdigitalmedia.com$image
-email.lc.gdr.es$image
-email.lc.gdwservices.com$image
-email.lc.geantdelimmobilier.com$image
-email.lc.gearupairsoft.com$image
-email.lc.gebearth.com$image
-email.lc.gee-fit.com$image
-email.lc.geekgirltech.com$image
-email.lc.geekhomeservices.com$image
-email.lc.geisegraphitesupply.com$image
-email.lc.gelderman.com$image
-email.lc.gelighthouseconsulting.com$image
-email.lc.gemalynn.com$image
-email.lc.gemconsultancyuk.com$image
-email.lc.gemlifecoaching.com.au$image
-email.lc.gemmafarhall.com$image
-email.lc.genay.ironbodyfit.com$image
-email.lc.genboostai.com$image
-email.lc.genderintelligence.com$image
-email.lc.geneclerkin.com$image
-email.lc.genedgeconsulting.org$image
-email.lc.genefrederickorg.com$image
-email.lc.geneparishinsurance.com$image
-email.lc.genepetrino.com$image
-email.lc.generaitedigital.com$image
-email.lc.generationnextfinancial.com$image
-email.lc.generatorbizhq.com$image
-email.lc.generouskingdom.net$image
-email.lc.genesiscontracting.biz$image
-email.lc.genesisexperiencia.com$image
-email.lc.genesismec.com$image
-email.lc.genesisprogram.com.au$image
-email.lc.genesissportsperformance.com$image
-email.lc.genexira.com$image
-email.lc.geniecummings-fordnotary.com$image
-email.lc.geniuswealthwithmel.com$image
-email.lc.genniesmithnotary.com$image
-email.lc.gensansignagemaker.site$image
-email.lc.gentlemancleaning.be$image
-email.lc.gentrymgmt.com$image
-email.lc.genuinecarept.com$image
-email.lc.genuinelygenesis.com$image
-email.lc.genx-next.com$image
-email.lc.genxdigital.io$image
-email.lc.geoffreyfullerton.com$image
-email.lc.geolead.cl$image
-email.lc.georankdigital.com$image
-email.lc.georgeandgiannafloydreentrycenter.org$image
-email.lc.georgeapapinc.com$image
-email.lc.georgelifecoaching.com$image
-email.lc.georgialogisticscontractors.com$image
-email.lc.georgiapromotions.com$image
-email.lc.georgiaworkinjurylawyer.co$image
-email.lc.geosential.com$image
-email.lc.geranshoemakernotary.com$image
-email.lc.germankitchensbysquare.co.uk$image
-email.lc.germatedenis.com$image
-email.lc.gerryrobert.com$image
-email.lc.gestaoarkhe.com$image
-email.lc.gestimpros.ca$image
-email.lc.gestion.mergeanalitica.com$image
-email.lc.gestionportailsante.com$image
-email.lc.gesundheitsnews.org$image
-email.lc.get-it.club$image
-email.lc.get-published.co.za$image
-email.lc.getagencyclients.com$image
-email.lc.getaifastpass.com$image
-email.lc.getaifluent.com$image
-email.lc.getaisvc.com$image
-email.lc.getalfaimagination.com$image
-email.lc.getamazingassessments.com$image
-email.lc.getamobilenotary.com$image
-email.lc.getapextalent.com$image
-email.lc.getascentrix.com$image
-email.lc.getaxisva.com$image
-email.lc.getbestlawfirmads.com$image
-email.lc.getbusinessbump.com$image
-email.lc.getcelix.com$image
-email.lc.getcharlie.email$image
-email.lc.getcheckcheck.com$image
-email.lc.getclaritycounseling.com$image
-email.lc.getclientsflow.com$image
-email.lc.getcoachpipes.com$image
-email.lc.getconvrtd.com$image
-email.lc.getcreditreset.com$image
 email.lc.getcrestfield.com$image
 email.lc.getcultureful.com$image
 email.lc.getdesignlabs.com$image
@@ -446803,3 +446541,195 @@ yesstyle.com##div[class*="cookieConsentForEU-"]
 yesstyle.com##div[class*="discountBarContainer"]
 yestervid.com##.et_social_mobile.et_social_fadein
 yesvids.com###relatedContainer > div[style^="clear: both;"]
+yesvids.com,tranny.one##.flirt-block > div[class^="ads"]
+yesweekly.com##.block-newsletter-signup
+yeswegays.com##.header > .nav > ul > li > a[href^="https://www.flirt4free.com/"]
+yeswegays.com##.spot-bottom
+yeswegays.com##.thumb_spots
+yeswegays.com##.twocolumn > .r-col > .side-spot
+yeswegays.com##a.btn-offer[href^="https://www.men.com/"]
+yeswegays.com#?#.header > .nav > ul > li:has(> a[href^="https://www.flirt4free.com/"])
+yetkinreport.com,news.awa.fm##.blog-item-share
+yeyemo4.com,yeyemo5.com,yeyemo6.com,yeyemo7.com,yeyemo8.com,yeyemo9.com##center > a[target="_blank"] > img
+yeyiangaming.com#@##cookie-banner
+yeyiangaming.com#@#.cookie-banner:not(body):not(html)
+yf.com.tr##div[class^="StockMarketLiveAnalysisBanner_"]
+yfood.eu##.shopify-section > div.w-full[style="background-color:#f6f6f6"] > .container-md
+yfood.eu##body > div[style^="background: rgb(246, 246, 246)"][style*="bottom: 0px;"]
+yfsp.tv#@#.share-top
+ygdy8.cc##.container > a[href^="/"]
+ygdy8.cc##body > a[href^="/"]
+ygeiamou.gr##.banners-section
+ygeiaonline.gr##.booking-sticky-footer
+yggtorrent.ch##.ad-alert-wrapper
+yggtorrent.li##.ad-alert-message
+yggtorrent.nz,yggtorrent.si##.ad-alert-wrapper
+yggtorrent.org##.promo-container
+yggtorrent.org##.turbo-promo-modal
+ygosu.com###sns_bar
+ygosu.com##iframe[src^="https://cdn.nhnace.com"]
+ygosu.com##iframe[src^="https://tab2.clickmon.co.kr"]
+ygosu.com#$#hide-if-matches-xpath '//div[@style="text-align:center"][./iframe[@src]]'; hide-if-matches-xpath './/a[contains(@href,"board/ad")]/parent::td/parent::tr[1]'
+yhcres.top###adblock-modal
+yhprn.com##div[class]:has(> iframe[src^="//img.3dfulicai.com/"])
+yhteishyva.fi##a[href="http://go.yhteishyva.fi/app"]
+yibian.hopto.org###no-adblock-box
+yibian.hopto.org###we-use-cookie
+yibian.hopto.org##.yb-apng
+yicai.com##.dfb-ad
+yicai.com##.gg_loadpage
+yicai.com##.gg_pop
+yicai.com##.gg_preview
+yiche.com##.focusad-box-s
+yiche.com##.focusbglink-s
+yiche.com##.h-gd-box
+yiche.com##.h-middle-gd-box
+yiche.com##.news-head > div.news-head-adv:first-child, div.words-ad-list
+yiche.com##.right-box > div[class^="ad"]
+yiche.com##div[class*="-adv"]
+yiche.com##div[class*="words-ad"]
+yidianzixun.com##.layer-download
+yidio.com##.tt
+yiff-party.com##.ads-postpage
+yiffer.xyz##.w-\[160px\].overflow-hidden[style="min-height:226px"]
+yify-subs.xyz##ab-detector
+yify.guide##img[style="max-width:40%;height:auto;"]
+yifymovies.tv##.sidebar .textwidget > div[style*="width: 300px; height: 600px;"]
+yifysubtitles.me##a.btn-success[target="_blank"]
+yigitalisveris.com.tr##.kvk-information-master
+yigujin.cn###cebianlan img[src*="/tp/"]
+yigujin.cn##a[href^="http"]:not([href$=".html"]) > img[src*="/tp/"]
+yii666.com##.widget-asst > p > a[href^="http"]:not([href*="yii666.com"])
+yimenapp.com##.widget_image_ad
+yimenapp.com,sssam.com##.widget_html_ad
+yimuhe.com###maincontent3 > div[style^="height"]
+ying35.com##table:has(a[href*="/fei-ad"])
+ying35.com#?#table:-abp-has(a[href*="/fei-ad"])
+ying35.com#?#table:has(a[href*="/fei-ad"])
+yingav.com##.spots
+yingav.net##.offer_intro
+yirmidort.tv###embedVideoFooter
+yirmidort.tv##.bizitakipet
+yirmidort.tv##.social > .facebook
+yirmidort.tv##center:has(> div > div[id^="div-gpt-ad"])
+yirmidort.tv##div[style="width:346px;height:248px"]
+yirmidort.tv,trk7.ru##.news-detail-share
+yisu.com##.coupon-get-link
+yiv.com###AdBlockMessage
+yiv.com##.GUIAdvertisement
+yiv.com##.game_top_ad
+yiv.com#@##adsContainer
+yiv.com,freegames.com,yad.com###moneyNoticeMessage
+yixingjia.com###wp > table[width="960"]
+yiyouliao.com##.yyl-ads-swiper
+yiyouliao.com##.yyl-weiruan-ads-list-item:has(> div#small1)
+yiyouliao.com##.yyl-weiruan-ads-swiper
+yiyouliao.com##.yyl-weiruan-news-ad-item
+yiyouliao.com##.yyl-weiruan-video-list-item:has(> div#small2)
+yiyouliao.com#?#.yyl-weiruan-ads-list-item:has(> div#small1)
+yiyouliao.com#?#.yyl-weiruan-video-list-item:has(> div#small2)
+yizhibo.com###J_reg_guide
+yjcf360.com##.side_box
+yjcf360.com##.side_box2
+yk.kz##.main_carousel
+ykdaldabang.com###app-popup
+ykdaldabang.com##button[class^="host_common_popup_bg__"]
+ykt.ru##.n-banner--adblocked
+ykt.ru##.n-m-post_footer_social
+ykxs.cc##a[href^="javascript"]
+yle.fi###share-menu-button
+yle.fi###sticky-share-menu-button
+yle.fi##.yle__article__shareButtons
+yle.fi##div[class^="ShareControls__"]
+yle.fi#?##main-bottom > div[class^="GridSystem"]:has(> div[data-analytics-headline-link="true"] > a[href^="https://yle.onelink.me/"])
+yle.fi#?#div[class^="GridSystem"]> div[class^="RoundedCorners"] > div[data-analytics-headline-link="true"]:has(> a[href^="https://yle.onelink.me/"])
+ylilauta.org##.card.a
+yllix.com##[href^="http://click2.yllix.com/"]
+ylnet.com.cn##.ad-con
+ymobile.jp##.lp-cta-wrapper
+ymovies.*##.alert-danger.alert
+ymovies.to###banner_publi
+ymp4.download###results a[href][target="__blank"]
+yna.co.kr##.wrap-source:has(> a[href^="https://www.google.com/preferences/source?q="])
+yna.co.kr##button[data-stat-code^="header_share_"]
+ynet.co.il###blanket:empty
+ynet.co.il##.HomepageTwoDivAds
+ynet.co.il##.block.B1.spacer div.general-image
+ynet.co.il##.block.B2b.spacer div.dy_unit
+ynet.co.il##.marketingRecommended
+ynet.co.il##.promolightboxmvc
+ynet.co.il##button[class^="shareIcon"]
+ynet.co.il##div[class^="MarketingCarousel"]
+ynet.co.il##div[id^="marketschedual"]
+ynet.co.il##div[id^="taboola"]
+ynet.co.il,ynetnews.com##.AccordionShareWrapper
+ynet.co.il,ynetnews.com##.SiteArticleSocialShareNew1280
+ynet.com###ynetG_B1
+ynetnews.com##.AccordionShareWrapper
+ynetnews.com##.ResSocialArticle
+ynetnews.com##.iframe-script
+ynetnews.com##[style="display: flex; justify-content: center; width:100%;height:65px;border: 1px solid #e6e6e6;border-radius: 5px;background-color: #fff;box-sizing: border-box; margin: 20px auto;"]
+ynetnews.com##a[href^="javascript"][onclick*="Share"][onclick*="window.open"]
+ynetnews.com##button[class^="shareIcon"]
+ynetnews.com##button[title="Facebook"]
+ynetnews.com##button[title="Twitter"]
+ynetnews.com##button[title="Whatsapp"]
+ynetnews.com##div[data-contents] > div[style]:has(> div[style] > a[href^="https://www.google.com/preferences/"])
+ynetnews.com##div[data-contents] > iframe[src^="https://p.ynet.co.il/"]
+ynetnews.com##iframe[title="p-ynet-co"]
+ynetnews.com,vesty.co.il##.articleShareButtons
+ynjn.jp##.S-footer__share
+ynjn.jp##.S-top__hero__store
+ynjn.jp##.applicationIntroduction
+ynjn.jp##.flex:has(> a[href^="https://twitter.com/intent/tweet?"])
+ynjn.jp##article.fixed > .items-center.text-white:has(> div > a[href*="/privacy/privacy_detail.html"])
+ynk-blog.com,3dyasan.com,gamenv.net,avitter.net,blogk.com,motofan-r.com,sim-kichi.monster,pepar.net,54.238.186.141,fchopin.net,compota-soft.work,shittokuadult.net,neuna.net,uur-tech.net,kenta2222.com,schildempire.com,lionsfan.net,putlog.net,speculationis.com,pasokau.com##body > #container > footer#footer ~ div[id][class*=" "]
+yocast.tv###notice
+yocast.tv###ra9e
+yocast.tv##.player_div + #video_ads_overdiv + div
+yocast.tv#@##adblock
+yocoolnet.in###mobile_inplayer
+yodesiserial.su###getad
+yodesiserial.su##.stream-item-above-post-content > div[style^="background-image:url("]
+yodiz.com###footMsgYodiz
+yodobashi.com##.srcResultPromotionItem
+yodobashi.com#?#.pDetailCaption:has(> div.pDetailSNS)
+yodobashi.com,utaten.com##.snsNav
+yodosha.co.jp##.banner-block
+yofreesamples.com##.com-ad
+yogainternational.com##div[class^="elements__Banner-"]:has(> div > a[href$="-privacy-policy"])
+yogajournal.jp##.fixed_horoscope
+yogajournal.jp##.sec_mail
+yogajournal.jp##.snsShare__items
+yogajournal.jp,kobe-journal.com,kobe-np.co.jp,livelaw.in##.preferred-source-banner
+yogajournal.ru##.block_subscribe
+yogamarket.com.ua##.social > hr + b
+yogaporn.net##.media_spot
+yogatrain.ru###reallike_div
+yogaworld.de##.mailpoet_form
+yogaworld.de##.mailpoet_form_popup_overlay
+yohane.net##div[class^="p-share_"]
+yoho.games##div[class^="ads-area-"]
+yoigo.com#@#thor-cookies
+yoka-mall.com###cookieConsentBannerRoot
+yokohama-sports.com##.antenna-midashi
+yokohama-sports.com##.text-rss-list
+yoku-mite.care##.sns_list
+yoku-mite.care,np-labo.com,pairs.lv,lotte.co.jp,a-onstore.jp,4uso-anime.com,cs.furyu.jp##.sns_wrap
+yolculukterapisi.com###sidebar > aside#text-12
+yolculukterapisi.com###sidebar > aside#text-16
+yolo.style,funq.jp,kosodatemap.gakken.jp,report.iko-yo.net,sakigake.jp##.p-article-share
+yoloxxx.com##.head-menu li:has(> a[rel="sponsored"])
+yoloxxx.com##.yolo-native-slot
+yoloxxx.com,hihentaiporn.com,rat.xxx,hdtube.porn,pornid.*##.player-top-line
+yomahub.com##.sidebar-slot
+yomeruba.com##.shopModule .sns
+yomi.to#$#abort-current-inline-script localStorage unloaded_at
+yomiraw.com##button[aria-label*="App"]
+yomiraw.com,mangaraw.*##pwa-install
+yomitai.jp##.social-button-series
+yomiuri.co.jp###p-emergency-news-obit:has(> .p-header-notice__item a[href^="https://www.google.com/preferences/source?q="])
+yomiuri.co.jp##.fn-article-social-share
+yomiuri.co.jp##.home-2021-ad-head-sp
+yomiuri.co.jp##.home-special-a
+yomiuri.co.jp##.js-footer-2020-subscribe
