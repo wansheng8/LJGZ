@@ -3,11 +3,16 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:01:44 +0800
-! Last Modified: 2026-12-25 11:01:44 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 11:13:24 +0800
+! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 432268
+! Rules: 432269
 
+email.lc.auradental-london.co.uk$image
+email.lc.auraemedspa.com$image
+email.lc.aurafemmewellness.com$image
+email.lc.aurafitglobal.com$image
+email.lc.auralstate.com$image
 email.lc.auralstate.gay$image
 email.lc.aureusfinancial.com.au$image
 email.lc.aurisins.com$image
@@ -432272,7 +432277,3 @@ newegg.com##div[class*="-sponsored"]
 newegg.com##div[class^="sponsored-brands-"]
 newegg.com##span[data-nosnippet="true"] > .sponsored-brands-items
 newegg.com##+js(json-prune-fetch-response,  RecommendItems.RecommendInfo.[-].DataSource.[=].spsr RecommendInfo.[-].DataSource.[=].spsr, , m/product/ajax/productPersonalization)
-newegg.com##+js(set-constant, GA4LPHandler, noopFunc)
-newegg.com##+js(set-constant, __initialState__.SponsoredBrand, emptyObj)
-newegg.com##.product-banner:has-text(Sponsored)
-newegg.com#@#.ad-click

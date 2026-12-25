@@ -3,11 +3,17 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:01:44 +0800
-! Last Modified: 2026-12-25 11:01:44 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 11:13:24 +0800
+! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 427414
+! Rules: 427418
 
+email.lc.angolosolare.it$image
+email.lc.angusfraserpublishing.com$image
+email.lc.angyalikezek.hu$image
+email.lc.aniljalali.com$image
+email.lc.anima-health.com$image
+email.lc.animaka.fr$image
 email.lc.animalchemy.com$image
 email.lc.anitaaikinsnotary.com$image
 email.lc.anjtotalservices.com$image
@@ -427420,5 +427426,3 @@ met.bz##+js(aopr, AaDetector)
 met.bz##+js(noeval)
 met.com##.met-cookie
 meta-preisvergleich.de###cookiewarnung
-meta-ratings.kz,metarating.com.ua,metaratings.by,metaratings.ru,metaratings.tj##div[class^="CookieAllowance-module-"]
-meta-ratings.kz,metaratings.by,metaratings.ru##div[class^="Subscribe-module-"][class$="__subscribe"]
