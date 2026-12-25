@@ -3,136 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:13:24 +0800
-! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 13:06:33 +0800
+! Last Modified: 2026-12-25 13:06:33 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 93114
+! Rules: 92982
 
-meta-ratings.kz,metarating.com.ua,metaratings.by,metaratings.ru,metaratings.tj##div[class^="CookieAllowance-module-"]
-meta-ratings.kz,metaratings.by,metaratings.ru##div[class^="Subscribe-module-"][class$="__subscribe"]
-meta.ai#%#//scriptlet('trusted-click-element', 'body > div[class*="x1n2onr6 x1vjfegm"] div[aria-hidden="true"] + div div[role="button"] > div[role="none"][class^="x1ja2u2z"][class*="x1oktzhs"]', '!cookie:wd')
-meta.com##[aria-label^="Share article "]
-meta.com##div[class] > div:has(> div[role="button"] > div > div > div > svg > path[d^="M11 4a1"])
-meta.com##div[data-surface="/footer"] > div > div:has(form[method="POST"])
-meta.com#%#//scriptlet('trusted-click-element', 'div[data-testid="cookie-policy-dialog"] button[data-testid="cookie-policy-manage-dialog-decline-button"]')
-meta.ua##.telegram-ad
-metabattle.com###inca1
-metabattle.com###inca2
-metabo.com##nsd-cookie-banner
-metabomb.net##.advert-container
-metabomb.net,eurogamer.it,eurogamer.net,eurogamer.pl,eurogamer.pt,rtlnieuws.nl#@##onetrust-consent-sdk
-metabomb.net,eurogamer.net##.mobile-mpu-wrapper
-metabomb.net,nintendolife.com,usgamer.net,vg247.com##.cookie-gdpr
-metabot.gg##+js(addEventListener-defuser, np.detect, detail.blocking)
-metabot.gg##+js(set-constant, nitroAds.abp, true)
-metabot.gg##body > div[style^="background:"][style*="position: fixed; display: flex; align-items: center; justify-content: center; inset: 0px; z-index:"]
-metabot.gg#%#//scriptlet('prevent-addEventListener', 'np.detect', 'detail.blocking')
-metabot.gg#%#//scriptlet('set-constant', 'nitroAds.abp', 'true')
-metacareers.com##._aiet
-metacareers.com,meta.com#%#//scriptlet('trusted-click-element', 'body > div[class="x1n2onr6 x1vjfegm"] div[aria-hidden="false"] div[class]:last-child > div[aria-hidden="true"] + div div[role="button"] > div[role="none"][class^="x1ja2u2z"][class*="xtvsq51"]')
-metacritic.com##+js(rpnt, script, adsEnabled:true, adsEnabled:false)
-metacritic.com##+js(set-constant, googletag.setConfig, noopFunc)
-metacritic.com##+js(trusted-set-session-storage-item, BT_AM_SOFTWALL_DISMISSED, {"element":"continue-to-site"})
-metacritic.com##.ad_unit
-metacritic.com##.c-adMpu
-metacritic.com##.c-adsGallerySlot
-metacritic.com##.c-expressvpn
-metacritic.com##.fandom-ad-placeholder
-metacritic.com##.follow_like_module
-metacritic.com##.mobile_nav_ad_space
-metacritic.com#$#.title_bump > .ad_unit + .browse_list_wrapper + div[style="padding-bottom: 30px; display: none !important;"] + .browse_list_wrapper { border-top: none !important; padding-top: 0 !important; }
-metacritic.com#$#.title_bump > .ad_unit + .browse_list_wrapper { border-top: none !important; padding-top: 0 !important; }
-metacritic.com#%#//scriptlet('set-constant', 'googletag.setConfig', 'noopFunc')
-metacritic.com#%#//scriptlet('set-local-storage-item', 'uds_anon_id', '$remove$')
-metacritic.com#?#.title_bump > .ad_unit + .browse_list_wrapper + div[style*="padding-bottom:"][style*="30px;"]:has(> .ad_unit)
-metacritic.com#@##onetrust-consent-sdk
-metacritic.com#@#.esite_list
-metacritic.com,femmeactuelle.fr###bt-softwall
-metacritic.com,gamespot.com#%#//scriptlet('set-local-storage-item', 'ppid', '$remove$')
-metacritic.com,tvguide.com##.fandom-ad-placeholder
-metaculus.com##.page-header__icons
-metadata2go.com,pdf2go.com,video2edit.com,img2go.com,online-convert.com###qg-toast
-metadefender.com##.bg-bluerocratic
-metadefender.com##div[data-testid="banner"]:has(a[href="https://www.opswat.com/legal/cookies-policy"])
-metadriveweb.com##.pum-overlay[data-popmake*="popup-newsletter"]
-metager.org##+js(href-sanitizer, a[href^="https://metager.org/partner/r?link=http"], ?link)
-metager.org##.quicktip[type="spendenaufruf"]
-metager.org##.result:has(.partnershop-info)
-metager.org##.result:has(a[href^="https://metager.org"][href*="/partner/r?"])
-metager.org##.result:has(a[href^="https://r.search.yahoo.com/"])
-metager.org##a[href^="https://metager.org"][href*="/partner/r?"]
-metager.org##a[href^="https://r.search.yahoo.com/"]
-metager.org#$?##results > div.result:has(> div.result-header > div.result-subheadline > a.result-link > span.advertisement-mark) { remove: true; }
-metager.org#$?##results > div.result:has(> div.result-header > div.result-subheadline > a[href="https://metager.org/partnershops"]) { remove: true; }
-metager.org#?##results > div.result:has(> div.result-header > div.result-subheadline > a.result-link > span.mark:contains(Ad))
-metal-hammer.de##.ph-article-share-bar
-metal-shop.eu###nextcreBotDialog
-metalife.co.jp##aside[class^="Layout_sidemenu"]
-metallica.com#@#.privacy_policy_message_box
-metallinvestbank.ru##.article-detail__promo
-metallinvestbank.ru##.cookies-window
-metallinvestbank.ru##.index-apps
-metalmagazine.eu#%#//scriptlet('set-cookie', 'analytics_consent', 'false')
-metalmagazine.eu#%#//scriptlet('set-cookie', 'cookies_requested', 'true')
-metalsucks.net###ms-newsletter-2
-metalsucks.net###ms-newsletter-3
-metalsucks.net##.single-300-insert
-metalsucks.net##.spcv_fau-container
-metamask.io##+js(set-local-storage-item, privacyModalSeen, true)
-metanit.com##.socBlock
-metaporky.site##table[width="”520″"]
-metar-taf.com##.controls-right
-metar-taf.com##.download-info
-metaratings.ru,metaratings.by,metarating.com.ua,meta-ratings.kz##div[class*="SportHome_bonusesCarousel__"]
-metaratings.ru,metaratings.by,metarating.com.ua,meta-ratings.kz##div[class^="Subscribe_"]
-metart.com##div[class^="sc-"][class$="active"][style="text-align: center;"]
-metasrc.com###footer-content
-metasrc.com###header_wrapper
-metasrc.com##div#side-video
-metasrc.com##div[data-ad-disabled]
-metasrc.com##div[style="display: flex;justify-content: center;"] > div:first-child[class] + div[class] + div[class]:last-child:empty
-metasrc.com#%#//scriptlet("set-constant", "AdBlocker", "false")
-metastats.net###page-wrapper > div.row:nth-of-type(1)
-metastats.net##.col-md-6:style(height: 150px !important;)
-metaswitch.com##.pum-container
-metatft.com##.AppAdContainer
-metatft.com##.VideoAdContainer
-metatft.com,zhihu.com##.AdblockBanner
-metatrader4.com###float-vertical-panel
-metatrader5.com,mql5.com##.float-vertical-panel
-metbuat.az##.col-sm-8 > [class="wh_box hidden-sm hidden-xs"]
-metbuat.az##.col-sm-8 > div.wh_box:has(> div.row > div > ins)
-metbuat.az##.col-sm-8 > div.wh_box:has(> iframe[src^="https://azvision.az/"])
-metbuat.az##.news_in_content > article:has(> b > i.fa-whatsapp)
-metbuat.az##.news_in_content > div.visible-md:has(> div.row > iframe[src^="https://ad.adriver.ru/"])
-metbuat.az##.row > div[class="col-sm-4 col-md-3 col-lg-3"] > div[class="scrool_news hidden-xs hidden-sm"]
-metbuat.az##.row > div[class="col-sm-8 col-md-9 col-lg-9"] > div[class="wh_box"]
-metbuat.az##.scrool_news:has(> a[target="_blank"] > img)
-metbuat.az##.wh_box a[href="https://livescore.az"]
-metbuat.az##a[href="https://medialiteracy.media.gov.az"]
-metbuat.az##div[style="margin-top: 10px; text-align: center"]
-metbuat.az#$#.tnav { margin-top: auto!important; }
-metbuat.az#?#body > .container.z-index-up:has(.z-index-up a[href][target="_blank"])
-meteo.be###kmcc-cookie-bar
-meteo.org.pl##+js(ra, oncontextmenu)
-meteo.pl###wtg_sg_bill_top
-meteo.ua##.add-favourites
-meteo60.fr##.encart336SmartVertical
-meteo60.fr##.encart750x300
-meteoblue.com##+js(set, mb.advertisingShouldBeEnabled, false)
-meteoblue.com##.ad1-box
-meteoblue.com##.ad1-disable
-meteoblue.com##.fixity > div#news
-meteoblue.com##.footer-options
-meteoblue.com##.successMessage
-meteoblue.com##.twitter-follow-wrapper
-meteoblue.com##.wrapper-sda
-meteoblue.com##div[id^="display_mobile_ad"]
-meteoblue.com##main > div > div > div > div[style="width: 300px; height: 250px;"]
-meteoblue.com#$#.gdpr_message { display: none !important; }
-meteoblue.com#$#body > #modal { display: none!important; }
-meteoblue.com#$#body { overflow: auto !important; }
-meteoblue.com#$#body { overflow: visible!important; }
 meteoblue.com#%#//scriptlet("set-constant", "mb.advertisingShouldBeEnabled", "false")
 meteoblue.com,ajinomoto.co.jp,wsj.com##.gdpr-message
 meteocentrum.cz###adform_leaderboard
@@ -1880,8 +1755,6 @@ mmo4me.com#?#.p-body-sidebar > .block > .block-container:has(> h3.block-minorHea
 mmocs.com##body > div.service
 mmoculture.com##.asbybgn
 mmoculture.com##.mmoc-ad
-mmoculture.com##.mmoc-sidebar--ads ~ .mmoc-content:style(grid-column: 1 / -1 !important;)
-mmoculture.com##.mmoc-sidebar--ads:style(display: none !important;)
 mmoculture.com#$#.mmoc-sidebar--ads { display: none !important; }
 mmoculture.com#$#.mmoc-sidebar--ads ~ .mmoc-content { grid-column: 1 / -1 !important; }
 mmoga.co.uk,mmoga.com,mmoga.de,mmoga.es,mmoga.fr,mmoga.se##.likeBtn
@@ -45832,7 +45705,6 @@ swiatsypialni.pl,materiels-electriques.fr,audiotrendt.com.pl,dolasu.pl,kenayeuro
 swiftuploads.com##+js(addEventListener-defuser, DOMContentLoaded, decodeURIComponent)
 swiftuploads.com##+js(addEventListener-defuser, click, document.body.appendChild)
 swiftuploads.com##+js(remove-attr, onclick, button[onclick*='window.open('])
-swiftuploads.com##.download-type.original-button, #down_2Form, #originalDownloadBtn:style(display: block !important;)
 swiftuploads.com#$#.custom-download-button, .custom-download-section, #customDownloadBtn { display: none !important; }
 swiftuploads.com#$#.download-type.original-button, #down_2Form, #originalDownloadBtn { display: block !important; }
 swiftuploads.com#%#//scriptlet("remove-attr", "onclick", "button[onclick*='window.open(']")
@@ -77172,7 +77044,6 @@ zzzyk.com###Tinfo
 @@||activistpost.com/wp-$script,1p
 @@||ad*.adbreak.ch/*ad_block=$domain=tio.ch
 @@||ad*.liverail.com/?LR_$object-subrequest,domain=play.tv|playtv.fr
-@@||ad-api-v01.uliza.jp^$script,xhr,domain=golfnetwork.co.jp|tv-asahi.co.jp
 @@||ad-api-v01.uliza.jp^$script,xmlhttprequest,domain=golfnetwork.co.jp|tv-asahi.co.jp
 @@||ad-cdn.bilgin.pro/app/ad-*.min.js$domain=medyafaresi.com
 @@||ad-delivery.net/px.gif?$domain=explorecams.com
@@ -81278,7 +81149,6 @@ zzzyk.com###Tinfo
 @@||content.jwplatform.com^$domain=tomshardware.com
 @@||content.newegg.com$document
 @@||content.online-banking.sabbnet.com/app/group/gpib/cmn/js/webtrends.js^$script,1p
-@@||content.pouet.net/avatars/adx.gif$image,~3p
 @@||content.pouet.net/avatars/adx.gif$image,~third-party
 @@||content.s8bbs.com/ad/bbs/*.jpg
 @@||content.st^$generichide
@@ -85993,7 +85863,6 @@ zzzyk.com###Tinfo
 @@||leechall.download^$script,1p
 @@||leechpremium.net^$ghide
 @@||leerolymp.com/_nuxt/300-250.$script,~third-party
-@@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~3p
 @@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~third-party
 @@||lefile.cn/??*,
 @@||legendstracking.com/js/legends-tracking.js$~third-party
@@ -90948,7 +90817,6 @@ zzzyk.com###Tinfo
 @@||suning.cn/project/msIndex/js/??
 @@||sunkost.no/static/*/frontend/Convert/sunkost/nb_NO/Amasty_GdprFrontendUi/$domain=sunkost.no
 @@||suntory.co.jp/beer/kinmugi/css2020/ad.css?
-@@||suntory.co.jp/beer/kinmugi/img/ad/$image,~3p
 @@||suntory.co.jp/beer/kinmugi/img/ad/$image,~third-party
 @@||supabase.co/auth/v*/user|$stealth=3p-auth
 @@||supabase.co/rest/v*/audio_files$stealth=3p-auth

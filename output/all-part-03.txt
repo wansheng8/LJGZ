@@ -3,245 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:13:24 +0800
-! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 13:06:33 +0800
+! Last Modified: 2026-12-25 13:06:33 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 427418
+! Rules: 427311
 
-email.lc.angolosolare.it$image
-email.lc.angusfraserpublishing.com$image
-email.lc.angyalikezek.hu$image
-email.lc.aniljalali.com$image
-email.lc.anima-health.com$image
-email.lc.animaka.fr$image
-email.lc.animalchemy.com$image
-email.lc.anitaaikinsnotary.com$image
-email.lc.anjtotalservices.com$image
-email.lc.anmhvac.com$image
-email.lc.annaattolico.com$image
-email.lc.annaciccone.it$image
-email.lc.annaromonotary.com$image
-email.lc.annaware.com.au$image
-email.lc.annbellnotary.com$image
-email.lc.anneharrer.com$image
-email.lc.anneloay.biz$image
-email.lc.annemageenotary.com$image
-email.lc.annemarie-soulsanctuary.com$image
-email.lc.anneruthmarie.com$image
-email.lc.annettearnold.com$image
-email.lc.annettebrunonotary.com$image
-email.lc.annettecosbynotary.com$image
-email.lc.anniebarber.com$image
-email.lc.annieclaire.eu$image
-email.lc.anniesangels.org$image
-email.lc.anniestern.com$image
-email.lc.anniewhitakerphotography.com$image
-email.lc.annjewettnotary.com$image
-email.lc.annmariemcdevittaffiliate.com$image
-email.lc.annmracek.com$image
-email.lc.annualhomeservice.com$image
-email.lc.annuityeducator.com$image
-email.lc.annuityinformationcenter.com$image
-email.lc.annuityrefi.com$image
-email.lc.anodic.com.au$image
-email.lc.anotherbrilliantidea.com$image
-email.lc.anotherworld-conyers.com$image
-email.lc.anquinettemillernotary.com$image
-email.lc.anrlifelegacy.com$image
-email.lc.ansdatasolutions.com$image
-email.lc.answerli.ai$image
-email.lc.antares.systems$image
-email.lc.antaressc.com$image
-email.lc.antblairinternational.com$image
-email.lc.antenriquez.com$image
-email.lc.anthonybeale.ie$image
-email.lc.anthonyrichardsonnotary.com$image
-email.lc.anthonywebbnotary.com$image
-email.lc.anthonywhitaker.com$image
-email.lc.anthres.com$image
-email.lc.antiagingmedspa.com$image
-email.lc.antialienate.com$image
-email.lc.antibes.ironbodyfit.com$image
-email.lc.antinfortunisticadellavalle.com$image
-email.lc.antoinesprinkler.com$image
-email.lc.antoinettemuro.com$image
-email.lc.antoncunningham.com$image
-email.lc.antondanylukfitness.com$image
-email.lc.antonidinamar.com.br$image
-email.lc.antoniocalefato.com$image
-email.lc.antoniofuentesnotary.com$image
-email.lc.antoniopalometnotary.com$image
-email.lc.antoniorthompson.com$image
-email.lc.antonioskeeters.com$image
-email.lc.antoniotalamantesjrnotary.com$image
-email.lc.antonsystemsgrow.com$image
-email.lc.antony-antic.com$image
-email.lc.antuns.com$image
-email.lc.antwilliams.com$image
-email.lc.anuantonymd.com$image
-email.lc.anvitaxis.com$image
-email.lc.anwanregenerativecenter.site$image
-email.lc.anwaraikennotary.com$image
-email.lc.anybehaviored.co$image
-email.lc.anydress.nl$image
-email.lc.anythinggoesspringfield.com$image
-email.lc.anytimefitnesschesterland.com$image
-email.lc.anytimefitnesskent.com$image
-email.lc.anytimefitnessnewbury.com$image
-email.lc.anytimefitnessnorthridgeville.com$image
-email.lc.anytimefitnessuniversityheights.com$image
-email.lc.anytimestaff.com.au$image
-email.lc.anywhereauntrepreneur.com$image
-email.lc.ao1roofing.com$image
-email.lc.aoebookkeeping.com$image
-email.lc.aotrading.io$image
-email.lc.aoxperts.com$image
-email.lc.apachebusinesssolutions.com$image
-email.lc.apatotalcarcare.com$image
-email.lc.apbuyersagency.com.au$image
-email.lc.apconleads.com$image
-email.lc.apex-business-solutions.us$image
-email.lc.apex.asphaltadvisors.com$image
-email.lc.apexalliancemedia.com$image
-email.lc.apexcoaching.com.au$image
-email.lc.apexcoagency.com$image
-email.lc.apexcoatingpros.com$image
-email.lc.apexcryptoconsulting.com$image
-email.lc.apexdentalsolutions.info$image
-email.lc.apexdigitalplus.com$image
-email.lc.apexelectricalgander.com$image
-email.lc.apexexteriorlighting.com$image
-email.lc.apexfencingandroofing.us$image
-email.lc.apexfitnessadvisory.com$image
-email.lc.apexgymconsulting.com$image
-email.lc.apexhealthmove.com.au$image
-email.lc.apexiaglobal.com$image
-email.lc.apexionresearchlabs.com$image
-email.lc.apexlead.services$image
-email.lc.apexlistingsystems.com$image
-email.lc.apexlongevityrx.com$image
-email.lc.apexmortgages.com.au$image
-email.lc.apexmotorleads.com$image
-email.lc.apexmtgs.com$image
-email.lc.apexonefl.com$image
-email.lc.apexproteges.com$image
-email.lc.apexrdm.com$image
-email.lc.apexrealestateinvestment.com$image
-email.lc.apexroofingsolution.com$image
-email.lc.apgvse.com$image
-email.lc.aphainc.com$image
-email.lc.api.editoria.app$image
-email.lc.apis-cor.com$image
-email.lc.aplawyers.ca$image
-email.lc.aplumbingllc.com$image
-email.lc.aplusacademy.com.mt$image
-email.lc.apluspurge.com$image
-email.lc.aplustutoring.co.uk$image
-email.lc.apluswindowcleaningandsolar.com$image
-email.lc.apogee926.com$image
-email.lc.apogeealliancepa.com$image
-email.lc.apogeebasketballacademy.com$image
-email.lc.apogeecachevalley.com$image
-email.lc.apogeecentralflorida.com$image
-email.lc.apogeeclt.com$image
-email.lc.apogeegulfcoast.com$image
-email.lc.apogeehenderson.com$image
-email.lc.apogeehonolulu.com$image
-email.lc.apogeehorizons.com$image
-email.lc.apogeeleaguecityeast.com$image
-email.lc.apogeenoco.com$image
-email.lc.apogeenova.com$image
-email.lc.apogeequantico.com$image
-email.lc.apogeesacramento.com$image
-email.lc.apogeesaintjoseph.com$image
-email.lc.apogeeschooltomball.com$image
-email.lc.apogeestrong608.com$image
-email.lc.apogeetriangle.org$image
-email.lc.apollohousenyc.com$image
-email.lc.apolloimage.net$image
-email.lc.apollomarketings.com$image
-email.lc.apollopcny.com$image
-email.lc.apothecaryenergy.com$image
-email.lc.apowerconsulting.com$image
-email.lc.app.heytmate.com$image
-email.lc.app.leadgo.hu$image
-email.lc.appealboost.com$image
-email.lc.appemailservices.com$image
-email.lc.appfordsolutions.com$image
-email.lc.appld.online$image
-email.lc.apple0.org$image
-email.lc.appleofmyeyeimaging.com$image
-email.lc.appliance-shark.store$image
-email.lc.appliancerepair805.com$image
-email.lc.appliednegotiation.com$image
-email.lc.applygolfnessusa.com$image
-email.lc.applywithluiz.com$image
-email.lc.appointmentsetter.pro$image
-email.lc.appointsetmedia.com$image
-email.lc.appreciationfinancial.com$image
-email.lc.approachlending.com$image
-email.lc.approvedbysim.ca$image
-email.lc.aprend.ai$image
-email.lc.aprendemktdigital.com$image
-email.lc.aprendizate.com$image
-email.lc.aprilbooher.com$image
-email.lc.aprilinsurance.com$image
-email.lc.aprilroynotary.com$image
-email.lc.aprilsmithnotary.com$image
-email.lc.aprilsprice.com$image
-email.lc.apsoundworx.com$image
-email.lc.aptadvisors.com$image
-email.lc.aptequityadvisor.com$image
-email.lc.aptica.net$image
-email.lc.aptifyaicrm.com$image
-email.lc.aptitudeinvestments.co.uk$image
-email.lc.aptivealpha.com$image
-email.lc.apva.agr.br$image
-email.lc.aquaaudit.com$image
-email.lc.aquaclearws.com$image
-email.lc.aquafeelsolutionscliftonnj.online$image
-email.lc.aquaplussystems.com$image
-email.lc.aquapoolsandoutdoorliving.com$image
-email.lc.aquatsc.com$image
-email.lc.aquawealth.life$image
-email.lc.aquilaevo.com$image
-email.lc.aquilin.com.au$image
-email.lc.aquilterschoice.cc$image
-email.lc.araaliwindowtreatments.com$image
-email.lc.arabladies.us$image
-email.lc.aracarronotary.com$image
-email.lc.aracelis.one$image
-email.lc.araimarketing.com$image
-email.lc.aralimserquinanotary.com$image
-email.lc.aranam.ca$image
-email.lc.arasfunding.com$image
-email.lc.arbicars.com$image
-email.lc.arboristhq.org$image
-email.lc.arborlandscapes.com$image
-email.lc.arbormarketing.net$image
-email.lc.arborpronw.com$image
-email.lc.arborsandmore.com$image
-email.lc.arc-florida.com$image
-email.lc.arcade-and-food.com$image
-email.lc.arcadiabuyersagency.com.au$image
-email.lc.arcadianlandscape.com$image
-email.lc.arcado.com.au$image
-email.lc.arcaneinspections.com$image
-email.lc.arcanis.it$image
-email.lc.arcatexmetals.com$image
-email.lc.arcavitalis.com$image
-email.lc.arcbusinessdevelopment.com.au$image
-email.lc.arcdesignw.agency$image
-email.lc.archimedesbos.com$image
-email.lc.archipeltattoo.com$image
-email.lc.architectprofitengine.com$image
-email.lc.architectsofextraordinary.com$image
-email.lc.archlegacyfirm.com$image
-email.lc.archstone.ca$image
-email.lc.archwayadvisors.co$image
-email.lc.arclabsati.com$image
-email.lc.arcohomeimprovements.com$image
-email.lc.arconsultor.com$image
 email.lc.arctic-intelligence.com$image
 email.lc.arcytex.com$image
 email.lc.ardensea.com$image
@@ -265969,6 +265735,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima3,important,domain=tvp.pl|tvp.info
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima3,important,domain=urochsunloath.com|35volitantplimsoles5.com|antecoxalbobbing1010.com|cyamidpulverulence530.com|guidon40hyporadius9.com|housecardsummerbutton.com|un-block-voe.net|voeunblk.com|voeunbl0ck.com|voeunblock2.com|voeunblock.com|voe-unblock.*|voe.sx|phenomenalityuniform.com|kathleenmemberhistory.com|paulkitchendark.com|edwardarriveoften.com|lukecomparetwo.com|kennethofficialitem.com|jamiesamewalk.com|johntryopen.com|morganoperationface.com|jayservicestuff.com|heatherdiscussionwhen.com|robertplacespace.com|alleneconomicmatter.com|josephseveralconcern.com|donaldlineelse.com|bethshouldercan.com|lisatrialidea.com|jessicaglassauthor.com|evelynthankregion.com|lorimuchbenefit.com|susanhavekeep.com|thomasalthoughhear.com|zacharycollectionmight.com|richardstorehalf.com|kimberlyonlocal.com|toddpartneranimal.com|jamessoundcost.com|brittneystandardwestern.com|sandratableother.com|robertordercharacter.com|maxfinishseveral.com|alejandrocenturyoil.com|heatherwholeinvolve.com|kristiesoundsimply.com|adrianmissionminute.com|nathanfromsubject.com|jennifercertaindevelopment.com|richardsignfish.com|sarahnewspaperbeat.com|diananatureforeign.com|jonathansociallike.com|mariatheserepublican.com|johnalwayssame.com|kellywhatcould.com|jilliandescribecompany.com|lukesitturn.com|mikaylaarealike.com|christopheruntilpoint.com|walterprettytheir.com|crystaltreatmenteast.com|lauradaydo.com|lancewhosedifficult.com|dianaavoidthey.com|jefferycontrolmodel.com|jessicaclearout.com|marissasharecareer.com|ianrequireadult.com|charlestoughrace.com|timmaybealready.com|richardquestionbuilding.com|charlessheimprove.com|brittanyaheadnew.com|maryspecialwatch.com|benjaminreducecommunity.com|nicholasbreakplan.com|rebeccasciencestreet.com|claireguessthousand.com|brittanytotalunder.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima3,important,domain=videostar.pl|o2.pl|dobreprogramy.pl|polygamia.pl|genialne.pl|pysznosci.pl|benchmark.pl|wp.pl|jastrzabpost.pl|money.pl
+||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=noop.js,important,domain=claudia.pl|elle.pl|focus.pl|kobieta.pl|mojegotowanie.pl|przyslijprzepis.pl|glamour.pl
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=noopjs,domain=881903.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=noopjs,domain=8world.com
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=noopjs,domain=bloomberg.com,important
@@ -360620,6 +360387,7 @@ ceskenoviny.cz###AdTrackCategoryTop1
 ceskenoviny.cz###mobFullPerexBan
 ceskenoviny.cz###mobile-ahead
 ceskenoviny.cz###textFullBan
+ceskenoviny.cz##.box-list > span.info:contains(/^Reklama$/)
 ceskenoviny.cz##.box-offer
 ceskenoviny.cz##.box-offer-mob-perex
 ceskenoviny.cz##.crossroad-grid > .list > .list-item > div[id^="hyperbox"]
@@ -382636,7 +382404,6 @@ fapeza.com#$#.superberb { display: none !important; }
 fapfolder.club##.global-promo-banner
 fapfolder.club##.hbanner
 fapfolder.club##a[href^="https://adsbrothermonnk"]
-fapfolder.club##a[href^="https://adsbrothermonnk.lat/"]
 fapfolder.club##a[href^="https://undress.cc/"]
 fapfolder.club##a[href^="https://www.kc4xmp9o.com/"]
 fapgoat.com##+js(set-constant, flashvars.protect_block, '')
@@ -388621,7 +388388,6 @@ freshsexvideos.com,ixxx.onl,sexvideos.*,xmxx.live,xvideosx.one,xxxpor.org,xxxvid
 freshstuff4you.com##.adsbygoogle
 freshwap.us##.sidebar-right > li.cream:first-child
 fresnobee.com,kansascity.com###story-cta-widget
-fresources.tech##.mx-auto > nav.fixed.max-w-\[90rem\]:style(top: 0 !important;)
 fresources.tech#$#.mx-auto > div.relative.from-blue-600 { display: none !important; }
 fresources.tech#$#.mx-auto > nav.fixed.max-w-\[90rem\] { top: 0 !important; }
 fressay.co.jp##.topic-text > p > a[href="https://www.fressay.co.jp/app_lp/"]
@@ -400845,6 +400611,8 @@ hooporn.com#$#prevent-listener click window[_0x
 hooporn.com#%#//scriptlet('prevent-addEventListener', 'click', 'window[_0x')
 hoopshype.com###__next > div[class*="__variable_"] > div:has(> div.ad-content)
 hoopshype.com##div[class]:has(> .ad-content)
+hoopshype.com,usatoday.com##.gnt_x_w:style(display: none !important;)
+hoopshype.com,usatoday.com##body > div.gnt_n_w_w:style(margin-bottom: 0 !important; --gnt-nwh: 100px !important;)
 hoopshype.com,usatoday.com#$#.gnt_x_w { display: none !important; }
 hoopshype.com,usatoday.com#$#body > div.gnt_n_w_w { margin-bottom: 0 !important; --gnt-nwh: 100px !important; }
 hoopsrumors.com,mlbtraderumors.com,idownloadblog.com##.wptouch-custom-ad
@@ -427426,3 +427194,128 @@ met.bz##+js(aopr, AaDetector)
 met.bz##+js(noeval)
 met.com##.met-cookie
 meta-preisvergleich.de###cookiewarnung
+meta-ratings.kz,metarating.com.ua,metaratings.by,metaratings.ru,metaratings.tj##div[class^="CookieAllowance-module-"]
+meta-ratings.kz,metaratings.by,metaratings.ru##div[class^="Subscribe-module-"][class$="__subscribe"]
+meta.ai#%#//scriptlet('trusted-click-element', 'body > div[class*="x1n2onr6 x1vjfegm"] div[aria-hidden="true"] + div div[role="button"] > div[role="none"][class^="x1ja2u2z"][class*="x1oktzhs"]', '!cookie:wd')
+meta.com##[aria-label^="Share article "]
+meta.com##div[class] > div:has(> div[role="button"] > div > div > div > svg > path[d^="M11 4a1"])
+meta.com##div[data-surface="/footer"] > div > div:has(form[method="POST"])
+meta.com#%#//scriptlet('trusted-click-element', 'div[data-testid="cookie-policy-dialog"] button[data-testid="cookie-policy-manage-dialog-decline-button"]')
+meta.ua##.telegram-ad
+metabattle.com###inca1
+metabattle.com###inca2
+metabo.com##nsd-cookie-banner
+metabomb.net##.advert-container
+metabomb.net,eurogamer.it,eurogamer.net,eurogamer.pl,eurogamer.pt,rtlnieuws.nl#@##onetrust-consent-sdk
+metabomb.net,eurogamer.net##.mobile-mpu-wrapper
+metabomb.net,nintendolife.com,usgamer.net,vg247.com##.cookie-gdpr
+metabot.gg##+js(addEventListener-defuser, np.detect, detail.blocking)
+metabot.gg##+js(set-constant, nitroAds.abp, true)
+metabot.gg##body > div[style^="background:"][style*="position: fixed; display: flex; align-items: center; justify-content: center; inset: 0px; z-index:"]
+metabot.gg#%#//scriptlet('prevent-addEventListener', 'np.detect', 'detail.blocking')
+metabot.gg#%#//scriptlet('set-constant', 'nitroAds.abp', 'true')
+metacareers.com##._aiet
+metacareers.com,meta.com#%#//scriptlet('trusted-click-element', 'body > div[class="x1n2onr6 x1vjfegm"] div[aria-hidden="false"] div[class]:last-child > div[aria-hidden="true"] + div div[role="button"] > div[role="none"][class^="x1ja2u2z"][class*="xtvsq51"]')
+metacritic.com##+js(rpnt, script, adsEnabled:true, adsEnabled:false)
+metacritic.com##+js(set-constant, googletag.setConfig, noopFunc)
+metacritic.com##+js(trusted-set-session-storage-item, BT_AM_SOFTWALL_DISMISSED, {"element":"continue-to-site"})
+metacritic.com##.ad_unit
+metacritic.com##.c-adMpu
+metacritic.com##.c-adsGallerySlot
+metacritic.com##.c-expressvpn
+metacritic.com##.fandom-ad-placeholder
+metacritic.com##.follow_like_module
+metacritic.com##.mobile_nav_ad_space
+metacritic.com#$#.title_bump > .ad_unit + .browse_list_wrapper + div[style="padding-bottom: 30px; display: none !important;"] + .browse_list_wrapper { border-top: none !important; padding-top: 0 !important; }
+metacritic.com#$#.title_bump > .ad_unit + .browse_list_wrapper { border-top: none !important; padding-top: 0 !important; }
+metacritic.com#%#//scriptlet('set-constant', 'googletag.setConfig', 'noopFunc')
+metacritic.com#%#//scriptlet('set-local-storage-item', 'uds_anon_id', '$remove$')
+metacritic.com#?#.title_bump > .ad_unit + .browse_list_wrapper + div[style*="padding-bottom:"][style*="30px;"]:has(> .ad_unit)
+metacritic.com#@##onetrust-consent-sdk
+metacritic.com#@#.esite_list
+metacritic.com,femmeactuelle.fr###bt-softwall
+metacritic.com,gamespot.com#%#//scriptlet('set-local-storage-item', 'ppid', '$remove$')
+metacritic.com,tvguide.com##.fandom-ad-placeholder
+metaculus.com##.page-header__icons
+metadata2go.com,pdf2go.com,video2edit.com,img2go.com,online-convert.com###qg-toast
+metadefender.com##.bg-bluerocratic
+metadefender.com##div[data-testid="banner"]:has(a[href="https://www.opswat.com/legal/cookies-policy"])
+metadriveweb.com##.pum-overlay[data-popmake*="popup-newsletter"]
+metager.org##+js(href-sanitizer, a[href^="https://metager.org/partner/r?link=http"], ?link)
+metager.org##.quicktip[type="spendenaufruf"]
+metager.org##.result:has(.partnershop-info)
+metager.org##.result:has(a[href^="https://metager.org"][href*="/partner/r?"])
+metager.org##.result:has(a[href^="https://r.search.yahoo.com/"])
+metager.org##a[href^="https://metager.org"][href*="/partner/r?"]
+metager.org##a[href^="https://r.search.yahoo.com/"]
+metager.org#$?##results > div.result:has(> div.result-header > div.result-subheadline > a.result-link > span.advertisement-mark) { remove: true; }
+metager.org#$?##results > div.result:has(> div.result-header > div.result-subheadline > a[href="https://metager.org/partnershops"]) { remove: true; }
+metager.org#?##results > div.result:has(> div.result-header > div.result-subheadline > a.result-link > span.mark:contains(Ad))
+metal-hammer.de##.ph-article-share-bar
+metal-shop.eu###nextcreBotDialog
+metalife.co.jp##aside[class^="Layout_sidemenu"]
+metallica.com#@#.privacy_policy_message_box
+metallinvestbank.ru##.article-detail__promo
+metallinvestbank.ru##.cookies-window
+metallinvestbank.ru##.index-apps
+metalmagazine.eu#%#//scriptlet('set-cookie', 'analytics_consent', 'false')
+metalmagazine.eu#%#//scriptlet('set-cookie', 'cookies_requested', 'true')
+metalsucks.net###ms-newsletter-2
+metalsucks.net###ms-newsletter-3
+metalsucks.net##.single-300-insert
+metalsucks.net##.spcv_fau-container
+metamask.io##+js(set-local-storage-item, privacyModalSeen, true)
+metanit.com##.socBlock
+metaporky.site##table[width="”520″"]
+metar-taf.com##.controls-right
+metar-taf.com##.download-info
+metaratings.ru,metaratings.by,metarating.com.ua,meta-ratings.kz##div[class*="SportHome_bonusesCarousel__"]
+metaratings.ru,metaratings.by,metarating.com.ua,meta-ratings.kz##div[class^="Subscribe_"]
+metart.com##div[class^="sc-"][class$="active"][style="text-align: center;"]
+metasrc.com###footer-content
+metasrc.com###header_wrapper
+metasrc.com##div#side-video
+metasrc.com##div[data-ad-disabled]
+metasrc.com##div[style="display: flex;justify-content: center;"] > div:first-child[class] + div[class] + div[class]:last-child:empty
+metasrc.com#%#//scriptlet("set-constant", "AdBlocker", "false")
+metastats.net###page-wrapper > div.row:nth-of-type(1)
+metastats.net##.col-md-6:style(height: 150px !important;)
+metaswitch.com##.pum-container
+metatft.com##.AppAdContainer
+metatft.com##.VideoAdContainer
+metatft.com,zhihu.com##.AdblockBanner
+metatrader4.com###float-vertical-panel
+metatrader5.com,mql5.com##.float-vertical-panel
+metbuat.az##.col-sm-8 > [class="wh_box hidden-sm hidden-xs"]
+metbuat.az##.col-sm-8 > div.wh_box:has(> div.row > div > ins)
+metbuat.az##.col-sm-8 > div.wh_box:has(> iframe[src^="https://azvision.az/"])
+metbuat.az##.news_in_content > article:has(> b > i.fa-whatsapp)
+metbuat.az##.news_in_content > div.visible-md:has(> div.row > iframe[src^="https://ad.adriver.ru/"])
+metbuat.az##.row > div[class="col-sm-4 col-md-3 col-lg-3"] > div[class="scrool_news hidden-xs hidden-sm"]
+metbuat.az##.row > div[class="col-sm-8 col-md-9 col-lg-9"] > div[class="wh_box"]
+metbuat.az##.scrool_news:has(> a[target="_blank"] > img)
+metbuat.az##.wh_box a[href="https://livescore.az"]
+metbuat.az##a[href="https://medialiteracy.media.gov.az"]
+metbuat.az##div[style="margin-top: 10px; text-align: center"]
+metbuat.az#$#.tnav { margin-top: auto!important; }
+metbuat.az#?#body > .container.z-index-up:has(.z-index-up a[href][target="_blank"])
+meteo.be###kmcc-cookie-bar
+meteo.org.pl##+js(ra, oncontextmenu)
+meteo.pl###wtg_sg_bill_top
+meteo.ua##.add-favourites
+meteo60.fr##.encart336SmartVertical
+meteo60.fr##.encart750x300
+meteoblue.com##+js(set, mb.advertisingShouldBeEnabled, false)
+meteoblue.com##.ad1-box
+meteoblue.com##.ad1-disable
+meteoblue.com##.fixity > div#news
+meteoblue.com##.footer-options
+meteoblue.com##.successMessage
+meteoblue.com##.twitter-follow-wrapper
+meteoblue.com##.wrapper-sda
+meteoblue.com##div[id^="display_mobile_ad"]
+meteoblue.com##main > div > div > div > div[style="width: 300px; height: 250px;"]
+meteoblue.com#$#.gdpr_message { display: none !important; }
+meteoblue.com#$#body > #modal { display: none!important; }
+meteoblue.com#$#body { overflow: auto !important; }
+meteoblue.com#$#body { overflow: visible!important; }

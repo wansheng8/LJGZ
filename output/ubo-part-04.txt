@@ -3,160 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:13:24 +0800
-! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 13:06:33 +0800
+! Last Modified: 2026-12-25 13:06:33 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 81073
+! Rules: 80919
 
-newegg.com##+js(set-constant, GA4LPHandler, noopFunc)
-newegg.com##+js(set-constant, __initialState__.SponsoredBrand, emptyObj)
-newegg.com##.product-banner:has-text(Sponsored)
-newegg.com#@#.ad-click
-newegg.com#@#.product-ads
-newengland.com##.inline-text-ad
-newengland.com##div[id^="haven-paywall"]
-newfuji.fr,repremium.ru,stores-apple.com,okhtamall.ru,alohabrowser.com,alohabrowser.app,iflyltd.ru,alihelper.net,me-qr.com,universalmusic.pl,spirou.com,superlegalbrinquedos.com.br,pasch-net.de##.modal-cookies
-newgrodno.by##.main-nav-below > nav#top-nav > div.container > div.topbar-wrapper
-newgrodno.by##div[class^="the_champ_sharing"]
-newgrounds.com##+js(cookie-remover, _ngViCo-SupporterPromo)
-newgrounds.com##.header-deck
-newgrounds.com##.supporter-inter-pod
-newgrounds.com##div[id^="SuperbImaginativeBunting"]
-newgrounds.com##div[style="height: 90px; width: 728px;"]
-newhaonline.com,lesecologistes.fr,htw-berlin.de##div[id^="gdpr-"]
-newhdxxx.com##.info + center
-newhdxxx.com##div[style^="margin: 30px 0;"]
-newhollandsp.ru##.policy_popup
-newhumanist.org.uk###newsletter-blob
-newhumanist.org.uk##.super-button
-newhumanist.org.uk,salemnews.net###promo
-newia.ru,udm-info.ru,oilcapital.ru,inkazan.ru##.matter-after > div:has(> div[class^="Subscribe_subscribe"])
-newindianexpress.com###ckgre
-newindianexpress.com##.home-page > div > div > div[style="min-height: 50px;"]:has(> div[id^="widget-"]:only-child)
-newindianexpress.com##.morefrom
-newindianexpress.com##.scc
-newindianexpress.com##a[href^="https://www.edexlive.com/"] > img
-newindianexpress.com##body .mobile_share
-newindianexpress.com##div[class^="text-story-m_share"]
-newindianexpress.com##div[id^="widget-"]
-newindianexpress.com,m.gamer.com.tw,noin.shop,india.com##.open-app
-newindianexpress.com,thebridgechronicle.com##.aside-collection-ad-slot
-newizv.ru##.tg-banner_mobile
-newizv.ru##div[data-slug="matter_before_sharing"] + div:not([class])
-newizv.ru,inkazan.ru,nashgorod.ru##.zen-popup-component
-newkaliningrad.ru###soc-links
-newkaliningrad.ru##.soclinks__list
-newkaliningrad.ru##body > .soclinks + script + div[class]:not([id])
-newkaliningrad.ru#$#.modal-backdrop { display: none!important; }
-newkaliningrad.ru#$#body > noindex { display: none!important; }
-newkaliningrad.ru#$#body { overflow: visible!important; }
-newkerala.com##.pb-2 .text-mute
-newlineporn.com##.list-spots
-newlinesmag.com##.sign_up_box
-newlinesmag.com##.single_post__shrs
-newluxe.jp##.post-content > div[style="height: 500px;"]
-newmatoan.com##.sirowaku
-newmatosoku.com##.side > div.stxt1
-newmatosoku.com##.uresuji-waku
-newmatosoku.com##.waku-zentai:has(> span.waku-left)
-newmedia24.pl##.veedmo-player
-newmexicomagazine.org##.contentRender_name_plugins_dtn_gam_ad
-newmexicomagazine.org##.enews
-newmexicomagazine.org##.magazine-subscription-popup
-newmobilelife.com###ATS_sticky
-newmobilelife.com,cekilis.biz###mobile-share-boxtop
-newmobility.com##.article-sidebar--newsletter
-newmobility.com##.article-sidebar--sponsored
-newmobility.com##.social-sharing-links
-newmofu.doorblog.jp###comic-jp-footer
-newmofu.doorblog.jp###widget-blogroll
-newmofu.doorblog.jp##.content > #lite_link:first-of-type
-newnavitel.blogspot.com##.post-body > div[dir] > div[dir] > h1#result
-newnavitel.blogspot.com##.post-body > div[style="text-align: left;"] > div[style="text-align: center;"] > h1[id="result"]
-newnavitel.blogspot.ru##.post-body > div[dir="ltr"][style="text-align: left;"] > div[dir="ltr"][style="text-align: center;"] > h1#result
-newnoisemagazine.com###elementor-popup-modal-442174
-newnoisemagazine.com###snppopup-welcome
-newnoisemagazine.com##.elementor-element-c6f7bc9
-newonce.net###piano-main-bottom
-newpct1.com##.pub728x90
-newpct1.com##div[style*="width:300px;height:250px;"]
-newpelis.*,pelix.*##+js(aeld, , 0x)
-newpelis.*,pelix.*##+js(aeld, load, url)
-newpelis.*,pelix.*##+js(aopw, smrtSB)
-newpelis.*,pelix.*##+js(aopw, smrtSP)
-newpelis.*,pelix.*##+js(nowoif)
-newpelis.*,pelix.*##+js(set, btoa, null)
-newpharma.at,newpharma.be,newpharma.de,newpharma.fr,newpharma.nl##+js(set-cookie, gdpr-agree-cookie, 1, , reload, 1)
-newpharma.at,newpharma.be,newpharma.de,newpharma.fr,newpharma.nl##+js(set-cookie, gdpr-consent-cookie-level2, 1)
-newpharma.at,newpharma.be,newpharma.de,newpharma.fr,newpharma.nl##+js(set-cookie, gdpr-consent-cookie-level3, 1)
-newpharma.be###box_cookie_acceptance
-newpharma.be#@#.cookie-policy-popup
-newpharma.be#@#.js-cookie-policy
-newpharma.de##.product-details__subscribe
-newpharma.de,liveexpert.org,jobs.dailymail.com,templatemonster.com,steelradar.com,playson.com,zara.com,apo24.ch,audemarspiguet.com,press.lv##.cookie-policy-popup
-newpharma.fr,newpharma.be,newpharma.de,newpharma.nl,newpharma.at##+js(trusted-click-element, button.js-cookie-policy-necessary-btn)
-newpharma.fr,newpharma.be,newpharma.de,newpharma.nl,newpharma.at#@#.cookie-policy:not(body):not(html)
-newpharma.fr,newpharma.be,newpharma.de,newpharma.nl,newpharma.at#@#.js-cookie-policy
-newportjerkycompany.com##.newsletter-subscription-section
-newpost.gr##div[id^="billboard"]
-newrelic.com##+js(set-cookie, newrelic-gdpr-consent, false)
-newrepublic.com###nxs-video-iframe
-newrepublic.com##.ad-container-house
-newrepublic.com##.beg-to-differ
-newrepublic.com##.email-container
-newrepublic.com##.footer-newsletter-cta
-newrepublic.com##.footer__middleRow
-newrepublic.com##.inserted-housead
-newrepublic.com##.popup.center
-newrepublic.com##.site-popup.consent
-newrepublic.com##.upArrow
-newrepublic.com##iframe[src="https://blink.net/iframe.html"]
-newrepublic.com,thetech.com##.article-social
-news-724.com###divOfx
-news-724.com##+js(abort-current-script, document.createElement, adsbygoogle.js)
-news-724.com##+js(prevent-fetch, pagead2.googlesyndication.com)
-news-724.com##+js(abort-current-inline-script, document.createElement, adsbygoogle.js)
-news-channel.doorblog.jp##.section-box:last-child > div.plugin-free_area
-news-daily.com##.double-padding-top
-news-daily.com,outlookindia.com,stripes.com###_snup-rtdx-ldgr1
-news-gazette.com###asset-below > .asset-recommend:has(> .yap-ad-)
-news-gazette.com###tncms-region-global-side-secondary > .tncms-block:has-text(News in your Inbox)
-news-gazette.com###tncms-region-global-side-secondary > .tncms-block:has(a[href^="https://play.google.com/store/apps/details"])
-news-herald.com##+js(aopr, Connext)
-news-journalonline.com###dialog-message
-news-journalonline.com###footer-main-newsletter
-news-journalonline.com###subscribe-widget
-news-journalonline.com##.btn-subscribe
-news-leader.com##+js(aopr, _sp_._networkListenerData)
-news-medical.net###newsletter-content-wrap
-news-medical.net###tnsbox-form
-news-medical.net###topic-notification-signup-box
-news-medical.net##.add-on-google
-news-postseven.com##.sns-sharemess
-news-postseven.com##.st-Block > div[style="margin-top: 10px; text-align: center;"] > a[target="_blank"] > img
-news-postseven.com##.w-Share
-news-postseven.com##.w-SnsCount
-news-postseven.com##a[href^="https://liff.line.me/"] > img
-news-postseven.com##div[id^="rectangle-"]
-news-postseven.com##div[style$="margin-top:0px; min-height:245px;"]
-news-postseven.com##div[style$="text-align:center; margin-bottom: 5px; margin-top:-20px; min-height:245px;"]
-news-postseven.com##div[style$="text-align:center; min-height: 100px;"]
-news-postseven.com##div[style="display:block; height:120px;"]
-news-postseven.com##div[style="margin:10px auto; width:100%; text-align:center; min-height: 120px;"]
-news-postseven.com##div[style^="position:fixed; height:auto; min-height: 100px; top:0px; width:100%;"]
-news-postseven.com##.st-Block > div.st-Block_Inner + div[style]:has(> div[id^="div-gpt-ad"])
-news-pravda.com##.page-article__subscribe
-news-pravda.com,computerra.ru##.article-soc
-news-sky-com.cdn.ampproject.org##.sdc-site-au
-news-und-nachrichten.de##+js(set, adblock, false)
-news-und-nachrichten.de##.adverts_billboard
-news-und-nachrichten.de##.adverts_top
-news-us.org##.adssmp
-news-vision.jp##.sns-follow-btn
-news-vision.jp##.sns_bar_l
-news.10jqka.com.cn##.advert-common-react
-news.1242.com###pickup_list
-news.1242.com##.box_infeed.gmossp
 news.1242.com##div[class^="area_ads"]
 news.163.com###js-cnxh-content~:not(#js-epTabRank)
 news.163.com##.mod_netes_origina
@@ -36598,7 +36449,6 @@ swiatsypialni.pl,materiels-electriques.fr,audiotrendt.com.pl,dolasu.pl,kenayeuro
 swiftuploads.com##+js(addEventListener-defuser, DOMContentLoaded, decodeURIComponent)
 swiftuploads.com##+js(addEventListener-defuser, click, document.body.appendChild)
 swiftuploads.com##+js(remove-attr, onclick, button[onclick*='window.open('])
-swiftuploads.com##.download-type.original-button, #down_2Form, #originalDownloadBtn:style(display: block !important;)
 swiftuploads.com#$#.custom-download-button, .custom-download-section, #customDownloadBtn { display: none !important; }
 swiftuploads.com#$#.download-type.original-button, #down_2Form, #originalDownloadBtn { display: block !important; }
 swiftuploads.com##+js(prevent-addEventListener, DOMContentLoaded, decodeURIComponent)
@@ -66850,7 +66700,6 @@ zzzyk.com###Tinfo
 @@||actiris.be/urchin.js
 @@||activistpost.com/wp-$script,1p
 @@||ad*.adbreak.ch/*ad_block=$domain=tio.ch
-@@||ad-api-v01.uliza.jp^$script,xhr,domain=golfnetwork.co.jp|tv-asahi.co.jp
 @@||ad-api-v01.uliza.jp^$script,xmlhttprequest,domain=golfnetwork.co.jp|tv-asahi.co.jp
 @@||ad-cdn.bilgin.pro/app/ad-*.min.js$domain=medyafaresi.com
 @@||ad-delivery.net/px.gif?$domain=explorecams.com
@@ -70522,7 +70371,6 @@ zzzyk.com###Tinfo
 @@||content.jwplatform.com^$domain=tomshardware.com
 @@||content.newegg.com$document
 @@||content.online-banking.sabbnet.com/app/group/gpib/cmn/js/webtrends.js^$script,1p
-@@||content.pouet.net/avatars/adx.gif$image,~3p
 @@||content.pouet.net/avatars/adx.gif$image,~third-party
 @@||content.s8bbs.com/ad/bbs/*.jpg
 @@||content.st^$generichide
@@ -74779,7 +74627,6 @@ zzzyk.com###Tinfo
 @@||leechall.download^$script,1p
 @@||leechpremium.net^$ghide
 @@||leerolymp.com/_nuxt/300-250.$script,~third-party
-@@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~3p
 @@||leffatykki.com/media/banners/tykkibanneri-728x90.png$image,~third-party
 @@||lefile.cn/??*,
 @@||legendstracking.com/js/legends-tracking.js$~third-party
@@ -79212,7 +79059,6 @@ zzzyk.com###Tinfo
 @@||suning.cn/project/msIndex/js/??
 @@||sunkost.no/static/*/frontend/Convert/sunkost/nb_NO/Amasty_GdprFrontendUi/$domain=sunkost.no
 @@||suntory.co.jp/beer/kinmugi/css2020/ad.css?
-@@||suntory.co.jp/beer/kinmugi/img/ad/$image,~3p
 @@||suntory.co.jp/beer/kinmugi/img/ad/$image,~third-party
 @@||supercloudsms.com^*/a_d
 @@||superhumanradio.net^$ghide

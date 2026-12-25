@@ -3,252 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — Adblock Plus 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 11:13:24 +0800
-! Last Modified: 2026-12-25 11:13:24 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 13:06:33 +0800
+! Last Modified: 2026-12-25 13:06:33 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 447294
+! Rules: 447193
 
-email.lc.drivenbyresults.io$image
-email.lc.drivendetailsllc.com$image
-email.lc.drivioprestige.com$image
-email.lc.drivvenpro.com$image
-email.lc.drjackieod.com$image
-email.lc.drjaimealvarezchavez.com$image
-email.lc.drjakealtman.com$image
-email.lc.drjamesleadership.com$image
-email.lc.drjantiagingclinic.net$image
-email.lc.drjasbajwa.co.uk$image
-email.lc.drjefflisiecki.com$image
-email.lc.drjess.health$image
-email.lc.drjoanjensen.com$image
-email.lc.drjoedental.com$image
-email.lc.drjoekik.com$image
-email.lc.drjoyrdh.com$image
-email.lc.drjtgiudice.com$image
-email.lc.drkarinbyrd.com$image
-email.lc.drkatemcdonough.com$image
-email.lc.drkellerchiro.com$image
-email.lc.drkelly.live$image
-email.lc.drkellymyers.com$image
-email.lc.drkellywellness.com$image
-email.lc.drkristenstehling.com$image
-email.lc.drkswellness.com$image
-email.lc.drkylechiropracticoffers.com$image
-email.lc.drlamcoaching.com$image
-email.lc.drlauer.com$image
-email.lc.drlauriebruce.com$image
-email.lc.drleah.co.uk$image
-email.lc.drlgunnar.com$image
-email.lc.drliaroth.com$image
-email.lc.drluiscardenas.com$image
-email.lc.drmarcmilstein.com$image
-email.lc.drmarkleong.com$image
-email.lc.drmaryhancock.com$image
-email.lc.drmaxmaccloud-agereversalacademy.com$image
-email.lc.drmeena.com$image
-email.lc.drmelissawelch.com$image
-email.lc.drmikeloranger.com$image
-email.lc.drmollygeil.com$image
-email.lc.drmorrissmiles.com$image
-email.lc.drnachiketasinha.com$image
-email.lc.drnemiesirilan.com$image
-email.lc.drobyrne.co$image
-email.lc.drone.courses$image
-email.lc.dronecleaning.be$image
-email.lc.dronetraders.co.uk$image
-email.lc.dropi.com.py$image
-email.lc.dropi.com.ve$image
-email.lc.dropi.pa$image
-email.lc.dropi.pe$image
-email.lc.droplighthq.com$image
-email.lc.dropngocleaningproducts.com$image
-email.lc.dropserviceteam.com$image
-email.lc.drossaihealing.com$image
-email.lc.drpawluk.com$image
-email.lc.drprathyushpillai.com$image
-email.lc.drpscipio.com$image
-email.lc.drqueeniechan.com.au$image
-email.lc.drrachelsarah.com$image
-email.lc.drroannsmith.com$image
-email.lc.drrobertwhitfield.com$image
-email.lc.drrobkessler.com$image
-email.lc.drsalomon.cl$image
-email.lc.drsamshay.com$image
-email.lc.drsarahlucas.com$image
-email.lc.drsilfadental.com$image
-email.lc.drsingla.au$image
-email.lc.drskolnikoff.com$image
-email.lc.drsnaclinic.com$image
-email.lc.drsparkyllc.com$image
-email.lc.drstemcell.com$image
-email.lc.drstephanieestima.com$image
-email.lc.drstephmulcahy.com.au$image
-email.lc.drstevehilgers.com$image
-email.lc.drstoute.com$image
-email.lc.drthiagopereira.com.br$image
-email.lc.drtonyahartig.com$image
-email.lc.drtonyhutton.com$image
-email.lc.drtorriethompson.com$image
-email.lc.drtylerpanzner.com$image
-email.lc.drumahmood.com$image
-email.lc.drummingwithmikebaez.com$image
-email.lc.drummondville.ironbodyfit.ca$image
-email.lc.drumsetmasteryonline.com$image
-email.lc.drvclinic.com$image
-email.lc.drverna.com$image
-email.lc.drveronicagreencoach.com$image
-email.lc.drvyashealth.com$image
-email.lc.dryproemergencypartners.com$image
-email.lc.drysee.com$image
-email.lc.drysourcepartnerswi.com$image
-email.lc.drzohaib.online$image
-email.lc.drzuleikhatyebjee.com$image
-email.lc.dsaccelerator.com$image
-email.lc.dsathackers.com$image
-email.lc.dsbgbenefits.com$image
-email.lc.dscommunityfoundation.org$image
-email.lc.dscottsfitcamps.com$image
-email.lc.dsctrading.com$image
-email.lc.dsglobalsolutionsllc.com$image
-email.lc.dsigns.com.au$image
-email.lc.dsigroups.com$image
-email.lc.dsinq.com$image
-email.lc.dslclinic.com$image
-email.lc.dsopricing.com$image
-email.lc.dsouth.co.za$image
-email.lc.dsstoragebarns.com$image
-email.lc.dtalespodcast.com$image
-email.lc.dtetaxsoftware.com$image
-email.lc.dtfflowapps.com$image
-email.lc.dtlgloballlc.com$image
-email.lc.dualseelenmeisterschaft.de$image
-email.lc.duanebuziakmortgagebroker.com$image
-email.lc.duatsoftware.app$image
-email.lc.dub-low.consulting$image
-email.lc.dubaiproperty360.net$image
-email.lc.duckypools.com$image
-email.lc.ductlessguru.com$image
-email.lc.dugoutpilot.com$image
-email.lc.dulcealmada.pt$image
-email.lc.dumasdrywall.com$image
-email.lc.dumpsterdogsmass.com$image
-email.lc.dundeedentalschool.co.uk$image
-email.lc.dunriteproductions.com$image
-email.lc.dunroadconsulting.com$image
-email.lc.dupla.ai$image
-email.lc.duranteinsurance.com$image
-email.lc.duration-windows.co.uk$image
-email.lc.durhamspinecare.com$image
-email.lc.durkeeinvestments.com$image
-email.lc.durodyne.online$image
-email.lc.dusanblagojevic.com$image
-email.lc.dustbrotherswa.com$image
-email.lc.dustincarpenter.com$image
-email.lc.dustoff.org$image
-email.lc.dustoffranch.org$image
-email.lc.duvalsignsolutions.com$image
-email.lc.dvgjiujitsu.com$image
-email.lc.dvineat.com$image
-email.lc.dvmortgage.com$image
-email.lc.dvnconsultationsllc.com$image
-email.lc.dvoraelisheva.com$image
-email.lc.dwcateringco.com$image
-email.lc.dwdbuilders.com$image
-email.lc.dwightbomernotary.com$image
-email.lc.dwiyananggara.com$image
-email.lc.dwntwnmediaconsulting.com$image
-email.lc.dworskylawimmigration.com$image
-email.lc.dwplumbing.co.uk$image
-email.lc.dykeart.net$image
-email.lc.dylanbarrynotary.com$image
-email.lc.dylancunninghamfitness.online$image
-email.lc.dymphyfit.nl$image
-email.lc.dynamic-roof.com$image
-email.lc.dynamicexcellence.net$image
-email.lc.dynamicmasteryllc.com$image
-email.lc.dynamicpianostudiotriad.com$image
-email.lc.dynamis-publishing.com$image
-email.lc.dynamitetherapy.com$image
-email.lc.dynastiprotax.com$image
-email.lc.dynastyfitness.com$image
-email.lc.dynastyinvestment.org$image
-email.lc.dynastyinvestorgroup.com$image
-email.lc.dyslexia1n5.com$image
-email.lc.dysonleadership.com$image
-email.lc.e-creart.com$image
-email.lc.e-print.hu$image
-email.lc.e-szaki.hu$image
-email.lc.e-taxcanada.ca$image
-email.lc.e-ztutoringsat.com$image
-email.lc.e2msolutions.com$image
-email.lc.e5fit.com$image
-email.lc.ea-fitness.com$image
-email.lc.eabuck.com$image
-email.lc.eagle-institute.com$image
-email.lc.eaglebuilders.ca$image
-email.lc.eaglelifeonline.com$image
-email.lc.eaglemountainuthomes.com$image
-email.lc.eaglemoving-storage.com$image
-email.lc.eagleoaksevents.com$image
-email.lc.eagleprimeconstruction.com$image
-email.lc.eagleshedsidaho.com$image
-email.lc.eaglesnestgc.org$image
-email.lc.eagleviewdigitalservices.com$image
-email.lc.eagleviewseo.com$image
-email.lc.earease.co.uk$image
-email.lc.earlabs.io$image
-email.lc.earlsfield.reformercollective.co.uk$image
-email.lc.earn-with-elegance.com$image
-email.lc.earn2thrive.com$image
-email.lc.earningseclipse.com$image
-email.lc.earth-evolve.com$image
-email.lc.earthtomars.co.za$image
-email.lc.easleyboxing.net$image
-email.lc.eastathenspt.com$image
-email.lc.eastaustincarpenters.com$image
-email.lc.eastbaydisc.com$image
-email.lc.eastcoastairhvac.com$image
-email.lc.easternoklahomachiropractic.com$image
-email.lc.eastlakeacupuncture.com$image
-email.lc.eastmemphisathletic.com$image
-email.lc.easttexaschipsealing.asphaltadvisors.com$image
-email.lc.eastwestdermatology.com$image
-email.lc.easyaimarketingservices.com$image
-email.lc.easyaiplaybook.com$image
-email.lc.easyaitraining.com$image
-email.lc.easyappointments.io$image
-email.lc.easyboyweb.com$image
-email.lc.easybreezyoki.com$image
-email.lc.easyconnectpros.com$image
-email.lc.easyequityy.com$image
-email.lc.easyesenglish.com$image
-email.lc.easygardenstructures.co.uk$image
-email.lc.easyimportauto.com$image
-email.lc.easyinfluencer.co$image
-email.lc.easylaunch.uk$image
-email.lc.easyleads.ai$image
-email.lc.easyproautomation.com$image
-email.lc.easysellerleads.com$image
-email.lc.easysoftweb.com$image
-email.lc.easystream.io$image
-email.lc.easyvoip.net$image
-email.lc.eatshmeat.com$image
-email.lc.eatsweetlogic.com$image
-email.lc.eatwelllivewell.in$image
-email.lc.eau-vivante-nature.com$image
-email.lc.eaubiocompatible.com$image
-email.lc.eauley.com$image
-email.lc.eazemedpay.com$image
-email.lc.eazycare.co.uk$image
-email.lc.eazymarketing.ca$image
-email.lc.ebmconnections.co.uk$image
-email.lc.ebodigital.com$image
-email.lc.ebsolutionsagency.com$image
-email.lc.ebundantreviews.com$image
-email.lc.ebusiness.solutions$image
-email.lc.ebusinessmarketing.co.uk$image
-email.lc.ecclestonedu.com$image
-email.lc.ecelinkup.com$image
 email.lc.ecfg.us$image
 email.lc.echelonedconsulting.com$image
 email.lc.echelonelectricnj.com$image
@@ -342340,6 +342099,7 @@ ceskenoviny.cz###AdTrackCategoryTop1
 ceskenoviny.cz###mobFullPerexBan
 ceskenoviny.cz###mobile-ahead
 ceskenoviny.cz###textFullBan
+ceskenoviny.cz##.box-list > span.info:contains(/^Reklama$/)
 ceskenoviny.cz##.box-offer
 ceskenoviny.cz##.box-offer-mob-perex
 ceskenoviny.cz##.crossroad-grid > .list > .list-item > div[id^="hyperbox"]
@@ -359083,7 +358843,6 @@ fapeza.com##.navbar-item-sky
 fapfolder.club##.global-promo-banner
 fapfolder.club##.hbanner
 fapfolder.club##a[href^="https://adsbrothermonnk"]
-fapfolder.club##a[href^="https://adsbrothermonnk.lat/"]
 fapfolder.club##a[href^="https://undress.cc/"]
 fapfolder.club##a[href^="https://www.kc4xmp9o.com/"]
 fapgoat.com##.col-asside > .asside-thumb[data-live]
@@ -447302,3 +447061,143 @@ xn--pckua2a7gp15o89zb.com##.p-related_adBanner_wrap
 xn--pckua2a7gp15o89zb.com##.p-resultArea_sideWrap--appbnr
 xn--pckua2a7gp15o89zb.com##.s-modal-trigger_cmOnboarding
 xn--pckua2a7gp15o89zb.com##div[class^="p-home_"][class$="p-top_special"]
+xn--pckua2a7gp15o89zb.com##section.p-result_card:has(> div[data-ad-ping-data])
+xn--r8jwklh769h2mc880dk1o431a.com##.etpickup
+xn--r8jwklh769h2mc880dk1o431a.com##.footer > .spadtitle2
+xn--r8jwklh769h2mc880dk1o431a.com##.headlinewra
+xn--r8jwklh769h2mc880dk1o431a.com##.kuninikeere
+xn--r8jwklh769h2mc880dk1o431a.com##.morepickup
+xn--r8jwklh769h2mc880dk1o431a.com##.post-page-content > p:last-of-type > a:not([href^="https://xn--r8jwklh769h2mc880dk1o431a.com"])
+xn--r8jwklh769h2mc880dk1o431a.com##.topbox2 > div.”smanone”
+xn--r8jwklh769h2mc880dk1o431a.com##.underbox
+xn--r8jwklh769h2mc880dk1o431a.com##div[id^="div_fam_"] + .spadtitle2
+xn--r8jwklh769h2mc880dk1o431a.com##div[id^="snsbox"]
+xn--r8jwklh769h2mc880dk1o431a.com,leaked.jp##.dfad
+xn--r8jwklh769h2mc880dk1o431a.com,onagazou.info,mrank.tv,erodera.net,fig-memo-r18.site###overlay_area
+xn--strungsauskunft-9sb.de#@#.cookieAccept
+xn--subespaol-r6a.com#?#.elementor-column-gap-default:has(> div.elementor-row > div.elementor-column > div.elementor-column-wrap > div.elementor-widget-wrap > div.elementor-element > div.elementor-widget-container > div.elementor-text-editor > p a[href="https://twitter.com/subcolombia1"])
+xn--tream2watch-i9d.com##a[href="/frames/fp2/index.php"]
+xn--tream2watch-i9d.com#?#.stream-box-sources-list-item[data-h="play"]:has(a[href="/frames/fp2/index.php"])
+xn--tream2watch-i9d.com,lalastreams.me##a[href$="/vpn/vpn"]
+xn--w8jtkjf8c570x.com##div[id$="mobile_banner_top"]
+xnhau.pics,xnhau.*##.spot
+xnhauvn.com#$#prevent-listener click /acquirecardedsullen|POPUNDER_INTERVAL|lastPopunderTime/; abort-current-inline-script document.addEventListener lastPopunderTime;
+xnhauvn.com#$#prevent-window-open /^/
+xnotx.com###sidebar > div.box:first-child
+xnotx.com###sidebar > noindex
+xnxx-ru.com###site-nav > a[target="_blank"]
+xnxx-ru.com###video-content > div[class^="ntv"]
+xnxx-ru.com,xnxx.*#$#override-property-read xv.conf.dyn.pps false
+xnxx-ru.com,xnxx.*,xv-ru.com###video-right.mobile-hide
+xnxx-ru.com,xnxx.*,xv-ru.com,xvideos.com#$#prevent-listener DOMContentLoaded /loadAdsDelayed/; override-property-read xv.sda.pp.init noopFunc; override-property-read xv.conf.dyn.exoclick_domain undefined; abort-on-property-read html5player.enableVideoPreRollAds; override-property-read xv.conf.dyn.ads.excld undefined; override-property-read xv.conf.dyn.excld undefined; override-property-read html5player.disableVideoAds true; override-property-read xv.conf.dyn.slcams false
+xnxx-ru.com,xnxx.tv,xnxx.com,xnxx.*#$#prevent-listener DOMContentLoaded f()
+xnxx-ru.com,xvideos.*,tophentaicomics.com##.thumb-ad
+xnxx-sex-videos.com#$#abort-current-inline-script setTimeout /window.location/
+xnxx-sex-videos.com#$#override-property-read user_out false
+xnxx-sexfilme.com#$#abort-on-property-read open; abort-on-property-write SpacialUp;
+xnxx-sexfilme.com#$#hide-if-matches-xpath './/span[contains(text(),"Advertisement")]/parent::div[@class][1]'; hide-if-matches-xpath './/div[contains(@class,"logo")]/ancestor::div[@data-ga_action="join"]/ancestor::aside[@id][1]';
+xnxx.*###content-ad-top-zone-contener
+xnxx.*##.sheer-sponsor
+xnxx.*##a.video-overlay-title-invideo
+xnxx.*,xnxx-ru.com###ad-footer
+xnxx.*,xnxx-ru.com###header + div[style^="display"]:not(#content)
+xnxx.*,xnxx-ru.com###video-right.mobile-hide
+xnxx.*,xnxx-ru.com##.mobile-menu > ul > li > a[href^="https://"]
+xnxx.*,xvideos.*##.banner-game
+xnxx.com###ad-footer
+xnxx.com###content-ad-side
+xnxx.com###header-mobile-app-dl
+xnxx.com###video-content > div[class]:has(a[href^="https://cams.xnxx.com/"])
+xnxx.com###x-home-messages
+xnxx.com##.ad-footer
+xnxx.com##.help-wizard-cover
+xnxx.com##.mobile-only-hide
+xnxx.com#$#override-property-read html5player.loadVideoPostRollAds noopFunc; override-property-read html5player.loadVideoPreRollAds noopFunc
+xnxx.com,xvideos.com##.thumb-ad
+xnxx54.info##.entry-content > div.ktz_content-more > p[style] + div[class][id]:not([style])
+xnxx93.com##div[style="margin-top:5px;text-align:center;"]
+xnxxporn.video###spotholder
+xnxxporn.video##.vertbars
+xnxxporns.com##div[style="width:100%;text-align:center"]
+xnxxvideoporn.com##.bot_bns
+xnxxvideoporn.com##.player_bn
+xnxxvideos.rest##.camitems
+xnxxvideos.rest##.mult
+xnxxvideos.rest##.prefixat-player-promo-col
+xnxxvideos.rest##.refr
+xo.gr###CookieGdprConsentBanner
+xo.gr###tk_centralBanner
+xo.gr##.navigation__premium-block
+xo.gr##.promotion-area
+xo.gr##div[class*="Banner"]
+xo.gr##div[id^="cookiescript"]
+xogot.com##.bannerWrapper
+xoilac23.net##.block-int > a[target="_blank"] > img
+xoilac23.net##.sk_balloon
+xoilac23.net##body .footer-banner:not(#style_important)
+xopenload.video###video_ads
+xorgasmo.com##newads
+xoxocomic.com###adblock-overlay
+xoxowifi.com###cookies_message_container
+xozilla.com##.JuicyAds-holder
+xozilla.com##.banner-top
+xozilla.com##.brazzers-link
+xozilla.com##.right-video-dvertisement
+xozilla.com##[style="height: 220px !important; overflow: hidden;"]
+xozilla.com##div[style="height: 220px !important; overflow: hidden;"]
+xozilla.com,analdin.com##body > .popup
+xozilla.xxx###scrollhere
+xozilla.xxx##div[style="height: 130px !important; overflow: hidden;"]
+xozilla.xxx##div[style="height: 250px !important; overflow: hidden;"]
+xpadder.com###cookieOkDiv
+xpaja.net###advertisement
+xpeng.com.au###noticeModal > .modal-dialog-centered
+xperiablog.net,burningangel.com#@#.header-ad
+xpgamesaves.com##.discussionListItems > li.samListItem:not([id^="thread-"])
+xpgamesaves.com,avforums.com##.WidgetFramework_WidgetRenderer_ShareThisPage
+xphone.co.il##.elementor-element-7f094b47
+xpiaotian.net#@#.pagead
+xpics.me##.frequently
+xpics.me##.future
+xpics.me##.gain
+xpicse.com##li[style^="width: 320px; height: 250px; text-align: center;"]
+xplay.gg##a[href*="?utm_promo="][href*="_banner"][target="_blank"]
+xplay.gg##a[target="_blank"]:has(> div:is([url], [src]))
+xplay.gg##div[class^="sc-"]:has(> a[target="_blank"]:only-child > div:is([url], [src]))
+xplay.gg#?##__next > div[class*=" "] > div[class*=" "]:first-child:has(> a[href*="?utm_promo="][href*="_banner"][target="_blank"]:only-child)
+xpo.com##.CookieToast
+xpo.com##.js-cookie-toast
+xporn.tv##.standalonead
+xpornium.net##body > div[style^="position:"][onclick*="inject"]
+xpornium.net,mxdrop.*,miixdrop.top,miiixdrop.net,miiixdrop.com,miixdrop.com,miiiixdrop.net,m1xdrop.*,mixdrop23.net,md3b0j6hj.com,mixdrop21.net,mixdropjmk.pw,mdzsmutpcvykb.net,mdfx9dc8n.net,mdbekjwqa.pw,mixdroop.*,mixdrp.*,mixdrop.*#$#abort-on-property-write _pop; prevent-listener '' dtnoppu; abort-current-inline-script document.createElement window.open
+xporno.tv##div[class^="block_ads_"]
+xpornotubes.com,dildoxxxtube.com,oxotube.com###ubr
+xppower.com##div[x-data="cookieConsent(false)"]
+xprime4u.*,movies4u.*##.onclick-input
+xprime4u.lat##.join-div
+xprime4u.lat##.widget-area > section.widget_custom_html:has(.telegram-btn)
+xprime4u.lat##body > div.main-content-parent + div[class*=" "][id]
+xprimehub.bond,rogmovies.cv,vegamoviez.im,xprimehub.*,rogmovies.*,vegamovies.*##a[class="btn-pill"]
+xrares.com###linkedblok
+xrares.com###nuevoa
+xrares.com###related_videos > div.row > div > div.well:has(> a[href*="/plugout.php"])
+xrares.com##.absd-body
+xrares.com##.absd-body:not(.row + .well)
+xrares.com##.nva-center
+xrares.com##a[href*="/plugout.php"]
+xrares.com#?##related_videos > div.row > div > div.well:has(> a[href*="/plugout.php"])
+xraws.com###cb_iframe
+xraws.com##div[id^="xrim_"]
+xraws.com##li:has(> a[href^="https://chaturbate.com/in/"])
+xreal.com##.index-module-scss-module__uOObta__wrapper
+xrel.to##.the_big_misunderstanding
+xrite.com###sticky-footer[style*="fixed"]
+xrite.com,pchela.news,mrsgreenapple.com,siecledigital.fr,riotgames.com,vk.sportsbull.jp,alfalfalfa.com,kto-chto-gde.ru,prozoro.net.ua,focus.ua,skysports.com,vice.com,sovsport.ru##.social-list
+xronos.gr##.addtoany-node
+xronos.gr##.has-google-news
+xronos.gr##.header-banner-adzone
+xrprightnow.com##.independent_mailchimp_widget
+xrpscan.com##[data-testid="banner-ad"]
+xs26.com##.show-app2
+xs4all.nl##div[id^="xs4all-cookieWall"]
+xs798621.xsrv.jp##.ad_min_box
