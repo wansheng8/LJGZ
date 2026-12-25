@@ -3,11 +3,13 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin 分卷 3/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 10:19:09 +0800
-! Last Modified: 2026-12-25 10:19:09 +0800 (北京时间 UTC+8)
+! Version: 2026-12-25 10:33:12 +0800
+! Last Modified: 2026-12-25 10:33:12 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 432263
+! Rules: 432264
 
+email.lc.austechsaw.com.au$image
+email.lc.austin-air-services.com$image
 email.lc.austin-suburbs.com$image
 email.lc.austintxfloorsandpainting.com$image
 email.lc.australianbobcat.com$image
@@ -432270,4 +432272,3 @@ newegg.com#@#.ad-click
 newegg.com#@#.product-ads
 newengland.com##.inline-text-ad
 newengland.com##div[id^="haven-paywall"]
-newfuji.fr,repremium.ru,stores-apple.com,okhtamall.ru,alohabrowser.com,alohabrowser.app,iflyltd.ru,alihelper.net,me-qr.com,universalmusic.pl,spirou.com,superlegalbrinquedos.com.br,pasch-net.de##.modal-cookies
