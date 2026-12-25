@@ -28,3 +28,11 @@
 
 **测试**：unittest 500（498+2）OK；ruff OK
 **裁决**：PASS（待 CI #? 复验）
+
+## iteration-003 — 2026-12-25 — 文档数字同步（测试数/发布状态）
+
+- README 测试数 498→500（5 处，实际 500；迭代 002 加守卫后遗留的 ±2 漂移）
+- README 发布状态行 → run #494/`ef21d67`（11:18）：ubo_rules 2,028,732、abp_rules 1,982,977、
+  体积 61,456,485 / 57,092,760 / 62,428,254 B
+- 扫描结论：stats 健康（upstream_invalid 90/3.47M=0.0026%、unknown_mods_total 0、integrity_warnings []）
+- 测试 500 OK；ruff pass
