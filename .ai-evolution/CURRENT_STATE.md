@@ -1,7 +1,7 @@
 # CURRENT_STATE
 
 - 分支：main（本地==origin，除本次迭代提交）
-- 最近迭代：iteration-002（2026-12-25）→ uBOL 残留清理 + 回归守卫 + README 状态同步
+- 最近迭代：iteration-003（2026-12-25）→ README 数字同步（测试 500 / run #494 ef21d67）
 - 测试：500 项（unittest；iteration-002 新增 test_no_ubol.py 2 项）
 - ruff：pass
 - 关键产物：all.txt / ubo.txt / abp.txt / adguard.txt / hosts.txt / domains.txt / whitelist.txt
