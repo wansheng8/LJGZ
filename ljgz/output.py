@@ -195,58 +195,6 @@ def write_badge_files(outdir: str, stats: dict, now: str,
             f.write(_svg_badge(label, message, color))
     return paths
 
-
-def _ubol_extra(ubo_body: List[str], exclude: Optional[set] = None) -> List[str]:
-    """从 ubo_body 挑出 uBOL 能兑现、且不占/少占 DNR 预算的规则。
-
-    依据 uBOL 2026.1103.1743 的编译管线 (js/offscreen/compile-filters.js)：
-      · 网络规则 → declarativeNetRequest 规则 (整域块被合并; 1 条 urlFilter = 1 条 DNR)
-      · 域名级元素隐藏 (## / #@#) 与域名级 scriptlet (##+js) → content script / userscript, 不占 DNR
-      · 通用(无域名)元素隐藏、##^、#$#、#%#、#?# → uBOL 不支持或对非信任列表丢弃
-    网络例外 (@@) 与上游 $important 各 1 条 = 1 条 DNR，实测合计 ~1 万条，仍在 30,000 预算内。
-    exclude 里的行(即 adguard_blocks 整域块)已由调用方提供，不再重复。
-    """
-    out = []
-    for ln in ubo_body:
-        if not ln or ln[0] in "![":
-            continue
-        if exclude and ln in exclude:
-            continue
-        if ln.startswith("/"):
-            # /regex/ 形式：uBOL 会把它编译成 DNR 的 regexFilter。Chrome 的 RE2 不支持
-            # lookaround/反向引用，且编译后 >2KB 的 regex 规则也会被拒——实测 214 条
-            # regex 里 41 条非法，导致整批 updateDynamicRules 被拒、用户规则 0 条生效。
-            # 故 ubol 层一律不收 regex 规则（uBO 本身的 regex 语义也以 RE2 为准）。
-            continue
-        if ln.startswith("@@"):
-            out.append(ln)                          # 网络例外: 整域块别误杀站点
-            continue
-        if "#" not in ln and "$important" in ln:
-            if ln.startswith("||") and ln.endswith("$important"):
-                host = ln[2:-len("$important")]
-                if exclude and ("||%s^$important" % host) in exclude:
-                    continue    # 与整域块 ||host^$important 语义重复 (rule_lint: 修饰符顺序不同)
-            out.append(ln)                          # 上游 $important 强拦
-            continue
-        if "#" not in ln and "domain=" in ln:
-            # v3: 带 $domain= 的站点限定拦截 —— uBOL 能把它编译成 DNR 的
-            # requestDomains/initiatorDomains 条件 (1 条 = 1 条 DNR, 实测 6,125 条
-            # → DNR 9,744 → 13,700, 仍远低于 30,000 预算)。缺了这一层, uBOL 对
-            # "只在某些站点上拦" 的规则 (基准站探针 / 站点特化规则) 全部失守。
-            out.append(ln)
-            continue
-        if "##+js(" in ln:
-            if not ln.startswith("##+js("):
-                out.append(ln)                      # 域名级 scriptlet
-            continue
-        if "##^" in ln or "#$#" in ln or "#$?#" in ln:
-            continue
-        if "##" in ln or "#@#" in ln:
-            if not ln.startswith(("##", "#@#")):
-                out.append(ln)                      # 域名级元素隐藏 / 例外
-    return out
-
-
 def write_outputs(res: MergeResult, outdir: str, *, title: str,
                   now: Optional[str] = None,
                   max_part_bytes: int = 18_000_000) -> Dict[str, str]:
@@ -254,11 +202,6 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
 
     · all.txt: 全格式 (域名拦截 + 网络规则 + 元素隐藏 + 例外), AdGuard 超集
     · ubo.txt / abp.txt: 由 all.txt 派生, 只保留该客户端认得的语法
-    · ubol.txt: uBlock Origin Lite (MV3) 专用 —— 只有整域块 + 白名单例外。
-      uBOL 把导入列表编译成 declarativeNetRequest 动态规则, Chromium 上限
-      MAX_NUMBER_OF_DYNAMIC_RULES=30000 (Chrome 扩展文档); 整域块会被合并
-      (1.3M 条 ||d^ → 实测 22 条 DNR), 非整域网络规则 1 条 = 1 条 DNR,
-      所以这个产物只放整域层, 路径层交给 uBOL 内置的 EasyList/uBO filters。
     · adguard.txt: AdGuard Home DNS 订阅
     · hosts.txt / domains.txt / whitelist.txt: DNS 层与纯域名
     *-part-*.txt: 正文按 max_part_bytes 切卷, 每卷自带完整头部 (含
@@ -332,14 +275,6 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
                                ubo_body, max_part_bytes, paths)
     abp_parts = _write_variant(outdir, title, now, "abp", "Adblock Plus",
                                abp_body, max_part_bytes, paths)
-    # uBO Lite (MV3) 专用订阅: 整域块 + 网络例外 + 域名级元素隐藏/scriptlet。
-    # uBOL 2026.1103.1743 自带编译器实测: 整域块被合并成 22 条 DNR; 例外/路径规则
-    # 1 条 = 1 条 DNR; 元素隐藏与 scriptlet 走 content script/userscript 不占 DNR。
-    # 合计 ~1.49M 条 → ~10.3k 条 DNR ≤ 30,000; 对照 ubo-part-01..04 合计 53,835 条 DNR 会整批被拒。
-    ubol_body = res.adguard_blocks + _ubol_extra(ubo_body, exclude=set(res.adguard_blocks))
-    ubol_parts = _write_variant(outdir, title, now, "ubol",
-                                "uBlock Origin Lite (MV3)",
-                                ubol_body, max_part_bytes, paths)
 
     paths["stats"] = os.path.join(outdir, "stats.json")
     import json as _json
@@ -347,9 +282,6 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
     res.stats["all_parts"] = all_parts
     res.stats["ubo_parts"] = ubo_parts
     res.stats["abp_parts"] = abp_parts
-    res.stats["ubol_parts"] = ubol_parts
-    res.stats["ubol_rules"] = sum(1 for ln in ubol_body
-                                  if ln and not ln.startswith("!"))
     res.stats["ubo_rules"] = sum(1 for ln in ubo_body
                                  if ln and not ln.startswith("!"))
     res.stats["abp_rules"] = sum(1 for ln in abp_body

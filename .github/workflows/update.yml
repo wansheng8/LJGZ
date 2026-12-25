@@ -132,28 +132,12 @@ jobs:
             echo "abp.txt 残留 ABP 解析器不认的缩写选项 (3p/1p/first-party/object-subrequest)"; exit 1; fi
           if grep -qE '^#\?#|^#@\?#' output/abp.txt; then echo "abp.txt 存在无域名 #?# (ABP 判 filter_elemhideemulation_nodomain)"; exit 1; fi
           python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s['ubo_rules']>0 and s['abp_rules']>0;print('dialect stats OK:',s['ubo_rules'],s['abp_rules'])"
-          # ubol.txt (uBO Lite / MV3): 只放 uBOL 真正能兑现的类 —— 整域块 ||d^、网络例外 @@、
-          # 上游 $important、域名级元素隐藏 (## / #@#)、域名级 scriptlet (##+js)。
-          # uBOL 把导入列表编译成 DNR 动态规则 (上限 MAX_NUMBER_OF_DYNAMIC_RULES=30000):
-          # 整域块被合并 (1.3M → 22 条), 例外/重要规则 1 条 = 1 条 DNR (实测合计 13,700),
-          # 元素隐藏/scriptlet 走 content script 不占 DNR; ##^ / #$# / #%# / #?# 与
-          # 无域名(通用)元素隐藏会被 uBOL 丢弃 (compile-filters.js:132-135) → 不该出现
-          if [ -f output/ubol.txt ]; then
-            if grep -qE '##\^|#\$#|#\$\?#|#%#|#\?#' output/ubol.txt; then
-              echo "ubol.txt 混入 uBOL 不认的分隔符 (##^ / #$# / #?# / #%#)"; exit 1; fi
-            if grep -qE '^(##|#@#|##\+js\()' output/ubol.txt; then
-              echo "ubol.txt 存在无域名(通用)规则, uBOL 对非信任列表会丢弃"; exit 1; fi
-            if grep -qE '^/' output/ubol.txt; then
-              echo "ubol.txt 含 /regex/ 规则: uBOL 编译成 DNR regexFilter, Chrome RE2 不收 lookaround / >2KB 编译限制 → 整批 updateDynamicRules 被拒"; exit 1; fi
-            python -c "import json;s=json.load(open('output/stats.json',encoding='utf-8'));assert s.get('ubol_rules',0)>0;print('ubol stats OK:',s['ubol_rules'],s.get('ubol_parts'))"
-          fi
       # 分客户端产物本身也要过语法 lint (本轮修正: scriptlet 参数括号不配对会产生
       # 137 条 invalid 规则, 客户端静默忽略 → 等于死规则)
       - name: 分客户端产物语法 lint (阻断)
         run: |
           python tools/rule_lint.py output/ubo.txt --max-unknown 10
           python tools/rule_lint.py output/abp.txt --max-unknown 10
-          python tools/rule_lint.py output/ubol.txt --max-unknown 10
 
       # 门禁 2: 差分 —— 与上一版已提交产物比较。新增例外覆盖既有拦截即
       # 语义回退 (max-regression 0); 移除规则占比异常说明上游/合并逻辑
