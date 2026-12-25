@@ -48,8 +48,8 @@ class TestConfigHasFixRules(unittest.TestCase):
             self.assertNotIn(rule, CONFIG,
                              f"FB/Twitter 应为全局拦截, 不应回退到测试站限定: {rule}")
 
-    # 站点 37 项实跑里的 10 个 CSS Bait (cosmetic)。uBOL 丢弃无域名通用 ## →
-    # 必须域名限定, 否则在 uBOL 里全部 "Not Blocked" (2026-12-24 实测 25/37)。
+    # 站点 37 项实跑里的 10 个 CSS Bait (cosmetic)。部分客户端会丢弃无域名通用 ## →
+    # 必须域名限定, 否则全被丢成 "Not Blocked" (2026-12-24 实测 25/37)。
     AT_CSS_BAITS = [
         "advert", "ad-container", "google-ad", "sponsored-content", "adsbygoogle",
         "doubleclick-ad", "banner-advertisement", "textAd", "ad-banner", "adsbox",

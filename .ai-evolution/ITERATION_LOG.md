@@ -18,3 +18,13 @@
 **测试**：unittest 498 OK；ruff OK
 **质量裁决**：PASS（待 CI 复验）
 **下一轮**：T-002 等 CI，T-003 复查残留
+
+## iteration-002 — 2026-12-25 — 清理 uBOL 残留 + README 发布状态同步 + 回归守卫
+
+**任务**：
+- T-003 复查 uBOL 残留 → 发现 `tests/test_adblocktesters.py` 注释残留 1 处 → 已改写
+- 新增 `tests/test_no_ubol.py` 回归守卫（output/ 与 stats 无 ubol；代码/文档/工作流无 ubol 字样）
+- README「发布状态」行从 run #486/`6b4b07f` 同步到 run #493/`bc45172`（新体积与 stats 数字，注明 uBO Lite 已移除）
+
+**测试**：unittest 500（498+2）OK；ruff OK
+**裁决**：PASS（待 CI #? 复验）
