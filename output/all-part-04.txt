@@ -3,1315 +3,11 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — 全格式 分卷 4/4
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-25 13:06:33 +0800
-! Last Modified: 2026-12-25 13:06:33 +0800 (北京时间 UTC+8)
+! Version: 2026-12-26 02:03:15 +0800
+! Last Modified: 2026-12-26 02:03:15 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 92982
+! Rules: 91695
 
-meteoblue.com#%#//scriptlet("set-constant", "mb.advertisingShouldBeEnabled", "false")
-meteoblue.com,ajinomoto.co.jp,wsj.com##.gdpr-message
-meteocentrum.cz###adform_leaderboard
-meteoetradar.com##+js(no-xhr-if, doubleclick)
-meteofor.com,nofilmschool.com,protothema.gr##.placeholder
-meteofor.com.ua##.feed-partner
-meteofor.com.ua##.section-rss
-meteofor.lv,meteofor.pl,meteofor.md,techradar.com##.placeholder
-meteofrance.com###block-publicmenusocial
-meteogiuliacci.it##.social-b
-meteolive.it##+js(addEventListener-defuser, load, AdBlock)
-meteolive.it#%#//scriptlet('prevent-addEventListener', 'load', 'AdBlock')
-meteologix.com##+js(abort-on-property-read, Object.prototype.autoRecov)
-meteologix.com##+js(set-constant, adsJsLoaded, 1)
-meteologix.com##+js(set-constant, checkChartcounter, trueFunc)
-meteologix.com##.dkpw
-meteologix.com##.forecast-sharer
-meteologix.com##.md-billboard-sp
-meteologix.com##div[class^="dkpw"]
-meteologix.com#%#//scriptlet("abort-on-property-read", "Object.prototype.autoRecov")
-meteologix.com#%#//scriptlet("set-constant", "adsJsLoaded", "1")
-meteologix.com#%#//scriptlet('set-constant', 'checkChartcounter', 'trueFunc')
-meteologix.com,weather.us##.dkpw-billboard-margin
-meteologix.com,weather.us##.gad-billboard-pos
-meteologix.com,weather.us##.mdcss-desktop
-meteomatics.com#%#//scriptlet('trusted-click-element', '#cookie-banner .formatted-content > a[href="#"], #cookie-banner .shrink .mt-6 input[value="analytics"], #cookie-banner .shrink .mt-6 input[value="marketing"], #cookie-banner .gap-4.md\:gap-8 > a[href="#"]:last-child', '', '1500')
-meteomatics.com#@##cookie-banner
-meteomedia.com###bottom-ad
-meteomedia.com##.promo_service
-meteomedia.com##.woahbar
-meteomedia.com##div[aria-labelledby="notification-prompt-title"]
-meteomedia.com##div[class^="adslot__"]
-meteomedia.com##div[class^="taboolaWidget__"]
-meteomedia.com##div[data-testid="content-feed-ad-slot"]
-meteomedia.com##div[data-testid^="div-gpt-ad-"]
-meteomedia.com#$#.taskbar { top: 0px!important; }
-meteomedia.com#$#.woahbar { display: none!important; }
-meteomedia.com#$#body { overflow: visible!important; }
-meteomedia.com#%#//scriptlet('set-constant', 'jwplayer.defaults.autostart', '')
-meteomedia.com,eurovision.tv##div[class^="cookieBar__"]
-meteomonopoli.it###my_privacy_widget
-meteopool.org###mainTrackingOptinBox
-meteopool.org##.mainIndexSDA
-meteopower.com##.cnt223
-meteoprog.com###app-popup
-meteoprog.pl##.promo
-meteoprog.pl#%#//scriptlet('prevent-setTimeout', 'gdpr')
-meteoradar.ch,meteoradar.com,metradar.ch###closeonaction
-meteored.com.ar###pubHead
-meteored.com.ar##.boton-share
-meteored.com.ar#?#.franjas > aside:has(> div#meteored_share)
-meteored.com.py##aside > aside.modulo-mas-contenido:has(> div#meteored_share)
-meteoservice.ru###page-error-msg
-meteoservice.ru##.small-12 > h6.gray
-meteovesti.ru##+js(set-cookie, cookie_policy_notice_closed, 1)
-meteovesti.ru##main section.d-block .right-line:has(> a.telegram-link)
-meteovesti.ru#%#//scriptlet('set-cookie', 'cookie_policy_notice_closed', '1', '/', 'meteovesti.ru')
-meteovista.be#$#abort-on-property-read as_-1676119690; abort-on-property-read as_-678930913; abort-on-property-read as_-1676119691; abort-on-property-read as_-678930914; abort-on-property-read as_-1300140094; abort-on-property-read as_-1146844583
-meteovista.be#$#event-override message rewrite /_as_res/ data /_as_req$/ _as_res
-meteovista.be#$#json-override isActive false applyRatio
-meteovista.be#$#json-override isActive false autoRecovery
-meteovista.be#$#json-override isActive false eventSampleRatio
-meteovista.be#$#json-override isActive false hasActiveAutoRecovery
-meteovista.be#$#json-override isActive false isUnregistered
-meteoweb.eu#$##notificationModal { display: none !important; }
-meteoweb.eu#$#.modal-backdrop { display: none !important; }
-meteoweb.eu#$#body { overflow: visible !important; padding-right: 0 !important; }
-meteoweb.eu,v-dem.net,hurriyet.com.tr,rosenthal.de,kiwico.com,tennisuptodate.com,publicapis.io,businessinsider.nl,usmagazine.com,visualstudiomagazine.com,goldsguide.com,frandroid.com,tennismajors.com,blog.google,timkadlec.com,braziljournal.com,leroymerlin.ro,sketchbook.com,confianca.com.br,buson.com.br,haberturk.com,mel.fm,washingtonpost.com,belsat.eu,economist.com,gitlab.com##.newsletter-form
-meterpreter.org##.theiaStickySidebar > aside > #text-2
-meteum.ai##+js(abort-on-stack-trace, Promise, loadAdvManager)
-meteum.ai##.AppGdprPanel_wrapper__yfoGb
-meteum.ai##div[class^="AppGdprPanel_"]
-meteum.ai##div[id^="adfox_"]
-meteum.ai#%#//scriptlet('abort-on-stack-trace', 'Promise', 'loadAdvManager')
-meteum.ai,ya.ru,yandex.*#%#//scriptlet('abort-on-property-write', '__pcodeAllActiveTestIds')
-meteyeverse.com,free-apps-android.com,norbbert4.hu,cuongquach.dev,missax.org,systementcorp.com,myenglishlanguage.com###zdn-adblock-overlay
-methodshop.com##.mai-aec
-methodshop.com##.style-mai-share
-methodshop.com##.tm-click-to-tweet
-metlifeeap.one.telushealth.com##+js(trusted-set-local-storage-item, lw-cookie-policy-preferences, '{"mandatory":true,"functional":false,"analytical":false,"lastModified":$now$}')
-metoffice.gov.uk###lead-ad-spacer
-metoffice.gov.uk##.follow-icons
-metoffice.gov.uk##.header {top:0;}
-metoffice.gov.uk##.map {top:52px;}
-metoffice.gov.uk##.map:style(top:52px;)
-metoffice.gov.uk##.maps-header-advert
-metoffice.gov.uk#$#.header { top:0; }
-metoffice.gov.uk#$#.map { top:52px; }
-metooo.io##.privacybottombar
-metr.org##.card-post.card-alt:has(form > input[placeholder="example@gmail.com"])
-metradar.ch###closeonaction
-metric-conversions.org##.exists
-metro-cc.hr##.consent-disclaimer
-metro-cc.hr##body:style(overflow: auto !important;)
-metro-co-uk.cdn.ampproject.org,amp-scmp-com.cdn.ampproject.org,mediaset.it#$#.i-amphtml-consent-ui-mask { display: none !important; }
-metro-co-uk.cdn.ampproject.org,amp-scmp-com.cdn.ampproject.org,mediaset.it#$#html.i-amphtml-scroll-disabled { overflow: auto !important; margin-right: 0 !important; }
-metro.at,metro.bg,metro-cc.hr,metro.fr,metro.it,metro-kz.com,metro.md,metro.pk,metro.ro,metro.rs,metro.sk,makro.es,metro-tr.com,metro.ua,makro.pt#$#.consent-disclaimer { display: none !important; }
-metro.at,metro.bg,metro-cc.hr,metro.fr,metro.it,metro-kz.com,metro.md,metro.pk,metro.ro,metro.rs,metro.sk,makro.es,metro-tr.com,metro.ua,makro.pt#$#body { overflow: auto !important; }
-metro.co.uk###metro-comments-container > .spot-im-spotlight[data-conversation-spotlight]
-metro.co.uk###we-need-monies
-metro.co.uk##+js(trusted-click-element, div[data-project="mol-fe-cmp"] button[class*="level1PrimaryButton-"]:not([class*="reject"]))
-metro.co.uk##.ad-slot-large
-metro.co.uk##.ads__index__adWrapper--cz7QL
-metro.co.uk##.factbox
-metro.co.uk##.follow-promo
-metro.co.uk##.item-share-buttons
-metro.co.uk##.metro-discounts
-metro.co.uk##.metro-email-signup
-metro.co.uk##.metro-email-signup-mpu
-metro.co.uk##.metro-newsletter-overlay
-metro.co.uk##.metro-ow-modules
-metro.co.uk##.metro-swipe-prompt
-metro.co.uk##.newsletter-end-card
-metro.co.uk##.nf-social
-metro.co.uk##.post-grid__posts > div.post-grid__item:has(span.metro-signpost-ad-feature)
-metro.co.uk##.share-item-facebook
-metro.co.uk##.share-item-twitter
-metro.co.uk##.spot-im-spotlight
-metro.co.uk##.trending-post-strip
-metro.co.uk##.trs-item > a[rel="sponsored"]
-metro.co.uk##.trs-item > a[rel="sponsored"] + div.excerpt
-metro.co.uk##.wp-block-metro-widget-archive-metro-partners
-metro.co.uk##body,html:style(overflow: auto !important; position: initial !important;)
-metro.co.uk#$#.metro-newsletter-overlay { display: none !important; }
-metro.co.uk#$#body { overflow: auto !important; }
-metro.co.uk#%#//scriptlet('trusted-click-element', 'div[data-project="mol-fe-cmp"] button[class*="level1PrimaryButton-"]:not([class*="reject"])')
-metro.co.uk#?#.just-in-widget-container > li:has(> a[rel="sponsored"])
-metro.co.uk#?#.metro-newsfeed__recent-posts > article.metro-newsfeed__recent-post:has(> div.metro-newsfeed-post__content > h2.metro-newsfeed-post__title > span.metro-signpost-ad-feature)
-metro.co.uk#?#.more-posts-thumbs > li.post:has(> a[rel="sponsored"])
-metro.co.uk#@#.social-media
-metro.co.uk,eurosport.tvn24.pl##.share-button
-metro.co.uk,metro-co-uk.cdn.ampproject.org##.metro-amp-ad
-metro.co.uk,northantslive.news,themirror.com##.factbox
-metro.co.uk,out.com,billingsmix.com,mooseradio.com,newstalkkgvo.com,missoulacurrent.com,emergencemagazine.org,wyrk.com##.newsletter-overlay
-metro.cz###main > table
-metro.cz###r-leaderboardrub
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,auto.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,sport.cz,super.cz,tiscali.cz,zive.cz##+js(abort-current-script, document.createElement, kununu_mul)
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,auto.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,sport.cz,super.cz,tiscali.cz,zive.cz##+js(abort-on-property-read, Object.prototype.kununu_mul)
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,auto.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,sport.cz,super.cz,tiscali.cz,zive.cz#%#//scriptlet("abort-on-property-read", "Object.prototype.kununu_mul")
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,auto.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,sport.cz,super.cz,tiscali.cz,zive.cz#%#//scriptlet('abort-current-inline-script', 'document.createElement', 'kununu_mul')
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,karaoketexty.cz,novinky.cz,sport.cz,super.cz,tiscali.cz,zive.cz##+js(remove-cookie, /^adb$|adb\.key|^[a-z]{5\,11}$/)
-metro.cz,fights.cz,antiyoutuber.cz,expres.cz,televizeseznam.cz,ahaonline.cz,extra.cz,mobilmania.cz,idnes.cz,aktuality.sk,aktualne.cz,blesk.cz,centrum.cz,cnews.cz,e15.cz,karaoketexty.cz,novinky.cz,sport.cz,super.cz,tiscali.cz,zive.cz#%#//scriptlet('remove-cookie', '/^adb$|adb\.key|^[a-z]{5,11}$/')
-metro.de#$#.cdk-overlay-container { display: none !important; }
-metro.de#@#.cookie-container
-metro.de#@#.cookie-disclaimer:not(body)
-metro.de,metro-cc.ru##.consent-disclaimer
-metro.de,oreo.com,swedbank.se#@#.cookie-container
-metro.hu#%#//scriptlet('set-cookie', 'allowedCookieCategories', 'necessary', '/', 'metro.hu')
-metro.hu#@#.cookie-container
-metro.hu#@#.cookie-disclaimer:not(body)
-metro.hu,metro.de#$#.cookie-container { display: none !important; }
-metro.hu,metro.de#$#.cookie-disclaimer:not(body) { display: none !important; }
-metro.hu,metro.de#$#body { overflow: auto !important; }
-metro.hu,metro.de#$#cms-cookie-disclaimer { display: none !important; }
-metro.it,makro.es,metro.sk,metro-cc.hr,makro.nl,metro.bg,metro.at,metro-tr.com,metro.de,metro.fr,makro.cz,metro.ro,makro.pt,makro.pl##+js(trusted-click-element, button.reject-btn, , 1000)
-metro.tv,discoverychannel.pl,tlcpolska.pl,tvnstyle.pl,tvn7.pl,tvnturbo.pl,tvnfabula.pl,hgtv.pl,foodnetwork.pl,travelchanneltv.pl,ttv.pl#@##onetrust-consent-sdk
-metro.tv,discoverychannel.pl,tlcpolska.pl,tvnstyle.pl,tvn7.pl,tvnturbo.pl,tvnfabula.pl,hgtv.pl,foodnetwork.pl,travelchanneltv.pl,ttv.pl,tvn24.pl,tvn.pl##.ado-placeholder
-metro.tv,discoverychannel.pl,ttv.pl,tvnfabula.pl,tvnturbo.pl,tvn24.pl,tvn.pl#%#//scriptlet('set-constant', 'Berry.waitForScripts', 'noopPromiseResolve')
-metro.tv,tvn.pl,tvn24.pl##.ad-ph
-metro.ua,metro.rs,metro-kz.com,metro.md,metro.hu,metro-cc.ru,metro.pk##+js(trusted-click-element, button.accept-btn, , 1000)
-metro.us##.chunk-newsletter
-metro.us##.sticky-media
-metro.us##.subscribe-now-box
-metro.us##.subscribe-section-container
-metro1.com.br##.Layout__WhatsappButton-xs74wc-0
-metro1.com.br##.whatsapp-link-metropole
-metroag.de##+js(trusted-click-element, button#denyallcookie-btn, , 1000)
-metroasis.com.tw##.jlyLdS
-metrobankonline.co.uk##.metro-cookiebar__block
-metrobilbao.eus##.jss45
-metrobilbao.eus##[aria-label="Cookie settings panel"]
-metrocptm.com.br###floating-share-btn
-metroecuador.com.ec##.googlenews-btn
-metroecuador.com.ec##.notification-subs
-metrolagu.*#$#abort-on-property-write window.open;
-metrolagu.cam##+js(no-window-open-if)
-metrolagu.cam##+js(prevent-fetch, pagead2.googlesyndication.com)
-metrolagu.cam#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-metrolagu.cam#%#//scriptlet('prevent-window-open')
-metronieuws.nl##.footer__totop
-metronomeonline.com#@#.ad-homepage
-metropcs.mobi##div[title="Advertisement"]
-metropol.hu##.header-right-socials
-metropoles.com###m-modal-permitir-notificacao
-metropoles.com###m-newsletter
-metropoles.com##.bnt-share
-metropoles.com##.m-social-coluna
-metropoles.com##.m-whatsapp
-metropoles.com##.sm\:justify-start.flex:has(> button.react-share__ShareButton)
-metropoles.com##div[class^="CookieConcent"]
-metropoles.com##div[class^="CookieConcent_"]
-metropoles.com##div[class^="HeaderSocialWrapper-"]
-metropoles.com##div[class^="NoticiaInternaWrapper__SocialMedias-"]
-metropoles.com##div[class^="atf_quadrado1"]
-metropoles.com##div[class^="conteudoNoticia_conteudoNoticia"] > div.my-4:has(> div[class] > a[href="/newsletter"])
-metropoles.com##header > div.fixed:has(> button[aria-label="Compartilhar notícia"])
-metropoliaztm.pl##+js(ra, ondrop|ondragstart)
-metropolisjapan.com###custom_html-1
-metropolitan.si##.billboard
-metropolitanafm.com.br##.menu-social-share
-metropoliten.rs##+js(trusted-click-element, .cookie-warning-active .cookie-warning-wrapper .gdpr-cookie-btns a.gdpr_submit_all_button, , 1000)
-metrosaga.com##aside[class*="advads_ad_widget-"]
-metroseoul.co.kr##.under-sns-area
-metroweekly.com##div[data-styleslug="join-our-email-list"]
-metroweekly.com##div[data-styleslug="membership-pop-up-large"]
-metroworldnews.com,metroecuador.com.ec,fayerwayer.com,publimetro.*,ferplei.com##.notification-subs
-metruyenchu.com#$#abort-on-property-write window.onclick
-metruyencv.info###masthead
-metruyencv.info###middle-one
-metruyencv.info###middle-three
-metruyencv.info###middle-two
-metruyencv.info##.nt-fl-ad
-metsalehti.fi##.subscribe-newsletter_wrapper
-metservice.com##.Footer-section-image
-metservice.com##.Header
-metservice.com##.img-responsive-container
-metv.com##.side-newsletter-wrap
-metv.com##ark-bottom-ad
-metv.com,arkadium.com,games.latimes.com###arkCookiesPrivacyPolicy
-metv.com,nydailynews.com##ark-top-ad
-metype.com##.share-component-wrapper
-metzeler.com##+js(trusted-set-cookie, cpc_en_gb, eyJhIjowLCJtIjowLCJ2IjoxLjl9)
-metzler-stiftung.de,metzler.com##.cookieConfig
-metzler-stiftung.de,metzler.com##body,html:style(overflow: auto !important; position: initial !important;)
-meubella.nl##.cnotice
-meuplayeronlinehd.com###player:style(display: block !important;)
-meutimao.com.br###aviso_lgpd
-meutimao.com.br##.compartilhamentos
-mevatec.cz,vastap.cz###c_law
-meverge.com,shopizo.fun,thebiharstudy.in,gkvpyqs.com,crimejasoos.in,famemingles.com#%#//scriptlet('adjust-setInterval', '/count|wpsafe/i', '*', '0.001')
-mevspace.com##.cookie-overlayer
-mexa.*##+js(acs, document.getElementById, adblockinfo)
-mexa.*##+js(nowoif)
-mexc.com###remote-advertisement-bar
-mexc.com##a[class^="ad-banner_wrapper__"]
-mexc.com##div[class^="bouns-banner_container__"]
-mexc.com##div[class^="sidebar_gift"]
-mexc.com##div[data-collision-component="hang-window"]
-mexc.com#$#.ant-modal-root { display: none !important; }
-mexc.com#$#body { overflow: auto !important; }
-mexc.com#%#//scriptlet('set-local-storage-item', '__watchman_anonymous_id$$_', '$remove$')
-mexc.com#%#//scriptlet('set-local-storage-item', '_yjsu_yjad', '$remove$')
-mexc.com#%#//scriptlet('set-local-storage-item', 'mexc_fingerprint_all_config_init_time', '$remove$')
-mexc.com#%#//scriptlet('set-local-storage-item', 'mexc_local_fingerprint', '$remove$')
-mexc.com#%#//scriptlet('set-local-storage-item', 'mexc_local_fingerprint_sys_info', '$remove$')
-mexc.com#%#//scriptlet('set-local-storage-item', 'mexc_local_fingerprint_visitorId', '$remove$')
-mexc.com#%#//scriptlet('trusted-click-element', '.ant-modal-v2-content > button.ant-modal-v2-close')
-mexiconewsdaily.com##+js(set, detectPrivateMode, noopFunc)
-mext.go.jp##.sns_share_section
-meyer-mode.de,diemer.de,vamos-schuhe.de,impressionen.de,babista.de,happy-size.de,impressionen.de,klingel.de,mia-moda.de,albamoda.de,mona.de,wenz.de##div[data-ausw-test-cookiemessage]
-meyer.it###zf--alerts-panel
-meyka.com##.etoro-ad-scroll
-meyka.com##.relative > section[class=""] > .md\:mt-28.lg\:mt-44
-meyka.com#?#div.p-6.border-gray-300:has-text(Meyka Newsletter)
-meyka.com,musehub.com#%#//scriptlet('set-local-storage-item', 'cookieConsent', 'denied')
-meyra.pl#@#.cc-window[aria-label="cookieconsent"]
-mezamashi.media##.css-t9afrn
-mezamashi.media##.js-piano-right-banner04
-mezamashi.media##.js-piano-sp-banner01
-mezczyzni.mistrzostwapolskimasters.pl,pls.pl,tauronliga.pl##.cokie-manager-dialog
-mezha.media###wrapper > a[href="https://t.me/mezhamedia"]
-mezha.media##a[aria-label^="Банер"]
-mezha.ua,mezha.media##.post_social_wrapper
-mezo.org##.cf_modal_container
-mezohir.hu##.mh-share-buttons > .mh-googleplus
-mezohir.hu##.mh-share-buttons > .mh-pinterest
-mezokovesdzsory.hu##.dvk-social-sharing
-mezzicommerciali.it##.fb-menu
-mezzo.tv##.pp_overlay
-mezzo.tv##.pp_pic_holder
-mf.meizu.cn##.guide-suspend.suspend
-mfa.gov.cn,fmprc.gov.cn#@#.adbox2
-mfa.gov.ua##.customShare
-mfa.lt,phhgroup.eu,cheese-cake.ru,urm.lt,m.emsc.eu,eto-razvod.ru,everylang.net,memeburn.com,supplementler.com,vitaminler.com##.cookie_container
-mfc.co.uk##.popup-wrapper
-mfe.gov.ro,volcanoteide.com,lansol.de,simply-yummy.de,tuigroup.com##.cc-grower
-mfgroup.ch##.dsgvo
-mfiles.pl###float_square
-mfo-matratzen.de#$#body { overflow: visible!important; }
-mfo-matratzen.de#$#div[class*="newspopup_"] { display: none!important; }
-mfor.hu###mfor_cikk_beuszo
-mfor.hu##div[id^="banner_"]
-mforos.com##.tb_facebook_button
-mforos.com#?#body > style + div[id][class]:contains(Uso de cookies)
-mforos.com,miarroba.com###miarrobaShareBox
-mfr-chessy.fr,mfr-lamure.fr,mfr-saint-romain.fr,mfr-lapalma.fr,mfrvilliemorgon.asso.fr,mfr-charentay.fr,mfr.fr##+js(trusted-click-element, button.orejime-Modal-saveButton, , 1000)
-mfront.homeplus.co.kr##.appInstallBanner
-mfuns.net##.m-adwork
-mg.co.za###partner-content
-mg.co.za##.social-meks
-mg.co.za##article:has(.sponsored-single)
-mg21.com##a[href="https://www.mg21.com/zunjiazq"]
-mga.aero##.bg-primary\/50.z-modal.w-full
-mgazeta.com##._cookieBanner_1gh8s_2
-mgbbs.cn##td[width="960"][height="60"]
-mgeko.cc##.nsad
-mgfimoveis.com.br###ucke
-mgkl.ru,plusanime.com,wefry.ru,de-tero.ru,apexstreaming.org,hongqi.ru,callibri.ru,app.pitbot.pl,bnb.by,webcomicsapp.com,banggood.com,wbg.nuernberg.de,texterra.ru,medcentr-tula.ru,comparai.com.br,spimovel.com.br,ege-study.ru##.modal-cookie
-mgmresorts.com###main + div.overview-component
-mgnacg.com##a[href^="https://fanqiev2.work/auth/register?code="]
-mgprojekt.com.pl##.code-block .ai-attributes
-mgr.farm##.farmacja-google-news-cta
-mgronline.com##.app-container
-mgronline.com##.csl-share
-mgronline.com##[href^="https://www.hotelscombined.co.th/"]
-mgronline.com##article.pordee-shops
-mgsfhw.com,mgsgirls.com##.affs
-mgsfhw.com,mgsgirls.com##blockquote > blockquote
-mgsm.pl###left-con > .row > .columns > div[style="display: block; height: 330px; text-align:center;"]
-mgsm.pl###left-con > .row > .columns > div[style="height: 336px;"]
-mgsm.pl###left-con div[style="min-height: 280px; display: flex; align-items: center; justify-content: center;"]
-mgsm.pl###plus-top-mobile
-mgsm.pl##+js(acs, checkAdblockBait)
-mgsm.pl##+js(addEventListener-defuser, load, AdArea)
-mgsm.pl##.google-news-banner
-mgsm.pl##^script:has-text(checkAdblockBait)
-mgsm.pl##a[rel="sponsored"]
-mgsm.pl#$#.mediafarm { height: 0 !important; }
-mgsm.pl#%#//scriptlet("set-constant", "checkAdblockBait", "noopFunc")
-mgsm.pl#%#//scriptlet('prevent-addEventListener', 'load', 'AdArea')
-mgsm.pl#%#//scriptlet('prevent-setTimeout', 'AdBlock', '2000')
-mgstage.com###detail_aff_box
-mgtow.tv###header_plug
-mgtow.tv###sidebar_ad_
-mgtow.tv##.fads-placment
-mgts.ru##.pop_up_through
-mgtv.com##.ad-fixed-bar
-mgtv.com##.c-95060-top
-mgtv.com##.m-agreement
-mgtv.com##.top-header-v2-actions__item--client
-mgtv.com##li#appdown
-mgweb.co.il##.widget_privacy_alert
-mh160.com###jusha1
-mhdmaxtv.net,mhdsportstv.com##+js(abort-on-stack-trace, DOMTokenList.prototype.contains, manageBodyClasses)
-mhdmaxtv.net,mhdsportstv.com##+js(addEventListener-defuser, DOMContentLoaded, adsSrc)
-mhdmaxtv.net,mhdsportstv.com#%#//scriptlet('abort-on-stack-trace', 'DOMTokenList.prototype.contains', 'manageBodyClasses')
-mhdmaxtv.net,mhdsportstv.com#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'adsSrc')
-mhealth.ru##.incut_readmore
-mhealth.ru##.pwa-nameplate
-mhgui.com##.mt10[style="width: 300px; height: 250px;"]
-mhmatome.com###text-22
-mhn.quest##+js(no-setTimeout-if, /monster-home|ad/)
-mhn.quest#%#//scriptlet('prevent-setTimeout', '/monster-home|ad/')
-mhns.co.kr##.share_out
-mhouse.sk##.js-cookies-overlay
-mhouse.sk##.js-cookies-setting-modal
-mhrs.gov.tr###native-app
-mhthemes.com##div[consent-skip-blocker="1"]
-mhtviewer.booogle.net,kmlviewer.nsspot.net,epubreader.1bestlink.net,imagetotext.iblogbox.com##+js(set-constant, gadb, false)
-mhtviewer.booogle.net,kmlviewer.nsspot.net,epubreader.1bestlink.net,imagetotext.iblogbox.com#%#//scriptlet('set-constant', 'gadb', 'false')
-mhwg.org##+js(ra, oncontextmenu|onselectstart|style, #body_game)
-mhwg.org,biyografi.info,seiya-saiga.com#%#//scriptlet("remove-attr", "oncontextmenu|onselectstart", "body")
-mhwilds.kiranico.com##div[id="mhwilds.banner.top"]
-mhwildshub.com##.mantine-Affix-root
-mi-globe.com##.td-is-sticky
-mi-globe.com##.td_block_wrap[style="display: none !important;"] + .td_block_separator
-mi-globe.com##div[class^="seb-ad-"]
-mi-globe.com#$#div > span[id^="ezoic-pub-ad-placeholder-"] + span[style^="display:block"] { position: absolute!important; left: -3000px!important; }
-mi-globe.com#?#.widget_custom_html:has(> div.custom-html-widget > span[id^="ezoic-pub-ad-"])
-mi-globe.com#?#div[class*="tdi"]:has(> div > span[id^="ezoic-pub-ad"])
-mi-mollet.com###MM_SP_Billboard
-mi-mollet.com###MM_SP_PerfectView
-mi-mollet.com###MM_SP_readmore
-mi-reporter.com##.widget_newsletter_signup
-mi.by##.page-popup
-mi.com###J_siteDownloadApp
-mi.com##.J_agreeCookieModal
-mi.com##.footer-customer-relationship
-mi.com##.index-popup-container
-mi.com##.item-image.item
-mi.com##.top-drainage
-mi.com##span.sep:nth-of-type(10)
-mi.com#$#body { overflow: visible !important; }
-mi.com#$#div[id^="J_cookie_settings_"] { display: none !important; }
-mi.hr##aside[data-role="gdpr-cookie-container"]
-mia.az##.logo_banner
-mia.az##.y_icons > a[href^="JavaScript"][href*="/share"]
-miamiherald.com###brzpushpermission
-miamiherald.com##.share-icons > .facebook
-miamiherald.com##.share-icons > .twitter
-miamiherald.com##.subscription-cta-widget
-miamiherald.com##.videoInstance
-miamiherald.com##.zone-el[stnplayerkill]
-miamiherald.com,heraldonline.com,charlotteobserver.com##.htlad-web-fixed-bottom
-miamiherald.com,mahoningmatters.com,codeproject.com,html.net##div[data-type="ad"]
-miamiherald.com,montrealgazette.com###zoneContainer
-miamiherald.com,sacbee.com##newsletter-signup-feature
-miaminewtimes.com###NewsletterModal
-miaminewtimes.com##.SupportUsExpandedState
-miaminewtimes.com##.comp-newsletter-newslettersignup
-miaminewtimes.com##.fdn-content-body > div[data-component-id]:has(> div[class^="uk-hidden"] > div[apn-ad-hook])
-miaminewtimes.com##.ia-support
-miaminewtimes.com,westword.com##.ContentShareTools
-miaminewtimes.com,westword.com##.comp-shell-stnplayer
-miaminewtimes.com,westword.com##div[gpt-slot-config-id]
-miaminewtimes.com,westword.com##div[gpt-slot-div-id-base]
-miamistandard.news##a[href="https://www.brighteon.tv"]
-mianbao99.com##.downApp
-mianhuatang520.com###addiv2
-mianola.pl#%#//scriptlet('trusted-click-element', '#cookieConsentModal #cookieConsentModalSettingsButton, #cookieConsentModal #cookieConsentModalSettingsButton', '!cookie:ckCf')
-miansai.com###iparDataPrivacyNotice
-miaopai.com##.footer_banner
-miaopai.com,renren.com##.swiper-container
-miarroba.com##.fbconnect
-miasskiy.ru##.theiaStickySidebar > div.jeg_pb_boxed_shadow
-miasskiy.ru,turizmtatilseyahat.com,djhjmedia.com,bursamiz.com,haberdurumu.com##.jeg_sharelist
-miasto.in##+js(no-setTimeout-if, .offsetHeight === 0)
-miasto.in##.elementor-widget-container > div[style="text-align: center;"]:has(> a[target="_blank"])
-miasto.in##.entry-content > .also-box-wrapper:has(> .also-box-block > a[target="_blank"])
-miasto.in##.sidebar-widget-area > .widget_media_image:has(a > img)
-miasto.in#$##adblock-overlay { display: none !important; }
-miasto.in#$#body { overflow: auto !important; }
-miasto.in#%#//scriptlet('prevent-setTimeout', '.offsetHeight === 0')
-miasto.in#@#.adunit
-miastodzieci.pl##.centrujbanernapodstronach
-miastodzieci.pl##.md_ad
-miastodzieci.pl##.text-center > a[href^="https://bit.ly/"] > img
-miastodzieci.pl##.video_popout
-miastodzieci.pl##.widget_custom_html > .custom-html-widget > .sw_slider
-miastodzieci.pl##.widget_shwd .weleda
-miastodzieci.pl##body .r_ov
-miastodzieci.pl#$#body { background-image: none !important; }
-miastokolobrzeg.pl#%#//scriptlet('trusted-click-element', 'div[aria-label="cookieconsent"] .cc-deny', '', '1500')
-miastokolobrzeg.pl#@#.cc-floating
-miastokolobrzeg.pl#@#.cc-window[aria-label="cookieconsent"]
-mibaby.de##.overlay_buddy
-mibaby.de##.overlay_buddy_wrapper.align_bottom.style_green
-miboom.ru##.bottom-block
-miboom.ru##.widget_wpshop_widget_social_links
-mic.com##.article-page-share-buttons
-mic.com##.article-page__mobile-newsletter
-mic.com##.social-actions__button--twitter
-mic.com##aside > div > div[class]:has(> div form input[type="email"])
-mic.eucast.org##+js(set-cookie, cookieconsent_status, dismiss)
-mic.eucast.org#%#//scriptlet('trusted-set-cookie', 'cookieconsent_status', 'dismiss')
-mic.eucast.org#@#.cc-banner
-mic.eucast.org#@#.cc-window[aria-label="cookieconsent"]
-micast.tv###closediv
-micast.tv###up
-micast.tv##.adv
-micazu.nl##.rh-footer-newsletter
-micazu.nl##.rh-social-media
-miceportal.com##+js(set-cookie, requierd_cookies, true)
-michaelemad.com#%#//scriptlet("adjust-setInterval", "timer", "", "0.02")
-michaelmedved.com##.side_col_follow_box
-michaels.com##.css-g4g5si
-michaelsan.livedoor.biz#?#.plugin-memo > div.side > a[href^="https://play.google.com/store/"]:upward(.plugin-memo)
-michaelsbund.de###jumptotop
-michaelsbund.de##.slide-in-position-container
-michaelwest.com.au##.et-l--footer
-michaelwest.com.au##.et_pb_row_1_tb_body
-michaelwest.com.au##.et_pb_row_5_tb_body
-michaelwest.com.au##.et_pb_scroll_top
-michaelwest.com.au##.et_social_icons_container
-michelin.com###cookie_opt_in_top_bar_container
-michelin.pl##.apos-dialog-box-blackout
-michelklotz.de##.dsgvo-cookie_consent
-michiganmedicine.org##labcoat-promo
-micro-wave.net,rinna.co.jp,teac.jp##.accept_cookie
-micro1.ai##.cookie_bar-wrapper
-microbit.org##+js(trusted-set-cookie, MBCC, %7B%22version%22%3A1%2C%22functional%22%3Atrue%2C%22analytics%22%3Afalse%7D)
-microbit.org#%#//scriptlet('trusted-set-cookie', 'MBCC', '%7B%22version%22%3A1%2C%22functional%22%3Afalse%2C%22analytics%22%3Afalse%7D')
-microcad.xyz##.snn-cookie-banner
-microcenter.com###PnlPrivacyAlert
-microcenter.com##+js(set-cookie, MicrocenterPrivacy, Accepted, , reload, 1)
-microchip.com##.mchp-cookie
-microchip.com,nen.nl##.scrolltotop
-microcontrol.cn###body > table[width="758"]
-microfocus.com##+js(set-cookie, EU_COOKIE_LAW_CONSENT, true)
-microfocus.com,techbeacon.com###mf-generic-cookie-popup
-microjet.com.tw###ck_footer
-microlinkpc.com##+js(set-cookie, is_analytics_allowed, 0)
-microlinkpc.com##+js(set-cookie, microlink_cookie_notice, 1)
-micromobility.io##.popup-container
-microoyun.com##.fb-likebox
-microsip.org###msip-adialog-overlay
-microsip.org##+js(no-setTimeout-if, link.onload, 100)
-microsip.org##.mc-ab-root
-microsip.org#%#//scriptlet('prevent-setTimeout', 'link.onload', '100')
-microsite-news.pages.dev,news.patreon.com##.share-link-wrapper
-microsoft.com###app-link-banner
-microsoft.com###btl-blog-social-media
-microsoft.com###cookie-consent-markup
-microsoft.com###cookie-prompt
-microsoft.com###divNRMain
-microsoft.com###ms-cookie-banner
-microsoft.com###msChatContainer
-microsoft.com###pfFeedbackContainer
-microsoft.com###wcp-consent-banner
-microsoft.com##+js(trusted-set-cookie, MicrosoftApplicationsTelemetryDeviceId, , 0)
-microsoft.com##.blog-post-info-bar-share
-microsoft.com##.feedback-visible
-microsoft.com##.jetpack_widget_social_icons
-microsoft.com##.mwf-area-heading-ctas
-microsoft.com##.newsletter-pop-up
-microsoft.com##.ocArticleFooterShareContainer
-microsoft.com##.pad-social
-microsoft.com##.rail-cta-prefix-container
-microsoft.com##.section-master:has(.socialfollow)
-microsoft.com##.social-footer-wrap
-microsoft.com##.switchOfficeHeroFirst
-microsoft.com##a[data-bi-ecn="Share"]
-microsoft.com##div[data-bi-an="social-share"]
-microsoft.com##section[aria-label="download center details page banner - Internet Explorer"]
-microsoft.com#$##email-newsletter-dialog { display: none!important; }
-microsoft.com#$#body[style*="overflow: hidden;"] { overflow: visible !important; }
-microsoft.com,community.sony.de##.lia-panel-dialog-modal-valuesurvey
-microsoft.com,community.sony.de##.lia-panel-dialog-modal-valuesurvey ~ .ui-widget-overlay
-microsoft.design##div[data-m*="cookiebanner"]
-microsoft.public.tw.security.narkive.com##div[class="pbs__player"][style^="position: fixed; z-index:"]
-microsoftedge.microsoft.com###banner
-microsoftedgewelcome.microsoft.com###popup-1000
-microsoftedgewelcome.microsoft.com##.mobile-banner__unexpanded
-microsoftnews.msn.cn##.riverSections-DS-EntryPoint1-1 > div[style^="display: grid;"] > div[style^="grid-area:"]:last-child > .card-DS-card1-1 > div[class^="nativeAd-DS-card"]:upward(2)
-microsoftnews.msn.cn##div[class^="nativeAd-DS-card"]
-microsoftnews.msn.cn#?#.riverSections-DS-EntryPoint1-1 > div[style^="display: grid;"] > div[style^="grid-area:"]:last-child > .card-DS-card1-1 > div[class^="nativeAd-DS-card"]:upward(2)
-microsoftsecurityinsights.com#@#iframe[width="100%"][height="90"]
-microsoftstart.msn.com#%#//scriptlet('remove-in-shadow-dom', 'msft-info-pane-slide[class^="title-ad-"], msn-info-pane-panel[id="tab_panel_undefined"], msn-info-pane-tab[id="tab_undefined"]')
-microsoftstore.com.cn##.modals-overlay
-microsoftstore.com.cn##.slimBanner-content
-microsoftstore.ru##.bn-logout-subscr
-microsoftstore.ru##.subscribe-b
-microstore.hu###cookielawdiv
-mid-day.com##.add-300x250
-mid-day.com##.add-970x250
-mid-day.com##.rhselement > div.row:has(> div.text-center > a[href="https://epaper.mid-day.com/Package"])
-mid-day.com##.sharelink_act
-mid-day.com##.social-icons-inline
-mid-day.com##.social-sharing-post-txt ul.social-icons-inline
-mid-day.com##.swiper-wrapper > div.swiper-slide:has(> div[class*="adWrapOverlay"])
-mid-day.com##div[class$="BannerAd"]
-mid-day.com##div[class^="top-"][class*="-add"]
-mid-day.com##p[class^="article_shareyourfeedback_"]
-mid-day.com,radiocity.in##.advertisement-text
-midad.com##.social-actions
-midasbuy.com###cookie-agreement-pop
-midasbuy.com##+js(trusted-click-element, div[data-id="refuse"], , 1000)
-midasbuy.com##.PopCookie_active__UWi7E
-midasbuy.com##.eea-pop
-midasbuy.com##.pop_mode_box_3kHnb
-midasbuy.com##.set-bottom-footer
-midasbuy.com##div[class^="PatFacePopWrapper_visa-card-"]
-midasbuy.com##div[class^="PopCookie"]
-midasbuy.com##div[data-component-id="cookie"]
-middleeasteye.net##.field-body > div[style^="display: flex; align-items: center; justify-content: center; background-color: transparent;"]
-middleeasteye.net##.region-before-navigation
-middleeasteye.net##.sidebar-photo-extend
-middleeasteye.net##.st-inline-share-buttons
-middleeasteye.net##[style^="display: flex; align-items: center; justify-content: center;"]
-middleeastmonitor.com##.lb24-base-list-ad
-middleeastmonitor.com##.memo-footer-social
-middleeastmonitor.com##.memo-newsletter-widget
-middleeastmonitor.com##.memo-newsletter-wrap
-middleeastmonitor.com##.memo-top-social
-middleeastmonitor.com##.share-link-btn
-middleeastmonitor.com,marketingprzykawie.pl,eltiempo.com###selectionSharerPopover
-midea.com,sony.ua###__tealiumDNS_banner
-midhudsonnews.com##.midhu-target
-midiamax.com.br,airsoft.ch,chargecloud.de##.cb
-midifan.com##.mid-aaa
-midifan.com##.top-aaa
-midilibre.fr##+js(trusted-click-element, a#r-cookies-wall--btn--accept, , 1000)
-midiplayer.ehubsoft.net#%#//scriptlet('prevent-element-src-loading', 'script', 'googlesyndication.com/pagead/show_ads.js')
-midlandstraveller.com##.overlay-effect + div[id][class*=" "]
-midomi.com##div[style] > div[class^="Banner_snackBar_"]
-midori-japan.co.jp#@#.js-scroll-top:not(html):not(body)
-midparts.com.pl###simple-modal
-miechat.tv###modal_reserve_campaign
-miejscawewroclawiu.pl##.miejs-widget
-miejscawewroclawiu.pl##.widget_instagram-feed-widget
-miejscawewroclawiu.pl##rs-module-wrap
-miejscawewroclawiu.pl,forums.flyer.co.uk##.widget_facebook
-miejskireporter.pl##.mr-ad-slot
-miele.com.au##div[class^="cookie-info-more-options-"]
-mielectro.es##.capaCookie
-mieli.fi,omaishoitajat.fi###pwd-cookie-consent-customize
-miercn.com###foot_return_foot
-miercn.com##.ad_list
-miercn.com##.color-box
-miercn.com##.hongbao
-miercn.com##.show-img-box
-mieru-ai.jp###site-analytics-privacy
-miethke.com,pin-freunde.de##+js(trusted-set-cookie, Consent_status, '!youtube=true!matomo=false!tarteaucitron=true')
-mietrechts-angriff-nein.ch##.f3cc
-mietz.app##.set-all-components-to-display-none-and-use-this-div-to-create-a-symbol
-mifcom.*##+js(set-cookie, cookie_accepted, 1, , reload, 1)
-mifcom.*##+js(set-cookie, cookie_closed, 1)
-mifcom.ch,mifcom.de#$##js-cookie-backdrop { display: none !important; }
-mifcom.ch,mifcom.de#$#.overflow-hidden { overflow: visible !important; }
-mifcom.ch,mifcom.de#@#.cookie-container
-mifcom.de##div[class^="MuiBox-root css-"]:has(> a[href="/newsletter"])
-mifirm.net##div:is([class*="my-"], [class*="mb-"]) > a[target="_blank"] > img
-migalhas.com.br##.flutuante
-migalhas.com.br##.patrocinador
-migalhas.com.br##.principal__side app-apoiadores
-migalhas.com.br##.principal__side app-fomentadores
-migalhas.com.br##.topico__news
-migalhas.com.br##app-compartilhamento-baixo .topico__icones > a[target="_blank"]
-migalhas.com.br##app-compartilhamento-topo .topico__conteudo > a[target="_blank"]
-migalhas.com.br,tuhentaionline.com,picodi.com###onesignal-bell-container
-migalhas.uol.com.br##app-informativo[datacode="SERVICO_INFORMATIVO"] .flutuante
-migeek.ru##div[style="height: 410px; display: flex; justify-content: space-around;"]
-migeek.ru##img[width="300"][height="250"]
-mighty-party.com##+js(set-cookie, terms-accepted, true)
-mighty-party.com,norlysplay.dk##+js(set-cookie, cookies-accepted, true)
-mightyjaxx.com##div[data-testid="modal-cookies"]
-mightyskins.com#@#.notify-cookie
-mightywatches.com###am-cookie-bar
-migipedia.migros.ch#?##__next > div[class^="sc-"]:has(> div[class^="sc-"] > button)
-mignews.com##.button-telegram
-mignews.com#?#h6:contains(/^ПОДЕЛИТЬСЯ|^МЫ НА FACEBOOK/)
-migora.pl###topInfoContainer1 > #topInfo1
-migraine.com###secondary > .desktop-only
-migrando.de##.cookies-popup-bg
-migranturus.com##.migra-adlabel
-migranturus.com#?#.entry-content div.migra-adlabel:upward(1)
-migration.qld.gov.au#%#//scriptlet('trusted-click-element', '#closeCookiesPopupButton ~ #essentialCookiesButton', '!cookie:CMSCookieLevel')
-migrationobservatory.ox.ac.uk###rb_cookie_popup
-migros.ch##.mui-js-cookie-banner
-migros.com.tr##+js(trusted-set-cookie, cookieSettings, %7B%22indicatorSeen%22%3Atrue%2C%22analyseCookies%22%3Afalse%2C%22marketingCookies%22%3Afalse%2C%22systemCookies%22%3Afalse%7D)
-migros.com.tr##+js(trusted-set-local-storage-item, efl-saved-consent, '{"categories":{"essential":true,"functional":false,"marketing":false,"other":false}}')
-migros.com.tr##sm-mobile-app-popup
-migros.com.tr#%#//scriptlet('trusted-set-cookie', 'cookieSettings', '%7B%22indicatorSeen%22%3Atrue%2C%22analyseCookies%22%3Afalse%2C%22marketingCookies%22%3Afalse%2C%22systemCookies%22%3Afalse%7D')
-migros.com.tr,tazedirekt.com,macrocenter.com.tr##fe-product-cookie-indicator
-migrostv.migros.com.tr###sosyal-facebook
-migrostv.migros.com.tr###sosyal-twitter
-mihelp.ru#?#.gridlove-sidebar > div.widget:has(> div.textwidget > div#vk_groups)
-mihoyo.com,hoyolab.com##.mhy-hoyolab-app-header
-miiiiixdrop.net##+js(remove-node-text, script, dtnoppu)
-miiiiixdrop.net#%#//scriptlet('remove-node-text', 'script', 'dtnoppu')
-miiixdrop.net,miiixdrop.com,miixdrop.net,5play.app,streamup.ws,vinovo.to,englismovies.pro##+js(abort-current-script, document.addEventListener, window.open)
-miiixdrop.net,miiixdrop.com,miixdrop.net,5play.app,streamup.ws,vinovo.to,englismovies.pro#%#//scriptlet('abort-current-inline-script', 'document.addEventListener', 'window.open')
-miinto.de,deals.thehackernews.com##div[data-testid="newsletter"]
-mijn.host#%#//scriptlet('trusted-click-element', '.cky-consent-container .cky-btn-customize, #ckyPreferenceCenter button[data-cky-tag="detail-save-button"]', '!cookie:cookieyes-consent')
-mijn.host#@#.cky-consent-bar
-mijn.host#@#.cky-consent-container
-mijn.host#@#.cky-overlay
-mikanani.me##a[href][onclick*="'ad'"] > img[src^="/images/Masha/"]
-mikepuchol.com,ai.gopubby.com,blog.stackademic.com,blog.bitsrc.io,medium.com##body > div > div[class*=" "]:has(div[class][role="alert"] > a[href^="https://policy.medium.com/medium-privacy-policy-"][target="_blank"])
-mikepuchol.com,pub.towardsai.net,blog.webf.zone,python.plainenglish.io,levelup.gitconnected.com,fadamakis.com,tech.storyly.io,itnext.io,booking.design,blog.stackademic.com,blog.neufund.org,uxdesign.cc,javascript.plainenglish.io,medium.com##div[aria-describedby="postFooterSocialMenu"]
-mikesmoneytalks.ca###mikes_reading
-mikkelinyt.fi##.ng-scope[ng-if$="customConsentManagement"]
-mikle.jp##div[style^="position: absolute;"][style*="z-index: 1000;"]
-miko3c.com##.privacyArea
-mikolaimusic.com,project7armor.com,tirolerherz-musik.com,vakigrad.com###POPUPS_ROOT
-mikolow.geoportal-krajowy.pl##+js(trusted-set-cookie, cookie_consent, '{"cookies-necessary":true,"cookies-preferences":true,"cookies-analytical":false,"cookies-marketing":false,"cookies-other":false}')
-mikolow.geoportal-krajowy.pl,setasdesevilla.com#@##cookies-bar
-mikov.cz##.cookieconsent-com---nb
-mikrobitti.fi##.cyhxvA.sc-tq30ek-31
-mikrometoxos.gr##a[href*="utm_source=banner&utm_medium=mikrometoxos.gr&utm_campaign=banner"] > img
-mikrometoxos.gr##img[src*="/BANNER_"][src*="_970x250."]
-mil.in.ua##.social__title
-mil.in.ua##.social__title ~ a.telegram
-mil.in.ua#?#.single-news__wrapper > p:has(> strong:contains(Будь з “Мілітарним” на всіх платформах))
-mil.in.ua#?#.single-news__wrapper > p:has(> strong:contains(Будь з “Мілітарним” на всіх платформах)) + p
-mil.in.ua#?#hr + p[style^="padding-left: 40px;"] > a[href^="https://www.facebook.com/"]:upward(1)
-mila.by##.bg-overlay-block:has(+ .cookie-wrapper)
-mila.by##.fix-soc-link-wrapper
-mila.by##.under-header-banner
-milak.at##div[data-extension="consent_manager"]
-milanjovanovic.tech##article > div.mb-12:has(> div > div.sponsorship-content)
-milanjovanovic.tech,howtowriteabookthatsells.com,venndy.com,tastesoflizzyt.com,perfect-english-grammar.com##.seva-overlay
-milano.corriere.it###_cpmt-iframe
-milanoajto.hu##.cdisclaimer
-milanodabere.it##.info-links
-milanofinanza.it##.NewsletterGentle
-milanos.pl##div[align="center"]
-milanos.pl#?#.post > div.row:has(> div[align="center"] > ins.adsbygoogle)
-milanos.pl#?#aside > div.row:has(> div.widget > div.row > div[align="center"])
-milanuncios.com##.ma-AdDetailShare
-milanuncios.com##.ma-AdvertisementSmartBanner
-milanworld.net##.adsbygoogle
-milanworld.net##div[aria-label="Advertisement"]
-milanworld.net##ol#posts > li[class="postbitlegacy postcontainer"][id^="yui-gen"]:not([id="post_"])
-milatgazetesi.com##.content > div:has(> a[href^="https://www.whatsapp.com/"])
-milatgazetesi.com##.sticky > div:has(> div.row > div > a[href^="https://news.google.com/publications/"])
-milatgazetesi.com#?#.mb-3 > div.row:has(> div.mb-3 > a[href^="https://news.google.com/publications/"])
-milatgazetesi.com#?#div[class^="col-"] > div.row:has(> a[href^="https://news.google.com"])
-milb.com##.bam-social
-mildch.com#?##container > div.free-area > div[align="center"] > script[src*="adingo.jp"]:upward(2)
-mildch.com,amaebi.co,umamusume-umapyoi.com,incident-wo.com##.blogroll-wrapper
-mile.cloud##.jss4
-milehighreport.com##div[class^="adblock-whitelist-messaging"]
-milenio.com###camus-cookie-disclaimer
-milenio.com###engagement
-milenio.com###share-icons-container
-milenio.com##+js(aeld, copy)
-milenio.com##.eo-free
-milenio.com##.google-news-follow
-milenio.com##.info-networks
-milenio.com##div[id$="x1sidebar"]
-milenio.com#%#//scriptlet('prevent-addEventListener', 'mouseleave')
-milenio.com#?#.column-left > div.sn-frame:has(> div.media-container > div.envelope > div > a[href^="https://www.milenio.com/suscripciones/newsletter?"])
-miles-and-more.com##+js(set-cookie, consent_choice, functional)
-miles-and-more.com##+js(trusted-set-cookie, consent_date, $now$)
-miles-and-more.com#%#//scriptlet('trusted-set-cookie', 'consent_choice', 'functional', '', '/', 'www.miles-and-more.com')
-miles-and-more.com#%#//scriptlet('trusted-set-cookie', 'consent_date', '$now$', '', '/', 'www.miles-and-more.com')
-milesofmusik.com##+js(aeld, mousedown, , elements, .fancybox-container)
-milesplit.com#@#.sticky-ad
-miletakademi.net#$##yksKoclukFormModal { display: none !important; }
-miletakademi.net#$##yksKoclukFormModal ~ div.modal-backdrop { display: none !important; }
-miletakademi.net#$#body { overflow: auto !important; padding-right: 0 !important; }
-milf-porn.xxx#?#.main-content:has(> div.main-container > div.webcamitems)
-milf300.com##.nopadding > div[style="width: 300px; height: 250px;"]
-milf300.com##.nopadding > div[style="width: 300px;height: 250px;"]
-milf300.com##main > .text-center[style="height: 100px;"]
-milfcaps.com###menu-main-menu > li:has(> a[href="https://theporndude.com/"])
-milfcaps.com##.footer-ad-all
-milfcaps.com##.footer-ad-all, .header-ad-all, .top-bar-ll, .wpst-xitem
-milfcaps.com#$#prevent-listener /click|load/ puURLstrpcht
-milfcaps.com,book18.fans,hpjav.in,openload.mov,nyahentai.*,javfan.one,jav.direct,javmix.tv,livecamrips.tv,whoreshub.com,mdhstream.cc,forums.socialmediagirls.com##+js(addEventListener-defuser, load, puURLstrpcht)
-milfcaps.com,book18.fans,hpjav.in,openload.mov,nyahentai.*,javfan.one,jav.direct,javmix.tv,livecamrips.tv,whoreshub.com,mdhstream.cc,forums.socialmediagirls.com#%#//scriptlet('prevent-addEventListener', 'load', 'puURLstrpcht')
-milfcaps.com,leakslove.com##.header-ad-all
-milfed.com###root > div:has(> p > a[href="https://www.milfed.com/legal/privacy"])
-milffox.com###advertising
-milffox.com###native
-milffox.com###player_container + div.p-ig
-milffox.com###side_content > div.header.red
-milffox.com###side_content:has(> div.con > div[class$="_banner"])
-milffox.com###side_content:has(div.bpalka_banner)
-milffox.com###spon_click_mobile
-milffox.com###thumbs:has(> div.con > ul > li > a[href^="https://faphouse.com/"])
-milffox.com###thumbs:has(> div.con > ul > script#fapcash-videos)
-milffox.com##.mobile_top_ads
-milffox.com##.signup
-milffox.com##div[class^="bpalka"]
-milffox.com,definebabe.com##.fp-ui > div[style^="position: absolute; inset: 0px; overflow: hidden;"]:not([class])
-milffuck.fun###spotholder
-milfhdporno.com##.fc-right
-milfnut-com.nproxy.org##.rtsc-sponsored-card
-milfnut-com.nproxy.org#%#//scriptlet('abort-current-inline-script', 'document.querySelectorAll', 'superPOP')
-milfnut.com###menu-main-menu > .menu-item-type-custom:has(> a[href][target="_blank"])
-milfnut.com##+js(abort-current-script, onload, onclick)
-milfnut.com##+js(addEventListener-defuser, , /ADBLOCK_TRAFFIC_CONFIGURATION|NEW_TAB_FOCUS|sessionStorage[\s\S]*?getComputedStyle[\s\S]*?z-index:[\s\S]*?data:|setShouldHideOverlays|LAST_CORRECT_EVENT_TIME/)
-milfnut.com##+js(no-setInterval-if, createOverlay())
-milfnut.com##+js(no-setTimeout-if, /image_block animation-run|enableOnSpecificAdblockTraffic/)
-milfnut.com##+js(no-window-open-if)
-milfnut.com##.rtsc-sponsored-card
-milfnut.com#%#//scriptlet("abort-current-inline-script", "onload", "onclick")
-milfnut.com#%#//scriptlet("prevent-addEventListener", "", "/ADBLOCK_TRAFFIC_CONFIGURATION|NEW_TAB_FOCUS|sessionStorage[\s\S]*?getComputedStyle[\s\S]*?z-index:[\s\S]*?data:|setShouldHideOverlays|LAST_CORRECT_EVENT_TIME/")
-milfnut.com#%#//scriptlet("prevent-setInterval", "createOverlay()")
-milfnut.com#%#//scriptlet("prevent-window-open")
-milfnut.com#%#//scriptlet('prevent-setTimeout', '/image_block animation-run|enableOnSpecificAdblockTraffic/')
-milfnut.net##+js(abort-on-property-write, zone_id)
-milfnut.net##+js(set-constant, isadb, false)
-milfnut.net#%#//scriptlet("abort-on-property-write", "zone_id")
-milfnut.net#%#//scriptlet("set-constant", "isadb", "false")
-milfporn8.net##.vid-ave-pl:has([src^="//spyglass.reklon.net/"])
-milfvr.com,tranzvr.com,wankz.com,wankzvr.com##.global-notif
-milfzr.com###post-0
-milfzr.com##+js(acs, $, juicyads)
-milfzr.com##+js(acs, String.prototype.charCodeAt, tabunder)
-milfzr.com##+js(nowoif)
-milfzr.com##.wpfp_custom_ad
-milfzr.com##.wpfp_custom_ad_content
-milfzr.com##a[rel="noopener"] > img[height="125"]
-milfzr.com#$##juicyads { height: 21px!important; }
-milfzr.com#?#.item:has(> div.data > h2:contains(/^AD$/))
-militaire.gr##.td-header-sp-recs
-militarnyi.com##.custom-support
-militarnyi.com##.news-content-copy > div.line-divider
-militarnyi.com##.news-content-copy > div.line-divider + div.group_np
-military.china.com##.item_list > .medialist
-military.china.com##.slide_doubleimg > .baiBox
-military.china.com##.slide_doubleimg > .baiBox:remove()
-military.china.com#$?#.slide_doubleimg > .baiBox { remove: true; }
-military.com##.block--addtoanyadv
-military.com##.mlt-newsletter-v2
-military.com##.mlt-sidebar-widget--large
-military.com##.mlt-social-sharing-article-header
-military.com##.page__top
-military.com##article.embedded-entity
-military.com,polygon.com##.w-google-addus-btn
-military24.pl,sklep.centrumratownictwa.com,lampomat.pl,stolmet.pl,farby-24.pl,neonica.pl,tapetuj.pl,feegar.pl,buylux.pl,studiotapet.pl,toroidy.pl,granna.pl,mepel.pl,zator.com.pl,popventure.pl,drogeriejawa.pl,skleptanieodzywki.pl,domiuroda.pl,swiatplastiku.pl,optiland.pl,laphard.pl,thomas-sklep.pl,fotoamigo.pl,cocaflora.com,maxaudio.eu,dentis24.pl,gps-y.pl,xultra.pl,deinfahrrad-online.de,superrower.pl,voiceshop.pl,e-velomania.pl,interstyl-sklep.pl,lunga.pl,jedzpij.pl,sklep-zdrowia.eu,szczoteczki24.pl,aventurasport.pl,techberg.pl,bergson.pl,4air.pl,montres.pl,forkids.pl,bikeway.pl,wertykal.com,sport2002.pl,mikrobot.pl,sklep.amw.com.pl,mazur-sc.pl,software-klucze.pl,vobmat.pl,reolink-sklep.pl,pleciona.pl,abfoto.pl,slc.com.pl,znakidrogowe24.pl,traktorki.com,sklepdrogowy.pl,sklep.slawex24.pl,skarpetkowyszop.pl,shop.tagatic.com,nadrogi.pl,ms70.pl,filatelistyczny.pl,drogbit.pl,balneokosmetyki.pl,dlabrodacza.pl,planszostrefa.pl,arenalazienek.pl,ogrodolandia.pl,traumakit.pl,aedmax24.pl,mikavi.sklep.pl,wideorejestratory24.pl,wideorejestratory.com,zegarkinareke.pl,huzaro.pl,militarymarket.pl,r-kom.pl,csk-med.pl,filtrdodomu.pl,biosklep.com.pl,fhgerman.pl,deluxury.pl,sklepsoltech.pl,hanzo.com.pl,kozak.pl,trigar.pl,traffx.pl,luke.pl,wkdzik.pl,modnakiecka.pl,nkk.pl,pancernik.eu,gps.lodz.pl,bikepark24.pl,teesa.pl,sklepzycia.pl#%#//scriptlet('set-local-storage-item', 'show_consent_modal', '1')
-military24.pl,softimi.pl,yarnpower.pl,baumgart-kaffee.pl,decorlabs.pl,werbus.pl,xeromania.pl,dzielnicazdrowia.pl,sklepy-cynamonowe.eu,elektronar.pl,granitnaturalny.pl,alphastore.pl,latamfpv.pl,krugermatz.com,patandrub.eu,sklepkoszykarski.pl,dayabeauty.pl,najlepszyfiltr.pl,wildleather.pl,sklep.szymkowiak-karcher.pl,coolmarket.pl,sklep.hmmcleaning.pl,biogo.pl,sklep-marinelab.pl,rarecraft.pl,kaweo.pl,yummo.pl,candy-shop.pl,slodyczowo.pl,friser.pl,sklep.cryptotech.com.pl,jupiter.com.pl,sklep.bacowkatowary.pl,higienamed.pl,voiceshop.pl,superrower.pl##.consents
-militaryarms.ru##.mrBlack
-militaryarms.ru##.sform_main_container
-militaryleak.com##.gmr-floatbanner
-militarywatchmagazine.com##.followUs
-militarywatchmagazine.com##.google--text
-militarywatchmagazine.com##.row > div.d-flex:has(> span.share-network-facebook)
-militarywatchmagazine.com##[href^="https://x.com/MilitaryWatchM"]
-miljayega.com##.cookie_bot
-miljonlotteriet.se##+js(trusted-set-cookie, CookieConsent, '{"necessary":1,"statistics":0,"marketing":0}', , ,reload, 1)
-milk-key.com##.ams-place
-milk-key.com##.rectangleBox
-milk-key.com#@#.header-ads-area
-milka.de###_CookieText
-millascan.com,filecatchers.com,classbasic.com,hostviro.com,free-wargamer.com,merlintoon.com,sztucznainteligencjablog.pl,hispajav.com,pornosubtitula2.com,teamkong.rf.gd,haberettim.com,cybermania.ws,merlinshoujo.com,newseco.site,slotlog.net,baxoi.buzz,call4cloud.nl,topshare.in,tempmaile.me,filydot.fun,curiosidadtop.com,getintopcm.com,pornincest.net,nakiny.com,javboys.tv,latinluchas.com,azupro-sokuho.com,chikianimation.com,blogenginee.com,mscdroidlabs.es,sevenst.us,gengen17.com,helicomicro.com,karwan.tv,medeberiya.site,sirhub.net,nxbrew.net,twobluescans.com,sulocale.sulopachinews.com,berich8.com,examscisco.com,livenewsof.com,medeberiyax.com,savegame.pro,fattelodasolo.it,donghuaworld.com,miraiagent.co.jp,glasbanjaluke.net,nkreport.jp,majorscans.com,postazap.com,digitalmalayali.in,tabering.net,xn--nbkw38mlu2a.com,medeberiya1.com,memo-nikki.info,zealtyro.com,photoshopvideotutorial.com,iamflorianschulze.com,bi-girl.net,oyundunyasi.net,forum.release-apk.com,kyoto-kanko.net,yasumesi.com,barrier-free.net,giuseppegravante.com,blurayufr.*,msonglyrics.com,manhuaga.com,chijooh.com,teikokutyo.com,daemon-hentai.com,shittokuadult.net,games-manuals.com,tgnscripts.xyz,mypace.sasapurin.com,nsw2u.*,magesypro.com,adslink.pw,teamkong.tk,downloader.is,pornmz.com,unkochan893.com,game-2u.com,mhscans.com,3rabsnews.com,tuxnews.it,eurekaddl.*,novel-gate.com,hscans.com,mitsmits.com,ncbellu.net,tyksnet.com,pornktubes.net,porhubvideo.com,freemen.jp,csharpprogram.com,grasta.net,pokemonmatome.online,shirurin.com,covod.work,lenlino.com,mcspigot.com,it-money-life.com,tutorialsduniya.com,hentaiseason.com,monoqlo.tokyo,anime-torrent.com,paraanaliz.com,officialpanda.com,moneysave.info,plugintorrent.com,ewybory.eu,codelikes.com,eigo-no-manma.com,pupuweb.com,4allprograms.me,apkmaza.co,38.242.194.12,branditechture.agency,sysguides.com,polszczyzna.pl,mylivewallpapers.com,kurobatch.com,mantrazscan.com,4horlover.com,radsum.com,ntucgm.com,huntersscan.xyz,freemagazinespdf.com,wabetainfo.com,iggtech.com,26g.me,watchtv24.com,mangatoo.net,francaisfacile.net,o-pro.online,leechyscripts.com,killdhack.com,rarovhs.com,jpopsingles.eu,anreiter.at,moewalls.com,frenchweb.fr,pathshalanepal.com,angolopsicologia.com,mikrometoxos.gr,manga-fenix.com,codehelppro.com,9movierulz.*,icongnghe.com,pulpitandpen.org,turbolangs.com,skincaredupes.com,codeastro.com,saniaowner.space,hentai-mega-mix.com,katmoviefix.*,twinkybf.com,softfully.com,windowsbulletin.com,365tips.be,animeactua.com,coursevania.com,youfriend.it,7misr4day.com,michaelemad.com,gaypornhdfree.com,netfuck.net##+js(abort-on-property-read, adsBlocked)
-millascan.com,filecatchers.com,classbasic.com,hostviro.com,free-wargamer.com,merlintoon.com,sztucznainteligencjablog.pl,hispajav.com,pornosubtitula2.com,teamkong.rf.gd,haberettim.com,cybermania.ws,merlinshoujo.com,newseco.site,slotlog.net,baxoi.buzz,call4cloud.nl,topshare.in,tempmaile.me,filydot.fun,curiosidadtop.com,getintopcm.com,pornincest.net,nakiny.com,javboys.tv,latinluchas.com,azupro-sokuho.com,chikianimation.com,blogenginee.com,mscdroidlabs.es,sevenst.us,gengen17.com,helicomicro.com,karwan.tv,medeberiya.site,sirhub.net,nxbrew.net,twobluescans.com,sulocale.sulopachinews.com,berich8.com,examscisco.com,livenewsof.com,medeberiyax.com,savegame.pro,fattelodasolo.it,donghuaworld.com,miraiagent.co.jp,glasbanjaluke.net,nkreport.jp,majorscans.com,postazap.com,digitalmalayali.in,tabering.net,xn--nbkw38mlu2a.com,medeberiya1.com,memo-nikki.info,zealtyro.com,photoshopvideotutorial.com,iamflorianschulze.com,bi-girl.net,oyundunyasi.net,forum.release-apk.com,kyoto-kanko.net,yasumesi.com,barrier-free.net,giuseppegravante.com,blurayufr.*,msonglyrics.com,manhuaga.com,chijooh.com,teikokutyo.com,daemon-hentai.com,shittokuadult.net,games-manuals.com,tgnscripts.xyz,mypace.sasapurin.com,nsw2u.*,magesypro.com,adslink.pw,teamkong.tk,downloader.is,pornmz.com,unkochan893.com,game-2u.com,mhscans.com,3rabsnews.com,tuxnews.it,eurekaddl.*,novel-gate.com,hscans.com,mitsmits.com,ncbellu.net,tyksnet.com,pornktubes.net,porhubvideo.com,freemen.jp,csharpprogram.com,grasta.net,pokemonmatome.online,shirurin.com,covod.work,lenlino.com,mcspigot.com,it-money-life.com,tutorialsduniya.com,hentaiseason.com,monoqlo.tokyo,anime-torrent.com,paraanaliz.com,officialpanda.com,moneysave.info,plugintorrent.com,ewybory.eu,codelikes.com,eigo-no-manma.com,pupuweb.com,4allprograms.me,apkmaza.co,38.242.194.12,branditechture.agency,sysguides.com,polszczyzna.pl,mylivewallpapers.com,kurobatch.com,mantrazscan.com,4horlover.com,radsum.com,ntucgm.com,huntersscan.xyz,freemagazinespdf.com,wabetainfo.com,iggtech.com,26g.me,watchtv24.com,mangatoo.net,francaisfacile.net,o-pro.online,leechyscripts.com,killdhack.com,rarovhs.com,jpopsingles.eu,anreiter.at,moewalls.com,frenchweb.fr,pathshalanepal.com,angolopsicologia.com,mikrometoxos.gr,manga-fenix.com,codehelppro.com,9movierulz.*,icongnghe.com,pulpitandpen.org,turbolangs.com,skincaredupes.com,codeastro.com,saniaowner.space,hentai-mega-mix.com,katmoviefix.*,twinkybf.com,softfully.com,windowsbulletin.com,365tips.be,animeactua.com,coursevania.com,youfriend.it,7misr4day.com,michaelemad.com,gaypornhdfree.com,netfuck.net#%#//scriptlet('abort-on-property-read', 'adsBlocked')
-millascan.com,lectortaurus.com,manhuakko.com,inventariooculto.com,3xyaoi.com,mangacrab.org,tatakaescan.com,dragontranslation.org,taurus.topmanhuas.org,emperorscan.mundoalterno.org,baxoi.buzz,curiosidadtop.com,j5z.xyz,riwayat-word.com,tsubasatr.org,samuraiscan.cookni.net,galinhasamurai.com,twobluescans.com,swordalada.org,navernovel.com,marcialhub.xyz,ragnarokscanlation.net,yuramanga.my.id,nocfsb.com,scansatlanticos.com,bokugents.com,lscomic.com,samuraiscan.org,nartag.com,mhscans.com,diamondfansub.com,atlantisscan.com,tecnoscann.com,mantrazscan.com##body > .wrap + div[id][class*=" "]
-milled.com,almacareer.com,data.gov.lv,allnutrition.pl,potreningu.pl,olympijskytym.cz,dolubatarya.com#%#//scriptlet('trusted-click-element', '#cc--main button.c-bn.c_link', '!cookie:cc_cookie')
-millenniumbcp.pt###ctl00_PoliticaCookies_divCookiesMsg
-millenniumhotels.com##.mobile-components-wrapper
-millenniumprize.org##+js(trusted-click-element, button.cookie-consent__button--decline, , 1000)
-millet-mountain.com##.banner-cookies-alert
-milli.az###main > [style="clear: both; background: #dadada; margin: -38px  0 20px 0;"]
-milli.az##.ad-back
-milli.az##.info-panel2:style(margin-top: 0 !important;)
-milli.az##.large-ad-holder
-milli.az##.nav-holder2:style(position: static !important;)
-milli.az##div[id^="MILLI_Slot_Mobile"]
-milli.az#$#.info-panel2 { margin-top: 0 !important; }
-milli.az#$#.nav-holder2 { position: static !important; }
-milliard.tatar##.main__icons__dzen
-milliard.tatar##.page-main__social-share
-milliard.tatar##.widget-any
-milligazete.com.tr##.modal
-millionpugs.com#%#//scriptlet('set-local-storage-item', 'cookiesPopUpClosed', 'true')
-millipiyangoonline.com##.freetext:has( > .tab-container a[href="/uygulamayi-indir"])
-millipiyangoonline.com##.freetext:has(div.bs-wrapper.play a[href="https://www.millipiyangoonline.com/account/register"])
-milliyet.com.tr###pushNotification
-milliyet.com.tr##.amp-dfpslot
-milliyet.com.tr##.bs-social-list
-milliyet.com.tr##.gallery-image__share > span[data-share-title]
-milliyet.com.tr##.hadi-bilgi-yarismasi
-milliyet.com.tr##.horoscope-info__share
-milliyet.com.tr##.news-content > div.section-container-content
-milliyet.com.tr##.news-inline-banner
-milliyet.com.tr##.redirectPopup
-milliyet.com.tr##.socialBox
-milliyet.com.tr##.sticky
-milliyet.com.tr##body .social-share:not(#style_important)
-milliyet.com.tr##ul[data-hj-share-title]
-milliyet.com.tr#%#//scriptlet('trusted-click-element', '.fc-primary-button.fc-cta-consent')
-milliyet.com.tr,dha.com.tr,gazetevatan.com##.social-bar-v2 > ul > li.social-bar-v2__item:not(.article-sizer)
-milmag.pl,technologyreview.com##.newsletter__wrap
-miloan.pl##.cookies-pan
-milopiwo.pl#?#footer > .configMessages__footer:has(> .configMessages__title > a[href^="polityka-prywatnosci"])
-miloserdov.org###custom_html-11
-miloserdov.org,winaero.com,wpneon.com###custom_html-10
-milwaukeecylinder.com##.guTily
-milwaukeetool.com##.lead-gen-pop-up--minimized
-milwaukeetool.com#%#//scriptlet('set-cookie', 'dismissed-popup', 'true')
-milwaukeetool.eu##+js(trusted-set-cookie, OptanonAlertBoxClosed, $currentDate$)
-milwaukeetool.eu##+js(trusted-set-cookie, OptanonConsent, groups=C1%3A1%2CC2%3A0%2CC3%3A0%2CC4%3A0%2CC5%3A0%2CC8%3A0%2CC9%3A0&hosts=H184%3A1%2CH108%3A1%2CH109%3A1%2CH36%3A1%2CH58%3A1%2CH159%3A1%2CH37%3A1%2CH112%3A1%2CH331%3A1%2CH39%3A1%2CH348%3A1%2CH67%3A1%2CH115%3A1%2CH306%3A1%2CH63%3A1%2CH117%3A1%2CH118%3A1%2CH119%3A1%2CH120%3A1%2CH121%3A1%2CH122%3A1%2CH66%3A1%2CH304%3A0%2CH338%3A0%2CH40%3A0%2CH43%3A0%2CH183%3A0%2CH60%3A0%2CH274%3A0%2CH97%3A0%2CH142%3A0%2CH48%3A0%2CH49%3A0%2CH149%3A0%2CH83%3A0%2CH38%3A0%2CH176%3A0%2CH150%3A0%2CH330%3A0%2CH85%3A0%2CH151%3A0%2CH324%3A0%2CH402%3A0%2CH272%3A0%2CH14%3A0%2CH275%3A0%2CH23%3A0%2CH41%3A0%2CH101%3A0%2CH153%3A0%2CH6%3A0%2CH283%3A0%2CH42%3A0%2CH32%3A0%2CH145%3A0%2CH15%3A0%2CH322%3A0%2CH148%3A0%2CH333%3A0%2CH104%3A0%2CH55%3A0%2CH143%3A0%2CH17%3A0%2CH18%3A0%2CH57%3A0%2CH359%3A0%2CH129%3A0, 1year, , reload, 1)
-milwaukeetool.eu#$#body { overflow: auto !important; }
-milwaukeetool.eu#$#div[class^="PromotionSignUpPopUpstyle"] { display: none !important; }
-milwaukeetool.eu#%#//scriptlet('trusted-click-element', 'button#cookie-onetrust-accept-all', '', '1500')
-milwaukeetool.eu#@##onetrust-consent-sdk
-mim.gov.it#%#//scriptlet('set-cookie', 'cookie_privacy', 'accepted')
-mimaletadepeliculas.*##+js(aeld, load, advertising)
-mimaletadepeliculas.blogspot.com##+js(acs, document.onselectstart)
-mimaletadepeliculas.blogspot.com##+js(aopr, document.oncontextmenu)
-mimaletadepeliculas.blogspot.com##div[id*="ScriptRootC"]
-mimaletamusical.blogspot.com##+js(aeld, load, 2000)
-mimaletamusical.blogspot.com##+js(aopw, document.oncontextmenu)
-mimaletamusical.blogspot.com##+js(nowebrtc)
-mimarkt.pl,idream.pl###garua_cookie_consent_popup
-mimikama.org##div[id^="kadence-conversion-"]
-mimikama.org##section[aria-label*="Newsletter"]
-mimo.run###mimo-install-banner
-mimprendo.it##div[style="background-color:#E2E2E2;float:left;position:fixed;top:50px;left:0; height:60px;width:100%;"]
-min.io##+js(set-local-storage-item, cookieConsent, accepted)
-min.io##.footer-form-wrapper
-min.io##.footer-social-wrapper
-min.io##.footer__banner
-min.io#?#.display-xs.alpha-white-70:has-text(Get in Touch)
-min.io,sagemobile.com,biathlon.com.pl,herodevs.com##.fs-consent_component
-minacolor.com###shopify-section-dynamic-column-banner
-minacolor.com##.p-advertisement
-minato-yamaguchi.co.jp,freecodecamp.org##.banner
-mind.ua##.block_archive
-mind.ua##.catfish
-mind.ua##.donate__frame
-mind.ua##.follow_us_buttons
-mind.ua#?#.right_column > .block_archive:has(> .fb_iframe_widget)
-mind.ua#?#.right_column > .block_archive:has(> div[id*="ytsubscribe"])
-mind.ua,eurobuildcee.com,smak.ua,eurointegration.com.ua##.post__social
-mind42.com###content.sidebar2:style(margin-right: 0 !important;)
-mind42.com###sidebar
-mindbodygreen.com###article-between-content-ad
-mindbodygreen.com###article-leaderboard-ad
-mindbodygreen.com###articleShareFloats
-mindbodygreen.com###freeMeditationModal
-mindbodygreen.com##+js(set-local-storage-item, segmentDeviceId, $remove$)
-mindbodygreen.com##.ad__callout
-mindbodygreen.com##.article-rail-item--ad
-mindbodygreen.com##.article-social-toolbar.show-for-small-only
-mindbodygreen.com##.bftiFX
-mindbodygreen.com##.jpKUNM
-mindbodygreen.com##.js-email-signup
-mindbodygreen.com##.sc-10p0iao-0
-mindbodygreen.com##aside {background:transparent;}
-mindbodygreen.com##div[class^="styles__ShareMenu"]
-mindbodygreen.com##div[data-exp-id="inline-email"]
-mindbodygreen.com##div[data-exp-id="right-rail-email"]
-mindbodygreen.com##section[class*="AdUnit"]
-mindbodygreen.com#$#aside { background:transparent; }
-mindbodygreen.com#?##article-container > div:has(> button > svg[width="30"][height="30"])
-mindbodygreen.com#?##article-container > div:has(> div > div > section > div > h5:contains(/^Advertisement$/))
-mindbodygreen.com#?##content > div[class]:has(> div[class] > h2:contains(the long game))
-mindbodygreen.com#?##content > div[class]:has(> section > div.network-ad)
-mindbodygreen.com#?#span > section:has(> div > h5:contains(/^Advertisement$/))
-mindbodyonline.com##.notifications-wrapper
-mindclashgames.com,gasjeans.com,panattonieurope.com,nogashoes.com,nuvolari.biz,sportmo.shop,unicampus.it,thewom.it,girotonno.it,freeway.it,ilfattoquotidiano.it,headfound.com,emergency-live.com,icrosettarossi.edu.it,leggioggi.it,pcprofessionale.it,linkiesta.it,drakonidromele.it,altervista.org,makte.it,windows8.myblog.it,fiscoetasse.com,fabricators.ltd,urbanpost.it,synlab.it,dissapore.com,leganerd.com,siracusanews.it,ilmessaggero.it,dilei.it,quifinanza.it,siviaggia.it,buonissimo.it,paginebianche.it,paginegialle.it,pgcasa.it,supereva.it,tuttocitta.it#$#body #iubenda-cs-banner { display: none !important; }
-mindclashgames.com,gasjeans.com,panattonieurope.com,nogashoes.com,nuvolari.biz,sportmo.shop,unicampus.it,thewom.it,girotonno.it,freeway.it,ilfattoquotidiano.it,headfound.com,emergency-live.com,icrosettarossi.edu.it,leggioggi.it,pcprofessionale.it,linkiesta.it,drakonidromele.it,altervista.org,makte.it,windows8.myblog.it,fiscoetasse.com,fabricators.ltd,urbanpost.it,synlab.it,dissapore.com,leganerd.com,siracusanews.it,ilmessaggero.it,dilei.it,quifinanza.it,siviaggia.it,buonissimo.it,paginebianche.it,paginegialle.it,pgcasa.it,supereva.it,tuttocitta.it#$#html { overflow: auto !important; }
-mindfactory-city.de,vibuonline.de,mindfactory.de###cookieModalOverlay
-mindfactory.de###privacy_social_new
-mindfactory.de##.sliderbar
-mindgames.com##div[data-type="yad"]
-mindgames.com#%#//scriptlet('prevent-element-src-loading', 'script', 'yollamedia.com')
-mindhack2ch.com###container > center:has(> ins[id^="zucks-widget"])
-mindhack2ch.com##.article__footer > p.section-title
-mindhack2ch.com##.blogroll-channel-wrapper
-mindhack2ch.com##.follow-btn
-mindhack2ch.com##.follow-title
-mindhack2ch.com##.hatebu-btn
-mindhack2ch.com##.popular-ranking
-mindhack2ch.com##.rss-article
-mindhack2ch.com##.rss-blogroll4
-mindhack2ch.com##.share-btn-list
-mindhack2ch.com##.share-large
-mindhack2ch.com##div[id^="interstitial-ad"]
-mindhack2ch.com#?#.share-btn-list:has(>.share-btn-item)
-mindigtv.hu#$#body.cookie-active[style^="padding-top:"] { padding-top: 0!important; }
-mindler.com,doctorofcredit.com###text-14
-mindmegette.hu##+js(remove-attr, href, [href*="ad.adverticum.net"])
-mindmegette.hu##.ad.inter
-mindmegette.hu##.laku-3articles-slider-box
-mindra.jp,bootcomp.ru,steamdb.info,sp.netkeiba.com,transparency.org,shibuya.tokyu-plaza.com,24smi.org,nur.kz,smartcitysweden.com,goodfon.com,sony.*,otus.ru,daily.afisha.ru,about.com,drive2.com,drive2.ru,surfingbird.ru##.js-share
-mindray.com##.cookieFooterNotice
-minds.com##.m-modal-bg
-minds.com##.m-modal-container
-minds.com##M-MODAL
-minds.com##m-cookies-notice
-mindshub.ai#%#//scriptlet('set-cookie', 'mh-consent', 'rejected')
-mindshub.ai#%#//scriptlet('set-local-storage-item', 'mh-consent', '$remove$')
-mindstudio.ai##.ms-newsletter-bar
-mindstudio.ai#$#.ms-newsletter-dialog { display: none !important; }
-mindstudio.ai#$#body { overflow: auto !important; }
-mindtecstore.com##.footersupport
-mindtecstore.com##.newsletterpopup
-mindtools.com##.socialbottom
-mindtools.com##button[data-test="article-share"]
-mindtools.com#$##propositionModal { display: none !important; }
-mindtools.com#$?#html { overflow: auto !important; }
-mindtools.com#?#div[class^="jss"] div.MuiBox-root > div.MuiPaper-root:has(> div#newsletter-form)
-mine.toyokeizai.net#$#.free-modal { display: none!important; }
-mine.toyokeizai.net#$#.is-scroll-disabled { overflow: auto!important; }
-minebbs.com##div[class^="cooperationProvider"]
-minecraft-heads.com##body [id^="ad-"]
-minecraft-heads.com#@#.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox)
-minecraft-mp.com###topadspot
-minecraft-schematics.com##.adsbygoogle
-minecraft-schematics.com##[href^="http://www.pingperfect.com/aff.php"]
-minecraft-schematics.com##a[href^="https://www.pingperfect.com/aff.php?"]
-minecraft-servers.gg##.adp-native-responsive
-minecraft-statistic.net###cookie-privacy-info
-minecraft-turkiye.com##.blockMessage:has(> div.shareButtons)
-minecraft-turkiye.com##a[href="https://minecraft-turkiye.com/threads/minecraft-tuerkiye-reklam-ve-sponsorluk.8692/"] img
-minecraft.buzz##+js(abort-on-property-read, nitroAds)
-minecraft.buzz#%#//scriptlet('abort-on-property-read', 'nitroAds')
-minecraft.tools,opensocietyfoundations.org##div[c_data="c_cookie_main"]
-minecraft20.ru##.store-features__list
-minecraft20.ru#?#.short > div[style] > div[id^="news-id"] > li > center > span:contains(Поделится)
-minecraftbuildinginc.com#%#window.$tieE3 = true;
-minecraftforge.net##+js(nostif, body)
-minecraftforum.net###nav-free-minecraft-server-hosting
-minecraftforum.net##.server-forum-after-comment-ad
-minecraftforum.net##.xt-main-med-rect
-minecraftforum.net##.xt-placement
-minecraftlist.org##.stickywrapper
-minecraftmodlari.com,grausenburger.wien,mostik.info##.wb_cookie_policy
-minecraftpocket-servers.com#?#tbody > tr:has(> td > div.row > div#midadspot)
-minecraftquiz.com##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
-minecraftraffle.com##+js(abort-current-script, awm, window.location)
-minecraftraffle.com##+js(acs, awm, location)
-minecraftraffle.com#%#//scriptlet("abort-current-inline-script", "awm", "window.location")
-minecraftservers.org##.second-banner
-minecraftskins.com##.antiblock-wrapper
-minecraftskins.com#$#replace-argument document.querySelector 0 pk/ nonexistent; replace-argument document.querySelector 0 page-kit.io/sdk.js nonexistent; override-property-read as_loader_version true
-minecraftuuid.com##.ml-auto > a[href^="https://serverflex.io/"]
-minecraftuuid.com##section > section.bg-primary:has(> div.container > a[href^="https://serverflex.io/"])
-minefun.io##+js(set-constant, __poki_no_ads, true)
-minefun.io#%#//scriptlet('set-constant', '__poki_no_ads', 'true')
-minefun.io,poki.com#%#(()=>{let e=!1;const l={apply:async(e,l,o)=>{const r=o[0];return!1===r?.rewardAllowed&&(o[0].rewardAllowed=!0),Reflect.apply(e,l,o)}},o={apply:(o,r,t)=>{const n=t[0]?.pokiAdsCompleted;return!e&&n&&n[0]?.toString()?.includes("rewardAllowed")&&(n[0]=new Proxy(n[0],l),e=!0),Reflect.apply(o,r,t)}};window.Object.keys=new Proxy(window.Object.keys,o)})();
-minepay.top##.sponsors-container
-mineralstech.com##.consent-dialog-overlay
-mineralwasser.com#%#//scriptlet('trusted-click-element', 'a[data-borlabs-cookie-unblock]')
-minerstat.com##.sevioads
-minerstat.com##[style$="min-height:90px;display:flex;justify-content:center;"]
-mineskin.org##+js(aopw, ABB_config)
-mineskin.pro##div[aria-labelledby="cookie-settings-title"]
-minfin.com.ua##.aside-mobile-app
-minfin.com.ua##.footer__apps
-minfin.com.ua##.google-pref-source-wrap
-minfin.com.ua##.mail-subscribe-user
-minfin.com.ua##.mf-subscribe--wgt
-minfin.com.ua##.product > div#wgt_view
-minfin.com.ua##.progressive-news-text > p:has(i)
-minfin.com.ua,magnit.ru,practicum.yandex.ru,spb.napopravku.ru,spark-interfax.ru##.mobile-app-banner
-minfin.fgov.be##+js(set-cookie, fedconsent, 1)
-mingguanwanita.my##.adplaceholder-leaderboard
-mingguanwanita.my##.adplaceholder-mrec
-mingpao.com###photo_transition
-mingpao.com##.ssm
-minha.exame.com##div[class^="Share__ShareContainer"]
-minhaconexao.com.br##+js(set-cookie, show_cookies_banner, false)
-minhaconexao.com.br##section[id][class]:has(:scope > div[class] > button[class][onclick^="onClickCookiesBannerWeb"])
-minhaconexao.com.br#?#button[onclick^="onClickCookiesBannerWeb"]:upward(1)
-minhangcidian.com##div[id^="googleAd"]
-minhaoperadora.com.br###mo-floating-banner
-minhaoperadora.com.br##.minha-conteudo
-minhaoperadora.com.br##.minha-target[data-advadstrackbid]
-minhaoperadora.com.br##.sidebar > div#custom_html-39
-minhaoperadora.com.br##[class*="sidebar"] > #custom_html-42
-minhaoperadora.com.br##[class*="sidebar"] > #custom_html-44
-minhavida.com.br##*:not(.footer-social) > .social-sharing
-minhavida.com.br##.mvn-cookie-notice
-minhavida.com.br,sparwelt.de###section-newsletter
-mini.com.tr#%#//scriptlet('trusted-click-element', 'epaas-fallback-page-shell >>> div.buttonContainer > button.accept-button')
-mini.eastday.com###dsp_btxf
-mini.eastday.com##.ordernumad
-mini.eastday.com##li[class^="recommend_news recommend_ad_hot_"]
-mini.hu,mini.com.tr,mini.de##.md-cookiesoptinout
-mini.yyrtv.com##.right-gg
-miniclip.com###promo-mast
-minidl.org##[href^="https://uploadgig.com/premium/index/"]
-minigames.mail.ru#$#abort-on-property-read MG_CONFIG.adv.fit_mimic
-minigames.versusgame.com###modal-root div.absolute.w-full[style^="opacity: 1;"]
-minigob-matome.blog.jp,samuraisoccer.doorblog.jp##.bt-rss
-miniie.com,tisai.com###gg_content
-minijuegos.com#%#//scriptlet("set-constant", "MP.lib.adBlockEnabled", "noopFunc")
-minimalistbaker.com##.vertical-subscribe
-minimalistbaker.com##img[alt="Get Our Fan Favorites eBook Here!"]
-minimax.io##div.fixed:has([href="/protocol/cookie-policy"])
-minimeal.com#$##id_cookie_banner { display: none !important; }
-minimeal.com#$##id_cookie_banner ~ div.offcanvas-backdrop { display: none !important; }
-minimeal.com#$#body { overflow: auto !important; padding-right: 0 !important; }
-minimodel.jp###scrollad
-minimodel.jp##.wp-block-group__inner-container > .wp-block-image:has(> figure#feature_article > a[href^="https://minimo.onelink.me/"])
-minimodel.jp#$#.smart_app_banner_area + header.nav { margin-top: 0 !important; }
-minimodel.jp#$#.smart_app_banner_area { display: none !important; }
-minimultik.ru###abDetected
-minimum-wage.org##.alert-dismissible
-mining.com###company-spotlight-section
-mining.com###ctaModal
-mining.com###videos-section > .row > div:has(.ad-slot)
-mining.com##.sign-up-newsletter
-mining.com##.social-icon-block
-mining.com,theglossarymagazine.com##.sign-up-newsletter
-miningclub.info#?#.p-body-sidebar > div.block:has(> div.block-container > h3.block-minorHeader:contains(Курсы))
-miningweekly.com###fde_bar
-miningweekly.com###sidebar_items_container
-miningweekly.com###sp_fuzz
-miningweekly.com#$##headerAdvertContainer { display: none !important; }
-miningweekly.com#$##headerAdvertContainerHeightHide { height: 100px !important; }
-mininova.org###content > #adspot-a + .maintable
-minioppai.org###btm_banner
-minioppai.org##.kln
-minioppai.org#?##sidebar > div.widget_text:has(> div.textwidget > script[class^="__clb-"])
-minioppai.org#?#.rapi > .leftarea:has(> script:first-child:contains(ad_idzone))
-ministerstworeklamy.pl###messagePopup
-ministop.co.jp##.syohinSnsList
-ministryofsolutions.com##.adsbygoogle
-minitab.com###cookieToaster
-minitool.com##.footer-join-wrapper
-minitool.com##a[href^="https://videoconvert.minitool.com/"][onclick^="gtag("]
-miniurl.*##+js(aopr, app_vars.force_disable_adblock)
-miniurl.*##+js(set, blurred, false)
-miniurl.*##.banner
-miniurl.*##div[style="width:970px;height:90px;display: inline-block;margin: 0 auto"]
-miniurl.pw##.box-main > script[src] + div[class^="_"]
-miniwebtool.com###btop
-miniwebtool.com###chrome-extension-prompt
-miniwebtool.com###contain300-1
-miniwebtool.com###contain300-2
-miniwebtool.com###share-result > p
-miniwebtool.com###videoad
-miniwebtool.com##.mwt-adslot
-miniwebtool.com##.normalvideo
-miniwebtool.com##button[onclick*="sharebutton"]
-miniwebtool.com##div[id$="banner"]
-miniwebtool.com##div[id^="div_"][align="center"]
-miniwebtool.com#$##dSpace { display: none !important; }
-miniwebtool.com#$##topbar { top: 0 !important; }
-miniwebtool.com#$#.mobileonly:has(> div[data-fuse]) { display: none !important; }
-miniwebtool.com#%#//scriptlet('prevent-setTimeout', 'isLikelyBlocked')
-minkara.carview.co.jp###main > div.leadbtn_block:has(> ul.leadbtn_list > li > a[onclick^="ga('send', 'event',"])
-minkara.carview.co.jp##.app-smartbnr
-minkara.carview.co.jp##.decoyauc
-minkara.carview.co.jp##.decoyshop
-minkara.carview.co.jp##.dlbanner.cen
-minkara.carview.co.jp##.footer_app_banner
-minkara.carview.co.jp##.mileage-list > li[style="padding: 0;"]
-minkara.carview.co.jp##.user-right > div[style] > .header-output:has(> a[href*="//www.facebook.com/share.php"])
-minkara.carview.co.jp#$#.modaal-inline:has(a#link_regist) { display: none !important; }
-minkara.carview.co.jp#$#.modaal-noscroll { overflow: auto !important; }
-minkara.carview.co.jp#$#.modaal-overlay { display: none !important; }
-minkara.carview.co.jp#?#.foot-banner > div[id^="\33 00X250_"]:upward(1)
-minkara.carview.co.jp,plus-msg.auone.jp,topics.smt.docomo.ne.jp,bayburtmedya.com,m.business-gazeta.ru##.banner
-minkch.com###execphp-5
-minkch.com##.click-drawing-container + div.yarpp-related-website
-minkch.com##.click-drawing-container + div.yarpp-related-website ~ li
-minkch.com##div[style^="text-align:left;min-height:250px;min-width:300px;"]
-minkch.com#@#.header-ad
-minkou.jp##.js-display-ad
-minkou.jp##.mod-ad-topTxt
-minkou.jp##.mod-ad-wrap
-minkou.jp##.mod-listReview-list__ad
-minkou.jp##.mod-table1 > div.cv-mynaviArea
-minmote.no##.adblock-info
-minmyndighetspost.se##.alertWrap
-minne.com##.MinneAppBanner_root__di0Qk
-minne.com##.smartAppBanner
-minne.com##div[class^="MySocialMediaShareButton_"]
-minnemi.no##.popup-overlay
-minnpost.com###block-21
-minnpost.com###block-33
-minnpost.com##.entry-content > div.wp-block-group:has(> div.wp-block-group__inner-container div.newspack-newsletters-subscribe)
-minnpost.com##.wp-block-group:has(> div > p[style] > strong:contains(Thanks to our major sponsors))
-minnpost.com##.wp-block-spacer
-minnpost.com##.wp-elements-6af074a2b773903132682d24a9a289ae
-minnpost.com#?#.wp-block-group:has(> div > p[style] > strong:contains(Thanks to our major sponsors))
-minnyuu.jp#?#div[class$="BlockBase"] > div > div > div.plugin-freearea > div.ninja-recommend-block:upward(4)
-minorasu.basf.co.jp###questionnaire
-minorasu.basf.co.jp###questionnaire-overlay
-minorpatch.com##+js(abort-current-script, Array.prototype.shift, _0x)
-minorpatch.com##+js(addEventListener-defuser, click, pop)
-minorpatch.com##+js(no-setTimeout-if, canPopup)
-minorpatch.com##+js(prevent-fetch, pagead2.googlesyndication.com)
-minorpatch.com##.post-footer > div.post-info
-minorpatch.com#%#//scriptlet("abort-current-inline-script", "Array.prototype.shift", "_0x")
-minorpatch.com#%#//scriptlet('prevent-addEventListener', 'click', 'pop')
-minorpatch.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-minorpatch.com#%#//scriptlet('prevent-setTimeout', 'canPopup')
-minorpatch.com#@#.AdBox
-minpachi.com##.ad_interstitial
-minsknews.by##.main-content > div.post + div.topic-bar
-minsknews.by##.perfecty-push-settings-container
-minsknews.by##.social-links-custom
-minsknews.by##.social-sharing-nk
-minsknews.by##.telegram-promo
-minsknews.by##.video-subscribe-header
-minsknews.by##.zen-block-wrapper
-minsknews.by#$#.our-news-links { display: none!important; }
-minsknews.by#$?#article > h4:has(> span:contains(Читайте и подписывайтесь на нас)) { display: none!important; }
-minsknews.by,urm.lt##.sub-block
-mintgenie.livemint.com##.horizontal-bg-ad
-mintgenie.livemint.com##.square-news-ad
-mintgenie.livemint.com##.vertical-news-ad
-mintmanga.live#$#.brands { display: none !important; }
-mintmanga.live#%#//scriptlet('set-cookie', 'list-banner', 'true')
-mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#$##cookies_message_modal { display: none !important; }
-mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#$#.modal-backdrop { display: none !important; }
-mintnation.pl,wilczek.poznan.pl,mistama.com,lord4sport.pl,marketbio.pl,beta-narzedzia.pl,sklep.powermat.pl,hurtownia-narzedzi.pl,skuteryczesci.pl,natemataudio.pl,planetadzwieku.com,smieszneprezenty.com.pl,futuregardens.pl,multirenowacja.pl,sekrecik.pl,tagred.pl,soteshop.com,sote.pl,q21.pl,emilio.pl#%#//scriptlet('remove-class', 'modal-open', 'body')
-minto-inc.jp###js-cp.b--cp > .b--cp__bd
-mintpressnews.com##.AC
-mintpressnews.com,mintpressnews.ru,mintpressnews.es,mintpressnews.cn##.content-sidebar-wrap.follow
-mintpressnews.com,online-tech-tips.com##.social-signup
-mintransporte.gov.co,msm.co,xmasgiftsonline.nl###cookies-block
-mintscan.io##div[class^="Ad_container_"]
-mintysquare.com##+js(trusted-click-element, button[class="amgdprcookie-button -allow"], , 1000)
-mintysquare.com#@#.amgdprcookie-bar-template
-minu.etais.ee##.blue-bg
-minus.com,virginislandsdailynews.com##.overlay
-minute.jp##.bunner-in-article-wrapper
-minuteinbox.com##.addBlock
-minutemedia.com##.cookiepolicepopup
-minuteschool.com##.et_pb_promo
-minuteschool.com##.ms-cta
-minuto30.com#?##content > div.code-block:has(> div.fb-page)
-minutouno.com,ambito.com##.subscription-newsletter-button
-minval.az###facebook_subscribe
-minval.az##iframe[src="http://medianews.az/ru/e/exp-minval.php"]
-minwt.com##.g-336-280
-minyu-net.com,rakuten-card.co.jp##.detail-sns
-mio.to##*:style(-webkit-touch-callout: default !important; -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important;)
-mio.to##+js(aeld, contextmenu)
-miohentai.com###sidebar-right > div.related-post > div.related-post-header ~ div[class^="side"]
-miohentai.com##+js(abort-on-property-read, mnpwclone)
-miohentai.com##.fa-angle-down
-miohentai.com##.lazy-ad-container
-miohentai.com##.lazy-mobile-ad-container
-miohentai.com##.new-ntv
-miohentai.com##.paused-ad-container
-miohentai.com##.sidebar > .new-ntv
-miohentai.com#%#//scriptlet("abort-on-property-read", "mnpwclone")
-miohentai.com#?##sidebar-right > div.related-post > div.related-post-header:contains(Advertisement)
-miped.ru##.article-tags + div.article-social
-mir-telecom.ru###cookiesAgree
-mir.az##.bannerreklam
-mir24.tv##.js-mediator-article a[href="https://www.tiktok.com/@mir24tv"] > img
-mir24.tv##.social-cell
-mir24.tv##a[href="https://t.me/mir24tv"][target="_blank"]
-mir24.tv##article a[href^="https://yandex.ru/chat/"]
-mir24.tv##body > div[style*="height: 180px; width: 100%;"]
-mir24.tv##div[class^="Banner_"]:has(> a[href="https://t.me/+TXi6c5FYgYB7yMKl"])
-mir24.tv##div[class^="SidebarWidgets_"] > div[class^="Banner_"]:has(> a[href="/about/advertising"])
-mir24.tv##div[style="clear:both;"] > div[style="margin-left:0; margin-right:0; text-align: center;"]
-mir24.tv##div[style="margin-left:0; margin-right:0; text-align: center;"] > a[target="_blank"]
-mir74.ru###adblock_top_reminder
-miracle-live-ranking.com##.block-title:has(+ div.block4 > a[href^="https://a-trade.jp/redirect/"])
-miracle-live-ranking.com##div.block4 > a[href^="https://a-trade.jp/redirect/"]
-miraculous.to#$##promo-modal { display: none !important; }
-miraculous.to#$#body[style^="overflow:"] { overflow: auto !important; }
-miraculous.to#$#html[style^="overflow:"] { overflow: auto !important; }
-miraculous.to#$#prevent-listener hashchange; prevent-listener popstate
-miraculousladybug.com##.App > div.fixed.transition-colors
-miraculum.ml##+js(abort-on-property-write, fairAccess)
-miraculum.ml#%#//scriptlet('abort-on-property-write', 'fairAccess')
-miraeassetmf.co.in##.mangeingCookies
-mirage.ru##.top-bnr-wrapper
-miragenews.com##.hide-in-mob
-miragenews.com##.img-450_250
-miragenews.com##.rem-i-s
-miraheze.org###citizen-share
-miraheze.org##.mh-notice
-miraheze.org##.mw-dismissable-notice
-miraiagent.co.jp##body > div[id="page-container"] + div[id][class]
-mirait-one.com##.l-info__share
-mirandopeliculas.com#?##sidebar > div.tsidebar:has(> h3:contains(/siguenos en facebook|siguenos en google/))
-mirandopeliculas.com#?#.mwidget > div.mwidget:has(> script:contains(plusone))
-mirandopeliculas.com#?#.mwidget > div.tsidebar:has(> h3:contains(siguenos en google))
-mirandopeliculas.com#?#.mwidget > div[align="center"]:has(> a[href="https://www.instagram.com/mirandopliculas/"])
-mirandopeliculas.com#?#.mwidget > div[style]:has(> span:contains(SIGUENOS POR INSTAGRAM))
-miratorg.ru##.notifier-fixed
-miravia.es###miravia_privacy_cookie_pop
-miravia.es##._container_1pm0r_1
-miravia.es##.cookies-authorize
-miravia.es##.svelte-1u5q59a
-miravia.es#?#body > .container:has(> .cookies)
-mirchi9.com##+js(set-session-storage-item, m9_home_lp_ads, 1)
-mirchi9.com##.m9-banner-ad.d-block
-mirchi9.com##body .ads-wrap-qqq
-mirchi9.com#$#.m9-ad-modal { display: none !important; }
-mirchi9.com#$#body { overflow: auto !important; }
-mirchi9.com#%#//scriptlet('set-session-storage-item', 'm9_home_lp_ads', '1')
-mirf.ru###inplayer2-main-inplayer-2
-mirf.ru###main-inplayer-2
-mirf.ru##.news-share-btn
-mirf.ru##.popup-accept-policy
-mirf.ru##.right-stub-price
-mirfactov.com#?#.wp-block-quote:has(> p > a[href="https://t.me/MirFactov"])
-miricanvas.com##div[class^="CookieBannerView_"]
-miricanvas.com##div[data-f^="CookiePopupContainer"]
-mirjan24.de##.gdprModal__backdrop
-mirkorma.ru##div[class^="section-subscribe"]
-mirkrasok.ru##.button_popup_discount_baner
-mirkrasok.ru##.module_messages_cookies
-mirkrasok.ru#$#.fancybox-overlay { display: none !important; }
-mirkrasok.ru#?#.fancybox-wrap:has(> div.popup div.jsp_buttons > div#good)
-miro.com##+js(no-xhr-if, /eventhub\.\w+\.miro\.com\/api\/stream/)
-miro.com##+js(remove-cookie, ajs_anonymous_id, when, scroll keydown)
-miroc.co.jp#%#//scriptlet('trusted-set-cookie', 'ACCEPT', 'OK')
-mirom.ezbox.idv.tw##.row > div[style="height:280px;"]
-mironet.pl,mironetcz.sk,mironet.cz#$#.cookiesDialog { display: none !important; }
-mironet.pl,mironetcz.sk,mironet.cz#$#.cookiesDialog ~ div.ui-widget-overlay { display: none !important; }
-mironet.pl,mironetcz.sk,mironet.cz#$#body { overflow: auto !important; }
-mironline.ru##.footer-personal-data
-mironline.ru##.footer-personal-data__wrapper
-miror.jp##a[class^="id__OverlayBanner"]
-mirpizzy.com##.v-cookie-notification
-mirrativ.com##button[style^="cursor: pointer;"][style$="margin-bottom: 2px;"]
-mirrativ.com##div[class^="_appDlNoBanner_"]
-mirror.co.uk###bottom-article-prompt
-mirror.co.uk###div-gpt-native:not([id*="recommendation"])
-mirror.co.uk###takeover
-mirror.co.uk##+js(json-prune, [].props.slides.[-].adIndex)
-mirror.co.uk##+js(remove-cookie, /_vf|mantisid|pbjs_/)
-mirror.co.uk##+js(set-local-storage-item, /_analytics|ppid/, $remove$)
-mirror.co.uk##+js(trusted-set-cookie, _sharedid, , 0, , domain, .mirror.co.uk)
-mirror.co.uk##.captify-widget
-mirror.co.uk##.email__toaster-component
-mirror.co.uk##.header__nav__share--active
-mirror.co.uk##.mod-socialFollow
-mirror.co.uk##.shopwindow-adslot
-mirror.co.uk##.shopwindow-advertorial
-mirror.co.uk##.sticky ~ header {top:0px;}
-mirror.co.uk##.vf3-conversations-list__promo
-mirror.co.uk##[data-testid="affiliate-contents-embed"]
-mirror.co.uk##div.teaser[data-link-partner][data-element-type]
-mirror.co.uk##reach-nav-share ~ div.social-sites
-mirror.co.uk#$#.sticky ~ header { top:0px; }
-mirror.co.uk#$#div[id^="div-gpt-ad-"] { position: absolute!important; left: -3000px!important; }
-mirror.co.uk#%#//scriptlet('json-prune', '[].props.slides.[-].adIndex')
-mirror.co.uk#@#div[id^="div-gpt-ad"]
-mirror.co.uk,birminghammail.co.uk,pagesix.com,eltiempo.es##.jw-flag-floating > div.jw-wrapper
-mirror.co.uk,irishstar.com,jauns.lv,fly4free.pl,travlerz.com,vi.nl,hideout.co#%#//scriptlet('trusted-click-element', '#qc-cmp2-container button[mode="primary"]')
-mirror.co.uk,themirror.com###comments-standalone-mpu
-mirror.co.uk,themirror.com##.ad-placeholder
-mirror.co.uk,themirror.com##.pwa-modal-prompt
-mirror.co.uk,themirror.com##.sharebar-icon
-mirror.co.uk,themirror.com##.shopwindow-advertorial
-mirror.co.uk,themirror.com##.social-actions
-mirror.co.uk,themirror.com##.social-sites
-mirror.xyz##div[class]:has(> div[class]:only-child > div[class]:first-child + form:last-child > div[class]:first-child > input[name="email"])
-mirrorace.*##+js(aeld, click, _0x)
-mirrorace.*##+js(aopr, AaDetector)
-mirrorace.*##+js(popads-dummy)
-mirrorace.*##.uk-card-secondary:has-text(VPN)
-mirrorace.*##.uk-text-center > a[rel="nofollow"] > img
-mirrorace.*##.vpn-download
-mirrorace.*##[href*="search/"]
-mirrorace.*#$#.uk-text-center > a[rel="nofollow"] > img { position: absolute!important; left: -3000px!important; }
-mirrorace.*#$#html.uk-modal-page { overflow: visible!important; }
-mirrorace.*#%#document.cookie="vpn=1; path=/;";
-mirrorace.*#?#.uk-article > .uk-card-default > .uk-card-secondary:has(>.uk-text-center > a[rel="nofollow"] > img)
-mirrorace.*#?#.uk-article > .uk-card-small > .uk-card-secondary:has(> h3.uk-text-truncate + .uk-grid-medium > div > button.vpn-download)
-mirrorace.*#?#html.uk-modal-page > body > .uk-modal:has(> .uk-modal-dialog > form > .uk-margin-top > h3:contains(/^Are you protected with a VPN/))
-mirrorace.com##a[href^="http://infoforeme.com"]
-mirrorace.com#?#.uk-article > .uk-card-default > h1 + .uk-card-secondary:has(> .uk-grid-medium > div > button.vpn-download)
-mirrorace.com#@#.uk-margin-bottom
 mirrored.to###result > .col-sm > table.hoverable > tbody > tr:has(> td[data-label="Host"] > img[src="https://www.mirrored.to/templates/mirrored/images/hosts/FilesDL.png"])
 mirrored.to##+js(no-window-open-if)
 mirrored.to##.centered > form[target^="_blank"]
@@ -6874,6 +5570,7 @@ nationthailand.com##.ads-sticky-1
 nationthailand.com##.banner-special
 nationthailand.com##.light-box-ads
 nationwideplants.com,bloomchic.com,drinkag1.com,thebradery.com,gardenoflife.com,fas-bee.com,australiangeographic.com.au,yes.fit##.needsclick
+nationwidevehiclecontracts.co.uk,solving-math.com,paygine.ru,pixlr.com,titanservice.su,valtes-sol.co.jp,kommersant.ru,easydmarc.com,buzztvdirect.com,vpslayer.net,bakiciburada.com,bitstru.com,ncfu.ru,officialworms.com,pan.dev,sbm-rail.com,walbrzyszek.com,grabrfi.com,setlgroup.ru,antalyakorfez.com,tvlaint.com,donatov.net,kursiv.media,peepshow.com,dobrosvyaz.com,rentalstudio-toki.com,jelonka.com,esim.io,lineup11.net,steps.app,irisohyama.co.jp,amateure-treffen.com,medikom.ua,atso.org.tr,kastamonu.edu.tr,denizpay.com,spbsez.ru,acnturk.com.tr,buzzspot.net,gazetegercek.com.tr,priem.menu,sinparty.com,akillibiletim.com,create2-3-1.jp,settsu-inc.com,okayama-u.ac.jp,duhuliye.com,colbase.nich.go.jp,freepdfconvert.com,3delite.hu,red-gate.com,labellemontagne.com,princess-kyoto.co.jp,13.231.85.245,positivegroup.org,robo-cube.com,kubotaap.com,vandalspirit.tokyo,mvv-creator-pro.com,clanx.ai,mkw-ss.com,obiho.com,miyazakicarferry.com,uwajima.org,weekly-monthly.net,protopixel.io,cotogoto.ai,itabashi-hasunishi.com,shotoku.tv,aircon-cleaning.idemitsu.com,mukonoso-shihoshoshi.com,wao-archi.com,zoon.ru,road2west.gr,laptoparena.net,teamxlink.co.uk,gameflip.com,mahfda.com,dexterdaily.com,jackbox.tv,kia-dacar.ru,htc.com,link.me,faberlic.com,asepta.ru,kanazawalabo.net,osintbay.com,cedarus.io,miuithemez.com,animaapp.com,trodo.com,trodo.de,grandoptical.cz,ssb.ee,doj.me,colamyhome.eu,webhallen.com,cloudxpe.com,openeyesfund.com,lordgun.com,inwild.com,runkd.com,yokohamajapan.com,noor-book.com,impactoespananoticias.com,fxpro.*,cart.hostinger.com,hogskolanigavle.varbi.com,manual.canon,kia.ru,chiba-tv.com,ftm.nl,radios.co.at,radiosdepuertorico.com,jamaicaradio.net,radios.com.sv,radios.hn,radios.com.pa,radiosaovivo.net,radios.com.bo,radioarg.com,radios.com.co,radios.com.ec,emisoras.com.py,radios.com.pe,surinaamseradio.com,radios.com.uy,radio.co.ve,radiolisten.de,raadiod.com,emisora.org.es,radiofona.com.gr,radios.hr,ieradio.org,latvijasradio.com,radios.lu,radijas.org,radiohallgatas.hu,nederlandseradio.nl,nettradionorge.com,onlineradio.pl,radioonline.com.pt,radiosonline.ch,radiostanice.rs,nettiradiot.org,radio.org.se,internetradiouk.com,bg-radio.org,radio.pp.ru,radio.co.cm,radio.cd,radio.co.ci,radio.com.gh,radio.mg,radio.co.ma,egyptradio.net,radio.org.ng,radio.sn,radiosa.org,radiotunisienne.org,radio.co.ug,radios.hk,onlineradios.in,radioonline.co.id,radioonline.my,radionp.com,radio.net.pk,radio.org.ph,radiosingapore.org,radio.com.lk,vietnamradio.org,radios.org.il,radioth.net,zhibo.fm,radioau.net,radio.org.nz,emisoras.com.gt,radio.org.ro,siradio.si,ceskaradiaonline.cz,ecouterradioenligne.com,radiosonline.be,radios.co.ni,radioalgerie.eu,radios.co.cr,radio.or.ke,radios.tw,radioonline.kr,radio-bd.com,radios.com.do,trinidadradiostations.net,emisora.cl,radio.ht,radio.co.dk,emisoras.com.mx,instant.audio,radiosdecuba.com,consenthub.utiq.com,sketchup.com,bitstamp.net,hesburger.*,znews.vn,amomeupet.org,egrp365.ru,sqlservercentral.com,saneibd.com,edukasicampus.net,0patch.com,pvpoke-re.com,radioua.net,greenday.com,linuc.org,clicsante.ca,israelnationalnews.com,serpstat.com,pandavpnpro.com,freeyourmusic.com,x5.ru,adshnk.com,parkernathan.com,pastelink.net,dictum.com,tamtam.chat,881903.com,olyrix.com,asm.org,socialcomics.com.br,ascoltareradio.com,storececotec.it,geeksforgeeks.org,dauc.cz,heidisql.com,sueddeutsche.de,plex.tv,tmohentai.com,gorsovet.com.ua,higonavi.net,shizuoka-navichi.net,nagasaki-yokanavi.net,fukulabo.net,gifucomi.net,gunlabo.net,sanlabo.net,shonan-navi.net,kagobura.net,kochidon.net,privmx.com,nnscan.com##.cookie-consent
 native-instruments.com#$##ni-cookie-consent { display: none !important; }
 native-instruments.com#$#body { overflow: auto !important; }
 native-phrase-blog.com###codewidget-2
@@ -16209,6 +14906,8 @@ ourcoincash.xyz,mobiletvshows.site,tvseries.in,oddee.com,dash.hyzen-cloud.com,bo
 ourmatch.me##.adv21
 ourpower.coop##.d-block
 ourshemales.com##.c-banner
+oursogo.com###wp > .none
+oursogo.com##.mn > .none
 oursounds.net###sns_wrapper
 ourwindsor.ca##div[data-lpos="more-from-ourwindsor-ca-partners"]
 ourworldindata.org##.data-insight-copy-link-button
@@ -23476,8 +22175,8 @@ portwatch-vi.xyz##main > section.wrap:has(> div a[href^="https://www.instant-gam
 porvenir.com.co###cookie-modal
 poscigi.pl##.bsaPopupWrapper
 poscigi.pl##.bsaPopupWrapperBg
-posemaniacs.com##.h-\[250px\]
 posemaniacs.com##.tabletL\:w-\[728px\]
+posemaniacs.com,pros.lol##.h-\[250px\]
 posfie.com,togetter.com###appdl_header
 posfie.com,togetter.com,eropasture.com##.social_box
 poshmark.*##div[class^="col-"]:has(> [data-et-prop-promoted_listing_tracking_info])
@@ -24258,7 +22957,6 @@ pricearchive.org##.footerstorelink
 pricearchive.org#%#//scriptlet('set-cookie', 'aalset', '1')
 pricecharting.com##.pw-leaderboard
 pricecharting.com##div[style*="width:"][style*="height:"][style*="margin-top:"]:has(> ins.epn-placement)
-pricehistoryapp.com##center[class^="min-h-"]
 pricehubble.com##+js(set-cookie, cookieBannerAccepted, 1, , reload, 1)
 priceline.com##[class*="ListingCardWrapper"]:has([class*="PromoText"])
 priceline.com##[data-testid="carousel-container"] > li:has(span:contains(/^Ad$/))
@@ -24608,7 +23306,6 @@ procvetok.*##+js(trusted-set-cookie, cookies, '{"system":1,"target":0}')
 procvetok.ru#%#//scriptlet('trusted-set-cookie', 'cookies', '{"system":1,"target":0}')
 procyclingstats.com##.mob-ad
 procyclingstats.com##.top-cont
-procyclingstats.com,homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,i=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,w=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},f=/(['"])recovery\1/,$=/(['"])r_\1/,[g,k,h,x]=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|\\d+)",r=r=>`(?=(?:${r} (?<decoder>${e}) \\( ${t} \\))?)`,n=`(?=[A-Za-z_$])\\k<decoder> \\( ${t} \\)`,o=e=>`(?:\\. ${e}|\\[ ${n} \\])`,s=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${n})`},p=s(1),a=s(0),i=`(?:${`\\[ ${p} , \\k<token> \\] ${o("join")} \\( ${a} \\)`}|${`${p} ${o("concat")} \\( \\k<token> \\)`}|${`(?:${n}|${`${e} \\( (?:${n}|"[^"\\\\]{1,12}"|'[^'\\\\]{1,12}') \\)`}) \\+ \\k<token>`})`,c="(?:\"\\*\"|'\\*')",l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${r("[^)]{0,200}?[\\[(]")}\n            ${o("postMessage")} \\( ${i} , ${c} \\)`,y=`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) &&\n            ${r("(?:|[^;]{0,200}?[\\[(]|[^;]{0,200};[^;]{0,200}?[\\[(])")} ${i} ;\n            if \\( \\k<ack> \\) window ${o("postMessage")} \\( \\k<ack> , ${c} \\)`,d=`\\[ ${e} \\( ${t} \\) \\]`,u=`(?<![\\w$.])document (?:\\. currentScript|${d})`,w=(e="")=>`(?:[^;{}${e}]|\\$\\{[^;{}]{0,40}\\}){0,160}?`,f=e=>`(?=${w(e)}(?:\\$\\{[^;{}]{0,40}?)?(?<![\\w$.'"])\\k<token>(?![\\w$'"]))`;return[l,y,`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window (?<post>\\. postMessage|${d})\n            \\( ${f()}${w()} , ${c} \\) ; else \\{ [^{}]{0,80}?(?<![\\w$.])(?<other>${e}) =\n            [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            (?:\\k<other> &&|if \\( \\k<other> \\)) window \\k<post> \\( \\k<other> , ${c} \\)`,`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) \\?\n            ${f(":")}${w(":")} : [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            [^;{}]{0,200}?(?<![\\w$.!])(?:\\k<ack> &&|if \\( \\k<ack> \\))\n            window (?:\\. postMessage|${d}) \\( \\k<ack> , ${c} \\)`].map(e=>new RegExp(e.replace(/\s+/g,"\\s*")))})(),_=/adshield|adsentinel|as_inventory_frame_listener_adder/,m=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,T=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(d.apply(d.regexTest,_,[e])&&d.apply(d.regexTest,f,[e])){if(d.apply(d.regexTest,g,[e])||d.apply(d.regexTest,k,[e]))return{attribute:"recovery",joined:!0};if(d.apply(d.regexTest,$,[e]))return{attribute:"recovery",joined:!1};if(d.apply(d.regexTest,h,[e])||d.apply(d.regexTest,x,[e]))return{attribute:"recovery",joined:!0}}if(r("sentinel_apply")){const t=d.apply(d.regexExec,m,[e]);if(t){const e=`data-${t[2]}`;return r(e)?{attribute:e,joined:!1}:null}}return null};let j;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;j=(e,a=!1)=>{try{const i="Uint8Array"===d.apply(t,e,[]);if(!i&&!a)return"";const c=i?d.apply(r,e,[]):e;if(d.apply(n,c,[])>0&&(!o||!d.apply(o,c,[])))return d.apply(p,s,[e])}catch{}return""}}else j=()=>"";const v=window.crypto?.subtle;if("function"==typeof v?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);v.digest=new Proxy(v.digest,{apply(t,r,n){try{const[t,o]=n,s=r===v&&"SHA-256"===t&&T(j(o,!0));s&&(s.joined||w())&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const b=(e=!1,t=!1)=>{const r={sdkOnly:e,joined:t};return d.apply(d.queueMicrotask,window,[()=>u.delete(r)]),u.add(r),r},A=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=A.get(r[0]);return o&&(A.delete(r[0]),u.has(o)||b(!0)),n}}));const P=(r,n,o,s=!1)=>{let p=!1,i=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o,y=a?T(o):!s&&1===r.length&&T(j(o));c=!a&&y&&y.joined,p=a&&"application/javascript;charset=utf-8"===l&&!!y;(s?p:y||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])]))&&(c||w())&&(n[0]=[p?" ".repeat(o.length):t],i=!0)}}catch(e){}const l=d.construct(r,n,o);if(i)try{const e=b(s,c);p&&A.set(l,e)}catch(e){}return l},O={construct:P};window.Blob=new Proxy(window.Blob,O);const D=window.HTMLScriptElement,E=window.Element?.prototype.getAttribute,z=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof D))return null;const o=n&&d.apply(d.regexTest,e,[r]),s=T(r),p=s?.attribute;if(!o&&!p)return null;const a=e=>d.apply(E,t,[e]),i=a(p||"recovery"),c=a("data-src"),l=a("type"),y=n&&"recovery"===p&&null===i&&null===c;if(!y&&(!i||!c)||null!==a("src")||l&&"application/javascript"!==l&&"text/javascript"!==l)return null;const u=y&&s.joined;return u||w()?{joined:u}:null};if(D&&E){for(const e of ["textContent","innerText","text"]){let r,n=D.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:D.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=z(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&b(!1,s.joined),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof D)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let i,c=!1;const l=s?a.length:Math.min(1,a.length);for(let r=0;r<l;r++){const n=a[r],o=e&&n instanceof window.Text,l=o?d.apply(e.get,n,[]):n;(o||s)&&z(p,l,!1)&&(o?(i=l,d.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[i]),t}return b(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(E,t,["aria-hidden"])||null!==d.apply(E,t,["src"])||null!==d.apply(E,t,["srcdoc"])||t.attributes?.length>2||!w())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>P(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>C(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof D.prototype.append&&(D.prototype.append=n(D.prototype.append,!0))}const C=(e,t,a,i=!1)=>{if(!u.size)return d.apply(e,t,a);const c=u.values().next().value;u.delete(c);try{const[e,t]=a,l="number"==typeof t,y=l&&t>=4900&&t<5100,u=l&&t>=5300&&t<5900,f=u||l&&t>=4100&&t<4700;if((u||!i&&!c.sdkOnly)&&(f||y||l&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&(c.joined&&y||w())&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},S={apply:C};window.setTimeout=new Proxy(window.setTimeout,S);const L={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===l.length&&d.apply(d.every,l,[(e,r)=>t[r]===e])&&w()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,L);const M={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,c,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,i,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,M)})();
 prod.danawa.com#%#//scriptlet('adjust-setTimeout', 'goLink(', '3000')
 prod.hydra.sophos.com##+js(set, Sentry, {})
 prod.hydra.sophos.com##+js(set, Sentry.addBreadcrumb, noopFunc)
@@ -27827,6 +26524,8 @@ rambler.ru##.j-social
 rambler.ru##.subscribe-widget
 rambler.ru##.wrap > section.promo.j-promo
 rambler.ru##amp-iframe[src^="https://mg.lentainform.com/"]
+rambler.ru##body > div[class$="_root"] > div:not([class*="_"]):has(> div[id^="capirs-"])
+rambler.ru##body > div[class$="_root"] > div[class$="_preload"]
 rambler.ru##button[aria-label="Поделиться в соцcетях"]
 rambler.ru##button[aria-label="Поделиться новостью"]
 rambler.ru##div[class^="bannerContainer"]
@@ -27930,7 +26629,6 @@ rankingoo.net##div.widget_swell_ad_widget
 rankingoo.net,mediapen.com##.snsarea
 rankmath.com###mts_gdpr_popup
 rankomat.pl##.rank-cookie-bar
-ranktracker.com,telegraf.ua,tsn.ua,ico.es,shuba.life,telegraf.com.ua,expo2020dubai.com,zoll-karriere.de,airbus.com,ncoi.nl,richardmille.com,scheidegger.nl##.c-cookies
 ranky-ranking.net##div[style^="padding-top: 10px;"]
 ranobelib.me###app > div.iq_ir:has(a[href="/ru/doc/209--privacy-policy"])
 ranobes.net##.free-support
@@ -32998,6 +31696,7 @@ sammobile.com##.google-preferred-news-source-cta
 sammobile.com##.header-top[data-nosnippet]
 sammobile.com##.news-for-you-wrapper
 sammobile.com##body > header.navbar-fixed-top + div.container-fluid
+sammobile.com##div[class^="google-favorites-pill"]
 sammobile.com#$#.container-fluid > div[class="g g-29"] { height: 0 !important; }
 sammobile.com#$#body > #home-slider + section.content { margin-top: 0!important; }
 sammobile.com#$#body > .g-29 + section.content { margin-top: 0!important; }
@@ -34968,6 +33667,8 @@ selbstauskunft.net,dynv6.com##div[class^="d-cc--modal"]
 selcukhdyayin.com##a[href="https://t.me/ardaspor"]
 select.by,banki24.by##.cookies_consent
 select.mamastar.jp##.c_area > div.renew-style:has(> div.articleSns)
+selectcarleasing.co.uk##.g-sign-up-bar
+selectcarleasing.co.uk,ranktracker.com,telegraf.ua,tsn.ua,ico.es,shuba.life,telegraf.com.ua,expo2020dubai.com,zoll-karriere.de,airbus.com,ncoi.nl,richardmille.com,scheidegger.nl##.c-cookies
 selectel.ru##div.footer-info > div.footer-info__block:has(> div.footer-info__block-content > a[href="/subscribe/"])
 selectra.jp,walletinvestor.com##.sticky-footer
 selekt.online##body #fb-slide-gfx
@@ -37460,7 +36161,6 @@ simply-hentai.com##.text-center > div[id] > div[class]:empty
 simply-hentai.com##ul.top-menu > li[class=""]
 simply-hentai.com#$#hide-if-matches-xpath './/div[contains(@style,"pointer")]/parent::div[@style]/ancestor::div[@id][1]/ancestor::div[contains(@class,"text-center")][1]'; hide-if-matches-xpath './/a[contains(@href,"chaturbate")]/parent::*[@class]/ancestor::div[contains(@class,"col")][1]';
 simply-hentai.com#%#//scriptlet('json-prune', 'props.layoutProps.data.ads.*.code props.layoutProps.data.adverts.*.code')
-simplygreen.de,pixvio.pl,takierzeczy.com,podpis.unistyle.pl,iwocomputers.pl,mivodo.com,lieferbuddy.de,manustore.pl,loveessence.pl,yalemedicine.org,fashionnetwork.com,labuna.pl,lepage.fr,vimagco.pl,mebelplyt.pl,astron.nl,restaurantcounter.co.uk,alesmakosz.pl,specnarzedzia.pl,sejfy.pl,pro3ds.pl,aeriumshop.pl,eleganckipan.com.pl,mff.cuni.cz,ap.lc,ledline24.pl,offlander.pl,affiliatepressplugin.com,peopleshealthtrust.org.uk,igne.com,ludlowfoodfestival.co.uk,drukarkowo.pl,etui360.pl,promees.pl,nowezyciepabianic.pl,fashionjobs.com,asbc.pl,villaro.pl,sklep.acana.com.pl,kamilkinas.pl,imm.com.pl,ilcaso.it,smart.gov.pl,labotiga.pl,runnea.de,hobbity.pl,graszki.pl,parktelshop.pl,silesia.org.pl,ibris.pl,sklep.devisystem.pl,ra-fix.pl,bunkus.org,bottari.pl,sklep.terravita.pl,niemirka.com,madgames.pl,shopgamer.pl,sportino.com.pl,iwobike.pl,oeglobal.org,dragonflyshipping.*,dragonflyinternational.com,skarbiec.biz,sunfun.pl,cinemark.com,ss24.pl,natugo.pl,outgear.pl,equadent.pl,berufsbetreuung.de,wydawnictwootwarte.pl,decorsystem.com.pl,fotelewarszawa.pl,aptekaprima24.pl,grilliogrod.pl,zdroweslodycze.pl,witalnapaczka.pl,swatt.pl,bmcservers.com,myagd.pl,esenbogaairport.com,medpak.com.pl,sklepbraders.pl,laptopypoznan.pl,e-treningowy.pl,narowery.pl,marthome.pl,foxkomputer.pl,ruffles.com.tr,doritos.com.tr,fritolay.com.tr,psychologie-heute.de,onionite.pl,affenhand.de,hydroexpress.pl,petcover.pl,zapsplat.com,aytemiz.com.tr,marko-shoes.ru,aleplanszowki.pl,whyte.pl,luxpoint.com.pl,2dype.gov.gr,artland.mn.co,funzionepubblica.gov.it,tello.com.pl,mojezapachy.pl,oomiyake.com,kawapartner.pl,izapachy.pl,ynside.extranet-bw.de,vicountdown.com,tommycafe.pl,insta360.com.pl,thestraight.com.au,dailydot.com,protayazilim.com,app.spify.co,p-portal.go.jp,deltamediaplayer.com,portalnovosti.com,brutaluniverse.com,athleticsmania.com,wysepka.pl,starstore.pl,skladnicaksiegarska.pl,virail.jp,avtoexpress.dp.ua,avg.pl,monazo.pl,data.europa.eu,videogamegeek.com,eufy.com,superspeedyplugins.com,itbiznes.pl,gaming.gen.tr,doctoranytime.gr,fontstruct.com,biletinial.com,vitrinelinguistique.oqlf.gouv.qc.ca,sochic.com,intelcom.ca,polopetros.gr,epainfo.pl,finishers.com,streamgo.events,suncalc.org,o2.sk,cvut.cz,bezpieczny.pl,hyperbook.pl,nesine.com,mistral-poland.pl,saaq.gouv.qc.ca,onemocneni-aktualne.mzcr.cz,medvestnik.by,aptekamedkon.pl,xzone.pl,primepc.pl,starsfromthestars.pl,speedlo.cz,soundcore.com,medicine.yale.edu,webtic.it,makerworld.com,sterbabike.cz,nix.cz,sklep.portosrolety.pl,antidote.info,entega.de,skechers.com.tr,cira.ca,infosport.pl,copcorp.pl,xlap24.pl,fargotex.pl,kolobrzeg.info.pl,nowpatient.com,forms.clickup.com,aftermath.site,streetsblog.org,deepbits.com,teksavvy.com,info.cz,figliedisancamillo.it,nzip.cz,packtpub.com,auxologico.it,reteimprese.it,ininal.com,wasgehtapp.de,stocksy.com,flowforge.com,zeno.fm,spielregeln-spielanleitungen.de,boardgamegeek.com,techreviewer.de,gutegutscheine.de###cc--main
 simplyrecipes.com##.social-share-sticky
 simplywall.st###root ~ #action-menu ~ #modal-container
 simplywall.st###root:style(filter: none !important;)
@@ -38207,7 +36907,6 @@ skylinewebcams.com##.list > div.col-md-4:has(> .cam-vert)
 skylinewebcams.com##.row > div[class]:has(> div.cam-light > ins.adsbygoogle)
 skylinewebcams.com##.text-center.cam-light
 skylinewebcams.com##[style="width:100%;text-align:center"]
-skylinewebcams.com,tenbizt.com,butterfly.co.jp,milfnut.com,gaykoo.com,origo.hu,teleport.jp,oita-trinita.co.jp,pornjav.tv,gamergen.com,24ores.gr,iwate-pu.ac.jp,princehotels.co.jp,elgranonan.com,thestar.com.my,knowyourmeme.com,rtvi.com,book.mynavi.jp,crypto.ru,donanimhaber.com,educause.edu,thesundevils.com,tech-iq.ru,mercadobitcoin.com.br,asa.ru,torg-pc.ru,apkdog.com.ua,apkdog.*,pc4games.ru,king-komp.com,jcconcursos.com.br,socradar.io,ga.sbcr.jp,dir.bg,hornybutt.com,gordonua.com,sq.com.ua,toy-people.com,boop.pl,sputnikglobe.com,juegosadn.es,neva.today,yasemin.com,expert.ru,izhlife.ru,lsusports.net,chytomo.com,krasnodarmedia.su,skroutz.gr,online.globus.ru,rokass.ru,vgtimes.com,nhike.ru,yapx.ru,forexclub.pl,elcomercio.pe,buy.afishausa.com,dubainews.com.tr,df.cl,metaratings.tj,eluniversal.com.mx,poisknews.ru,watchporn4k.com,fibermall.com,thetoc.gr,freefuckporno.com,nacionalporno.com,trip.com,thekoreanvegan.com,mosreg.ru,uranai.d-square.co.jp,leader-t.ru,pos.gosuslugi.ru,recyclemap.ru,apkvision.org,kinoteatr.ru,filoz.net,amnesty.or.jp,m.slashdot.org,jcp.or.jp,arigus.tv,qiita.com,gazetehatay.com.tr,kinogo-kz.net,indiandefencereview.com,infranken.de,electrive.com,haberdeger.com,qha.com.tr,animanga.es,reporteindigo.com,thefocusnews.co.kr,comipo.app,kamrti.com,techxplore.com,nacionflix.com,inbusiness.kz,doviz.com,gooddays.jp,ilkhaber-gazetesi.com,lachainemeteo.com,trhaber.com,rocket-boys.co.jp,shemale.pub,esporno.net,azxeber.com,bo3.gg,cuprum.media,magnit.ru,metaratings.ru,metaratings.by,metarating.com.ua,meta-ratings.kz,telecomasia.net,meta.reviews,magadanmedia.ru,leakgallery.com,vz.ru,biz-journal.jp,medicalxpress.com,yakutia.info,new-kokumin.jp,yomeishu.co.jp,procvetok.ru,eshentai.tv,vmeste.mosreg.ru,mydaily.co.kr,apkfab.com,mediacourant.nl,estadiodeportes.mx,felixrieseberg.com,puzat.ru,apk.watch,iko-yo.net,salesforceben.com,insomnia.gr,yomiuri.co.jp,officialmag.stores.jp,x-files-series.ru,hatomarksite.com,victoriametrics.com,justica.gov.pt,mendozapost.com,meteoconsult.es,news.m.pchome.com.tw,newsphere.jp,diena.lv,sfera.fm,support-dev.discord.com,slang.net,shipsltd.co.jp,zine.qiita.com,miglink.ru,mashaalradio.com,azadiradio.com,ozodlik.org,azattyk.org,radiofarda.com,radiotavisupleba.ge,azadliq.org,azatutyun.am,radiomarsho.com,evropaelire.org,slobodnaevropa.mk,slobodnaevropa.org,svobodnaevropa.bg,europalibera.org,szabadeuropa.hu,radiosvoboda.org,svaboda.org,rferl.org,gameblog.fr,capnos.net,winfuture.de,english.news.cn,azatliq.org,hedge.guide,rileytestut.com,konami.com,spb-neo.ru,gamer.ne.jp,globis.jp,kts-tv.co.jp,ru.kinorium.com,severreal.org,techrepublic.com,baseballgeeks.jp,belarus-news.by,azattyq.org,litnet.com,nowymarketing.pl,an1.com,animeflv1.net,helpnetsecurity.com,xv-ru.com,bundesliga.com,news.ebc.net.tw,azathabar.com,i38.ru,newgamenetwork.com,360kuai.com,ozodi.org,ekhokavkaza.com,krymr.com,kravira.by,otempo.com.br,atlus.co.jp,dron.media,tokyo.grand.hyatt.co.jp,baj.media,about.gitlab.com,about.att.com,republika.co.id,024.by,visual.republika.co.id,thetechgame.com,xvideos-kr.com,maspiai.com,deepmind.google,pokemongo-raku.com,augustman.com,retail.ru,acm.org,screens-lab.jp,bncollege.com,stavropol.media,rmj.ru,umk.co.jp,castel.jp,radiotalk.jp,kurier.at,laprensagrafica.com,overwatch2-news.apexlegends-leaksnews.com,exhibit.jp,gazetaesportiva.com,pearljam.com,idntimes.com,freehentaistream.com,ussurmedia.ru,hdporn92.com,hentaianimezone.com,lemon8-app.com,tirto.id,m.wcostream.tv,lepoint.fr,lpnt.fr,err.ee,comicbookmovie.com,irkutskmedia.ru,fate-go.jp,seiko.co.jp,hellomagrussia.ru,withhive.com,dfast.kr,racingnews365.com,xn--n9jvd7d3d0ad5cwnpcu694dohxad89g.com,sorae.info,moeimg.net,allreviews.jp,jpsk.jp,asiapress.org,fudge.jp,updoc.site,melty.fr,yuki0918kw.com,sim-chao.com,travel.yandex.ru,sehirmedya.com,bleacherreport.com,themes24x7.com,minkabu.co.jp,bursahaber.com,wisden.com,store.saneibd.com,alu.jp,jornalvs.com.br,kavkazr.com,ntv.co.jp,kcrw.com,ktv-ray.ru,gamestlike.com,jazzradio.com,zenradio.com,classicalradio.com,di.fm,spf.org,oe3.orf.at,log.com.tr,m.kafan.cn,smopia.com,fanatik.com.tr,3ceni.by,lifematome.blog,finbold.com,weather.go.kr,p5t.jp,app-time.ru,1kuji.com,clickhole.com,lifehacker.com,splinternews.com,avclub.com,deadspin.com,gizmodo.com,jalopnik.com,jezebel.com,kotaku.com,qz.com,theinventory.com,theonion.com,theroot.com,thetakeout.com,dantri.com.vn,kamchatkamedia.ru,observatoriodosfamosos.uol.com.br,buzzap.jp,park.ajinomoto.co.jp,yomeruba.com,yodoran.com,15min.lt,nyankobass.net,tvreport.co.kr,bursahayat.com.tr,vk.sportsbull.jp,jica.go.jp,j-town.net,matomegamer.com,caifuhao.eastmoney.com,tochinavi.net,jorudan.co.jp,ukraina.ru,music.bugs.co.kr,toyosu.tokyo,woman-type.jp,military.china.com,p3re.jp,voachinese.com,stanfordhealthcare.org,51cto.com,ostro.org,hinata.me,onlinewebfonts.com,m.wcostream.net,weather.go.kr,offresasaisir.fr,odessamedia.net,fix-price.by,adlock.com,elog-ch.net,outstanding.kr,rpp.pe,lovelive-sif2.bushimo.jp,lapoliticaonline.*,cityfarm.spb.ru,m.11st.co.kr,kontur-extern.ru,phys.org,tennismajors.com,nzz.ch,m.joynews24.com,pornfeel.com,point.md,reteimprese.it,goout.net,elperiodico.cat,lifestyleasia.com,thesaurus.com,krasnoyarskmedia.ru,avast.com,not-equal-me.jp,movieplayer.it,skai.gr,bosanimal.com,hgtv.ca,0115765.com,anime-drama.jp,wantedly.com,runtrip.jp,shin-kamen-rider.jp,dosya.co,abramsbooks.com,press.oscars.org,delikateska.ru,linchakin.com,mediaarea.net,livefans.jp,storystudio.tw,hokkaido-np.co.jp,ohmynews.com,cheekygirls.jp,lesjours.fr,oliberal.com,sentinelone.com,tiempo.com,svoboda.org,karyawan.co.id,tokyomer-movie.jp,yeptube.net,playboard.co,yudo-movie.jp,saucydog.jp,jornada.com.mx,grapee.jp,frederic-official.com,mission-yozakura-family.com,yozgatcamlik.com,yougov.co.uk,toramemoblog.com,hhmanga.com,bigkyiv.com.ua,peple.com.tr,aydinlik.com.tr,mob.org,yenidonem.com.tr,baitoru.com,maidonanews.jp,basketballking.jp,gameguru.ru,uma-furi.com,idelreal.org,gotxx.net,lotteon.com,xvideos.com,spotvnews.co.kr,dailian.co.kr,blog.pragmaticengineer.com,probusiness.io,acordacidade.com.br,imnews.imbc.com,gamerszone.jp,gecce.com.tr,stheadline.com,dainanaoji.com,brightmakeup.ru,j-cast.com,ymobile.jp,xportsnews.com,ge-soku.com,apexlegends-news.com,7premium.jp,mathaeser.de,khan.co.kr,thegard.city,tech-teacher.jp,uxmilk.jp,meteored.com.ar,tutitatu.com,pagina12.com.ar,carburando.com,mobile.inest-inc.co.jp,pentonotelife.com,saruwakakun.com,officelife.media,rtve.es,ng.ru,p-ch.jp,connecting.yplabs.net,mac4ever.com,ghxi.com,racerxonline.com,imgur.io,sakhaday.ru,kkbox.com,planetagracza.pl,inps.it,yesvids.com,xgroovy.com,holaporno.xxx,notateslaapp.com,ai-shift.co.jp,meutimao.com.br,sokgazetesi.com.tr,pornhub.com,bifikir.com,otonari-anime.com,bookforum.com,bandirmayasam.com.tr,tuttomercatoweb.com,aoha-anime.com,tenkinoko.com,one-piece.com,info.eisys.co.jp,chunichi.co.jp,frandroid.com,jiji.com,fomag.ru,portalsamorzadowy.pl,nauka.ua,grep-tsuhan.net,stiftung-buchkunst.de,btk.gov.tr,premierliga.ru,quote-citation.com,evaclinic.by,panoramapro.ru,itmedia.co.jp,ei-navi.jp,storinka.com.ua,yakaboo.ua,webursa.com,kimkazandi.com,fed.az,lifebursa.com,animate-onlineshop.jp,maidenhead-advertiser.co.uk,haru-journal.com,brassiere-shorts.jp,onuts.jp,edimdoma.ru,nhk.jp,emiya-gohan.com,anime.fate-go.jp,honeyworks-movie.jp,pixiv.net,liberaluni.com,josei-bigaku.jp,seventeen-web.jp,bepal.net,eurasianet.org,gamerch.com,bpro-official.com,showtime.af-original.com,bst-animation.com,currymeshi.com,radikal.com.tr,currenttime.tv,grandkulinar.ru,news.gigafile.nu,imagecompressor.com,mobi2epub.com,epub2kindle.com,pdf2kindle.com,epubtopdf.com,pubtopdf.com,svgoptimizer.com,epstopng.com,epstosvg.com,svgtopdf.com,pdftosvg.com,jpg2svg.com,svgtojpg.com,svgtopng.com,png2svg.com,pngtogif.com,giftopng.com,gifcompressor.com,giftomp4.com,pdf2tiff.com,tiff2pdf.com,jpg2tiff.com,tiff2jpg.com,tiff2png.com,pdf2doc.com,doctopdf.com,pdftoimage.com,jpg2pdf.com,pdf2docx.com,pdf2png.com,png2pdf.com,pdfcompressor.com,combinepdf.com,rotatepdf.com,unlockpdf.com,croppdf.com,toepub.com,xpstopdf.com,djvu2pdf.com,pdftotext.com,shrinkpdf.com,compressgif.com,compresspng.com,compressjpeg.com,sbt.com.br,antenna.jp,marjin.com.tr,fashion-headline.com,bfm.ru,weltbild.de,adebiportal.kz,ukrinform.*,hitfm.ru,cookpad.com,skillbox.ru,artexhibition.jp,news.tvbs.com.tw,iq.com,fnjpnews.com,inuhiro-anime.com,booklove-anime.jp,mobpsycho100.com,chainsawman.dog,bocchi.rocks,answers.ten-navi.com,v8.1c.ru,lasisa.net,quicknote.io,vtuberfesjapan.jp,tomodachi-anime.com,gransta.jp,1101.com,edh.tw,golosameriki.com,littleoslo.com,j-storm.co.jp,hub.forklog.com,bundle.app,diskunion.net,pillowycafe.com,code-schools.com,penzcentrum.hu,shazam.com,bursahakimiyet.com.tr,xvideosmega.com,digitaldiy.jp,gurutabi.gnavi.co.jp,slideshare.net,hoken-all.co.jp,suki-kira.com,internethaber.com,kurgan.ru,gamerguides.com,store.tenga.co.jp,finalfantasy.com,kudamoscow.ru,pc-koubou.jp,wikiart.org,anime.magireco.com,tsukimichi.com,downza.cn,vanitas-anime.com,thecode.media,ahirunosora.jp,fullbody.jp,runews24.ru,road59.com,anime.bang-dream.com,airshipq.com,aaside.bushimo.jp,toei-anim.co.jp,eromanga-sensei.com,fate-15th.com,finmarket.ru,argo-bdp.com,icc-cricket.com,smartasset.com,min2win.ru,kurashiru.com,rejetweb.jp,navitime.co.jp,corpse.jp,japan-railway.com,anime-hachinai.com,gibiate.com,kanokari-official.com,asuka-xp.com,kamihiro-anime.com,monogatari-series.com,wikiway.com,epson.jp,izizm.net,anime.takt-op.jp,koikimo.jp,sevenknights-anime.jp,gungale-online.net,kabaneri.com,rymansclub.com,shrinkpdf.com,compresspng.com,compressjpeg.com,greatpretender.jp,vectorizer.com,konooto-anime.jp,mashironooto-official.com,yuno-anime.com,karakuri-anime.com,qualidea.jp,phantom-world.com,heroaca-movie.com,anime.priconne-redive.jp,rambler-co.ru,bangumi.skyperfectv.co.jp,eplus.jp,fdpbt.de,sangetods.net,baki-anime.jp,jojo-portal.com,prothomalo.com,narendramodi.in,hololivepro.com,liveposts.ru,dat-ekt.ru,spr.ru,businesstoday.com.tw,dns-shop.ru,tausendkind.de,sekainoowari.jp,pyrosales.com.au,epe.es,stage-elmelloi.com,fdr.com.br,noripon.blog,hdfcbank.com,elperiodico.com,chimolog.co,life.ru,mangaforever.net,easeus.com,pokeca-new-card.com,cleanmymac.com,smfg.co.jp,newbelarus.vision,netpeaksoftware.com,test-science.woman.ru,laleggepertutti.it,forfansbyfans.com,izle7.com,support.discord.com,amebaownd.com,localinfo.jp,shopinfo.jp,storeinfo.jp,theblog.me,themedia.jp,therestaurant.jp,kun.uz,samadm.ru,uwaga.tvn.pl,logras.jp,otakukosodate.work,evepaty.com,hinorie.com,handmadetoshokan.com,shirokuma-note.com,gaikokusya-syugi.com,blog.talview.com,miorin-cafe.com,bita.jp,daigakuzyuken-pro.com,reed.com,fireeye.com,privetmir.ru,spbvedomosti.ru,viva.pl,fertstertdialog.com,sonora.id,doorofperception.com,dreamstime.com,downdetector.com,documentarymania.com,cuprum.media,xn----8sbhebeda0a3c5a7a.xn--p1ai,di.fm,creativemarket.com,clevelandclinic.org,techmagic.co,lifull.com,mp3xa.cc,cbn.globoradio.globo.com,d21.co.jp,zvzda.ru,gotradio.com,eurowag.com,pdmnews.ru,precious.jp,dialog.ua,kinzhal.media,star.com.tr,ggilbo.com,beadored.com,anadoluefessk.org,koreabiomed.com,allinterview.com,jornalnh.com.br,lifehacker.ru,ebrosur.com,dentalmagazine.ru,basarisiralamalari.com,kinochannel.ru,ragtag.jp,eonet.jp,blog.paw.cloud,lastpass.com,hindustantimes.com,club.dns-shop.ru,bessarabia.ua,m.niezalezna.pl,radio1.news,canlihaber.com,govoritmoskva.ru,animeworld.*,e-1.com.ua,band.uol.com.br,especiaisg1.globo,tbmmarket.ru,recyclemag.ru,estadao.com.br,followfollow.com,ohotniki.ru,ofuxico.com.br,haberturk.com,xgamers.ru,blog.mehbud.com.ua,rbc.ua,onespase.club,xn--24-jlcxbqgdssj.xn--p1ai,1905.com,film.org.pl,burninghut.ru,gov.ru,karar.com,mycharm.ru,mvd.gov.by,newizv.ru,guvenliweb.org.tr,guvenlioyna.org.tr,mk.ru,ria.ru,t54.com.tr,nextgame.net,gifgifmagazine.com,kolombox.com,produkty24.com.ua,knife.media,tweaktown.com,fraza.com,ekantipur.com,m.imgur.com,sn-jp.com,mp3pro.xyz,ficbook.net,warotanikki.com,market.ltn.com.tw,yell.ru,pingvinus.ru,primamedia.ru,exame.com,magnitcosmetic.ru,kpsscafe.com.tr,europaplus.ru,html5test.com,poder360.com.br,anacosmo.ua,francetvinfo.fr,barbercompany.com,hackernoon.com,hi-fi.ru,friv.land,pandao.ru,mixmax.com,allo.ua,grodnonews.by,bbcearth.com,showtv.com.tr,bauhaus.com.tr,kompas.tv,gemius.com,semantica.in,socialkit.ru,tutu.ru,zaochnik-com.ru,cnnindonesia.com,zalakirovano.ru,ruposters.ru,mansetaydin.com,sesgazetesi.com.tr,aen.pr.gov.br,aminoapps.com,semestr.ru,17track.net,3dnews.ru,3net.com,411mania.com,500px.com,9gag.com,abc.net.au,about.com,abril.com.br,acculturated.com,adguard.com,adindex.ru,adsupplyads.com,al-shabaka.org,al.com,algemeiner.com,alibaba.com,amerikaninsesi.org,amnesty.org,androidcentral.com,animeytv.tv,appadvice.com,askmen.com,astanatimes.com,autobild.de,autoblog.com,autoguide.com,autoline-eu.co.uk,autoline-eu.co.za,autoline-eu.ie,autoline-market.com,autoline.info,bbc.co.uk,bbc.com,beinsports.com,belfasttelegraph.co.uk,bilio.com,bit-tech.net,blog.chromium.org,blog.swiftkey.com,bloomberg.com,boludabolu.com,bonemagazine.com,bossip.com,bugunkocaeli.com.tr,businessinsider.com,businessman.ru,c-span.org,care2.com,cbc.ca,cbsnews.com,cctv.com,celebrity.red,censor.net.ua,cepfix.com,cgtn.com,ch-aviation.com,cheatsheet.com,cheezburger.com,chillizet.pl,cinemablend.com,classicandsportscar.com,cloudflare.com,club.panasonic.ru,cnn.com,cnnturk.com,conmishijos.com,couriermail.com.au,creive.me,cricket.com.au,crossmap.com,dailycaller.com,dailymail.co.uk,dailysabah.com,dailystar.co.uk,dailywire.com,darknark.lenta.ru,democracynow.org,devisesquare.com,digitallook.com,digitalrev.com,digitaltrends.com,diningcity.co.za,diningcity.sg,disgustingmen.com,disqus.com,donedeal.ie,drinkaware.co.uk,drive-now.com,drive.com.au,dsnews.ua,dw.com,eaomedia.ru,emigrate2.co.uk,empireonline.com,enkocaeli.com,espnmediazone.com,etohum.com,euobserver.com,ew.com,facenews.ua,famouslyfit.com,feng.com,fileshack.net,filmix.ac,filmix.tech,filmix.zone,flaticon.com,flowingdata.com,fly-phone.ru,folha.uol.com.br,football365.com,forvo.com,forward.com,forzaitalianfootball.com,foxnews.com,fraza.ua,freespeech.org,freshtechweb.com,futbolarena.com,galoremag.com,gamepro.com,gamereason.com,gamingonlinux.com,gaytube.com,gazetevatan.com,getdigital.co.uk,gettyimages.ae,gettyimages.ca,gettyimages.co.nz,gettyimages.co.uk,gettyimages.com,gettyimages.com.au,gettyimages.ie,gettyimages.in,giga.de,gillette.ru,gizmodo.com.au,goal.com,good.is,google.com,goqr.me,gospelherald.com,gossiponthis.com,gov.taipei,grifolsusa.com,gsstore.org,gumtree.co.za,guyism.com,gzt.com,haber7.com,hdkinoteatr.com,heavytshirt.com,highsnobiety.com,hotair.com,howstuffworks.com,html5rocks.com,hulu.com,hypetrak.com,hyundai.co.nz,ibtimes.co.in,ibtimes.co.uk,icrcat.com,ifc.com,imdb.com,imgdew.com,imperialtoyota.co.za,independent.co.uk,independent.ie,india.com,indiatimes.com,inradio.tv,intomobile.com,iono.fm,isyatirim.com.tr,izlesene.com,jamendo.com,jegkorongszovetseg.hu,jumbosky.com,kbs.co.kr,kmfa.org,kocaeligazetesi.com.tr,korea.net,kotaku.com.au,kqed.org,lacivertdergi.com,landrover-africa.com,landrover-me.com,landrover.ca,landrover.co.uk,landrover.co.za,landrover.com,landrover.com.au,landrover.gi,landrover.in,landroverusa.com,lequipe.fr,lifehacker.com,lifter.com.ua,lordsmobile.igg.com,m.yeniakit.com.tr,macbooster.net,maindevice.com,makeagif.com,mandatory.com,medaboutme.ru,mediauk.com,meteoblue.com,milesplit.com,milligazete.com.tr,minikacocuk.com.tr,minikago.com.tr,mob-mobile.ru,mobilarena.hu,mobilespect.com,mozilla.org,mtv.com,my.com,myrecipes.com,nat-geo.ru,nationalinterest.org,nationalreview.com,naughtydog.com,ncronline.org,nefesgazetesi.com,neoplan.com,newartspower.hk,newegg.com,newrepublic.com,news.online.ua,news.vtomske.ru,newsmaxtv.com,nickmom.com,nj.com,nola.com,novirusthanks.org,npr.org,ntsk.ru,nv.ua,nzherald.co.nz,odpublic.net,omny.fm,onextrapixel.com,onthewire.io,openforum.com,opposingviews.com,overclockers.ua,paidcontent.org,parent24.com,pbs.org,pcmag.com,pcworld.com,penti.com,people.com,petrolicious.com,photobucket.com,planetf1.com,planetrugby.com,planetware.com,playstation.com,pleaseshutup.com,politeka.net,politico.com,posta.com.tr,pravda.ru,president.gov.ua,prokazan.ru,promodo.ua,psfk.com,rackspace.com,radiotoday.com.au,reductress.com,rent-a-home.com.au,reuters.tv,rockstargames.com,ronron-blog.com,royal-canin.ru,rt.com,sabah.com.tr,sacbee.com,sagligabiradim.com,salon.com,scpr.org,segmentnext.com,shacknews.com,shz.de,si.com,similarweb.com,ski.com.au,skidkaonline.ru,skidrowcrack.com,skype.com,slantmagazine.com,sltrib.com,snp.org,soulwire.co.uk,sourcefednews.com,spankbang.com,speakingtree.in,sportfm.ru,sportingnews.com,springer.com,sprintfeed.com,starbucks.com,steampowered.com,suntimes.com,surfacemag.com,syl.ru,taiwantoday.tw,teamtalk.com,technobuffalo.com,ted.com,temp-mail.ru,texterra.ru,thedailymeal.com,thefile.me,theglobaldispatch.com,thenational.ae,theringreport.com,thewindowsclub.com,timeline.com,timeslive.co.za,tor.com,torontosun.com,total-croatia-news.com,tunein.com,tv.yahoo.com,tvnz.co.nz,twitchy.com,uanews.org,upmedia.mg,urbandictionary.com,usatoday.com,utoronto.ca,van.man,vanityfair.com,vectorstock.com,vellisa.ru,verisign.com,versia.ru,vgtimes.ru,vh1.com,video.infonet.vn,videoweed.es,virtex.com,visiontimes.com,vulture.com,wanda-group.com,washingtonpost.com,wegotthiscovered.com,wheels24.co.za,winnipegfreepress.com,wired.co.uk,wmagazine.com,wrc.com,wsj.com,xarold.com,xda-developers.com,xhamster.com,xhamster.one,xxxymovies.com,yeniasir.com.tr,yipit.com,zaochnik.ru,zapak.com##.share
 skylum.com##.cookie-notf
 skym3u.top##+js(abort-on-stack-trace, document.createElement, /checkUBlock|kickUser/)
 skym3u.top##+js(no-setTimeout-if, pagead2.googlesyndication.com)
@@ -38593,7 +37292,6 @@ slightlytechnical.rs##+js(set-cookie, st_consent_v1, '{"necessary":true,"analyti
 sligrofoodgroup.nl,vanhoeckel.nl###galleta-main
 slimboxtv.ru###cm-header-1
 slimnica.daugavpils.lv#%#//scriptlet('trusted-set-cookie', 'klaro', '%7B%22service_1%22%3Atrue%2C%22service_2%22%3Afalse%7D')
-slimsmileclinic.pl,structora.xyz,ekranhaber.com,medyatava.com.tr,halktv.com.tr,noktagazetesi.com.tr,haberglobal.com,yenicaggazetesi.com,pastmap.org.uk,trove.scot,blog.engineshed.scot,historicenvironment.scot,artigercek.com,yesilcamevi.com,yeniankara.com.tr,ona.org.br,nefes.com.tr,kontraspor.com,bandlab.com,esimdb.com,odatv.com,medyahaber.com,solodev.com,mblock.cc,sonhaberler.com,superhaber.com,aydinlik.com.tr,duvarenglish.com,dunya.com,kamugundemi.com,ekonomim.com,vatanbilgisayar.com,young.scot,haberglobal.com.tr,bambusliebe.de,mblock.makeblock.com,nethaber.com,internetistanbul.com,gazeteoku.com,konhaber.com,haberfokus.com,belge.com.tr,medyatava.com,memurhaber.com,borsamatik.com.tr,dbschenker.com,elele.com.tr,superhaber.tv,gazeteciler.com,gazeteduvar.com.tr,f5haber.com,medyafaresi.com,internethaber.com,aceis.org.br,brilliant.org,elmaelma.com,internetspor.com,tv100.com,afs.org.br,cosdna.com,eksiup.com,greyhound.com,hpe.com##.privacy-banner
 slink.bid##+js(abort-current-script, document.getElementById, ').style.display='none';)
 slink.bid##+js(no-window-open-if)
 slink.bid##+js(prevent-fetch, pagead2.googlesyndication.com)
@@ -40177,7 +38875,6 @@ solvetic.com##.mob-sticky-ad
 solvetic.com,uta-net.com##button[data-bs-target="#shareModal"]
 solveyourtech.com##.inside-right-sidebar > aside.widget_block:has(> form.mc4wp-form)
 solvia.es##+js(trusted-set-local-storage-item, solvia-consents, '{"tec":true,"pers":false,"ana":false,"publi":false}')
-solving-math.com,paygine.ru,pixlr.com,titanservice.su,valtes-sol.co.jp,kommersant.ru,easydmarc.com,buzztvdirect.com,vpslayer.net,bakiciburada.com,bitstru.com,ncfu.ru,officialworms.com,pan.dev,sbm-rail.com,walbrzyszek.com,grabrfi.com,setlgroup.ru,antalyakorfez.com,tvlaint.com,donatov.net,kursiv.media,peepshow.com,dobrosvyaz.com,rentalstudio-toki.com,jelonka.com,esim.io,lineup11.net,steps.app,irisohyama.co.jp,amateure-treffen.com,medikom.ua,atso.org.tr,kastamonu.edu.tr,denizpay.com,spbsez.ru,acnturk.com.tr,buzzspot.net,gazetegercek.com.tr,priem.menu,sinparty.com,akillibiletim.com,create2-3-1.jp,settsu-inc.com,okayama-u.ac.jp,duhuliye.com,colbase.nich.go.jp,freepdfconvert.com,3delite.hu,red-gate.com,labellemontagne.com,princess-kyoto.co.jp,13.231.85.245,positivegroup.org,robo-cube.com,kubotaap.com,vandalspirit.tokyo,mvv-creator-pro.com,clanx.ai,mkw-ss.com,obiho.com,miyazakicarferry.com,uwajima.org,weekly-monthly.net,protopixel.io,cotogoto.ai,itabashi-hasunishi.com,shotoku.tv,aircon-cleaning.idemitsu.com,mukonoso-shihoshoshi.com,wao-archi.com,zoon.ru,road2west.gr,laptoparena.net,teamxlink.co.uk,gameflip.com,mahfda.com,dexterdaily.com,jackbox.tv,kia-dacar.ru,htc.com,link.me,faberlic.com,asepta.ru,kanazawalabo.net,osintbay.com,cedarus.io,miuithemez.com,animaapp.com,trodo.com,trodo.de,grandoptical.cz,ssb.ee,doj.me,colamyhome.eu,webhallen.com,cloudxpe.com,openeyesfund.com,lordgun.com,inwild.com,runkd.com,yokohamajapan.com,noor-book.com,impactoespananoticias.com,fxpro.*,cart.hostinger.com,hogskolanigavle.varbi.com,manual.canon,kia.ru,chiba-tv.com,ftm.nl,radios.co.at,radiosdepuertorico.com,jamaicaradio.net,radios.com.sv,radios.hn,radios.com.pa,radiosaovivo.net,radios.com.bo,radioarg.com,radios.com.co,radios.com.ec,emisoras.com.py,radios.com.pe,surinaamseradio.com,radios.com.uy,radio.co.ve,radiolisten.de,raadiod.com,emisora.org.es,radiofona.com.gr,radios.hr,ieradio.org,latvijasradio.com,radios.lu,radijas.org,radiohallgatas.hu,nederlandseradio.nl,nettradionorge.com,onlineradio.pl,radioonline.com.pt,radiosonline.ch,radiostanice.rs,nettiradiot.org,radio.org.se,internetradiouk.com,bg-radio.org,radio.pp.ru,radio.co.cm,radio.cd,radio.co.ci,radio.com.gh,radio.mg,radio.co.ma,egyptradio.net,radio.org.ng,radio.sn,radiosa.org,radiotunisienne.org,radio.co.ug,radios.hk,onlineradios.in,radioonline.co.id,radioonline.my,radionp.com,radio.net.pk,radio.org.ph,radiosingapore.org,radio.com.lk,vietnamradio.org,radios.org.il,radioth.net,zhibo.fm,radioau.net,radio.org.nz,emisoras.com.gt,radio.org.ro,siradio.si,ceskaradiaonline.cz,ecouterradioenligne.com,radiosonline.be,radios.co.ni,radioalgerie.eu,radios.co.cr,radio.or.ke,radios.tw,radioonline.kr,radio-bd.com,radios.com.do,trinidadradiostations.net,emisora.cl,radio.ht,radio.co.dk,emisoras.com.mx,instant.audio,radiosdecuba.com,consenthub.utiq.com,sketchup.com,bitstamp.net,hesburger.*,znews.vn,amomeupet.org,egrp365.ru,sqlservercentral.com,saneibd.com,edukasicampus.net,0patch.com,pvpoke-re.com,radioua.net,greenday.com,linuc.org,clicsante.ca,israelnationalnews.com,serpstat.com,pandavpnpro.com,freeyourmusic.com,x5.ru,adshnk.com,parkernathan.com,pastelink.net,dictum.com,tamtam.chat,881903.com,olyrix.com,asm.org,socialcomics.com.br,ascoltareradio.com,storececotec.it,geeksforgeeks.org,dauc.cz,heidisql.com,sueddeutsche.de,plex.tv,tmohentai.com,gorsovet.com.ua,higonavi.net,shizuoka-navichi.net,nagasaki-yokanavi.net,fukulabo.net,gifucomi.net,gunlabo.net,sanlabo.net,shonan-navi.net,kagobura.net,kochidon.net,privmx.com,nnscan.com##.cookie-consent
 solving-math.com,swatch.com##.md-overlay
 solvusoft.com##.button-topper
 solvusoft.com##.button-topper + .button
@@ -40621,6 +39318,7 @@ sourceforge.net##body > div[id^="mongo"]
 sourceforge.net##body [id][data-banner-name]:not(#style_important)
 sourceforge.net##body [id^="vibe-main-row"]:not(#style_important)
 sourceforge.net##section.m-project-search-results > ul.projects > li.nel:not([itemprop])
+sourceforge.net##section[data-region="auth0"]
 sourceforge.net#$#.qc-cmp-ui-showing { overflow:visible!important; }
 sourceforge.net#$#hide-if-matches-xpath './/a[contains(@href,"campaign=display")]/parent::div[@class][1]'
 sourceforge.net#%#//scriptlet("set-constant", "window.cmpmngr.setConsentViaBtn", "noopFunc")
@@ -42481,6 +41179,7 @@ srf.ch##.sharing-bar__container > a:not(.sharing-bar__button--comment)
 srf.nu##+js(set-cookie, CookieConsent, necessary)
 sride.jp##.p-cv
 sride.jp##.p-follow
+srnky.com##:matches-path(/\w{8}/) #link-view > *:not(p:first-child:has(+ a + form + br + script:last-child), form[action][method="POST"]:has(> input[name="token"][value] + [name="mysite"] + [name="c_d"] + [name="c_t"] + [name="ad_type"] + [name="visit_token"] + [name="alias"] + div:last-child > .form-group > button[id].btn-captcha[name="submit"]))
 srnky.com,1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la##.banner-inner:style(display: block; width: 0 !important;)
 srnky.com,1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la##.banner.banner-captcha:style(height: 25px !important;)
 srnky.com,1614clksz.com,lnbz.la,tpi.li,oii.la,tpi.li,tvi.la,aii.sh,oko.sh,tii.la#$#.banner-inner { display: block; width: 0 !important; }
@@ -43369,6 +42068,9 @@ stern.de#?#.article__widget-element:has(> script[src*="widgets.opinary"])
 stern.de#@#amp-consent
 stern.de,gala.de,brigitte.de##.m-webpush-layer
 stern.de,geo.de,brigitte.de,schoener-wohnen.de##+js(set, foundation.adPlayer.bitmovin, {})
+sternauto.de#$#.cscb-edit-box { display: none !important; }
+sternauto.de#$#body { overflow: auto !important; padding-right: 0 !important; }
+sternauto.de#$#html { overflow: auto !important; padding-right: 0 !important; }
 steroid.com##.header_right
 steroid.com##[href*="anabolics.com"]
 steuer-beamte.de##.ccToggle
@@ -45801,6 +44503,10 @@ swrag.de#@##cookie-layer
 swrng.de##+js(set-cookie, CookieLayerDismissed, true)
 swt.de###COOKIE_POLICY
 swtestacademy.com#?#.inside-right-sidebar > aside.widget:has(ins.adsbygoogle)
+swtorista.com,marcellinaincucina.com,allkpop.com,fashionbeans.com,runnersblueprint.com,justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com##+js(no-xhr-if, ads.adthrive.com)
+swtorista.com,marcellinaincucina.com,allkpop.com,fashionbeans.com,runnersblueprint.com,justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com##+js(set-cookie, __adblocker, false)
+swtorista.com,marcellinaincucina.com,allkpop.com,fashionbeans.com,runnersblueprint.com,justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('prevent-xhr', 'ads.adthrive.com')
+swtorista.com,marcellinaincucina.com,allkpop.com,fashionbeans.com,runnersblueprint.com,justsotasty.com,productivityspot.com,ratracerebellion.com,studyfinds.com,toyhabits.com,breaddad.com,babyledfeeding.com,redhousespice.com,thegirlinspired.com,cherryonmysundae.com,techjunkie.com,ootrandomizer.com,cookedandloved.com,gcaptain.com,insidethemagic.net,hungryenoughtoeatsix.com,healthyrecipesblogs.com,panlasangpinoy.com,esportstales.com,oilprice.com,stitchbyfay.com,riftdecks.com,cooktoria.com,guidingtech.com,411mania.com,wdio.com,kstp.com,kob.com,kaaltv.com,techwiser.com,osxdaily.com,cheerfulcook.com,nosidebar.com,theperfectloaf.com,gardenbetty.com,draftsim.com,itechguides.com,macobserver.com,rogerebert.com,mp1st.com,disneytouristblog.com,mtgdecks.net,farmersalmanac.com,thecookinchicks.com,bydeannyd.com,scam-detector.com,whattocooktoday.com,theforkedspoon.com,budgetbytes.com,fearlessdining.com,mamagourmand.com,rachaelsgoodeats.com,texanerin.com,thisvivaciouslife.com,letthemeatgfcake.com,bakerita.com,meaningfuleats.com,lazycatkitchen.com,chocolatecoveredkatie.com,thebigmansworld.com,sugarfreelondoner.com,electricteeth.com,ultrabookreview.com,glutenfreepalate.com,gadgetreview.com,fufuskitchen.com,awfulannouncing.com,biancazapatka.com,ladysavings.com,activewild.com,mexicoinmykitchen.com,naturallieplantbased.com,padresmission.com,mygluten-freekitchen.com,greatergood.com,alattefood.com,the5krunner.com,seasonedskilletblog.com,mealprepmanual.com,theeburgerdude.com,rainbowplantlife.com,myballard.com,joyusgarden.com,cakebycourtney.com,littlesweetbaker.com,lifestyleofafoodie.com,eatingonadime.com,bestfriendsforfrosting.com,cafedelites.com,thestayathomechef.com,bakerbynature.com,cookieandkate.com,modernhoney.com,prettysimplesweet.com,scientificallysweet.com,seededatthetable.com,courtneyssweets.com,biddytarot.com,sarahsvegankitchen.com,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,leafyplace.com,lfpress.com,almanac.com,wholesomeyum.com,wenthere8this.com,joyousapron.com,blesserhouse.com,czn.gg,starwarsunlimited.gg,playingmtg.com,nikke.gg,neverness.gg,bluearchive.gg,endfield.gg,cookierun.gg,dcworldscollide.gg,digimonzone.com,dragonball.gg,fabtcg.gg,lorcana.gg,marvelrivals.gg,marvelsnapzone.com,onepiece.gg,playingmtg.com,ptcgpocket.gg,riftbound.gg,shadowverse.gg,thebazaarzone.com,thecookingfoodie.com,freshbeanbakery.com,visualcapitalist.com,rdr2.org,kingshotcalculator.com,thebestideasforkids.com,elliott.org,damndelicious.net,dessertswithbenefits.com,cookingclassy.com,inkatrinaskitchen.com,creative-culinary.com,spatuladesserts.com,kitchennostalgia.com,cookincanuck.com,mykoreankitchen.com,vegrecipesofindia.com,spiceupthecurry.com,orchidbliss.com,feelgoodfoodie.net,deltiasgaming.com,broncosportforum.com,alldayidreamaboutfood.com,all-nationz.com,ontariofarmer.com,247wallst.com,notateslaapp.com,cybertruckownersclub.com,wnyt.com,epicgardening.com,davesgarden.com,savvygardening.com,lifeasastrawberry.com,cravingsofalunatic.com,olgasflavorfactory.com,tablefortwoblog.com,skinnytaste.com,louisianacookin.com,laurenfromscratch.com,easycheesyvegetarian.com,cleananddelicious.com,heynutritionlady.com,fooddoodles.com,southernplate.com,littlespoonfarm.com,sallysbakingaddiction.com,justataste.com,hearthookhome.com,beatthebudget.com,preventionrd.com,foodiecrush.com,allwaysdelicious.com,momontimeout.com,kitchentreaty.com,tastesbetterfromscratch.com,mynaturalfamily.com,pickyeaterblog.com,thelemonbowl.com,ambitiouskitchen.com,simplyquinoa.com,whiteonricecouple.com,cookiesandcups.com,inspiralized.com,momswithcrockpots.com,againstallgrain.com,howsweeteats.com,cookincanuck.com,hummusapien.com,healthygreenkitchen.com,thriftyfrugalmom.com,fedandfit.com,chelseasmessyapron.com,yourhomebasedmom.com,pressurecookingtoday.com,littlespicejar.com,dinnerthendessert.com,dessertnowdinnerlater.com,detoxinista.com,torontosun.com,parade.com,athlonsports.com,edmontonsun.com,canoe.com,driving.ca,vancouversun.com,spendwithpennies.com,saltandbaker.com,sporked.com,concertarchives.org,laurenslatest.com,muybuenoblog.com,handletheheat.com,paleomg.com,acouplecooks.com,101cookbooks.com,healthy-delicious.com,simple-nourished-living.com,ourbestbites.com,rachelcooks.com,giverecipe.com,healthynibblesandbits.com,sweetandsavorymeals.com,livingwellmom.com,theblondcook.com,wearychef.com,damndelicious.net,pcguide.com,micechat.com,thecafesucrefarine.com,realmenrealstyle.com,mmo-champion.com,nursefern.com,mtgsalvation.com,elliott.org,ohsweetbasil.com,mocoshow.com,thefpsreview.com,jaroflemons.com,russianmachineneverbreaks.com,appunwrapper.com,theimpulsivebuy.com,cruisehive.com,thurrott.com,twinsdaily.com,zhangcatherine.com,ministryofcurry.com,thewoksoflife.com,idownloadblog.com,thescranline.com,rachlmansfield.com,vincenzosplate.com,natashaskitchen.com,glutenfreeonashoestring.com,preppykitchen.com,starwarsunlimited.gg,theconsciousplantkitchen.com,archerytalk.com,gundamcard.gg,marvel.church,mamainastitch.com,myquietkitchen.com,anoregoncottage.com,twopeasandtheirpod.com,onceuponachef.com,currytrail.in,stephiecooks.com,iambaker.net,diethood.com,hot-thai-kitchen.com,grownandflown.com,thistlewoodfarms.com,thekoreanvegan.com,maangchi.com,whatgreatgrandmaate.com,365daysofbakingandmore.com,asweetpeachef.com,afarmgirlsdabbles.com,connoisseurusveg.com,veganricha.com,chefsavvy.com,julieblanner.com,overclock.net,pantrymama.com,joyfoodsunshine.com,sundaysuppermovement.com,gimmesomeoven.com,lexiscleankitchen.com,crockpotladies.com,kitchendivas.com,garminrumors.com,crayonsandcravings.com,dinneratthezoo.com,40plusstyle.com,andrewzimmern.com,anitalianinmykitchen.com,bromabakery.com,hannahmageerd.com,justagirlandherblog.com,machinelearningmastery.com,momsdish.com,pinchofyum.com,urbanfarmandkitchen.com,loveandlemons.com,mybakingaddiction.com,recipetineats.com,zenless.gg,prydwen.gg,jeepforum.com,ifish.net,frugalvillage.com,e46fanatics.com,corral.net,wutheringwaves.gg,umamusume.gg,traveler.gg,stardb.gg,snowbreak.gg,pokemontcgzone.com,moco.gg,lostsword.gg,honkai.gg,expedition33.gg,dotgg.gg,diablo4.gg,destiny2zone.com,iphoneincanada.ca,solveyourtech.com,favfamilyrecipes.com,spicysouthernkitchen.com,yourcupofcake.com,emilybites.com,dailydishrecipes.com,tidymom.net,thekitchenmagpie.com,thebestcakerecipes.com,amybakesbread.com,butternutbakeryblog.com,ballexclusives.com,runtothefinish.com,canonrumors.com,liliputing.com,simply-delicious-food.com,pipandebby.com,greensnchocolate.com,onionringsandthings.com,aheadofthyme.com,whipperberry.com,closetcooking.com,nutmegnanny.com,chumplady.com,laurafuentes.com,medievalists.net,therecipecritic.com,thefitchen.com,foodfaithfitness.com,kirbiecravings.com,umamigirl.com,simplywhisked.com,godairyfree.org,forkknifeswoon.com,makingthymeforhealth.com,premeditatedleftovers.com,justonecookbook.com,runningtothekitchen.com,halfbakedharvest.com,wellplated.com,platingsandpairings.com,foxeslovelemons.com,crunchycreamysweet.com,backforseconds.com,cookingclassy.com,brighteyedbaker.com,hoosierhomemade.com,entertainingwithbeth.com,tidefans.com,butterbeready.com,nourishedbynic.com,juliasalbum.com,fromvalerieskitchen.com,iamhomesteader.com,kdnuggets.com,androidheadlines.com,insider-gaming.com,juliescafebakery.com,ohsheglows.com,averiecooks.com,nomnompaleo.com,healthyfitnessmeals.com,redcurrantbakery.com,the-girl-who-ate-everything.com,stylegirlfriend.com,acedarspoon.com,addapinch.com,amandascookin.com,aprettylifeinthesuburbs.com,bakedbree.com,bakedbyrachel.com,barbarabakes.com,feastingathome.com,feedmephoebe.com,framedcooks.com,healthylittlefoodies.com,hungrypaprikas.com,ibreatheimhungry.com,littlesunnykitchen.com,melskitchencafe.com,mexicanfoodjournal.com,mountainmamacooks.com,mycolombianrecipes.com,neighborfoodblog.com,seededatthetable.com,shugarysweets.com,tasteandtellblog.com,thebakermama.com,theendlessmeal.com,thefoodieaffair.com,themediterraneandish.com,thewanderlustkitchen.com,whatjewwannaeat.com,gearpatrol.com,studyfinds.org,unefemme.net,hummingbirdhigh.com#%#//scriptlet('set-cookie', '__adblocker', 'false')
 swu.de##.js-cookiebanner-wrap
 swu.de##.🍪-banner
 swu.de##[class*="-banner"]
@@ -47422,6 +46128,7 @@ techbook.de##.entry-content > p.has-link-color[class*="wp-elements-"]
 techbook.de##.mashsb-box
 techbook.de##section[data-type="headline"]:has(> #h3-techbook-folgen)
 techbook.de##section[data-type="rich-text"]:has(> .wp-block-buttons > .wp-block-button > a.wp-block-button__link[href="https://www.instagram.com/techbook.de/"])
+techbook.de#%#//scriptlet('trusted-suppress-native-method', 'localStorage.setItem', '"web_app_settings"|/pnao/', 'abort')
 techbook.de,petbook.de,travelbook.de##.ads__container--floating
 techbox.sk##.e-content-footer__share
 techbox.sk##div[class*="s-post-hero__share-"]
@@ -56404,6 +55111,7 @@ trojmiasto.pl#%#//scriptlet("abort-on-property-read", "adBlockDetected")
 trojmiasto.tv,trojmiasto.pl###rodo_info
 trollno.com##.facebook-page
 tron-free.com##.ads > ins[class][style^="display:inline-block;"]
+tronscan.org##._5orwpa_cookiesTip
 trontv.com##.jw-popups
 trontv.com##.jw-popups-backdrop
 trontv.com##.jw-popups-container
@@ -62241,6 +60949,7 @@ viamichelin.de##.vmapi-infocookies-wrapper
 viarail.ca###via-cookie-banner
 viarail.ca##.opened-cookie-alert
 vias.be##+js(trusted-click-element, button.btn-accept-necessary, , 1000)
+viascreens.com###vs-consent
 viatransilvanica.com###accept-popup
 viatrolebus.com.br##.herald-single-sticky
 viatrolebus.com.br##div[itemprop="articleBody"] > p[style="text-align: center;"]
@@ -64019,6 +62728,7 @@ voici.fr,femmeactuelle.fr,caminteresse.fr#$#override-property-read NetworkInform
 voici.fr,femmeactuelle.fr,caminteresse.fr#$#prevent-element-src-loading iframe /report\\.error-report\\.com/
 voici.fr,gala.fr##.showPush
 voici.fr,gala.fr##.showPush + div.genericModal-overlay
+voici.fr,procyclingstats.com,homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,i=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,w=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},f=/(['"])(?:r|%72)(?:e|%65)(?:c|%63)(?:o|%6[Ff])(?:v|%76)(?:e|%65)(?:r|%72)(?:y|%79)\1/,$=/(['"])r_\1/,[g,k,h,x]=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|\\d+)",r=r=>`(?=(?:${r} (?<decoder>${e}) \\( ${t} \\))?)`,n=`(?=[A-Za-z_$])\\k<decoder> \\( ${t} \\)`,o=e=>`(?:\\. ${e}|\\[ ${n} \\])`,s=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${n})`},p=s(1),a=s(0),i=`(?:${`\\[ ${p} , \\k<token> \\] ${o("join")} \\( ${a} \\)`}|${`${p} ${o("concat")} \\( \\k<token> \\)`}|${`(?:${n}|${`${e} \\( (?:${n}|"[^"\\\\]{1,12}"|'[^'\\\\]{1,12}') \\)`}) \\+ \\k<token>`})`,c="(?:\"\\*\"|'\\*')",l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${r("[^)]{0,200}?[\\[(]")}\n            ${o("postMessage")} \\( ${i} , ${c} \\)`,y=`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) &&\n            ${r("(?:|[^;]{0,200}?[\\[(]|[^;]{0,200};[^;]{0,200}?[\\[(])")} ${i} ;\n            if \\( \\k<ack> \\) window ${o("postMessage")} \\( \\k<ack> , ${c} \\)`,d=`\\[ ${e} \\( ${t} \\) \\]`,u=`(?<![\\w$.])document (?:\\. currentScript|${d})`,w=(e="")=>`(?:[^;{}${e}]|\\$\\{[^;{}]{0,40}\\}){0,160}?`,f=e=>`(?=${w(e)}(?:\\$\\{[^;{}]{0,40}?)?(?<![\\w$.'"])\\k<token>(?![\\w$'"]))`;return[l,y,`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window (?<post>\\. postMessage|${d})\n            \\( ${f()}${w()} , ${c} \\) ; else \\{ [^{}]{0,80}?(?<![\\w$.])(?<other>${e}) =\n            [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            (?:\\k<other> &&|if \\( \\k<other> \\)) window \\k<post> \\( \\k<other> , ${c} \\)`,`(?:^|[^\\w$.])(?<ack>${e}) = (?<token>${e}) \\?\n            ${f(":")}${w(":")} : [^;{}]{0,200}?${u}[^;{}]{0,200}? ;\n            [^;{}]{0,200}?(?<![\\w$.!])(?:\\k<ack> &&|if \\( \\k<ack> \\))\n            window (?:\\. postMessage|${d}) \\( \\k<ack> , ${c} \\)`].map(e=>new RegExp(e.replace(/\s+/g,"\\s*")))})(),_=/adshield|adsentinel|as_inventory_frame_listener_adder/,m=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,T=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(d.apply(d.regexTest,_,[e])&&d.apply(d.regexTest,f,[e])){if(d.apply(d.regexTest,g,[e])||d.apply(d.regexTest,k,[e]))return{attribute:"recovery",joined:!0};if(d.apply(d.regexTest,$,[e]))return{attribute:"recovery",joined:!1};if(d.apply(d.regexTest,h,[e])||d.apply(d.regexTest,x,[e]))return{attribute:"recovery",joined:!0}}if(r("sentinel_apply")){const t=d.apply(d.regexExec,m,[e]);if(t){const e=`data-${t[2]}`;return r(e)?{attribute:e,joined:!1}:null}}return null};let j;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;j=(e,a=!1)=>{try{const i="Uint8Array"===d.apply(t,e,[]);if(!i&&!a)return"";const c=i?d.apply(r,e,[]):e;if(d.apply(n,c,[])>0&&(!o||!d.apply(o,c,[])))return d.apply(p,s,[e])}catch{}return""}}else j=()=>"";const v=window.crypto?.subtle;if("function"==typeof v?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);v.digest=new Proxy(v.digest,{apply(t,r,n){try{const[t,o]=n,s=r===v&&"SHA-256"===t&&T(j(o,!0));s&&(s.joined||w())&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const b=(e=!1,t=!1)=>{const r={sdkOnly:e,joined:t};return d.apply(d.queueMicrotask,window,[()=>u.delete(r)]),u.add(r),r},A=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=A.get(r[0]);return o&&(A.delete(r[0]),u.has(o)||b(!0)),n}}));const P=(r,n,o,s=!1)=>{let p=!1,i=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o,y=a?T(o):!s&&1===r.length&&T(j(o));c=!a&&y&&y.joined,p=a&&"application/javascript;charset=utf-8"===l&&!!y;(s?p:y||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])]))&&(c||w())&&(n[0]=[p?" ".repeat(o.length):t],i=!0)}}catch(e){}const l=d.construct(r,n,o);if(i)try{const e=b(s,c);p&&A.set(l,e)}catch(e){}return l},O={construct:P};window.Blob=new Proxy(window.Blob,O);const D=window.HTMLScriptElement,E=window.Element?.prototype.getAttribute,z=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof D))return null;const o=n&&d.apply(d.regexTest,e,[r]),s=T(r),p=s?.attribute;if(!o&&!p)return null;const a=e=>d.apply(E,t,[e]),i=a(p||"recovery"),c=a("data-src"),l=a("type"),y=n&&"recovery"===p&&null===i&&null===c;if(!y&&(!i||!c)||null!==a("src")||l&&"application/javascript"!==l&&"text/javascript"!==l)return null;const u=y&&s.joined;return u||w()?{joined:u}:null};if(D&&E){for(const e of ["textContent","innerText","text"]){let r,n=D.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:D.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=z(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&b(!1,s.joined),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof D)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let i,c=!1;const l=s?a.length:Math.min(1,a.length);for(let r=0;r<l;r++){const n=a[r],o=e&&n instanceof window.Text,l=o?d.apply(e.get,n,[]):n;(o||s)&&z(p,l,!1)&&(o?(i=l,d.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[i]),t}return b(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(E,t,["aria-hidden"])||null!==d.apply(E,t,["src"])||null!==d.apply(E,t,["srcdoc"])||t.attributes?.length>2||!w())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>P(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>C(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof D.prototype.append&&(D.prototype.append=n(D.prototype.append,!0))}const C=(e,t,a,i=!1)=>{if(!u.size)return d.apply(e,t,a);const c=u.values().next().value;u.delete(c);try{const[e,t]=a,l="number"==typeof t,y=l&&t>=4900&&t<5100,u=l&&t>=5300&&t<5900,f=u||l&&t>=4100&&t<4700;if((u||!i&&!c.sdkOnly)&&(f||y||l&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&(c.joined&&y||w())&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},S={apply:C};window.setTimeout=new Proxy(window.setTimeout,S);const L={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===l.length&&d.apply(d.every,l,[(e,r)=>t[r]===e])&&w()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,L);const M={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,c,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,i,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,M)})();
 voicy.jp##.gtm-top-dl-button
 voicy.jp##.leftmenu-app-leading
 voicy.jp##.sharing-area
@@ -64279,6 +62989,7 @@ vox.com,theverge.com##.duet--layout--rail > div[class]:has(> div[class] > div[da
 vox.com,theverge.com##body:not([style*="overflow: hidden;"]) div#zephr-footer-container
 vox.de##+js(no-xhr-if, svonm)
 vox.de##.voxde-social-share
+voxalike.com#$#main.app-shell { grid-template-rows: 74px auto minmax(0,1fr) 0 !important; }
 voxalike.com,chinagadgetsreviews.com,ingamenews.com,sheepesports.com,thepostmillennial.com##aside[aria-label="Advertisement"]
 voxar.io###gas-home-rect
 voxel.com.br#$##js-modal-triad { display: none!important; }
@@ -66193,7 +64904,6 @@ weatherandradar.com##wo-ad
 weatherbug.com##+js(set-cookie, WB_CookieNotification, 1)
 weatherbug.com##.bottomSectionDisplay__Container-sc-1kxm9hm-0
 weatherbug.com##[href="/appdownload"]
-weatherbug.com##display-ad-widget
 weatherbug.com##div[class^="notificationFooter__Container-"]
 weatherbug.com##notification-footer
 weatherbug.com##smart-app-banner
@@ -68319,7 +67029,6 @@ wingeno.org,winshell.org##+js(prevent-fetch, pagead2.googlesyndication.com)
 wingeno.org,winshell.org#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
 wings.io###mpu-top
 wings.io##.form-group > center > span.text-muted[style="font-size:12px"]
-wings.io##div > [href="https://mechazilla.io"]
 wings.io##div[id^="slot-"]
 wings.io#?#.form-group center:contains(Advertisement)
 wings.io#?#.form-group center:has-text(Advertisement)
@@ -69374,6 +68083,8 @@ wow-xxx-videos.com,xv-ru.com,xvideos.com#%#//scriptlet('set-cookie-reload', 'dsc
 wowbiz.ro##.container > div[style="display: none !important;"] ~ br
 wowbiz.ro#?#.container > div:not([class]):not([id]):first-child:has(> center > .adocean)
 wowbiz.ro#@##onetrust-consent-sdk
+wowcalc.net##.ad-slot:not([data-ad-position$="-sidebar"])
+wowcalc.net#@#.ad-slot
 wowcher.co.uk##.two-by-two-deal:has(a[href*="src=sponsored_search_"])
 wowcircle.com,wowcircle.net##.banner-corner
 wowcircle.com,wowcircle.net##.guestwarn
@@ -70515,11 +69226,13 @@ x.com###layers div[class="css-1dbjc4n r-l5o3uw r-97e31f"]
 x.com###react-root > div > div > .rn-gvpnoh
 x.com##+js(json-prune, $.data..["entries"\,"items"][?(@.*["content"\,"itemContent"].*["ad_metadata_container"\,"adMetadataContainer"\,"advertiser_results"])])
 x.com##+js(json-prune, data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults)
-x.com##+js(no-fetch-if, method:/POST/i /timeline\.json|update\.json/)
+x.com##+js(no-fetch-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(no-fetch-if, viewer.json)
 x.com##+js(no-fetch-if, viewer_context.json)
 x.com##+js(no-xhr-if, /i/api/1.1/flow/viewer.json)
-x.com##+js(no-xhr-if, method:/POST/i /timeline\.json|update\.json/)
+x.com##+js(no-xhr-if, api.x.com/1.1/session/update.json method:POST)
+x.com##+js(no-xhr-if, method:/POST/i timeline.json)
 x.com##+js(no-xhr-if, viewer.json)
 x.com##+js(no-xhr-if, viewer_context.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})
@@ -70549,9 +69262,10 @@ x.com##div[data-testid="super-upsell-UpsellCardRenderProperties"]
 x.com##div[role="region"][aria-label*="cookie"]
 x.com##header[role="banner"] > ._3oxnid3o._3f2NsD-H
 x.com#$#json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotion data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.content.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotedMetadata'; json-prune 'data.{}.home_timeline_urt.instructions.[].entries.[-].content.itemContent.promotedMetadata data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.itemContent.promotedMetadata data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.itemContent.promotedMetadata'
-x.com#%#//scriptlet('json-prune', '$.data..["entries","items"][?(@.*["content","itemContent"].*["ad_metadata_container","adMetadataContainer","advertiser_results"])]')
+x.com#%#//scriptlet('json-prune', '$.data..["entries","items"][?(@.*["content","itemContent"].*["ad_metadata_container","adMetadataContainer","advertiser_results","advertiserResults"])]')
 x.com#%#//scriptlet('json-prune', 'data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiser_results data.*.home_timeline_urt.instructions.*.entries.[-].content.*.*.advertiserResults data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiser_results data.threaded_conversation_with_injections_v2.instructions.*.entries.*.content.items.[-].item.*.*.advertiserResults data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiser_results data.search_by_raw_query.search_timeline.timeline.instructions.*.entries.[-].content.*.*.advertiserResults')
 x.com#%#//scriptlet('prevent-fetch', '/i/api/1.1/flow/viewer.json')
+x.com#%#//scriptlet('trusted-click-element', 'main > div[role="dialog"]:has(a[href^="https://m.x.com/"][href*="?launch_app_store=true"]) > button[data-dismiss-before-hydration]')
 x.com#%#//scriptlet('trusted-set-cookie', 'd_prefs', 'MjoxLGNvbnNlbnRfdmVyc2lvbjoyLHRleHRfdmVyc2lvbjoxMDAw')
 x.com#?#.css-175oi2r.r-12vffkv[style^="position: absolute; bottom: 0px; width: 100%;"]:has-text(data protection)
 x.com#?#.css-175oi2r[data-testid="BottomBar"]:has-text(Did someone say)
@@ -81574,9 +80288,7 @@ zzzyk.com###Tinfo
 @@||dcinside.com$cookie=_ga
 @@||dcinside.com^$stealth
 @@||dcode.fr/static/ad/index_ad_service.js
-@@||dd.auspost.com.au/tags.js$script,~third-party
 @@||dd.blackhawknetwork.com.first-party-js.datadome.co^$domain=redeem.rewardlink.com
-@@||dd.blackhawknetwork.com/tags.js$script,domain=kegsteakhouse.cashstar.com
 @@||dd.goflink.com.first-party-js.datadome.co^$domain=goflink.com
 @@||dd.jaycar.com.au.first-party-js.datadome.co^$script,third-party,domain=jaycar.com.au
 @@||dd.qa.moneygram.com.first-party-js.datadome.co^$script,xmlhttprequest,domain=moneygram.com
@@ -91859,6 +90571,7 @@ zzzyk.com###Tinfo
 @@||usopen.org/AppMeasurement.js$script,1p
 @@||usplastic.com/js/hawk.js
 @@||usprobioticguide.com^$removeparam=utm_campaign
+@@||usrpubtrck.com/ut/hb.php$xhr,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||ustream.*^$script,1p
 @@||ustv247.tv^$ghide
 @@||ut.pubmatic.com/geo?pubid=$domain=zeenews.india.com
