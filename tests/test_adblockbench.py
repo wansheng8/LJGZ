@@ -58,7 +58,7 @@ BAIT_CLASSES = [
     "affiliate-link-container", "affiliate-ad", "partner-links", "sponsored-links",
 ]
 
-# 站点探针 (网络层) 缺口: uBOL 只认 ubol.txt 里的 $domain= 层 (v3 起包含),
+# 站点探针 (网络层) 缺口: $domain= 层 (v3 起包含),
 # 其它客户端走 global 规则; 这些 $domain=adblockbench.com 规则补齐。
 BAIT_PROBE_RULES = [
     "||s.pinimg.com/ct/core.js$domain=adblockbench.com",
