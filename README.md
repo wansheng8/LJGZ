@@ -49,7 +49,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 > **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
 >
 >
-> **发布状态（2026-12-24 20:09 实测，CI run #486 全绿后，commit `6b4b07f`）**：`ubo.txt` 200 / 61,379,178 B、`abp.txt` 200 / 57,015,731 B、`all.txt` 200 / 62,350,987 B，Pages 已部署（48/48 源全 ok，线上 stats：`ubo_rules` 2,025,377、`abp_rules` 1,979,622）；分卷 `ubo-part-01..04`、`abp-part-01..04`、`all-part-01..04` 同样已发布，每卷 < 20MB。客户端解析器实测：ubo-core 18/18；adblockpluscore 0 条非法；agtree 0 语法错误；实站（2026-12-24 20:00）：adblockbench **83/100（B）**、adblocktesters **94%（33/37）**；上一版为 71/C、79%。
+> **发布状态（2026-12-25 11:08 实测，CI run #493 全绿后，commit `bc45172`；uBO Lite 产物已移除）**：`ubo.txt` 200 / 61,456,312 B、`abp.txt` 200 / 57,092,587 B、`all.txt` 200 / 62,428,081 B，Pages 已部署（48/48 源全 ok，线上 stats：`ubo_rules` 2,028,726、`abp_rules` 1,982,971）；分卷 `ubo-part-01..04`、`abp-part-01..04`、`all-part-01..04` 同样已发布，每卷 < 20MB。客户端解析器实测：ubo-core 18/18；adblockpluscore 0 条非法；agtree 0 语法错误；测试 498 项。
 > ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**分卷可用**：同一仓库 `ubo-part-01.txt`（18,827,075 B）/ `abp-part-01.txt`（18,827,104 B）/ `whitelist.txt` 实测 200（2026-12-14 14:58）—— 需要 jsDelivr 时请订阅分卷，别订阅整份。
 
 > [!NOTE]

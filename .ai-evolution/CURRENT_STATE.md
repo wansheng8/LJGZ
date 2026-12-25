@@ -1,8 +1,8 @@
 # CURRENT_STATE
 
 - 分支：main（本地==origin，除本次迭代提交）
-- 最近迭代：iteration-001（2026-12-25）→ 移除 uBO Lite (MV3) 产物
-- 测试：498 项（unittest，删了 test_ubol_guidance.py 8 项 + test_parts_lifecycle ubol 1 项）
+- 最近迭代：iteration-002（2026-12-25）→ uBOL 残留清理 + 回归守卫 + README 状态同步
+- 测试：500 项（unittest；iteration-002 新增 test_no_ubol.py 2 项）
 - ruff：pass
 - 关键产物：all.txt / ubo.txt / abp.txt / adguard.txt / hosts.txt / domains.txt / whitelist.txt
   （ubol.txt 及 ubol-part-01..03 已删除）
