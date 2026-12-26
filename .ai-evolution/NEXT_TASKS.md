@@ -1,7 +1,9 @@
 # NEXT_TASKS
 
-| 编号 | 任务 | 优先级 | 说明 | 验收 |
-|---|---|---|---|---|
-| T-004 | ubol 相关的 .github/workflows 注释核对 | P3 | 确认无死引用 | yaml ok |
-| T-005 | （用户可选）若还想「AGH 拦 B站/YouTube 贴片」需换路线（浏览器层 ubo.txt） | P3 | DNS 层已到边界 | 说明文档 |
-| T-006 | 等 iteration-002 的 CI 结果并 pull 校验 | P1 | run 后 stats/README 一致 | CI success |
+## 观察模式 — 无高收益任务（不得为维持活跃而制造修改）
+
+| 编号 | 任务 | 优先级 | 验收标准 |
+|---|---|---|---|
+| T-008 | 收紧过渡门禁：`--min-volume-ratio 0.45→0.9`、`--max-removed-ratio 0.8→0.2`（新体积基线稳定 2-3 轮后） | P3 | CI 全绿且门禁通过 |
+| T-009 | `data.bilibili.com` 上游例外导致 DNS 层缺一条（需上游变动才有解） | P4 | 上游例外消失或 AGH 侧放行 |
+| T-010 | `extra_rules` 229 条精简与语义去重审计（低收益，仅在有空时） | P4 | 不减少拦截用例 |

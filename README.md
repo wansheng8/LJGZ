@@ -59,7 +59,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 | 指标 | 当前值 |
 |---|---|
-| 上游源 | **48 个**（全部成功才发布） |
+| 上游源 | **43 个**（全部成功才发布） |
 | 拦截域名 | **约 133 万**（精确值见 `output/stats.json` 的 `domains_lines`；= `domains.txt` 行数） |
 | 规则总数 | **约 196 万**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
 | uBO 专用 | **约 195 万条**（`ubo.txt`：脚本注入已归一到 `##+js(...)`） |
@@ -78,7 +78,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 
 ```mermaid
 flowchart LR
-    A["48 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
+    A["43 个上游<br/>EasyList · uBO · AdGuard · OISD · hagezi …"]
     B["并发下载<br/>6 线程 · 退避重试<br/>+ 上游完整性基线"]
     C["AST 解析门禁<br/>不可解析 → InvalidRule"]
     C2["parse_line()<br/>八类词法分诊"]

@@ -54,3 +54,11 @@
 - docs/syntax-matrix: 三处订阅列去 (+ *-part-NN.txt); jsDelivr 行改「大文件不能走 jsDelivr」
 - docs/index.html: 卡片文案去分卷提示（JS 里 partBox/renderParts 死代码未删 — 留待下轮）
 - 测试 490 OK / ruff OK
+
+
+## iteration-006 — 2026-12-26 — 死代码清理 + 上游数同步（自动下一轮）
+
+- docs/index.html: 删 partBox / renderParts 死代码（分卷时代遗留，4 处「分卷」只余 1 处正向文案「不再提供分卷」）
+- README: 「48 个上游」→「43 个」（2 处）；无旧体积/旧规则数残留（grep 复核）
+- .ai-evolution/CURRENT_STATE.md 重写为现状态（490 项 / 43 源 / 单文件产物 / 门禁过渡值）；NEXT_TASKS.md 重排（T-008 收紧门禁, T-009 bilibili, T-010 extra_rules 审计）
+- 测试 490 OK / ruff OK；index.html JS 语法 node 校验 OK
