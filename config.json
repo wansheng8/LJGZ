@@ -25,12 +25,12 @@
       "name": "adguard-dns-filter",
       "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
       "critical": true,
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "oisd-full",
       "url": "https://big.oisd.nl/domainswild",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "anti-ad-china",
@@ -139,12 +139,12 @@
     {
       "name": "hagezi-pro-plus",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "hagezi-tif",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "nocoin",
@@ -169,7 +169,7 @@
     {
       "name": "adrules-dns",
       "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "adrules-adblock",
