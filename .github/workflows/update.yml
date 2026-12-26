@@ -1,4 +1,5 @@
 name: 更新过滤规则
+permissions: {}   # 默认全禁, 各 job 内已按需声明 (update: contents:write / deploy: pages+id-token / cleanup: actions:write)
 
 # 每天北京时间 08:00 / 20:00 各更新一次 (= UTC 00:00 / 12:00)
 on:
