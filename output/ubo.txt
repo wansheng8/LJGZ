@@ -3,10 +3,10 @@
 ! Description: 多上游广告过滤规则自动合并 (去重/归并/例外保护) — uBlock Origin
 ! Homepage: https://github.com/wansheng8/LJGZ
 ! Licence: 各上游列表许可证的并集, 见 README 致谢部分
-! Version: 2026-12-26 11:19:07 +0800
-! Last Modified: 2026-12-26 11:19:07 +0800 (北京时间 UTC+8)
+! Version: 2026-12-26 11:33:27 +0800
+! Last Modified: 2026-12-26 11:33:27 +0800 (北京时间 UTC+8)
 ! Expires: 12 hours
-! Rules: 1017425
+! Rules: 1017342
 
 ||0-1-x.16215785.xyz^
 ||0-1-x.26215785.xyz^
@@ -113285,6 +113285,7 @@
 ||hdwolnsltku.com^
 ||hdwrpxwree.com^
 ||hdwzzw53u0c6kg7v.s3.ap-south-1.amazonaws.com^
+||hdxczgidobero.space^
 ||hdxdhu.zumnorde.de^
 ||hdxjtl.xyz^
 ||hdypw.com^
@@ -286997,6 +286998,7 @@
 ||vhnuaatydmqeg.site^
 ||vhodzh.pdonna.ru^
 ||vhojdkvcadavb.space^
+||vhoqrutmerpru.website^
 ||vhova.com^
 ||vhowland.co.uk^
 ||vhpabx.herffjones.com^
@@ -312476,8 +312478,6 @@ $~third-party,xmlhttprequest,script,redirect-rule=nooptext,domain=zertalious.xyz
 .com/_default~widgets/$script,3p,domain=nicovideo.jp
 .com/_default~widgets/$script,third-party,domain=nicovideo.jp
 .com/a.gif?
-.com/aS/feedclick?s=$all,match-case
-.com/aS/feedclick?s=$match-case
 .com/a_d/
 .com/ablck/250-300/
 .com/ad/$~image,3p,domain=~espn.com|~mediaplex.com|~warpwire.com|~wsj.com
@@ -314102,9 +314102,7 @@ $~third-party,xmlhttprequest,script,redirect-rule=nooptext,domain=zertalious.xyz
 /^(\S+\.)?[0-9a-f]{15,}\.com$/
 /^(\S+\.)?[0-9a-z]{16,}\.xyz$/
 /^(\S+\.)?[c-s]ads(abs|abz|ans|anz|ats|atz|del|ecs|ecz|ims|imz|ips|ipz|kis|kiz|oks|okz|one|pms|pmz)\.com/
-/^(\S+\.)?ad(s?[\d]+|m|s)?\.[0-9\-a-z]+\./$denyallow=nucdn.net|azureedge.net|alibabacorp.com|alibabadns.com
 /^(\S+\.)?adservice\.google\./
-/^(\S+\.)?advert/$denyallow=alibabacorp.com|alibabadns.com|sm.cn|tanx.com|alibaba-inc.com|tmall.com|taobao.com
 /^(\S+\.)?affiliat(es?[0-9a-z]*?|ion[0-9\-a-z]*?|ly[0-9a-z\-]*?)\./
 /^(\S+\.)?afgr[\d]{1,2}\.com$/
 /^(\S+\.)?aj[0-9]{4,}.online$/
@@ -767246,7 +767244,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||hizliresimyukle.com/images/2018/02/13/banner-1.jpg
 ||hjapi.com/v1/pageSoftText?
 ||hjfile.cn/analytics/site/TrackEvent.js
-||hjfile.cn/analytics/site/TrackEvent.js! url: https://raw.githubusercontent.com/Noyllopa/NoAppDownload/master/NoAppDownload.txt
 ||hjfile.cn/lib/hui/footer/0.1.0/footer.js
 ||hjfile.cn/lib/uzhi/uzt.
 ||hjfile.cn/site/hj-lzs/
@@ -775949,7 +775946,6 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 ||nutribullet.com/t/*^url=http$doc,urlskip=?url
 ||nuviatoon.com/nuvia-api/analytics/
 ||nuvid.*/player_right_$subdocument
-||nuvid.com/NB*.js$match-case
 ||nuvorel.top/__sr_live/beat
 ||nv3tosjqd.com^$popup
 ||nvapi.nicovideo.jp/*/bandit-machine/
@@ -842261,7 +842257,6 @@ affpaying.com,boosteroid.com##.bottom-banner
 affplus.com##.bg-ad
 affplus.com##.justify-center > div > a[target="_blank"] > img
 affplus.com##.main-wrap > a[target="_blank"].exlink
-affplus.com#$#@media (min-width: 1024px) { .main { top: 0 !important; } }
 affplus.com##.justify-center:has(> div > a[target="_blank"] > img)
 affyun.com##.text
 affyun.com##.text ~ a
@@ -845673,8 +845668,6 @@ androidauthority.com##div[class="e_Qi"]:has-text(Trending Tech Deals)
 androidauthority.com##div[class="e_Rc e_d"]:has-text(Affiliate links on Android Authority may earn us a commission)
 androidauthority.com##div[class="e_ei"]:has-text(Trending Tech Deals)
 androidauthority.com##div[class="e_ic e_d"]:has-text(Affiliate links on Android Authority may earn us a commission)
-androidauthority.com##main div[class]:has(> div[class]:matches-property(/__reactFiber/.return.memoizedProps.type=med_rect_atf))
-androidauthority.com##main div[class]:has(> div[class]:only-child:matches-property(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))
 androidauthority.com#@#.tpd-box
 androidauthority.com,cnet.com,electricteeth.com,hunker.com,insidehook.com,jljbacktoclassic.com,mobygames.com,nbcnews.com,otherweb.com,pcpartpicker.com,pcgamingwiki.com,popularmechanics.com,purewow.com,space.com,sport-passion.fr,thekitchn.com,tomshardware.com,zdnet.com##+js(href-sanitizer, 'body a[href*="?"][href*="url=http"]:is([href^="https://cc."][href*=".com/v1/otc/"],[href^="https://go.skimresources.com"],[href^="https://go.redirectingat.com"],[href^="https://invol.co/aff_m?"],[href^="https://shop-links.co/link"],[href^="https://track.effiliation.com/servlet/effi.redir?"],[href^="https://atmedia.link/product?url=http"],[href^="https://track.flexlinks"],[href^="https://www."][href*=".com/t/"],[href*=".prsm1.com/r?"],[href*=".com/click-"],[href*=".net/click-"],a[href*=".com/t/t?a="],[href*=".com/a.ashx?"],a[href*=".dk/t/t?a="])', ?url)
 androidauthority.com,dailywire.com,worldsoccertalk.com,mckinsey.com,morningsentinel.com,bbc.com,thepost.co.nz,zmescience.com,univision.com,televisa.com,telehit.com,pod.link,deezer.com,dhakapost.com,lasestrellas.tv,tudn.com,play.google.com,linktr.ee,tunecore.co.jp,trybotics.com##button[aria-label="Share"]
@@ -854506,7 +854499,6 @@ bettycrocker.com##.footerNewsLetterCTA
 bettycrocker.com##.recipeAd
 bettycrocker.com##div[class^="recipeNewsletter"]
 bettycrocker.com#$#.adhesiveAdSpacing { display: none !important; }
-bettycrocker.com#$#@media (min-width: 1000px) { .adhesiveHeaderAdFixed header { top: 0 !important; } }
 bettycrocker.com,pillsbury.com##+js(simulate-mouse-event, 'xpath(.//div[@class="adAboveSiteHeader"]//span[@class="closeAdButton"][@aria-label])')
 betuyab.com.tr,yenisafak.com##.policy
 betway.*##+js(set-cookie, BETWAY_ENSIGHTEN_PRIVACY_Analytics, 0)
@@ -860449,7 +860441,6 @@ buzzap.jp##.sbmk_left
 buzzap.jp##.sbmk_sidebar
 buzzap.jp##.self-sns-area
 buzzap.jp##.sp_inarticle
-buzzap.jp#$#@media (max-width: 570px) { #masthead { margin-top: 0 !important; } }
 buzzap.jp,nknews.jp###im_overlay
 buzzdrives.com#@#.left_ad
 buzzfeed.com##.Ad--loading
@@ -864827,7 +864818,6 @@ city-of-portsmouth-college.ac.uk##.copc-cookie-banner
 city.edogawa.tokyo.jp##.sec_sns
 city.fukuoka.lg.jp##.promotion
 city.ichihara.chiba.jp#$#.col_evaluation { flex: 0 0 100% !important; max-width: 75% !important; }
-city.ichihara.chiba.jp#$#@media (width < 768px) { .col_evaluation { max-width: 100% !important; } }
 city.living.jp##.ad-area-l
 city.nishitokyo.lg.jp###sns_btn_wp
 city.odawara.kanagawa.jp###socialtop
@@ -870027,7 +870017,6 @@ cuevana3.eu,cuevana8.com###mdl-ads
 cuevana3.io###mdl-ads
 cuevana3.sc###--imp
 cuevanahd3.*##+js(prevent-element-src-loading, script, /^https:[/][/][^/]+[/][0-9]{1\,2}[/][0-9a-f]{32}$/)
-cuic.eu#$#@media (min-width: 1000px) { .tool { position: absolute !important; top: 20% !important; } }
 cuisineactuelle.fr###dailymotion-pip-large-viewport
 cuisineactuelle.fr###dailymotion-pip-small-viewport
 cuisineactuelle.fr,femmeactuelle.fr,gala.fr,yellowkorner.com##.popin-newsletter
@@ -879294,7 +879283,6 @@ eiga.com##.header-pure-banner
 eiga.com##.menu-btn[for="sns-share-check"]
 eiga.com##.yads_infeed
 eiga.com##div[id^="rect_ad"]
-eiga.com#$#@media (max-width: 1024px) { .site-header__header-banner { margin-top: 5rem !important; } }
 eiga.com##+js(set-local-storage-item, _yjsu_yjad, $remove$)
 eigachannel.jp,keibachannel.jp,footballchannel.jp##.g_rcm
 eigahitottobi.com##.lead_sns_box
@@ -880589,7 +880577,6 @@ emojipedia.org##div[class^="Container_container-wrapper"] > .flex-col > div[clas
 emojipedia.org##div[class^="Footer_footer-navigation-zedge__"]
 emojipedia.org##div[class^="MainSection_main-section"] .items-start > div.h-\[300px\]:has(> div[class^="AdContainer"])
 emojipedia.org#$#.min-h-\[184px\]:not(#style_important) { min-height: 0 !important; }
-emojipedia.org#$#@media (max-width: 899px) { body div[class^="Container_container-wrapper"] > .flex-col > div[class^="Tabs_tabs_"][data-sticky] { top: 65px !important; } }
 emojipedia.org#$#body > .h-screen > .pt-16 { padding-top: 0 !important; }
 emojipedia.org#$#div[class^="Container_container-wrapper"] > .flex-col > div[class^="Tabs_tabs_"][data-sticky] { top: 46px !important; }
 emojipedia.org##+js(hide-if-contains-visible-text, /Advertisement/, 'div', 'div, p')
@@ -883885,7 +883872,6 @@ facenews.ua##.joinus
 facenews.ua##.popup-time-banner
 facens.br##.facens__unbouncer
 facens.br##.facens__unbouncer--overlay
-facet.wp.pl##.article div[class*=" "]:matches-property("/__reactInternalInstance/._currentElement._owner._instance.props.type"="adv")
 facet.wp.pl,ksiazki.wp.pl,money.pl,moneyv.wp.pl,tech.wp.pl##+js(abort-on-property-read, pbjs.bidderSettings)
 facethefactsusa.org##.social-profiles
 facetpo40.pl##.topadarea
@@ -887890,7 +887876,6 @@ fogaonet.com##+js(set-cookie, fn_cookie_banner, 1)
 fogaonet.com##div[class^="socialShare_"]
 fogaonet.com##p:has-text(/^Compartilhe$/)
 fogplay.mts.ru##div.card--version-8
-fok.nl#$#@media (max-width: 1023px) { #pageWrapper { top: 5px !important; } }
 fok.nl##+js(trusted-click-element, .cookieButton)
 fold.dev##+js(set-local-storage-item, cookies, no)
 folders.nl##.v-bottom-sheet
@@ -889206,7 +889191,6 @@ fotor.com##.guanggao_close_group
 fotor.com##.infoBox
 fotor.com##div[class^="BtnOpenApp_btn"]
 fotor.com##div[class^="MobileToApp_goart_app_ad"]
-fotor.com#$?##main > div > div + div:matches-property(offsetWidth=160) { remove: true; }
 fotor.com##+js(prevent-setTimeout, t.hasAdBlock)
 fotor.com###unic-gdpr:upward(2)
 fotoregistro.com.br,timnews.com.br##.bottom-12
@@ -891343,7 +891327,6 @@ gaana.com##.gaanalyricsRenewBanner
 gaana.com##+js(set-cookie, gdprv1, 1)
 gaara-fr.com###ga-skin-left
 gaara-fr.com###ga-skin-right
-gaara-fr.com###ga-skin-top! url: https://easylist-downloads.adblockplus.org/antiadblockfilters.txt
 gaara-fr.com###pub01
 gab-umweltservice.de###rcpm
 gab.com##.sticky-inner-wrapper > div > a[href^="https://grow.gab.com/go/"]
@@ -895338,9 +895321,6 @@ glosbe.com##.fb-stream
 glosbe.com##.right-sidebar-trufle-container
 glosbe.com##div[id$="Banner"]
 glosbe.com##div[id*="Trufle"]
-glosbe.com#$#@media (min-width: 1024px) { .dictionary-grid { grid-template-columns: minmax(180px,200px) minmax(400px,736px) 0 !important; grid-template-rows: 0 auto !important; } }
-glosbe.com#$#@media (min-width: 1280px) { .dictionary-grid { grid-template-columns: minmax(180px,250px) minmax(400px,736px) 0 !important; grid-template-rows: 0 auto !important; } }
-glosbe.com#$#@media (min-width: 768px) { .dictionary-grid { grid-template-rows: 0 auto !important; } }
 glosbe.com##body > div[class] > div[id="cookieconsent-description"]:upward(1)
 glose.com##+js(set-local-storage-item, hasAcceptedCookies, true)
 glosmyslowic.pl##div[id^="foobar_cookie_"]
@@ -899314,7 +899294,6 @@ hawk.live##button#info-bonus-menu
 hawk.live##div[class*="-layout__"]:has(> div:only-child:is(.info-small, .info-medium, .info-large) > .info-text > span.info-text__contact)
 hawk.live##div[class*="-layout__"]:has(> div:only-child:is(.info-small, .info-medium, .info-large) > a[rel="nofollow"] > img)
 hawk.live##div[class*="-layout__series-results"]:style(grid-row: auto !important;)
-hawk.live#$#@media (min-width: 624px) { main[class*="__main"] { margin-top: -106px !important; } }
 hawk.live#$#div[class*="-layout__series-results"] { grid-row: auto !important; }
 hawkbets.com##.app__page-body > a[href][target="_blank"][rel="nofollow"]
 hawkbets.com##.app__right-sidebar > a[href][target="_blank"][rel="nofollow"]
@@ -901256,7 +901235,6 @@ hindustantimes.com##div[class^="m_headBanner"]
 hindustantimes.com##div[class^="shareNentryPoints_"]
 hindustantimes.com#$#.adBlockerPopup { display: none !important; }
 hindustantimes.com#$#.popup-modal { display: none !important; }
-hindustantimes.com#$#@media (max-width: 768px) { .storyDetailpage { margin-top: 0 !important; } }
 hindustantimes.com#$#body > div.skippablePop { display: none !important; }
 hindustantimes.com#$#body { overflow: auto !important; }
 hindustantimes.com#$#body { overflow: visible !important; }
@@ -902127,7 +902105,6 @@ hometheaterreview.com##.bottom-sticky-ad
 hometheaterreview.com##.homet-sidebars
 hometheaterreview.com##div[id^="amzn-assoc-ad-"]
 hometheaterreview.com#$##div_block-5-101336 { height: auto !important; }
-hometheaterreview.com#$#@media (max-width: 991px) { body .ct-new-columns > .ct-div-block:last-child:not(#style_important) { height: auto !important; } }
 hometheaterreview.com###htrpostcontent > section:has(> div.ct-section-inner-wrap > div.ct-code-block > div[id^="homet-"])
 hometheaterreview.com###page-sidebar > .ct-div-block:has(> .ct-code-block .amazon-search)
 hometheaterreview.com###page-sidebar > .ct-div-block:has(> .ct-code-block > div[id^="homet-ad"])
@@ -902685,7 +902662,6 @@ hotokami.jp##a[onclick*="app"]
 hotokami.jp##div[class^="app_banner_"]
 hotokami.jp##div[data-article-target="shareButtons"]
 hotokami.jp##div[data-controller="spots-lists"] > .border-b-gray-200.border-solid[onclick^="gtag"]
-hotokami.jp#$#@media (max-width: 768px) { .spots__menu.sticky { top: 0 !important; } }
 hotosena.com##div[class^="ats-"]
 hotosena.com##div[id^="profitx-fixed-bottom-"]
 hotosena.com,kurukura.jp,nobico.php.co.jp,healthyplace.com,qlife.jp,wiki.yjsnpi.nu,opinion.cw.com.tw,aidoly.net,celeby-media.net,kyun2-girls.com,hapiee.com,2ch-c.net,4p.de,www-cbc-ca.cdn.ampproject.org,m.geboren.am,dictionary.com,transfermarkt.de,iyf.tv,macwelt.de,pcwelt.de,xataka.com.mx,shikiho.toyokeizai.net,newsee-media.com,rank1-media.com,m.proporn.com,sugoren.com,dailynewsonline.jp,yakuji.co.jp,asahi.com,m.winporn.com,slate.com,sankei.com,gameranbu.jp,m.arukikata.co.jp,setn.com,hatenadiary.com,hatenadiary.jp,syosetu.org##.ad
@@ -906682,7 +906658,6 @@ indy100.com##.relatedLink_content:has(> div[id^="taboola"])
 indy100.com##.sticky-promo-bottom
 indy100.com##div[data-mpu]
 indy100.com#$#.current-post .body-description p:nth-of-type(3) { margin-bottom: 0 !important; }
-indy100.com#$#@media screen and (max-width: 727px) { .body-description > p { margin-bottom: 0 !important; } }
 indy100.com#$?#.body-description > p:has(> strong > a[href^="https://www.independent.co.uk/newsletters?"]) { visibility: hidden!important; }
 indy100.com##header ~ div:matches-css(height: 250px)
 indy100.com#@#.share-buttons
@@ -909163,7 +909138,6 @@ irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlinera
 irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com#$#.cover-slider-cont { display: block !important; }
 irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com#$#.mobileAffiliateAdblock { display: none !important; }
 irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com#$#.topHorizontalBanner { position: absolute !important; left: -3000px !important; }
-irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com#$#@media (min-width: 1200px) { ._bannerTop1 { height: 90px !important; } }
 irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com##+js(prevent-element-src-loading, script, doubleclick.net)
 irishradiolive.com,myonlineradio.at,myonlineradio.de,myonlineradio.hu,myonlineradio.nl,myonlineradio.sk,myradioendirect.fr,myradioenvivo.ar,myradioenvivo.mx,myradioonline.cl,myradioonline.es,myradioonline.it,myradioonline.pl,myradioonline.ro,ukradiolive.com##+js(trusted-click-element, .js-closeAppBnr)
 irishstar.com##.marketing-opt-in-enabled
@@ -921755,7 +921729,6 @@ lubimyczytac.pl##body:style(padding-top: 0 !important;)
 lubimyczytac.pl#$##js-AdsTopCollContainer { display: none !important; }
 lubimyczytac.pl#$##js-AdsTopCollContainer ~ .header { top: 0 !important; }
 lubimyczytac.pl#$#.content > main { background-image: none !important; padding-top: 0 !important; }
-lubimyczytac.pl#$#@media (max-width: 768px) { body nav.main-menu { transform: translateY(0) !important; } }
 lubimyczytac.pl#$#body { padding-top: 0 !important; }
 lubimyczytac.pl#$?##top-sponsorship-banner { remove: true; }
 lubimyczytac.pl##+js(abort-current-inline-script, setProp, adsContainer)
@@ -925640,7 +925613,6 @@ marianne.net###modal-newsletter
 marianne.net##.overlay--cover-all
 marianne.net##.tc-subscription-bar
 marianne.net#$#.share { visibility: hidden !important; }
-marianne.net#$#@media (max-width: 1199px) { .share { display: none !important; } }
 marianne.net##+js(set-cookie, mrn_nl_abo, 1)
 marianne.net#@#.share__item
 marianne.net#@#.share__link
@@ -926949,7 +926921,6 @@ mediafire.com##a[href="http://desktop.mftracking.com"]
 mediafire.com##a[href^="http://www.mftracking.com"]
 mediafire.com#$#.mobile .dl-btn-cont { margin-top: 100px !important; }
 mediafire.com#$#.nonDLContentWrap { min-height: 1300px !important; }
-mediafire.com#$#@media (max-width: 768px) { .content > div.center { margin-top: 110px !important; } }
 mediafire.com##+js(abort-current-inline-script, isWithinRect, Pop)
 mediafire.com##+js(abort-on-property-read, UAParser)
 mediafire.com#$?#.lifetime-promo { remove: true; }
@@ -926999,8 +926970,6 @@ mediamarkt.de##div[data-test="mms-newsletter-subscription"]
 mediamarkt.de#$#.app-banner-active #header-wrapper { height: 50px!important; }
 mediamarkt.de#$#.app-banner-active header.mrh-header { top: 0!important; }
 mediamarkt.de##+js(abort-on-property-write, ftr__startScriptLoad)
-mediamarkt.de#@#.sc-72448dee-1.bLECT:-abp-contains(Gesponsert)
-mediamarkt.de#@#li[data-index-number]:-abp-contains(Gesponsert)
 mediamarkt.es#@#.m_cookie
 mediamarkt.hu##.cookie-info-modal
 mediamarkt.hu##.footer-sticky-boxbf
@@ -931141,8 +931110,6 @@ moneytimes.com.br##.mt-optin-inline
 moneytimes.com.br#$#.header-spacer { height: 58px !important; }
 moneytimes.com.br#$#.newsletter-bar { display: none !important; }
 moneytimes.com.br,seudinheiro.com###agreement-cookies
-moneyv.wp.pl,money.pl###app > div[class^="sc-"] > div[class]:matches-property("/__reactInternalInstance/.return.memoizedProps.advNumber"="/\d+/")
-moneyv.wp.pl,money.pl###app div[class*=" "]:matches-property("/__reactInternalInstance/.return.memoizedProps.slotNumber"="/\d+/")
 moneyvox.fr##.reseau-soc-page
 moneyvox.fr#$?#.js-listener-popin-newsletter { remove: true; }
 moneyvox.fr##+js(remove-cookie, mvx_consult)
@@ -936221,8 +936188,6 @@ netzwelt.de##.w-25 > a[data-service="twitter"]
 netzwelt.de##.w-25 > a[data-service="whatsapp"]
 netzwelt.de##body [data-spotim-module="recirculation"] div[data-spotim-slot="mobile"]
 netzwelt.de##ul.mfb--bl
-netzwelt.de#$#@media only screen and (max-width: 700px) { body > #header { grid-template-rows: 30px 0 55px !important; } }
-netzwelt.de#$#@media only screen and (max-width: 700px) { body > #header ~ #main { margin-top: 80px !important; } }
 netzwerktotal.de##.hidden-phone > .hidden-phone
 neuepresse.de##.pdb-share-article-container > div[class^="pdb-share-container-item pdb-share-article-container-item pdb-share-container-item_"]
 neuepresse.de##+js(trusted-click-element, button[title="Einwilligen und weiter"])
@@ -938704,7 +938669,6 @@ nlab.itmedia.co.jp##.group[href^="https://twitter.com/search?q="]
 nlab.itmedia.co.jp##.my_social
 nlab.itmedia.co.jp##div[id^="_popin_recommend"]
 nlab.itmedia.co.jp##div[id^="logly-"] + div.h10px.colBoxClear
-nlab.itmedia.co.jp#$#@media (max-width: 767px) { body > div[id^="div-gpt-ad-nl_"][id$="_article_HeaderOverlay"] ~ header:not(#style_important) { margin-top: 0 !important; } }
 nlc.gov.cn###lovexin12xx
 nlc.hu##.m-fbPopup
 nlc.hu##.m-pcPromoArticlePointsLayer
@@ -940700,7 +940664,6 @@ oantagonista.com.br##.share-posts
 oantagonista.uol.com.br###oa-lightbox
 oantagonista.uol.com.br##.newsletter_form_amp
 oantagonista.uol.com.br##.share_content_container
-oantagonista.uol.com.br#$#@media (max-width: 800px) { body #div-gpt-leaderboard ~ #page { margin-top: 160px !important; } }
 oantagonista.uol.com.br,oantagonista.com##.aux-bar
 oaoa.com###blox-right-col > div[id^="rail-"] > div[style="width:300px;height:250px;margin-bottom:20px;"]
 oase-teichbau.de##.z-100
@@ -942745,7 +942708,6 @@ onlinewebfonts.com##.aaa
 onlinewebfonts.com##.i-share
 onlinewebfonts.com#$##download div.code { width: 100% !important; }
 onlinewebfonts.com#$#.homeads { margin-top: 10px !important; }
-onlinewebfonts.com#$#@media (max-width: 1045px) { .homeads { display: none !important; } }
 onloop.pro##+js(abort-on-property-read, PopUnder)
 only-brunettes.com##div[style^="width:"]:has(> script[class^="__clb-"])
 only-brunettes.com,xnxxporns.com,spycock.com,freeporn.info,ruleporn.com,shemaleporn.xxx,freepornhq.xxx##.aff-col
@@ -942897,7 +942859,6 @@ ooiotakara.com##.category_title2
 ooiotakara.com##.entry_list2
 ooiotakara.com##.entry_list_ama
 ooiotakara.com##.ribbon-top-left
-ooiotakara.com#$#@media (min-width: 321px) { .entry_list2 { min-height: 0 !important; } }
 ookla.com##.article-sidebar-panel-social
 ookla.com##.article-sidebar-panel-subscribe
 ooma.com#$#.gdpr_cookie_overlay { display: none !important; }
@@ -944281,7 +944242,6 @@ outlook.live.com#$#body { overflow: auto !important }
 outlook.live.com#$#body { overflow:auto !important; }
 outlook.live.com##+js(trusted-set-cookie, speedbumpShown, $now$)
 outlook.live.com###MailList > div[class]:only-child > div:first-child:has(> div[class]:only-child > div[class][id*="-"] div[class][style] > div[class] > span:has-text(Microsoft Outlook))
-outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-property("/__reactProps/.children.props.children.props.adId")
 outlook.live.com###app > .ms-Fabric > div[class] > div[class] > div[class]:has(> div > div > div[id^="owaadbar"])
 outlook.live.com###app > div[class] > div[class] > div[class] > div[class]:not(.ms-FocusZone):not([class^="screenReaderText"]) div[data-max-width][data-skip-link-name] > div[style^="padding-right:"] + div[tabindex] div.customScrollBar > div[class] > div[class]:not([id]):not([data-convid]):has(> div:not([class]) div[class] > div[style] + div.fbAdLink)
 outlook.live.com###app div[class] > div[role="region"] ~ div[class]:not([data-max-width]) > div[class] > div[class]:has(> div[class] > img[aria-label][src*="adbar"])
@@ -944292,7 +944252,6 @@ outlook.live.com##.react-tel-input > input.form-control:upward(4)
 outlook.live.com##div[data-app-section="MessageList"] .full:first-child:has(.fbAdCallToAction)
 outlook.live.com##div[data-app-section="MessageList"] > div:first-child:has(> div > div > div > div div > div[class] img[src*="/ads-"])
 outlook.live.com##div[data-app-section="MessageList"] > div:first-child:has(> div > div > div > div div > span:has-text(Microsoft Outlook))
-outlook.live.com##main > div[class] > div[style] > div[class][style*="position"]:matches-property("/__reactProps/.children.props.adIndex")
 outlook.live.com##main[aria-hidden] > div[class] > div[style] > div[class][style="position: absolute; left: 0px; top: 0px; height: 80px; width: 100%;"]:has(> div[class] > div[role="group"] > #OwaContainer)
 outlook.office.com###obf-ToastContainer
 outlookbusiness.com##.news-letter-subscribe-popup
@@ -944504,7 +944463,6 @@ oxfamnovib.nl##+js(set-cookie, functionalCookies, Accepted)
 oxfordamerican.org##.gen-popup
 oxfordamerican.org##.shareLinkContainer
 oxforddictionaries.com##.dayword
-oxforddictionaries.com#$#@media (min-width: 1024px) { .main-content > div.container > aside[class="sidebar extend"] { margin: 0 0 20px -300px!important; } }
 oxforddictionaries.com,schnaeppchenfuchs.com##.sidebar-newsletter
 oxfordeconomics.com##+js(trusted-click-element, button[title="Close cookie notice without specifying preferences"], , 1000)
 oxfordlearnersdictionaries.com###ring-links-box
@@ -945361,7 +945319,6 @@ passbolt.com##+js(trusted-set-cookie, subscribe-newsletter, closed)
 passeidireto.com##.register-wall
 passeidireto.com##pd-cookie-banner
 passeportsante.net##.ads-core-wrapper
-passeportsante.net#$#@media (max-width: 1280px) { body:not(.pmsSkin).default.mobile, body:not(.pmsSkin).medicaments.mobile { margin-top: 64px !important; } }
 passes.com##+js(trusted-set-local-storage-item, cookieSettings, '"{\"necessary\":true,\"functional\":false,\"performance\":false,\"targeting\":false}"')
 passfab.com###seasonal-banner-new
 passimed.pl##.np-newsletter-wrapper
@@ -946475,8 +946432,6 @@ people.com##.promo-unit
 people.com##.puzzler-promo-unit--homepage
 people.com##.sitewide-alerts
 people.com##.vf-content-actions__share
-people.com#$#@media (min-width: 720px) { .header.drawer-shown ~ .main { margin-top: 200px !important; } }
-people.com#$#@media (min-width: 720px) { .header:not(.drawer-shown) ~ .main { margin-top: 20px !important; } }
 people.com##+js(abort-on-property-write, YXNfZXNzZW50aWFscGVvcGxlLmNvbQ;, abort-on-property-write, YXNfZXNzZW50aWFsd3d3LnBlb3BsZS5jb20)
 people.com##+js(json-override, isActive, false, isUnregistered)
 people.com##+js(replace-outbound-value, Response.prototype.text, '/(if[(](?:!0===)?[a-zA-Z_$]{1\,3}[(][a-z]\,[a-z])\,[a-z][)][)](try[{](?:var, [a-z](?:\,[a-z]){0\,5};)?if[(][a-zA-Z_$]{1\,3}[(][)][)]return;)/', '$1)&0)$2')
@@ -950543,7 +950498,6 @@ pornhub.com##.sectionWrapper:has(> #bottomVideos > .wrapVideoBlock)
 pornhub.com##.sideAds
 pornhub.com##.topAdContainter
 pornhub.com##.videoPremiumBlock
-pornhub.com##:-abp-properties(height: 300px; width: 315px;)
 pornhub.com##[srcset*="bloB:"]
 pornhub.com##a[data-event="header_paid_tabs"]
 pornhub.com##a[href*=".com/smartpop/"]
@@ -950601,7 +950555,6 @@ pornhub.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com##img[src*="blob:
 pornhub.com,tube8.fr,tube8.es,tube8.com###abAlert
 pornhub.com,tube8.fr,tube8.es,tube8.com###adBlockAlertWrap
 pornhub.com,youporn.com###pb_template
-pornhub.com,youporn.com##:-abp-properties(float: right; margin-top: 30px; width: 50%;)
 pornhub.org##.emptyBlockSpace
 pornhub.org##.innerContainer
 pornhub.org,pornhub.com###globalCookieBanner
@@ -953465,7 +953418,6 @@ pudelek.pl##div[class^="_"][style^="position: relative;"] > a[href][target="_bla
 pudelek.pl###page_content > div[class^="sc-"]:has(> div[class^="sc-"] > div:has-text(Oferty dla))
 pudelek.pl##aside[role="complementary"] > div > div:has(> div > div.fb-like)
 pudelek.pl##div[data-st-area="st-gallery-reactions"] > div[class] > div[class^="sc-"]:has(> div[class^="sc-"] button.react-share__ShareButton)
-pudelek.pl##div[data-testid] div[class*=" "]:matches-property("/__reactInternalInstance/.return.memoizedProps.slotNumber"="/\d+/")
 pudelek.pl,dobreprogramy.pl##button[aria-label="UDOSTĘPNIJ"]
 pudelek.pl,o2.pl,moneyv.wp.pl,money.pl##div[class*="sc-"]:has(> img[src="https://i.wpimg.pl/O/56x45/i.wp.pl/a/i/stg/pkf/bg.png"])
 puerner.de##dialog[style="border-color:lightgray;border-width:2px;border-radius:6px;"]
@@ -953563,7 +953515,6 @@ punchng.com#$##pb-root > .row > div.col-sm-12[style="height:90px; text-align: ce
 punchng.com#$##pb-root > div[style="margin-bottom: 10px;"] > .row > div.col-sm-12[style="height:90px; text-align: center;"] { display: none !important; }
 punchng.com#$#.header-wrap > #header > a[id^="cd-menu-trigger"] { margin-top: 0 !important; }
 punchng.com#$#.site-header-placeholder { min-height: 2em !important; }
-punchng.com#$#@media (min-width: 701px) { .header-wrap > #header { height: 100px !important; } }
 punchng.com###content > section.section-main:has(> div[class] div.recommended-stories)
 punchng.com##.trending-news > .row> .title-header2:has-text(/^Advert$/)
 puncs.hu#$#div[class^="cookiePolicy"] { display: none !important; }
@@ -953777,9 +953728,6 @@ pussyspace.com,pussyspace.net##+js(prevent-requestAnimationFrame, exoframe)
 pussyspace.com,pussyspace.net##+js(prevent-setTimeout, tick, 1000)
 pussyspace.com,pussyspace.net###main-area-box div[id]:has(> iframe[src*="/lazyload"])
 pussyspace.com,pussyspace.net##.itemsetbox > div[id] > div[class]:last-child:has(> #showHelpUaPC)
-pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-property(naturalHeight=/^2[3-7][0-9]/)
-pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^1[4-8][0-9]/):matches-property(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)
-pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^7[0-5][0-9]/):matches-property(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)
 pussyspace.com,sabah.com.tr##.videoShare
 pussyspace.net,pussyspace.com##.socialShareLink
 pussyspot.net##a[href="https://nudegirlsoncam.com/"]
@@ -956980,10 +956928,6 @@ redtube.com,redtube.net#$#.video-listing.two-in-row > li.first-in-row:nth-child(
 redtube.com,redtube.net#$#.video-listing.two-in-row { width: 100% !important; }
 redtube.com,redtube.net#$#.video_left_section > .hd .subtxt { position: absolute!important; left: -3000px!important; }
 redtube.com,tube8.com,tube8.es,tube8.fr,tube8.net##a[href*="advertising"]
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##:-abp-properties(*data:image*)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##:-abp-properties(base64)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##:-abp-properties(data:)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com##:-abp-properties(image/)
 redtube.com,tube8.com,you-porn.com,youporn.com##.upgradeButtonContainer
 redtube.com,tube8.com,youporn.com##a[class*="gtm-event-header-paidtabs"]
 redtube.com,youporn.com##+js(abort-on-property-write, rAb)
@@ -958799,7 +958743,6 @@ rollingstone.com.br##.social_content_article
 rollingstone.com.br##body .social_content_article > *
 rollingstone.de###bannerWrapper
 rollingstone.de##.asmb-iqd-mobile
-rollingstone.de#$#@media (max-width: 768px) { #page.asmb-page-width-container { margin-top: 40px !important; } }
 rollingstone.it###banner_artista
 rollingstone.it###result.adsblocked
 rollingstone.it##.l-article-header__block--share
@@ -961752,7 +961695,6 @@ screendaily.com##.pageOptions > ul:not(.pageOptions_right)
 screendaily.com,lawgazette.co.uk,ibc.org,pcgamesn.com##a[data-share-url]
 screenflash.io##+js(trusted-set-local-storage-item, consents, {"device":false\,"personalizedContent":false\,"googleAdsense":false\,"googleRecaptcha":false\,"youtube":false})
 screengeek.net###layoutContainer
-screenhub.com.au#$#@media (min-width: 768px) { header[class="site-header"] { top: -110px !important; } }
 screenhub.com.au#$#body .ads-slot:not(#style_important) { display: none !important; }
 screenov.eu##.container > div.box:has(> a[href^="https://www.liveinternet.ru/click"])
 screenrant.com##+js(google-ima)
@@ -962492,7 +962434,6 @@ sejuku.net###break_banner
 sejuku.net###fix_sidebar > div.widget_setting_banner_widget
 sejuku.net##.post_content div.p-blogParts:has(a[href*="utm_source"])
 sejuku.net#$##fv-banner_article { display: none !important; }
-sejuku.net#$#@media (min-width: 1300px) { .post-template-default.single #main_content.l-mainContent.l-article .l-mainContent__inner { margin-top: 0 !important; } }
 sekach.ru###right-component > div#user-panel_form + div[rel="nofollow"]
 sekai-hub.com##.frame.sd.appear
 sekai-kabuka.com##+js(ra, oncontextmenu)
@@ -979238,7 +979179,6 @@ thestudentroom.co.uk#$#.custom-8fdcnk { display: none !important; }
 thestudentroom.co.uk#$#.panel-main > #topFixedAd ~ #content { padding-top: 110px !important; }
 thestudentroom.co.uk#$#.panel-main > #topFixedAd ~ #header { top: 0 !important; }
 thestudentroom.co.uk#$#.panel-main > #topFixedAd ~ #navigationMenu { top: 55px !important; }
-thestudentroom.co.uk#$#@media (max-width: 980px) { body .panel-main > #topFixedAd ~ #content { padding-top: 0 !important; } }
 thestudentroom.co.uk#$#body > div.MuiDialog-root:has(> div.MuiDialog-container div[data-testid="registration-modal-threadregprompt"]) { display: none !important; }
 thestudentroom.co.uk#$#body { overflow: visible !important; padding-right: 0 !important; }
 thestudentroom.co.uk#$#header.MuiAppBar-positionFixed { position: static !important; }
@@ -984207,7 +984147,7 @@ tumblr.com##+js(set-cookie-reload, logged_in, 1)
 tumblr.com##+js(trusted-click-element, .cmp__dialog button.is-primary, !cookie:euconsent-v2-noniab)
 tumblr.com###base-container aside > div[class^="_"] > div[class^="_"] > div[class^="_"] > div[class^="_"] > h1 + div[class] > div[class^="_"] div.iab_sf:upward(4)
 tumblr.com###base-container main div:not([class]):not([id]) > div[class^="_"]:not([data-id]):has(.iab_sf)
-tumblr.com##[style="background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);"]:abp-contains(Join over 100 million people)
+tumblr.com##[style="background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);"]:has-text(Join over 100 million people)
 tumblr.com##aside > div[class^="_"][style^="top:"] a[href="/docs/relevantads"]:upward(3)
 tumblr.com##div[aria-label="Notification"]:has(> div > a[href="/open/app?referrer=mobile_banner"])
 tumblr.com##div[style^="top:69px"]:has(h1:has-text(/^Sponsor|Patrocinado|Gesponsert|Gesponsord|Спонсируется|広告/))
@@ -984710,7 +984650,6 @@ tv.wp.pl##div[class*=" "][height]:has(> img[src^="https://v.wpimg.pl/"][src$="="
 tv.wp.pl##div[class*="grid-headers-boundary"] div[class*=" "]:has(> div[class*=" "][height] > div:only-child)
 tv.wp.pl#$#.AdUnit.adBanner.adsbox.adsinfo.mixadvert { display: block!important; }
 tv.wp.pl##+js(trusted-set-local-storage-item, promo-info, {"appLinkVisited":false\,"closeDatetime":1751604073749})
-tv.wp.pl###app div[class*=" "]:matches-property("/__reactInternalInstance/.child.memoizedProps.slotNumber"="/\d+/")
 tv.wp.pl##div[class*=" "][height]:has(> div:only-child > div > script:has-text(slotNumber))
 tv.yandex.*##.recommended-ott
 tv.yandex.*##+js(abort-on-property-read, Object.prototype.renderDirect)
@@ -986956,7 +986895,6 @@ unsplash.com##div[data-ad="true"]
 unsplash.com##div[data-test$="FeedAffiliates-Container"]
 unsplash.com##div[data-test="SearchInFeedAd-Container"]
 unsplash.com##figure[itemprop="image"]:has(div[class*="sponsorLabelContainer-"])
-unsplash.com##.ripi6 > div:matches-property(/__reactFiber/.return.return.memoizedProps.ad)
 unsplash.com##div:has(> div[class^="_"] > span > div > a[href^="/plus?referrer"])
 unsplash.com##div:not([class]):has(> a[href^="/plus?referrer="] > div:has-text(Unsplash+))
 unsplash.com##div[data-test="editorial-route"] div[style^="--column-gutter:"] > div[class] > div:has(> figure[data-test^="photo-grid-"] a[href="/brands"])
@@ -988836,7 +988774,6 @@ vermangasporno.com#@#a[target="_blank"][rel="noopener noreferrer"] > img
 vermelho.org.br##.footer-social-menu
 vermelho.org.br##.menu-social-networks
 vermelho.org.br##.page--share-wrapper
-vermoegenmagazin.de#$#@media only screen and (max-width: 767px) { header { padding-bottom: 0 !important; } }
 vermoegenswirksame-leistungen.de###jlplg-lovecoding-cookie-info-container
 vermontbiz.com##.region-inner > .block:has(> div.block-inner > div.content > div#mc_embed_signup)
 vermontcountrystore.com##.VCSCookieControl
@@ -991608,8 +991545,6 @@ w3schools.com#$##tryitLeaderboard { display: none!important; }
 w3schools.com#$##tryitLeaderboard ~ #container { top:48px; }
 w3schools.com#$##tryitLeaderboard ~ div#breadcrumb + div.trytopnav { top: 36px!important; }
 w3schools.com#$#.trytopnav { top:0; }
-w3schools.com#$#@media (max-width: 727px) { #tryitLeaderboard ~ #container { top: 48px!important; } }
-w3schools.com#$#@media (max-width: 727px) { #tryitLeaderboard ~ .trytopnav { top: 0!important; } }
 w3schools.com###right > .sidesection:has(> .sharethis)
 w3schools.com###right > div.sidesection:has(> a[href="https://www.w3schools.com/videos/index.php"])
 w3schools.com##.sidesection:has(> a[href="/colors/colors_picker.asp"])
@@ -992829,8 +992764,6 @@ wealth.com.tw##a[href="https://bit.ly/3IUoJkV"]
 wealth.com.tw##div[class]:has(> div[class] > div[class*="-ad-manager-"])
 wealth.com.tw##div[class]:has(> div[class] > div[class^="rytass-ad-manager-"]:only-child)
 wealth.com.tw##+js(set-local-storage-item, ALLOWED_ACCESS_COOKIE_POLICY, true)
-wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=" "], [id]):matches-property(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)
-wealth.com.tw###root > div[class] > div[class]:matches-property(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)
 wealthadvisor.co.jp##.apuri
 wealthadvisor.co.jp##.footer_overlayad
 wealthadvisor.co.jp#$#nav:not(.fixed):not([id]) { top: auto !important; }
@@ -994510,7 +994443,6 @@ wijzeringeldzaken.nl##+js(trusted-set-cookie, cookieconsent_wig_2, '{"v":2,"c":[
 wik-walsoe.com##.ncm-ready
 wiki-topia.com##.ta_upscr
 wiki.bedrock.dev##.float
-wiki.fextralife.com#$#@media (min-width: 1200px) { #sidebar-wrapper { display: none !important; } }
 wiki.fextralife.com#@#.ad-sidebar
 wiki.gg###wikigg-sl-footer
 wiki.gg###wikigg-sl-header
@@ -996468,7 +996400,6 @@ wunderground.com##ad-wx-top-300-small
 wunderground.com##body wu-header:style(margin-top: 0px !important;)
 wunderground.com##snack-bar-container
 wunderground.com#$#.content-wrap #inner-wrap { height:100vh; }
-wunderground.com#$#@media (min-width: 1024px) { body .content-wrap #inner-wrap { height: calc(100vh - 53px) !important; } }
 wunderground.com#$#html > body.enable-sda wu-header { margin-top: 0 !important; }
 wunderground.com##+js(set-constant, __Helios.video, emptyObj)
 wunderground.com##+js(trusted-set-constant, __Helios.modules.videoTag, {})
@@ -996818,7 +996749,6 @@ www.nicovideo.jp##.MarqueeContainer
 www.nikkei.com##div[data-k2-component-name="k2-privacy-notification-component"]
 www.ntv.co.jp##+js(aeld, contextmenu, preventDefault)
 www.nytimes.com##+js(trusted-replace-argument, matchMedia.call, 1, "none", max-width)
-www.o2.pl###root div[class]:matches-property("/__reactFiber/.return.memoizedProps.placeholder"="true"):has(> div > img:first-child + div:last-child)
 www.o2.pl,rozrywka.o2.pl##.w-full[class*="bg-"] > div[class*="w-"][class*="px"] > div[class][style="width:100%"]
 www.olevod.com##.B1Lss,.B1Rss
 www.opera.com##.footer__follow-label
@@ -997083,7 +997013,6 @@ wykop.pl##+js(prevent-setTimeout, /setBlockAlert|getBoundingClientRect\(\)\.heig
 wykop.pl##+js(trusted-replace-argument, Array.from, 0, replace:/.*\/dn\/ads\?.*//g, /dn/ads?)
 wykop.pl##+js(trusted-replace-argument, TextEncoder.prototype.encode, 0, replace:/.*\/dn\/ads\?.*//g, /dn/ads?)
 wykop.pl###itemsStream > .link:has(a[href^="http://www.wykop.pl/reklama"])
-wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-property("__vue__./^\$vnode$/.key"=/^dynamic-slot-stream-/)
 wykop.pl##aside.tag-top > .hits-slider:matches-css(before, content: /^reklama$/)
 wykop.pl##section.actions > ul > li.no-separator:has(> .share-socials)
 wykop.pl,chamsko.pl,theverge.com##+js(prevent-innerHTML, head\, body, /^$/)
@@ -1000054,7 +999983,6 @@ yourstory.com##header > .text-center > div[class^="sc-"]:has(> .relative:only-ch
 yourstory.com##main > .block > div[class^="fixed bottom-"]:has(> a[href^="https://form.jotform.com/"][target="_blank"])
 yourstory.com##main > div[class^="fixed bottom-"]
 yourstory.com#$##app_root > main:has(> #header-collapse-trigger) { margin-top: -250px !important; }
-yourstory.com#$#@media (max-width: 48rem) { html > body #app_root > main:has(> #header-collapse-trigger) { margin-top: 60px !important; } }
 yourstory.com#$#body.tp-modal-open { overflow: auto !important; touch-action: auto !important; }
 yourstory.com#$#header > .text-center > .relative:has(> a[href^="https://form.jotform.com/"][target="_blank"]) { display: none !important; }
 yourstory.com#$#header > .w-full > .text-center > .mx-auto > .relative:has(> a[href^="https://form.jotform.com/"][target="_blank"]) { display: none !important; }
@@ -1003892,7 +1003820,6 @@ zzzyk.com###Tinfo
 @@||amgload.net/z|$domain=sinoptik.ua|gismeteo.ua
 @@||amica.pl/static/*/Amasty_GdprFrontendUi/js/*.js
 @@||amigosmuseoreinasofia.org/assets/js/cookiecuttr/jquery.cookie.js
-@@||aminhaconta.xl.pt/Campaigns/Blockers/ads.html$subdocument,document=record.xl.pt
 @@||amplitude.com/libs/$script,domain=b2c.voegol.com.br|elconfidencial.com|kink.com|pdfexpert.com|xe.com
 @@||ampproject.org^*/amp-consent-$domain=9to5google.com|9to5mac.com|amp-lasexta-com.cdn.ampproject.org|connectthewatts.com|dronedj.com|electrek.co|lelum.pl|martdroid.de|ringsidenews.com|spaceexplored.com|www-history-com.cdn.ampproject.org
 @@||ams.cdn.arkadiumhosted.com/advertisement/display/stable/display-ads.js$domain=arkadium.com
@@ -1006682,7 +1006609,6 @@ zzzyk.com###Tinfo
 @@||connect.facebook.net/en_US/sdk.js$domain=agar.io
 @@||connect.facebook.net^*/fbevents.js$domain=elinoi.com
 @@||connect.mail.ru/proxy?resource=getLoginStatus$domain=fotostrana.ru
-@@||connectivitycheck.gstatic.com^$important
 @@||consensu.org/*/cmp2.js$script,domain=novagente.pt
 @@||consensu.org^$domain=beachcam.meo.pt
 @@||consensu.org^$domain=ghacks.net|sourceforge.net|globalplayer.com
@@ -1007533,7 +1007459,6 @@ zzzyk.com###Tinfo
 @@||downsub.com^$xhr,1p
 @@||dozenofelites.com^$elemhide
 @@||dpbolvw.net^$domain=bradsdeals.com|coupons.com|dealigg.com|dealnews.com|goodsearch.com|groupon.com|hotukdeals.com|moneysavingexpert.com|offers.com|retailmenot.com|slickdeals.net
-@@||dpm.demdex.net/id?d_visid_ver=$domain=nbcdfw.com,important
 @@||dpm.zebestof.com/*/tag.js$domain=commentcamarche.net
 @@||dpm.zebestof.com/*/tag.js^$domain=journaldunet.com
 @@||dqzsteel.com/Website/Image/guanggao/
@@ -1008900,7 +1008825,6 @@ zzzyk.com###Tinfo
 @@||google-analytics.com/analytics.js$script,redirect-rule=google-analytics.com/analytics.js:5,domain=xeroshoes.com
 @@||google-analytics.com/analytics.js$script,redirect=google-analytics,domain=coolermaster.com
 @@||google-analytics.com/analytics.js$script,redirect=google-analytics,domain=mond.how
-@@||google-analytics.com/analytics.js$script,redirect=google-analytics,domain=tv-media.at,important
 @@||google-analytics.com/analytics.js$script,redirect=google-analytics,domain=upc.pl
 @@||google-analytics.com/analytics.js^$domain=cosstores.com
 @@||google-analytics.com/analytics.js^$domain=jackbox.tv
@@ -1010307,7 +1010231,6 @@ zzzyk.com###Tinfo
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=news.tvb.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=news4jax.com|gmg-wjxt-prod.cdn.arcpublishing.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=nova.cz
-@@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=nowplayer.now.com,important
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=nowtv.com.tr
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=nrl.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=ntvspor.net
@@ -1010394,7 +1010317,6 @@ zzzyk.com###Tinfo
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=zee5.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=zeebiz.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=zoomtventertainment.com
-@@||imasdk.googleapis.com/js/sdkloader/ima3.js$important,domain=digi24.ro
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,domain=ici.tou.tv
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$script,domain=4strokemedia.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$script,domain=actiongame.com|brain-games.co.uk|classicgame.com|games-site.co.uk|hiddenobjectgames.com|mahjong.co.uk|mahjong.com|match3.co.uk|match3games.com|mindgames.com|neongames.co.uk|solitaireonline.com|timemanagementgame.com
@@ -1010468,7 +1010390,6 @@ zzzyk.com###Tinfo
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$domain=wsls.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$domain=zee5.com
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$domain=zoomtventertainment.com
-@@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$important,domain=digi24.ro
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$script,domain=airtelxstream.in
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$script,domain=btvplus.bg
 @@||imasdk.googleapis.com/js/sdkloader/ima3_dai.js$script,domain=click2houston.com|clickondetroit.com|clickorlando.com|ksat.com|local10.com|news4jax.com|wsls.com
@@ -1012056,7 +1011977,6 @@ zzzyk.com###Tinfo
 @@||nbc29.com/*/arcAdsJS/$script,1p
 @@||nbcolympics.com/profiles/olympics/*$domain=nbcolympics.com
 @@||nbcudigitaladops.com/hosted/pubads.js$script,domain=nbc.com
-@@||nbcume.sc.omtrdc.net/id?d_visid_ver=$domain=nbcdfw.com,important
 @@||nbe.com.eg/NBEeChannelManager/CallMW.aspx$~third-party
 @@||nc-myus.com/images/pub/www/uploads/merchant-logos/$image,~3p
 @@||nc-myus.com/images/pub/www/uploads/merchant-logos/$image,~third-party
@@ -1012449,7 +1012369,6 @@ zzzyk.com###Tinfo
 @@||openfpcdn.io/botd/v1$script,domain=collinsdictionary.com
 @@||openfpcdn.io/fingerprintjs$script,redirect=noopjs,domain=linkneverdie.net
 @@||openfpcdn.io/fingerprintjs/$domain=uslugaplus.com
-@@||openfpcdn.io/fingerprintjs/$script,xmlhttprequest,redirect=noopjs,domain=uslugaplus.com,important
 @@||openfpcdn.io/fingerprintjs/v3/iife.min.js$script,domain=mos03education.ru
 @@||openfpcdn.io/fingerprintjs/v3|$domain=imgcreator.zmo.ai
 @@||openload.co^$elemhide
@@ -1016509,7 +1016428,6 @@ zzzyk.com###Tinfo
 @@||v.fwmrm.net/ad/g/1$domain=medialaancdn.be
 @@||v.fwmrm.net/ad/g/1$domain=player.theplatform.com
 @@||v.fwmrm.net/ad/g/1$domain=stream.nbcsports.com
-@@||v.fwmrm.net/ad/g/1$domain=tv3sport.dk,important
 @@||v.fwmrm.net/ad/g/1$domain=tv4play.se
 @@||v.fwmrm.net/ad/g/1$domain=uktv.co.uk|vevo.com
 @@||v.fwmrm.net/ad/g/1$domain=uktvplay.uktv.co.uk|uktvplay.co.uk
@@ -1016528,7 +1016446,6 @@ zzzyk.com###Tinfo
 @@||v.fwmrm.net/ad/g/1?csid=vcbs_cbsnews_*_web_vod&*&host=https%3A%2F%2Fwww.cbsnews.com&$domain=imasdk.googleapis.com
 @@||v.fwmrm.net/ad/g/1?csid=vcbs_cbsnews_desktop_$xmlhttprequest
 @@||v.fwmrm.net/ad/l/1$domain=bold.dk
-@@||v.fwmrm.net/ad/l/1$domain=tv3sport.dk,important
 @@||v.fwmrm.net/ad/p/1?$domain=cc.com|channel5.com|cmt.com|eonline.com|foodnetwork.com|nbcnews.com|ncaa.com|player.theplatform.com|simpsonsworld.com|today.com
 @@||v.fwmrm.net/ad/p/1?$domain=cdn.watch.aetnd.com
 @@||v.fwmrm.net/ad/p/1?$domain=channel4.com
