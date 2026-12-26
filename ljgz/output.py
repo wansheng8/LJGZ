@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 import re
 from datetime import datetime, timedelta, timezone
-from glob import glob
 from typing import Dict, Iterable, List, Optional
 
 from . import dialects
@@ -241,9 +240,9 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
     # 两种写法都转成 `##+js(...)`) → 按首次出现顺序去重
     ubo_body = list(dict.fromkeys(ubo_body))
     abp_body = list(dict.fromkeys(abp_body))
-    ubo_parts = _write_variant(outdir, title, now, "ubo", "uBlock Origin",
+    _write_variant(outdir, title, now, "ubo", "uBlock Origin",
                                ubo_body, max_part_bytes, paths)
-    abp_parts = _write_variant(outdir, title, now, "abp", "Adblock Plus",
+    _write_variant(outdir, title, now, "abp", "Adblock Plus",
                                abp_body, max_part_bytes, paths)
 
     paths["stats"] = os.path.join(outdir, "stats.json")
