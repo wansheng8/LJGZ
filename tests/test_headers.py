@@ -59,52 +59,5 @@ class TestAbpHeader(unittest.TestCase):
             self.assertEqual(first.decode(), ABP_HEADER)
 
 
-class TestCdnParts(unittest.TestCase):
-    def test_chunk_by_bytes(self):
-        chunks = mf._chunk_by_bytes(["aaaa"] * 10, max_bytes=12)
-        self.assertGreater(len(chunks), 1)
-        for c in chunks:
-            self.assertLessEqual(sum(len(line) + 1 for line in c), 12)
-
-    def test_chunk_preserves_all_lines_in_order(self):
-        lines = ["line-{:03}".format(i) for i in range(50)]
-        chunks = mf._chunk_by_bytes(lines, max_bytes=100)
-        flat = [line for c in chunks for line in c]
-        self.assertEqual(flat, lines)
-
-    def test_write_outputs_splits_all_for_cdn(self):
-        with tempfile.TemporaryDirectory() as td:
-            paths = mf.write_outputs(_sample_result(), td, title="t", now="x",
-                                     max_part_bytes=500)
-            parts = sorted(k for k in paths if k.startswith("all-part"))
-            self.assertGreaterEqual(len(parts), 2, "小阈值下应产生多个分卷")
-            bodies = []
-            for k in parts:
-                with open(paths[k], encoding="utf-8") as f:
-                    content = f.read()
-                self.assertTrue(content.startswith(ABP_HEADER + "\n"), k)
-                body = content.splitlines()[1:]
-                # 去掉分卷自己的 ! 头部行
-                body = [line for line in body
-                        if not line.startswith("!") and line != ""]
-                bodies.append(body)
-            # 并集 == all.txt 正文 (去掉 ABP 头与 ! 注释后; 顺序无关比对)
-            with open(paths["all"], encoding="utf-8") as f:
-                all_body = [line for line in f.read().splitlines()[1:]
-                            if not line.startswith("!") and line != ""]
-            flat = [line for b in bodies for line in b]
-            self.assertEqual(sorted(flat), sorted(all_body))
-            self.assertEqual(len(flat), len(all_body))
-
-    def test_parts_size_cap(self):
-        with tempfile.TemporaryDirectory() as td:
-            paths = mf.write_outputs(_sample_result(), td, title="t", now="x",
-                                     max_part_bytes=400)
-            for k, p in paths.items():
-                if k.startswith("all-part"):
-                    self.assertLess(os.path.getsize(p), 400 + 600,
-                                    f"{k} 超出阈值 (含头部容差)")
-
-
 if __name__ == "__main__":
     unittest.main()

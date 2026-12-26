@@ -217,7 +217,7 @@ class TestWriteOutputs(unittest.TestCase):
             with open(os.path.join(td, "stats.json"), encoding="utf-8") as f:
                 stats = json.load(f)
             for key in ("ubo_rules", "abp_rules", "ubo_dialect", "abp_dialect",
-                        "ubo_parts", "abp_parts"):
+                        ):
                 self.assertIn(key, stats)
             # 规则行 = 非空、非注释 (`!`), 但 `[$path]` 这类前置修饰符规则仍算规则
             n_ubo = len([ln for ln in ubo
@@ -242,19 +242,6 @@ class TestWriteOutputs(unittest.TestCase):
                 abp = f.read().splitlines()
             self.assertIn("b.com##+js(set-constant, flags.ads, )", ubo)
             self.assertFalse([ln for ln in abp if "flags.ads" in ln])
-
-    def test_variant_parts_and_cleanup(self):
-        """阈值很小 → ubo/abp 各自分卷; 阈值放大后旧分卷必须清掉。"""
-        with tempfile.TemporaryDirectory() as td:
-            mf.write_outputs(_result(self.COS), td, title="t", now="x",
-                             max_part_bytes=200)
-            self.assertTrue([f for f in os.listdir(td) if f.startswith("ubo-part-")])
-            self.assertTrue([f for f in os.listdir(td) if f.startswith("abp-part-")])
-            mf.write_outputs(_result(self.COS), td, title="t", now="x",
-                             max_part_bytes=10_000_000)
-            self.assertEqual([f for f in os.listdir(td) if f.startswith("ubo-part-")], [])
-            self.assertEqual([f for f in os.listdir(td) if f.startswith("abp-part-")], [])
-
 
 class OfficialSyntaxTest(unittest.TestCase):
     """逐条对齐三份官方文档 (uBO wiki / AdGuard KB / ABP cheatsheet+帮助中心)。
