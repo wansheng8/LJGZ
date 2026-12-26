@@ -405,9 +405,6 @@ fetch('stats.json').then(r => {
   return r.json();
 }).then(s => {
   const el = document.getElementById('stats'); el.hidden = false;
-  renderParts('all.txt', s.all_parts);
-  renderParts('ubo.txt', s.ubo_parts);
-  renderParts('abp.txt', s.abp_parts);
   const f = n => n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n);
   const total = (s.domains_unique || 0) + (s.network_unique || 0) +
                  (s.cosmetic_unique || 0) + (s.exceptions_unique || 0);

@@ -66,27 +66,15 @@ def _chunk_by_bytes(lines: List[str], *, max_bytes: int) -> List[List[str]]:
 def _write_variant(outdir: str, title: str, now: str, name: str, kind: str,
                    body: List[str], max_part_bytes: int,
                    paths: Dict[str, str]) -> List[str]:
-    """写 <name>.txt; 超过 max_part_bytes 时切 <name>-part-NN.txt。
+    """写 <name>.txt (单文件, 不再分卷; 2026-12-26 用户要求取消分卷)。
 
-    返回分卷文件名列表 (不分卷则为空)。body 已按目标客户端方言归一。
+    max_part_bytes 参数保留仅为签名兼容 (不再触发切卷); 返回空列表。
+    body 已按目标客户端方言归一。
     """
-    for old in glob(os.path.join(outdir, f"{name}-part-*.txt")):
-        os.remove(old)                      # 卷数可能变少, 先清上一轮遗留
     p = os.path.join(outdir, name + ".txt")
     paths[name] = p
     _write(p, _header_lines(title, now, len(body), kind, abp=True) + body)
-    parts: List[str] = []
-    if os.path.getsize(p) > max_part_bytes:
-        chunks = _chunk_by_bytes(body, max_bytes=max_part_bytes - 4096)
-        for ix, chunk in enumerate(chunks, 1):
-            key = f"{name}-part-{ix:02d}"
-            paths[key] = os.path.join(outdir, key + ".txt")
-            parts.append(key + ".txt")
-            _write(paths[key],
-                   _header_lines(title, now, len(chunk),
-                                 f"{kind} 分卷 {ix}/{len(chunks)}", abp=True)
-                   + chunk)
-    return parts
+    return []
 
 
 # ---------------------------------------------------------------------------
@@ -204,7 +192,6 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
     · ubo.txt / abp.txt: 由 all.txt 派生, 只保留该客户端认得的语法
     · adguard.txt: AdGuard Home DNS 订阅
     · hosts.txt / domains.txt / whitelist.txt: DNS 层与纯域名
-    *-part-*.txt: 正文按 max_part_bytes 切卷, 每卷自带完整头部 (含
     [Adblock Plus 2.0] 首行), 多卷全部订阅 == 完整文件; 用于绕过
     jsDelivr 20MB 单文件上限。
     """
@@ -220,26 +207,9 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
     paths = {}
 
     all_body = res.all_blocks + res.all_network + res.all_cosmetic + res.all_exceptions
-    # 清理上一轮遗留的分卷文件 (本轮可能不再产生, 或卷数减少)
-    for old in glob(os.path.join(outdir, "all-part-*.txt")):
-        os.remove(old)
     paths["all"] = os.path.join(outdir, "all.txt")
     _write(paths["all"],
            _header_lines(title, now, n_all, "全格式", abp=True) + all_body)
-
-    # CDN 分卷 (jsDelivr 单文件 <20MB)
-    all_parts: List[str] = []
-    all_path_size = os.path.getsize(paths["all"])
-    if all_path_size > max_part_bytes:
-        chunks = _chunk_by_bytes(all_body, max_bytes=max_part_bytes - 4096)
-        for ix, chunk in enumerate(chunks, 1):
-            key = f"all-part-{ix:02d}"
-            paths[key] = os.path.join(outdir, key + ".txt")
-            all_parts.append(key + ".txt")
-            _write(paths[key],
-                   _header_lines(title, now, len(chunk),
-                                 f"全格式 分卷 {ix}/{len(chunks)}", abp=True)
-                   + chunk)
 
     paths["adguard"] = os.path.join(outdir, "adguard.txt")
     _write(paths["adguard"],
@@ -278,10 +248,6 @@ def write_outputs(res: MergeResult, outdir: str, *, title: str,
 
     paths["stats"] = os.path.join(outdir, "stats.json")
     import json as _json
-    # 分卷文件名随体积动态变化; 订阅页据此渲染分卷条目, 避免把卷数写死。
-    res.stats["all_parts"] = all_parts
-    res.stats["ubo_parts"] = ubo_parts
-    res.stats["abp_parts"] = abp_parts
     res.stats["ubo_rules"] = sum(1 for ln in ubo_body
                                  if ln and not ln.startswith("!"))
     res.stats["abp_rules"] = sum(1 for ln in abp_body
