@@ -46,3 +46,11 @@
   ubo_rules 2,028,732→1,017,402（−50%）、ubo.txt 61.46→38.95 MB、adguard.txt 30.17→7.63 MB、
   hosts 37.3→10.97 MB；分卷 4→3（ubo/all）、4→2（abp）
 - 试验历程：run #499 差分门禁失败 → 放宽；run #500 abb_probe 失败（advibe.click 随源消失）→ 补回 extra_rules
+
+
+## iteration-005 — 2026-12-26 — 清理「分卷」文档残留（取消分卷后的收尾）
+
+- README: 删 all-part-NN 行/分卷 bullet/test_parts_lifecycle 行; ubo/abp 行去 part-NN; jsDelivr 段与 58MB→40MB 修正; 发布状态行→run #503/5823cbf (43 源/1,017,409 rules/测试 490)
+- docs/syntax-matrix: 三处订阅列去 (+ *-part-NN.txt); jsDelivr 行改「大文件不能走 jsDelivr」
+- docs/index.html: 卡片文案去分卷提示（JS 里 partBox/renderParts 死代码未删 — 留待下轮）
+- 测试 490 OK / ruff OK
