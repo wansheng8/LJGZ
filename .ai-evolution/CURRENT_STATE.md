@@ -1,15 +1,14 @@
 # CURRENT_STATE
 
-- 分支：main（本地==origin，除本次迭代提交）
-- 最近迭代：iteration-003（2026-12-25）→ README 数字同步（测试 500 / run #494 ef21d67）
-- 测试：500 项（unittest；iteration-002 新增 test_no_ubol.py 2 项）
-- ruff：pass
-- 关键产物：all.txt / ubo.txt / abp.txt / adguard.txt / hosts.txt / domains.txt / whitelist.txt
-  （ubol.txt 及 ubol-part-01..03 已删除）
-- 上游源：48/48 ok
-- extra_rules：228 条
+- 分支：main（本地与 origin 同步）
+- 最近迭代：iteration-006（2026-12-26）→ docs/index.html 删 partBox/renderParts 死代码；README「48 个上游」→ 43
+- 测试：**490** 项（unittest，全过）；ruff pass
+- 产物（单文件，不分卷）：all.txt 39.93MB / ubo.txt 38.95MB / abp.txt 34.59MB / adguard.txt 7.63MB / hosts.txt / domains.txt / whitelist.txt
+- stats：ubo_rules 1,017,409 / abp_rules 971,472 / domains_unique 310,106 / network_unique 483,171 / cosmetic_unique 214,277
+- 上游源：**43/43 ok**（停用 5 个重叠 DNS 大表：hagezi-tif / hagezi-pro-plus / adrules-dns / oisd-full / adguard-dns-filter，`enabled=false` 可逆）
+- extra_rules：229 条
+- uBO Lite 已整体移除（tests/test_no_ubol.py 守护）；分卷机制已取消
 - 已知遗留（见 NEXT_TASKS.md）：
-  1. stats.json 里 ubol_* 字段将在下一轮 CI 构建后自然消失（当前本地残留可忽略）
-  2. data.bilibili.com 因上游例外被放弃整域拦截（DNS 层缺一条）
-  3. uBOL 相关文档清理（syntax-matrix §6 "MV3 硬上限" 表、blocking-limits §4 等已删/已改，残留需复查）
-  4. 浏览器层订阅（ubo.txt）的 YouTube/贴片等属客户端能力，非规则问题
+  1. `data.bilibili.com` 因上游例外被放弃整域拦截（DNS 层缺一条）
+  2. 浏览器层订阅（ubo.txt）的 YouTube 贴片属同域，DNS 层拦不了
+  3. 门禁过渡值待收紧：`--min-volume-ratio 0.45`（回 0.9）、`--max-removed-ratio 0.8`（回 0.2）——等新体积基线稳定 2-3 轮后

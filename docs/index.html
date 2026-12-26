@@ -340,7 +340,6 @@ const P = [
   t:'在 AdGuard Home 中作为第二个过滤器订阅（类型：精确/例外）；只覆盖上游例外，不是通用误杀兜底'},
 ];
 const grid = document.getElementById('grid');
-const partBox = {};   // 文件名 → 该卡片的地址容器, 分卷要渲染到对应卡片
 for (const p of P) {
   const c = document.createElement('div'); c.className = 'card';
   let rows = '';
@@ -357,24 +356,7 @@ for (const p of P) {
     `<div class="url">${rows}</div>` +
     `<div class="tip">${p.d}<br>▸ ${p.t}</div>` +
     `</div>`;
-  partBox[p.f] = c.querySelector('.url');
   grid.appendChild(c);
-}
-// 分卷数随体积动态变化, 由 stats.json 的 all_parts / ubo_parts / abp_parts 渲染,
-// 不在页面里写死卷数 (否则出现第 N 卷时订阅者会漏规则)。
-function renderParts(fname, parts) {
-  const box = partBox[fname];
-  if (!box || !Array.isArray(parts) || !parts.length) return;
-  box.querySelectorAll('.part-row').forEach(n => n.remove());
-  const ref = box.children[1] || null;
-  parts.forEach((name, i) => {
-    const d = document.createElement('div');
-    d.className = 'row part-row';
-    d.innerHTML = `<span class="tag alt">分卷 ${i + 1}/${parts.length}</span>` +
-      `<span class="addr" title="${PAGES + name}">${PAGES + name}</span>` +
-      `<button data-u="${PAGES + name}">[COPY]</button>`;
-    box.insertBefore(d, ref);
-  });
 }
 const toast = document.getElementById('toast');
 let toastTimer = null;
