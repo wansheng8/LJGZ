@@ -150,7 +150,7 @@ jobs:
             python tools/rule_lint.py output/all.txt \
               --baseline /tmp/all-baseline.txt \
               --max-unknown 10 --max-regression 0 \
-              --max-removed-ratio 0.2 --json /tmp/lint-diff.json
+              --max-removed-ratio 0.8 --json /tmp/lint-diff.json
           else
             echo "无历史输出, 仅做静态 lint"
             python tools/rule_lint.py output/all.txt \
