@@ -499,5 +499,71 @@ class TestSnippetToUbo(unittest.TestCase):
                                "abort-on-property-read, Object.prototype.loadImage)"])
 
 
+
+class TestUboOfficialParserDrops(unittest.TestCase):
+    """uBO 官方解析器 (src/js/static-filtering-parser.js, 2026-12-26 实测 86 条 error)
+    判 error 的形态必须在 to_ubo 丢弃, 否则 ubo.txt 里躺着客户端不解析的死规则。"""
+
+    def test_important_on_exception_dropped(self):
+        keep, st = dialects.to_ubo(["@@||a.com^$important"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-important-exception", st.reasons)
+
+    def test_document_with_value_dropped(self):
+        keep, st = dialects.to_ubo(["@@||a.com/x$subdocument,document=b.com"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-document-value", st.reasons)
+
+    def test_denyallow_without_domain_dropped(self):
+        keep, st = dialects.to_ubo(["/^advert/$denyallow=sm.cn"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-denyallow-without-domain", st.reasons)
+
+    def test_denyallow_with_domain_kept(self):
+        line = "/^advert/$denyallow=sm.cn,domain=example.com"
+        keep, st = dialects.to_ubo([line])
+        self.assertEqual(keep, [line])
+
+    def test_matchcase_nonregex_dropped(self):
+        keep, st = dialects.to_ubo(["||a.com/x.js$match-case"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-nonregex-matchcase", st.reasons)
+
+    def test_matchcase_regex_kept(self):
+        line = "/ads\\d+/$match-case"
+        keep, _ = dialects.to_ubo([line])
+        self.assertEqual(keep, [line])
+
+    def test_css_media_injection_dropped(self):
+        line = "a.com#$#@media (max-width: 500px) { .ad { display: none !important; } }"
+        keep, st = dialects.to_ubo([line])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-css-media", st.reasons)
+
+    def test_css_injection_attr_media_kept(self):
+        line = 'boxingscene.com#$#main > div.sticky[class*="@media"] { top: 0 !important; }'
+        keep, _ = dialects.to_ubo([line])
+        self.assertEqual(keep, [line])
+
+    def test_matches_property_dropped(self):
+        keep, st = dialects.to_ubo(["a.com##div:matches-property(offsetWidth=160)"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-matches-property", st.reasons)
+
+    def test_abp_pseudo_dropped(self):
+        keep, st = dialects.to_ubo(["a.com##.x:-abp-contains(Gesponsert)"])
+        self.assertEqual(keep, [])
+        self.assertIn("ubo-abp-pseudo", st.reasons)
+
+    def test_abp_contains_in_extended_rewritten(self):
+        keep, _ = dialects.to_ubo(["a.com#?#.x:abp-contains(y)"])
+        self.assertEqual(keep, ["a.com##.x:has-text(y)"])
+
+    def test_junk_url_suffix_dropped(self):
+        keep, st = dialects.to_ubo(["||a.com/x.js! url: https://example.com/list.txt"])
+        self.assertEqual(keep, [])
+        self.assertIn("upstream-junk", st.reasons)
+
+
 if __name__ == "__main__":
     unittest.main()

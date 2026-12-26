@@ -370,6 +370,17 @@ def _adg_html_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
 
 def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
     """返回 (新行 | None, 原因)。"""
+    # uBO 官方解析器 (src/js/static-filtering-parser.js, 2026-12-26 实测) 判 error 的形态:
+    #   - `#$#@media (...) {...}`: uBO wiki 无 @media CSS 注入语法 (2,840 条 `#$#sel{}` 通过)
+    #   - `:matches-property(...)`: uBO wiki Static extended filtering 无此操作符
+    #   - `##...:abp-contains(...)` / `:-abp-properties(...)` 等 ABP 伪类: uBO 不认识
+    if sep in ("#$#", "#@$#", "#$?#", "#@$?#") and body.lstrip().startswith("@media"):
+        return None, "ubo-css-media"
+    if ":matches-property(" in body:
+        return None, "ubo-matches-property"
+    if sep not in ("#?#", "#@?#") and re.search(
+            r":-?abp-(?:contains|properties|has|nth-ancestor|xpath)\b", body, re.I):
+        return None, "ubo-abp-pseudo"
     if sep in ("#%#", "#@%#"):
         if not body.startswith("//scriptlet("):
             return None, "adguard-js-injection"     # uBO 无裸 JS 注入
@@ -423,7 +434,7 @@ def _cosmetic_to_ubo(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
         # 但实测 `##…:-abp-contains(…)` 在 uBO 解析器里仍报 error (flags=4)
         # （`##…:has-text(…)` / `##…:contains(…)` 均通过），故统一显式改写为
         # `:has-text(` 再输出，实战 2,600+ 条上游规则由此从丢弃转为有效规则。
-        fixed = re.sub(r":-abp-contains\(", ":has-text(", fixed, flags=re.I)
+        fixed = re.sub(r":-?abp-contains\(", ":has-text(", fixed, flags=re.I)
         fixed = re.sub(r":contains\(", ":has-text(", fixed, flags=re.I)
         if _UBO_EXT_BAD.search(fixed) or _ubo_procedural_bad(fixed):
             return None, "abp-extended-pseudo"
@@ -455,6 +466,10 @@ def to_ubo(lines: List[str]) -> Tuple[List[str], DialectStats]:
             out.append(line)          # 注释/头部原样保留, 不计入规则数
             continue
         st.total += 1
+
+        if "! url:" in line:
+            st.drop("upstream-junk")          # 上游行尾混入 `! url: ...` 注释
+            continue
 
         html = _split_adg_html(line)
         if html is not None:
@@ -490,6 +505,25 @@ def to_ubo(lines: List[str]) -> Tuple[List[str], DialectStats]:
                     if n not in UBO_OPTIONS), None)
         if bad:
             st.drop("option:" + bad)
+            continue
+        # uBO 官方解析器 (src/js/static-filtering-parser.js:1363,1310) 判 error 的组合:
+        #   - `@@...$important`: important 只能用于 block 规则 (wiki Static filter syntax
+        #     "The filter option important means to ignore all exception filters")
+        #   - `@@...$document=x`: document 不带值 (parser: realBad = hasValue)
+        #   - `$denyallow` 必须同时有 `$domain=`/`$from=` (parser: DENYALLOW 检查 FROM 分支)
+        #   - `$match-case` 只对 regex 模式有效 (parser: realBad = isRegexPattern() === false)
+        names = set(map(_token_name, split_mod_tokens(mods)))
+        if line.startswith("@@") and "important" in names:
+            st.drop("ubo-important-exception")
+            continue
+        if line.startswith("@@") and re.search(r"(?:^|[$,])document=", mods):
+            st.drop("ubo-document-value")
+            continue
+        if "denyallow" in names and not ({"domain", "from"} & names):
+            st.drop("ubo-denyallow-without-domain")
+            continue
+        if "match-case" in names and not pattern.lstrip("@").startswith("/"):
+            st.drop("ubo-nonregex-matchcase")
             continue
         out.append(line)
         st.kept += 1

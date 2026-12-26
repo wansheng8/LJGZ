@@ -116,6 +116,10 @@ jobs:
           if grep -qE '^#@?#\+js\(' output/ubo.txt; then echo "ubo.txt 存在无域名 ##+js(...), uBO 会忽略"; exit 1; fi
           if grep -qE '\$(~)?(stealth|cookie|genericblock|webrtc)\b' output/ubo.txt; then
             echo "ubo.txt 残留 uBO 不认的选项"; exit 1; fi
+          if grep -qE '^@@.*[$]important' output/ubo.txt; then echo "ubo.txt 存在 @@...$important (uBO 解析器 error)"; exit 1; fi
+          if grep -qF '#$#@media' output/ubo.txt; then echo "ubo.txt 存在 #$#@media (uBO 无 @media CSS 注入)"; exit 1; fi
+          if grep -qF ':matches-property(' output/ubo.txt; then echo "ubo.txt 存在 :matches-property (uBO 无此操作符)"; exit 1; fi
+          if grep -qE ':(-)?abp-(contains|properties|has)\(' output/ubo.txt; then echo "ubo.txt 存在 ABP 伪类残留"; exit 1; fi
           # `#$#scriptletName args` 是 ABP 官方 snippet 语法 (cheatsheet
           # "Snippet filters": "For a snipet filter, the separator is #$#"),
           # 允许保留; 只有 `sel{decl}` 形态的 AdGuard CSS 注入与 `#$?#` 必须为 0。
