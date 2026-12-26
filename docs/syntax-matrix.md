@@ -128,9 +128,9 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 
 | 客户端 | 订阅链接 | 能用的语法（官方依据） | 用不了 / 会出事的写法 |
 |---|---|---|---|
-| uBlock Origin（完整版，MV2 / Firefox） | `output/ubo.txt`（+ `ubo-part-NN.txt`） | `##+js(...)` 脚本注入、`##^` HTML 过滤（uBO wiki `ubowiki.md:163/1371/1429`）、`#$#sel{decl}` CSS 注入（uBO 内部转换）、ABP 全量网络选项 | `#%#` 裸 JS、`#?#` 的 ABP 伪类（构建期已丢弃/改写）；`$stealth`、`$cookie` 等 AdGuard 专有选项（uBO wiki 无此节，见 §3.2） |
-| AdGuard 浏览器扩展 | `output/all.txt`（+ `all-part-NN.txt`） | AdGuard 是三家超集：`#%#//scriptlet()`、`#$#` CSS 注入、`#?#` 扩展 CSS、`##^`、`$stealth`、`$cookie`、`$removeparam`、`$redirect`…（AdGuard KB create-own-filters） | 无（全量超集） |
-| Adblock Plus 4.x | `output/abp.txt`（+ `abp-part-NN.txt`） | 网络语法 + `#?#` 扩展 CSS（必须绑域名）+ `#$#snippetName args`（ABP cheatsheet「Snippet filters」）；`$csp`（3.1+）、`$rewrite=abp-resource:`（3.5+）；条件词只认 `third-party` / `~third-party` | `##+js(...)` / `#%#` / `##^`（ABP 无脚本注入、无 HTML 过滤）；`#$#sel{decl}`（ABP 把 `#$#` 当 snippet，CSS 注入会被当 snippet 解析）；`$removeparam` / `$redirect` / `$all` / `$stealth` / `$cookie`；**abp.txt 已是 ABP 解析器实测 0 非法的形态**：`3p`/`1p`/`first-party`/`~3p` 已改写（ABP 不认缩写，只认 `third-party`/`~third-party`）、`object-subrequest`→`object`（ABP 4.x 已移除该类型）、`$domain=` 非 ASCII 域转 punycode、短于 ABP 下限的通用 URL（`||ad.`/`||gg.`）与无域 `#?#` 已丢弃 |
+| uBlock Origin（完整版，MV2 / Firefox） | `output/ubo.txt` | `##+js(...)` 脚本注入、`##^` HTML 过滤（uBO wiki `ubowiki.md:163/1371/1429`）、`#$#sel{decl}` CSS 注入（uBO 内部转换）、ABP 全量网络选项 | `#%#` 裸 JS、`#?#` 的 ABP 伪类（构建期已丢弃/改写）；`$stealth`、`$cookie` 等 AdGuard 专有选项（uBO wiki 无此节，见 §3.2） |
+| AdGuard 浏览器扩展 | `output/all.txt` | AdGuard 是三家超集：`#%#//scriptlet()`、`#$#` CSS 注入、`#?#` 扩展 CSS、`##^`、`$stealth`、`$cookie`、`$removeparam`、`$redirect`…（AdGuard KB create-own-filters） | 无（全量超集） |
+| Adblock Plus 4.x | `output/abp.txt` | 网络语法 + `#?#` 扩展 CSS（必须绑域名）+ `#$#snippetName args`（ABP cheatsheet「Snippet filters」）；`$csp`（3.1+）、`$rewrite=abp-resource:`（3.5+）；条件词只认 `third-party` / `~third-party` | `##+js(...)` / `#%#` / `##^`（ABP 无脚本注入、无 HTML 过滤）；`#$#sel{decl}`（ABP 把 `#$#` 当 snippet，CSS 注入会被当 snippet 解析）；`$removeparam` / `$redirect` / `$all` / `$stealth` / `$cookie`；**abp.txt 已是 ABP 解析器实测 0 非法的形态**：`3p`/`1p`/`first-party`/`~3p` 已改写（ABP 不认缩写，只认 `third-party`/`~third-party`）、`object-subrequest`→`object`（ABP 4.x 已移除该类型）、`$domain=` 非 ASCII 域转 punycode、短于 ABP 下限的通用 URL（`||ad.`/`||gg.`）与无域 `#?#` 已丢弃 |
 | AdGuard Home / AdGuard DNS | `output/adguard.txt` | `||d^` + DNS 修饰符（`$dnstype`、`$denyallow` 等）+ DNS 白名单（AdGuard KB DNS filtering syntax） | 元素隐藏 / 脚本注入（DNS 层不执行） |
 | Pi-hole / hosts / 路由器 | `output/hosts.txt` | 只有 `0.0.0.0 domain` | 整个浏览器语法层 |
 | Cloudflare Gateway / NextDNS | `output/domains.txt` | 纯域名，一行一域 | 同上 |
@@ -155,7 +155,7 @@ ABP 文档**没有**列出的常见项：`badfilter`、`important`、`font`、`m
 | `MAX_NUMBER_OF_REGEX_RULES`（动态/静态分开计） | 1000 | 同上 `chrome_dnr.html:5867`（正文 `:4717`） |
 | `GUARANTEED_MINIMUM_STATIC_RULES` | 30000 | 同上 `chrome_dnr.html:5829`（正文 `:4682`） |
 | Safari 单 content blocker 上限：AdGuard 拆 6 块、每块最多 50,000 条 | — | AdGuard KB「Safari extensions」 |
-| jsDelivr 单文件 >20 MB 直接 `403 File size exceeded the configured limit of 20 MB` | — | 实测（见 README）；只能订分卷 |
+| jsDelivr 单文件 >20 MB 直接 `403 File size exceeded the configured limit of 20 MB` | — | 实测（见 README）；大文件不能走 jsDelivr |
 
 **产物规模以 `output/stats.json` 为准**（`ubo_rules` / `abp_rules` 等），文档不写死字节数。
 
