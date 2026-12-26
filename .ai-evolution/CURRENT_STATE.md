@@ -3,8 +3,8 @@
 - 分支：main（本地与 origin 同步）
 - 最近迭代：iteration-008（2026-12-26）→ 全项目检查 scorecard 全绿 + 陈旧数字修复 (README 发布状态 / blocking-limits 43 源 / KB)
 - 测试：**502** 项（unittest，全过）；ruff pass
-- 产物（单文件，不分卷）：all.txt 38.90MB / ubo.txt 37.93MB / abp.txt 33.61MB / adguard.txt 7.32MB (git blob) / hosts.txt / domains.txt / whitelist.txt
-- stats：ubo_rules 1,017,342 / abp_rules 971,490 / domains_unique 310,131 / network_unique 483,171 / cosmetic_unique 214,277 / exceptions 17,058
+- 产物（单文件，不分卷）：all.txt 38.90MB / ubo.txt 37.93MB / abp.txt 33.61MB / adguard.txt 7.32MB (git blob, build 3a3c963) / hosts.txt / domains.txt / whitelist.txt
+- stats：ubo_rules 1,017,345 / abp_rules 971,493 / domains_unique 310,131 / network_unique 483,171 / cosmetic_unique 214,277 / exceptions 17,058
 - 上游源：**43/43 ok**（停用 5 个重叠 DNS 大表：hagezi-tif / hagezi-pro-plus / adrules-dns / oisd-full / adguard-dns-filter，`enabled=false` 可逆）
 - extra_rules：229 条
 - uBO Lite 已整体移除（tests/test_no_ubol.py 守护）；分卷机制已取消
