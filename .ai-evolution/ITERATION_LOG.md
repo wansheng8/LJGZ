@@ -62,3 +62,12 @@
 - README: 「48 个上游」→「43 个」（2 处）；无旧体积/旧规则数残留（grep 复核）
 - .ai-evolution/CURRENT_STATE.md 重写为现状态（490 项 / 43 源 / 单文件产物 / 门禁过渡值）；NEXT_TASKS.md 重排（T-008 收紧门禁, T-009 bilibili, T-010 extra_rules 审计）
 - 测试 490 OK / ruff OK；index.html JS 语法 node 校验 OK
+
+
+## iteration-007 — 2026-12-26 — 生成订阅的官方解析器全量验证 + uBO 86 条 error 清零
+
+- 用官方解析器读生成产物: agtree (all.txt) 1,024,426 行 0 err; adblockpluscore (abp.txt) 971,352 行 0 err; uBO 官方 static-filtering-parser.js (master, 170,336 B) 读 ubo.txt 1,017,216 行 → **86 err**
+- 86 条分类 (parser 实测): @@…$important 10 / $document=x 1 / $denyallow 无 domain 2 / 非 regex $match-case 3 / #$#@media 41 / :matches-property( 18 / ABP 伪类 (:abp-contains 等) 9 / `! url:` 垃圾 2
+- 修: ljgz/dialects.py to_ubo 与 _cosmetic_to_ubo 加 8 个 drop 原因 (ubo-important-exception / ubo-document-value / ubo-denyallow-without-domain / ubo-nonregex-matchcase / ubo-css-media / ubo-matches-property / ubo-abp-pseudo / upstream-junk); #?# 分支 `:-?abp-contains(` 改写兼容 :abp-contains
+- 测试 +12 → 502; CI 守卫加 4 条 grep (update.yml 分客户端方言自检); README 490→502 x6
+- CI #507 全绿 → 构建 d2ed570 → 复测: ubo.txt 0 err / all 0 err / abp 0 err

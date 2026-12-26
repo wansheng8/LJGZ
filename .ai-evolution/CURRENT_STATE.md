@@ -1,8 +1,8 @@
 # CURRENT_STATE
 
 - 分支：main（本地与 origin 同步）
-- 最近迭代：iteration-006（2026-12-26）→ docs/index.html 删 partBox/renderParts 死代码；README「48 个上游」→ 43
-- 测试：**490** 项（unittest，全过）；ruff pass
+- 最近迭代：iteration-007（2026-12-26）→ uBO 官方解析器 86 条 error 清零（to_ubo 加 8 个 drop 原因）+ 12 测试
+- 测试：**502** 项（unittest，全过）；ruff pass
 - 产物（单文件，不分卷）：all.txt 39.93MB / ubo.txt 38.95MB / abp.txt 34.59MB / adguard.txt 7.63MB / hosts.txt / domains.txt / whitelist.txt
 - stats：ubo_rules 1,017,409 / abp_rules 971,472 / domains_unique 310,106 / network_unique 483,171 / cosmetic_unique 214,277
 - 上游源：**43/43 ok**（停用 5 个重叠 DNS 大表：hagezi-tif / hagezi-pro-plus / adrules-dns / oisd-full / adguard-dns-filter，`enabled=false` 可逆）
