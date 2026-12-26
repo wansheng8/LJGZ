@@ -185,7 +185,7 @@ jobs:
         run: |
           if git cat-file -e HEAD:output/stats.json 2>/dev/null; then
             git show HEAD:output/stats.json > /tmp/prev-stats.json
-            python -m ljgz.gate output/stats.json --prev /tmp/prev-stats.json --json /tmp/gate.json
+            python -m ljgz.gate output/stats.json --prev /tmp/prev-stats.json --json /tmp/gate.json --min-volume-ratio 0.45
           else
             echo "无上一版 stats.json, 跳过体积比较"
             python -m ljgz.gate output/stats.json --json /tmp/gate.json
