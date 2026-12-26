@@ -36,3 +36,13 @@
   体积 61,456,485 / 57,092,760 / 62,428,254 B
 - 扫描结论：stats 健康（upstream_invalid 90/3.47M=0.0026%、unknown_mods_total 0、integrity_warnings []）
 - 测试 500 OK；ruff pass
+
+
+## iteration-004 — 2026-12-26 — 精简上游：停用 5 个重叠 DNS 大表（用户要求，体积减半）
+
+- config: hagezi-tif / hagezi-pro-plus / adrules-dns / oisd-full / adguard-dns-filter enabled=false（48→43 源）
+- update.yml: 过渡放宽 体积门禁 0.45、差分 --max-removed-ratio 0.8；补回 extra_rules ||advibe.click^
+- 结果（run #501 全绿，build b11735c）：domains_unique 1,318,941→310,106（−76.5%）、
+  ubo_rules 2,028,732→1,017,402（−50%）、ubo.txt 61.46→38.95 MB、adguard.txt 30.17→7.63 MB、
+  hosts 37.3→10.97 MB；分卷 4→3（ubo/all）、4→2（abp）
+- 试验历程：run #499 差分门禁失败 → 放宽；run #500 abb_probe 失败（advibe.click 随源消失）→ 补回 extra_rules
