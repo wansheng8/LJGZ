@@ -63,7 +63,7 @@ data.cm_info.ads`、`set-constant ...AD_DESTROY` 这一类），广告仍在，�
 
 ## 3. 拦不住的第二类：源抓取稳定性
 
-48 个上游源里，大列表（EasyList China、adrules、anti-AD 等）单文件 3–10 MB，本地并发 6 路
+43 个上游源里，大列表（EasyList China、adrules、anti-AD 等）单文件 3–10 MB，本地并发 6 路
 抓取时偶发超时/限流：
 
 | 场景 | 结果 |

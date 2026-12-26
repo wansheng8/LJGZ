@@ -71,3 +71,15 @@
 - 修: ljgz/dialects.py to_ubo 与 _cosmetic_to_ubo 加 8 个 drop 原因 (ubo-important-exception / ubo-document-value / ubo-denyallow-without-domain / ubo-nonregex-matchcase / ubo-css-media / ubo-matches-property / ubo-abp-pseudo / upstream-junk); #?# 分支 `:-?abp-contains(` 改写兼容 :abp-contains
 - 测试 +12 → 502; CI 守卫加 4 条 grep (update.yml 分客户端方言自检); README 490→502 x6
 - CI #507 全绿 → 构建 d2ed570 → 复测: ubo.txt 0 err / all 0 err / abp 0 err
+
+
+## iteration-008 — 2026-12-26 — 全项目检查 (scorecard)
+
+- upstream: 43/43 ok, failed 0, unknown_mods_total 0, integrity_warnings []
+- pipeline_gate: AST 不可解析 90/1,618,335 = 0.0056% | gate OK
+- rule_lint: all/ubo/abp/adguard 全部 OK; match_probe 161/161; abb_probe OK; adt_probe OK
+- 工程: unittest 502 OK, ruff OK
+- CI: 更新过滤规则 #507 success, 夜间模糊测试 #16 success, Live Benchmark #11 success, 清理仓库历史 #1 success
+- 发布: 8 个 URL 全 200 且 Content-Length == git blob (all 38,903,546 / ubo 37,925,309 / abp 33,614,538 / adguard 7,323,550 / hosts 10,602,296 / domains 7,667,760 / whitelist 456 / stats 18,086); published stats == repo stats
+- 头/自洽: ! Rules: 1,024,637 == 规则行数; badges 一致 (102.5万 / 36.7万 / 11:33)
+- 发现并修复陈旧数字: README 发布状态(#503→#507, d2ed570, 新字节) ; docs/blocking-limits.md:66 48→43 源; CURRENT_STATE 数字
