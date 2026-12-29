@@ -115,6 +115,41 @@ class TestUboDialect(unittest.TestCase):
         self.assertEqual(self._ubo(line)[0], [line])
 
 
+class TestAbpSnippetMirror(unittest.TestCase):
+    """uBO/AdGuard scriptlet → ABP `#$#snippet` 镜像 (反广告拦截反制进 abp.txt)。"""
+
+    def test_ubo_json_prune_to_abp_snippet(self):
+        out, _ = dialects.to_abp(
+            ["youtube.com##+js(json-prune, playerResponse.adPlacements playerResponse.playerAds)"])
+        self.assertEqual(out, ["youtube.com#$#json-prune 'playerResponse.adPlacements playerResponse.playerAds'"])
+
+    def test_alias_acs_maps_to_abp_name(self):
+        out, _ = dialects.to_abp(["a.com##+js(acs, document.createElement)"])
+        self.assertEqual(out, ["a.com#$#abort-current-inline-script document.createElement"])
+
+    def test_prevent_window_open_alias(self):
+        out, _ = dialects.to_abp(["a.com##+js(nowoif, popjump, 1)"])
+        self.assertEqual(out, ["a.com#$#prevent-window-open popjump 1"])
+
+    def test_unsupported_scriptlet_stays_dropped(self):
+        out, st = dialects.to_abp(["a.com##+js(trusted-edit-inbound-object, x)"])
+        self.assertEqual(out, [])
+        self.assertIn("not-abp-syntax", st.reasons)
+
+    def test_exception_plus_js_dropped(self):
+        out, st = dialects.to_abp(["a.com#@#+js(json-prune, x)"])
+        self.assertEqual(out, [])
+        self.assertIn("not-abp-syntax", st.reasons)
+
+    def test_adguard_scriptlet_to_abp_snippet(self):
+        out, _ = dialects.to_abp(["a.com#%#//scriptlet('json-prune', 'ads')"])
+        self.assertEqual(out, ["a.com#$#json-prune ads"])
+
+    def test_arg_with_single_quote_dropped(self):
+        out, _ = dialects.to_abp(["a.com##+js(json-prune, it's)"])
+        self.assertEqual(out, [])
+
+
 class TestAbpDialect(unittest.TestCase):
     def _abp(self, *lines):
         return dialects.to_abp(list(lines))

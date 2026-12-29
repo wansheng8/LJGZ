@@ -106,6 +106,113 @@ ABP_RENAME = {
 }
 
 
+# ---------------------------------------------------------------------------
+# ABP snippet 镜像: uBO/AdGuard scriptlet → ABP `#$#snippet` (反广告拦截反制由此进 abp.txt)
+# ---------------------------------------------------------------------------
+# ABP snippet 库 45 个 — 官方文档 help.adblockplus.org「Snippet filters tutorial」
+# (adblock-plus-help-center/snippet-filters-tutorial, 2026-12-29 抓取: 每个小节
+#  "Since: Adblock Plus x.y" 的 snippet 名)。
+ABP_SNIPPETS = frozenset({
+    "abort-current-inline-script", "abort-on-iframe-property-read",
+    "abort-on-iframe-property-write", "abort-on-property-read",
+    "abort-on-property-write", "array-override", "blob-override",
+    "cookie-remover", "debug", "elements", "evaluator", "event-override",
+    "freeze-element", "hide-if-canvas-contains", "hide-if-contains",
+    "hide-if-contains-and-matches-style", "hide-if-contains-image",
+    "hide-if-contains-similar-text", "hide-if-contains-visible-text",
+    "hide-if-has-and-matches-style", "hide-if-labelled-by",
+    "hide-if-matches-computed-xpath", "hide-if-matches-xpath",
+    "hide-if-matches-xpath3", "hide-if-shadow-contains", "hide-if-svg-contains",
+    "json-override", "json-prune", "map-override", "override-property-read",
+    "prevent-element-src-loading", "prevent-listener", "prevent-window-open",
+    "profile", "replace-argument", "replace-fetch-request",
+    "replace-fetch-response", "replace-outbound-value", "replace-xhr-request",
+    "replace-xhr-response", "simulate-mouse-event", "skip-video",
+    "strip-fetch-query-parameter", "timer-override", "trace",
+})
+
+# uBO scriptlet 别名 → 规范名 (uBlock src/js/resources/*.js builtinScriptlets 的
+# name / aliases 字段, master 2026-12-29 抓取; 只录与 ABP snippet 名有交集的)。
+UBO_SCRIPTLET_ALIASES = {
+    "aopr": "abort-on-property-read",
+    "aopw": "abort-on-property-write",
+    "acs": "abort-current-script",
+    "acis": "abort-current-script",
+    "abort-current-inline-script": "abort-current-script",
+    "nowoif": "prevent-window-open",
+    "no-window-open-if": "prevent-window-open",
+    "window.open-defuser": "prevent-window-open",
+}
+# uBO 规范名 → ABP snippet 名 (两者改名的一对)
+UBO_TO_ABP_SNIPPET = {"abort-current-script": "abort-current-inline-script"}
+
+
+def _abp_quote(a: str) -> str:
+    """ABP snippet 参数: 纯标识符原样, 其余(空白/$/引号/逗号等)包单引号。"""
+    if a == "":
+        return "''"
+    if re.fullmatch(r"[A-Za-z0-9_.*-]+", a):
+        return a
+    return "'" + a + "'"
+
+
+def _abp_snippet_from_js(dom: str, sep: str, body: str) -> Optional[str]:
+    """uBO `dom##+js(name, args)` → ABP `dom#$#abp-name args`。
+
+    仅当脚本名 (uBO 别名→规范名→ABP 名) 在 ABP snippet 库里才转换;
+    `#@#+js(...)` ABP 没有 snippet 例外语法 → 不转。参数含单引号时不转 (ABP
+    snippet 参数用单引号包裹, 内嵌单引号无法安全表达)。
+    """
+    if sep != "##" or dom in ("", "*") or not body.endswith(")"):
+        return None
+    parts = _split_args_quoted(body[4:-1])
+    if not parts:
+        return None
+    name = parts[0].strip()
+    canon = UBO_SCRIPTLET_ALIASES.get(name, name)
+    abp_name = UBO_TO_ABP_SNIPPET.get(canon, canon)
+    if abp_name not in ABP_SNIPPETS:
+        return None
+    args = []
+    for a in parts[1:]:
+        a = a.strip()
+        if len(a) >= 2 and a[0] == a[-1] and a[0] in "'\"":
+            a = a[1:-1]
+        if "'" in a:
+            return None
+        args.append(_abp_quote(a))
+    tail = (" " + " ".join(args)) if args else ""
+    return f"{dom}#$#{abp_name}{tail}"
+
+
+def _abp_snippet_from_scriptlet(dom: str, sep: str, body: str) -> Optional[str]:
+    """AdGuard `dom#%#//scriptlet('name', 'a1', ...)` → ABP `dom#$#name a1 ...`。"""
+    if sep != "#%#" or dom in ("", "*"):
+        return None
+    if not body.startswith("//scriptlet(") or not body.endswith(")"):
+        return None
+    parts = _split_args_quoted(body[len("//scriptlet("):-1])
+    if not parts:
+        return None
+    n0 = parts[0].strip()
+    if len(n0) >= 2 and n0[0] == n0[-1] and n0[0] in "'\"":
+        n0 = n0[1:-1]
+    canon = UBO_SCRIPTLET_ALIASES.get(n0, n0)
+    abp_name = UBO_TO_ABP_SNIPPET.get(canon, canon)
+    if abp_name not in ABP_SNIPPETS:
+        return None
+    args = []
+    for a in parts[1:]:
+        a = a.strip()
+        if len(a) >= 2 and a[0] == a[-1] and a[0] in "'\"":
+            a = a[1:-1]
+        if "'" in a:
+            return None
+        args.append(_abp_quote(a))
+    tail = (" " + " ".join(args)) if args else ""
+    return f"{dom}#$#{abp_name}{tail}"
+
+
 def _abp_rename_token(tok: str) -> Tuple[str, bool]:
     """把单个修饰符 token 改写成 ABP 解析器认的写法, 处理 `~` 取反与 `=value`。
 
@@ -536,8 +643,13 @@ def to_ubo(lines: List[str]) -> Tuple[List[str], DialectStats]:
 
 def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]:
     if sep in ("##", "#@#"):
-        if body.startswith("+js(") or body.startswith("^"):
-            # `+js(...)` 在 ABP 里是非法选择器; `##^` 是 uBO/AdGuard 的 HTML 过滤
+        if body.startswith("+js("):
+            conv = _abp_snippet_from_js(dom, sep, body)
+            if conv is not None:
+                return conv, "ubo-js-to-abp-snippet"
+            return None, "not-abp-syntax"
+        if body.startswith("^"):
+            # `##^` 是 uBO/AdGuard 的 HTML 过滤, ABP 没有
             return None, "not-abp-syntax"
         if _ABP_EXT_BAD.search(body):
             # `:style(...)` / `:remove()` 等 uBO/AdGuard 动作算子, ABP 不认
@@ -555,6 +667,11 @@ def _cosmetic_to_abp(dom: str, sep: str, body: str) -> Tuple[Optional[str], str]
             # `#@?#` 在 ABP 文档出现 0 次 → 归一成文档写法, 语义不变
             return f"{dom}#@#{body}", "ext-css-exception-to-#@#"
         return f"{dom}{sep}{body}", "kept"    # ABP 的扩展 CSS
+    if sep in ("#%#", "#@%#"):
+        conv = _abp_snippet_from_scriptlet(dom, sep, body)
+        if conv is not None:
+            return conv, "ag-scriptlet-to-abp-snippet"
+        return None, "not-abp-syntax"
     if sep in ("#$?#", "#@$?#"):
         # AdGuard 的"扩展 CSS + CSS 注入", ABP 只有 `#?#` 扩展 CSS, 无 CSS 注入
         return None, "abp-css-injection-unsupported"
