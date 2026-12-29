@@ -69,6 +69,30 @@ class TestUpstreamIntegrity(unittest.TestCase):
         self.assertEqual(mf.upstream_integrity_warnings({}, {"a": 1}), [])
 
 
+class TestTruncatedSourcesRetry(unittest.TestCase):
+    def test_byte_drop_detected(self):
+        prev = {"sources": [{"name": "adguard-tracking", "bytes": 20_000_000}]}
+        reports = {"adguard-tracking": {"status": "ok", "bytes": 6_000_000}}
+        self.assertEqual(mf.truncated_sources(reports, prev), ["adguard-tracking"])
+
+    def test_normal_failed_and_small_ignored(self):
+        prev = {"sources": [
+            {"name": "normal", "bytes": 1_000_000},
+            {"name": "fail", "bytes": 2_000_000},
+            {"name": "small", "bytes": 50_000},
+        ]}
+        reports = {
+            "normal": {"status": "ok", "bytes": 900_000},
+            "fail": {"status": "failed", "bytes": 0},
+            "small": {"status": "ok", "bytes": 10},
+        }
+        self.assertEqual(mf.truncated_sources(reports, prev), [])
+
+    def test_no_prev_stats_no_flag(self):
+        self.assertEqual(
+            mf.truncated_sources({"a": {"status": "ok", "bytes": 1}}, {}), [])
+
+
 class TestPipelineGate(unittest.TestCase):
     def _stats(self, **over):
         stats = {

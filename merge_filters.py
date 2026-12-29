@@ -12,6 +12,7 @@ from __future__ import annotations
 import json as _json
 import os
 import sys
+import time
 from typing import Dict
 
 from ljgz import __version__, sourcecache
@@ -70,6 +71,29 @@ def upstream_integrity_warnings(prev_stats: dict, current: dict) -> list:
     return warnings
 
 
+# 下载层截断判定: 对端发布中途会返回 HTTP 200 的"半截文件" (2026-12-28 run #519:
+# adguard-tracking 548,000 → 185,067 条, 下降 66.2%)。规则数对比的完整性门禁会拦,
+# 但那一轮就废了; 这里先在下载入口按上一版字节数自检, 命中的源当场重下。
+_BYTE_DROP_RATIO = 0.5
+_BYTE_MIN_BYTES = 100_000
+
+
+def truncated_sources(reports: dict, prev_stats: dict) -> list:
+    """返回疑似截断的源名: 本次 status=ok 但字节数 < 上一版 × _BYTE_DROP_RATIO。"""
+    prev = {}
+    for r in (prev_stats or {}).get("sources") or []:
+        if isinstance(r, dict) and isinstance(r.get("bytes"), int):
+            prev[r.get("name")] = r["bytes"]
+    out = []
+    for name, rep in sorted((reports or {}).items()):
+        if not isinstance(rep, dict) or rep.get("status") != "ok":
+            continue
+        old = prev.get(name, 0)
+        if old >= _BYTE_MIN_BYTES and (rep.get("bytes") or 0) < old * _BYTE_DROP_RATIO:
+            out.append(name)
+    return out
+
+
 def run(config_path: str, *, outdir: str, transport=None,
         retries: int = 3, retry_delay: float = 2.0,
         max_workers: int = 6, cache_dir: str = None) -> dict:
@@ -119,6 +143,28 @@ def run(config_path: str, *, outdir: str, transport=None,
                 else:
                     print(f"[warn] 源下载失败, 跳过: {src['name']} "
                           f"— {rep['error']}", file=sys.stderr)
+
+    # 疑似截断源: 立即重下一次 (间隔 10s / 20s), 取字节数较大的一次;
+    # 仍截断就按原样继续 —— 完整性门禁随后会拦下并报出源名, 不静默放行。
+    suspects = truncated_sources(reports, prev_stats)
+    if suspects:
+        print(f"[warn] 疑似截断 (字节数较上一版骤降), 重试下载: {', '.join(suspects)}",
+              file=sys.stderr)
+        for src in sources:
+            if src["name"] not in suspects:
+                continue
+            rep = reports[src["name"]]
+            for attempt in range(2):
+                if retry_delay > 0:
+                    time.sleep(retry_delay * (5 * (attempt + 1)))   # 10s, 20s
+                again = fetch_source(src, transport=transport,
+                                     retry_delay=retry_delay)
+                if again.get("status") == "ok" and \
+                        (again.get("bytes") or 0) > (rep.get("bytes") or 0):
+                    rep = again
+                    reports[src["name"]] = rep
+                    texts[src["url"]] = rep["text"]
+                    sourcecache.save(cache_dir, src["name"], rep["text"])
 
     failed = [{"name": rep["name"], "error": rep["error"]}
               for rep in reports.values() if rep["status"] == "failed"]
