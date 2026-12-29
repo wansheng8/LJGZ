@@ -225,6 +225,8 @@ def _normalize_source(src: dict, url: str) -> dict:
         "name": name,
         "url": url,
         "critical": critical,
+        # 上游已确认的结构性缩水 (如 AdGuard 重构 filter 3): 完整性门禁不告警
+        "allow_shrink": bool(src.get("allow_shrink", False)),
         "timeout": _pick_number(src, "timeout", DEFAULT_TIMEOUT,
                                 lo=1, hi=300, integer=False),
         "retries": _pick_number(src, "retries", DEFAULT_RETRIES, lo=1, hi=6),

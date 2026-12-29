@@ -104,6 +104,18 @@ class TestAllowShrinkSources(unittest.TestCase):
                 if w["name"] not in allow]
         self.assertEqual(kept, ["b"])
 
+    def test_load_sources_preserves_allow_shrink(self):
+        cfg = {"title": "t", "sources": [{"name": "x",
+                "url": "https://e.com/a.txt", "allow_shrink": True}]}
+        fd, path = tempfile.mkstemp(suffix=".json", text=True)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(cfg, fh)
+        try:
+            srcs = mf.load_sources(path)
+        finally:
+            os.remove(path)
+        self.assertTrue(srcs[0]["allow_shrink"])
+
     def test_allow_shrink_empty(self):
         self.assertEqual(mf.allowed_shrink_sources([]), set())
         self.assertEqual(mf.allowed_shrink_sources([{"name": "x"}]), set())
