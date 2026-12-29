@@ -38,7 +38,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 | 场景 | 首选 (GitHub Pages) | 备选 (ghproxy 镜像；jsDelivr 仅白名单) | 备用 (Raw) |
 |---|---|---|---|
 | 🧩 **uBlock Origin**<br><sub>uBO 完整版 · Firefox / MV2 浏览器</sub> | [**ubo.txt**](https://wansheng8.github.io/LJGZ/ubo.txt)<br><sub>脚本注入已转 `##+js(...)` · 约 57MB</sub> | [ubo.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) | [ubo.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/ubo.txt) |
-| 🧩 **AdGuard 浏览器扩展**<br><sub>AdGuard for Chrome / Edge / Firefox</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>AdGuard 方言超集 · 约 40MB</sub> | [all.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
+| 🧩 **AdGuard 浏览器扩展**<br><sub>AdGuard for Chrome / Edge / Firefox</sub> | [**all.txt**](https://wansheng8.github.io/LJGZ/all.txt)<br><sub>AdGuard 方言超集 · 约 26MB</sub> | [all.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) | [all.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/all.txt) |
 | 🧩 **Adblock Plus**<br><sub>ABP 4.x · 不支持脚本注入</sub> | [**abp.txt**](https://wansheng8.github.io/LJGZ/abp.txt)<br><sub>已剥离 `#%#` / `##+js` / CSS 注入 · 保留 ABP snippet · 约 53MB</sub> | [abp.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) | [abp.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/abp.txt) |
 | 🕳 **Pi-hole / hosts**<br><sub>Pi-hole · SwitchHosts · 路由器</sub> | [hosts.txt](https://wansheng8.github.io/LJGZ/hosts.txt) | [hosts.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/hosts.txt) |
 | 🏠 **AdGuard Home**<br><sub>AdGuard Home · AdGuard DNS</sub> | [adguard.txt](https://wansheng8.github.io/LJGZ/adguard.txt) | [adguard.txt](https://ghproxy.net/https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) | [adguard.txt](https://raw.githubusercontent.com/wansheng8/LJGZ/main/output/adguard.txt) |
@@ -49,8 +49,8 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 > **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
 >
 >
-> **发布状态（2026-12-26 11:46 实测，CI run #508 全绿后，commit `3a3c963`；uBO Lite 已移除 · 分卷已取消 · 上游精简为 43 源）**：`ubo.txt` 200 / 37,925,377 B、`abp.txt` 200 / 33,614,606 B、`all.txt` 200 / 38,903,614 B、`adguard.txt` 200 / 7,323,618 B，Pages 已部署（43/43 源 ok，线上 stats：`ubo_rules` 1,017,345、`abp_rules` 971,493）；不再生成 `*-part-NN.txt`；测试 508 项。
-> ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `adguard.txt` / `hosts.txt` / `domains.txt` 均超 20MB 上限，jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**jsDelivr 只适合小文件**（如 `whitelist.txt`）；大文件一律走 GitHub Pages 直出（不再提供分卷）。
+> **发布状态（2026-12-29 13:14 实测，CI run #523 全绿后，commit `906e90a`；uBO Lite 已移除 · 分卷已取消 · 43 源 · adguard-tracking 上游重构缩水已接受）**：`ubo.txt` 200 / 25,131,510 B、`abp.txt` 200 / 20,834,486 B、`all.txt` 200 / 26,112,554 B、`adguard.txt` 200 / 7,356,267 B，Pages 已部署（43/43 源 ok，线上 stats：`ubo_rules` 653,813、`abp_rules` 608,021）；不再生成 `*-part-NN.txt`；测试 508 项。
+> ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `ubo.txt` / `abp.txt` 仍超 20MB 上限（26.1 / 25.1 / 20.8 MB；`adguard.txt` 7.4MB、`hosts.txt` 10.5MB、`domains.txt` 7.6MB 已回到 20MB 以内），jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**jsDelivr 只适合小文件**（如 `whitelist.txt`）；大文件一律走 GitHub Pages 直出（不再提供分卷）。
 
 > [!NOTE]
 > **whitelist.txt 不是通用兜底。** 只收录上游 DNS 可兑现的整域/精确例外（当前约 20 条）；裸 `@@||d^` 与浏览器例外不会进来。误杀请优先在客户端加自定义例外。
@@ -64,7 +64,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 | 规则总数 | **约 196 万**（四类之和；精确值见 `stats.json`，与 `all.txt` 头部 `! Rules` 一致） |
 | uBO 专用 | **约 195 万条**（`ubo.txt`：脚本注入已归一到 `##+js(...)`） |
 | ABP 专用 | **约 191 万条**（`abp.txt`：已剥离 AdGuard/uBO 专有语法） |
-| 全格式文件 | **约 40MB**（`all.txt`；以实际文件为准） |
+| 全格式文件 | **约 26MB**（`all.txt`；以实际文件为准） |
 | 更新时间 | **每日北京时间 08:00 / 20:00** |
 
 口径说明：「拦截域名」= `domains_lines`，即去重后的主机名数量，与 `domains.txt` / `hosts.txt` 的规则行数一致（不含文件头注释），可直接对着文件数出来。「规则总数」四类之和 = `all.txt` 头部 `! Rules` 所报行数；其中 `domains_unique` 是**折叠后**的域名规则条数，比 `domains_lines` 少的正是被父域覆盖掉的子域。具体数值以 `output/stats.json` 为准，本文不逐字复刻。

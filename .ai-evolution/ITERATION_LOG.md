@@ -83,3 +83,15 @@
 - 发布: 8 个 URL 全 200 且 Content-Length == git blob (all 38,903,546 / ubo 37,925,309 / abp 33,614,538 / adguard 7,323,550 / hosts 10,602,296 / domains 7,667,760 / whitelist 456 / stats 18,086); published stats == repo stats
 - 头/自洽: ! Rules: 1,024,637 == 规则行数; badges 一致 (102.5万 / 36.7万 / 11:33)
 - 发现并修复陈旧数字: README 发布状态(#503→#507, d2ed570, 新字节) ; docs/blocking-limits.md:66 48→43 源; CURRENT_STATE 数字
+
+
+## iteration-009 — 2026-12-29 — GitHub 报错排查: run #519 失败 → adguard-tracking 上游重构缩水
+
+- 现象: run #519 (2026-12-28 21:46 UTC) 在「AST 解析与上游完整性门禁」失败, annotation: `上游疑似截断: adguard-tracking 规则数 548000 → 185067 (下降 66.2%)`
+- 排查: 实际下载 filters.adtidy.org/.../filters/3.txt → 5,981,199 B / 188,777 行 / Version 2.1.19.20 / Checksum 头齐全 / filters.json 里 filter 3 未弃用 → 上游真实重构瘦身, 不是截断
+- 修 1: merge_filters.py 新增 truncated_sources() (字节 < 上版 50% → 下载层即时重下 2 次, 10s/20s), run() 接通
+- 修 2: config.json adguard-tracking 加 `allow_shrink: true`; upstream_integrity_warnings 结果按 allowed_shrink_sources() 过滤 (允许的收缩不再告警)
+- 修 3: fetcher._normalize_source 保留 allow_shrink 字段 (run #522 仍被拦的直接原因: load_sources 归一化时丢字段) + 测试
+- 测试 502→505→507→508; ruff OK; CI #523 全绿 → 构建 906e90a
+- 结果: total 1,024,637→661,106 (-35.5%); ubo_rules 1,017,345→653,813; abp_rules 971,493→608,021; ubo.txt 25.1MB / abp 20.8MB / all 26.1MB / adguard 7.36MB; ! Rules: 661106; integrity_warnings []
+- 文档: README 发布状态→#523/906e90a + 字节/规则; 40MB→26MB; jsDelivr 段改 (all/ubo/abp 仍超20MB, adguard/hosts/domains 回落); CURRENT_STATE 数字
