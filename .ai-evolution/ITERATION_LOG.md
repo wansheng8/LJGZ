@@ -95,3 +95,12 @@
 - 测试 502→505→507→508; ruff OK; CI #523 全绿 → 构建 906e90a
 - 结果: total 1,024,637→661,106 (-35.5%); ubo_rules 1,017,345→653,813; abp_rules 971,493→608,021; ubo.txt 25.1MB / abp 20.8MB / all 26.1MB / adguard 7.36MB; ! Rules: 661106; integrity_warnings []
 - 文档: README 发布状态→#523/906e90a + 字节/规则; 40MB→26MB; jsDelivr 段改 (all/ubo/abp 仍超20MB, adguard/hosts/domains 回落); CURRENT_STATE 数字
+
+
+## iteration-010 — 2026-12-29 — 反广告拦截反制完善: ABP scriptlet→snippet 镜像
+
+- 背景: 「订阅反检测反制也要完善」— 之前 abp.txt 丢弃全部 uBO/AdGuard scriptlet (`not-abp-syntax`), ABP 用户只拿到 28 条 snippet
+- 依据: ABP 官方 snippet 库 45 个 (help.adblockplus.org「Snippet filters tutorial」2026-12-29 抓取) + uBO scriptlet 别名 (uBlock src/js/resources/*.js builtinScriptlets, master 抓取)
+- 实现: ljgz/dialects.py 新增 ABP_SNIPPETS / UBO_SCRIPTLET_ALIASES / UBO_TO_ABP_SNIPPET / _abp_quote / _abp_snippet_from_js / _abp_snippet_from_scriptlet; _cosmetic_to_abp 接入 `##+js(...)` 与 `#%#//scriptlet(...)` 两条转换路径
+- 结果: abp #$# snippet 行 6,718 (原 ~2.7k); youtube snippet 65 行 (含 quick-fixes 的 `youtube.com#$#json-prune 'playerResponse.adPlacements ... legacyImportant'`); abp_rules 608,021→612,542; converted 8,231→14,349
+- 验证: adblockpluscore 官方解析器 (sim) 0 err; rule_lint sim OK; 测试 +7 → 515; CI #525 全绿 → 构建 6856e01

@@ -49,7 +49,7 @@ root@night-city-ljgz:~# cat /etc/ljgz/manifest.conf
 > **三种浏览器扩展各有专用文件，别再共用一个 `all.txt`。** `all.txt` 是 AdGuard 方言超集：AdGuard 扩展全支持；uBO 不认 `#%#` / `#$#` / `#?#`，ABP 不认 `##+js` / `##^` 且把 `#$#` 当 snippet —— 直接订阅 `all.txt` 会静默丢掉数万条规则。uBO 用 [ubo.txt](https://wansheng8.github.io/LJGZ/ubo.txt)，ABP 用 [abp.txt](https://wansheng8.github.io/LJGZ/abp.txt)。
 >
 >
-> **发布状态（2026-12-29 13:14 实测，CI run #523 全绿后，commit `906e90a`；uBO Lite 已移除 · 分卷已取消 · 43 源 · adguard-tracking 上游重构缩水已接受）**：`ubo.txt` 200 / 25,131,510 B、`abp.txt` 200 / 20,834,486 B、`all.txt` 200 / 26,112,554 B、`adguard.txt` 200 / 7,356,267 B，Pages 已部署（43/43 源 ok，线上 stats：`ubo_rules` 653,813、`abp_rules` 608,021）；不再生成 `*-part-NN.txt`；测试 515 项。
+> **发布状态（2026-12-29 16:26 实测，CI run #525 全绿后，commit `6856e01`；uBO Lite 已移除 · 分卷已取消 · 43 源 · adguard-tracking 上游重构缩水已接受 · ABP 增加 scriptlet→snippet 镜像）**：`ubo.txt` 200 / 25,133,223 B、`abp.txt` 200 / 21,284,590 B、`all.txt` 200 / 26,114,280 B、`adguard.txt` 200 / 7,357,592 B，Pages 已部署（43/43 源 ok，线上 stats：`ubo_rules` 653,879、`abp_rules` 612,542）；不再生成 `*-part-NN.txt`；测试 515 项。
 > ⚠️ **jsDelivr 不要用于整份大文件**：`all.txt` / `ubo.txt` / `abp.txt` 仍超 20MB 上限（26.1 / 25.1 / 20.8 MB；`adguard.txt` 7.4MB、`hosts.txt` 10.5MB、`domains.txt` 7.6MB 已回到 20MB 以内），jsDelivr 返回 `403 File size exceeded the configured limit of 20 MB`（2026-12-14 实测）；`cdn.statically.io` 与 `raw.githack.com` 实测无法访问，已从文档删除。**jsDelivr 只适合小文件**（如 `whitelist.txt`）；大文件一律走 GitHub Pages 直出（不再提供分卷）。
 
 > [!NOTE]
