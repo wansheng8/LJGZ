@@ -78,6 +78,16 @@ _BYTE_DROP_RATIO = 0.5
 _BYTE_MIN_BYTES = 100_000
 
 
+def allowed_shrink_sources(sources: list) -> set:
+    """config 里标了 allow_shrink 的源: 上游已确认结构性缩水, 不作截断告警。
+
+    例: AdGuard 2026-12-28 重构 Tracking Protection filter (3.txt) ——
+    548,000 → 185,070 条 (version 2.1.19.20, 带 Checksum 头, 185k 是完整版)。
+    """
+    return {s["name"] for s in (sources or [])
+            if isinstance(s, dict) and s.get("allow_shrink")}
+
+
 def truncated_sources(reports: dict, prev_stats: dict) -> list:
     """返回疑似截断的源名: 本次 status=ok 但字节数 < 上一版 × _BYTE_DROP_RATIO。"""
     prev = {}
@@ -229,7 +239,9 @@ def run(config_path: str, *, outdir: str, transport=None,
     # 只记录网络源, 本地补充规则不参与上游截断判定。
     res.stats["source_rule_counts"] = source_rule_counts
     res.stats["source_invalid_counts"] = source_invalid_counts
-    integrity = upstream_integrity_warnings(prev_stats, source_rule_counts)
+    _shrink_ok = allowed_shrink_sources(sources)
+    integrity = [w for w in upstream_integrity_warnings(prev_stats, source_rule_counts)
+                 if w["name"] not in _shrink_ok]
     res.stats["integrity_warnings"] = integrity
     for w in integrity:
         print("[warn] 上游疑似截断: %(name)s 规则数 %(previous)d → %(current)d "

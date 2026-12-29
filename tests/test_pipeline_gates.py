@@ -93,6 +93,22 @@ class TestTruncatedSourcesRetry(unittest.TestCase):
             mf.truncated_sources({"a": {"status": "ok", "bytes": 1}}, {}), [])
 
 
+class TestAllowShrinkSources(unittest.TestCase):
+    def test_allow_shrink_skips_integrity_warning(self):
+        srcs = [{"name": "a", "allow_shrink": True}, {"name": "b"}]
+        self.assertEqual(mf.allowed_shrink_sources(srcs), {"a"})
+        prev = {"source_rule_counts": {"a": 5000, "b": 5000}}
+        cur = {"a": 1000, "b": 1000}
+        allow = mf.allowed_shrink_sources(srcs)
+        kept = [w["name"] for w in mf.upstream_integrity_warnings(prev, cur)
+                if w["name"] not in allow]
+        self.assertEqual(kept, ["b"])
+
+    def test_allow_shrink_empty(self):
+        self.assertEqual(mf.allowed_shrink_sources([]), set())
+        self.assertEqual(mf.allowed_shrink_sources([{"name": "x"}]), set())
+
+
 class TestPipelineGate(unittest.TestCase):
     def _stats(self, **over):
         stats = {
